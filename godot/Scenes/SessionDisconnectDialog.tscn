@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Auth/session_disconnect_dialog.gd" id="dialog"]
+[ext_resource type="PackedScene" path="res://Scenes/StorageExchangePanel.tscn" id="notice"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCommonAlert.tscn" id="credentials"]
+
+[node name="SessionDisconnectDialog" type="Control"]
+layout_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("dialog")
+
+[node name="Canvas" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+
+[node name="Notice" parent="Canvas" instance=ExtResource("notice")]
+
+[node name="CredentialsExpired" parent="Canvas" instance=ExtResource("credentials")]
+
+[node name="ReconnectSuccessTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="ReconnectSuccessTimer" to="." method="_on_success_timeout"]

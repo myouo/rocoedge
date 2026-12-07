@@ -1,0 +1,2581 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/5aeb575373011388e07e171dbc75e0f4f000bb7c80a98f45459b3ed8e697f01d.tres" id="window"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/8607a17f151c97ec2c0e2473d881ff02f6b6143ddef46c5f55fb8de9681765be.tres" id="row"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b8ff12d167fc245adcdc0a74a6025a9908711df673050330b10ac5f6a83c490d.tres" id="row_selected"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e63efd6abf533758b687918831007252222c4c34c32d48df52dec1dda57ea268.tres" id="new_flag"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/870165d21afeb96ab43052fc85648d170a48bdc2123192f68a57fb89473181ac.tres" id="attach_slot"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/27d14d55dda0fdced077677cb872c320883c6ce253cebb965793ef1150b48747.tres" id="got_flag"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/88a38415fd60db110b0e8049690a93123de514957ee6b210835e6c056194e3d7.tres" id="empty"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1b1f0f6d0d7e8ca8e2cef275f25342eee73e93806829ed0c8d47cc37030a2996.tres" id="close"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a05fe2ea369b53fbc2fd24bed876d1ba5c2537a243f58a522b265c9f55782c1c.tres" id="close_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/8ccef84542f18b4e97e251253781a4ad5af5dafae3f0cc8bf0925e99c07b883a.tres" id="pager"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f2758dd86b9ac515cdd0910b4db6c2761059e577d5b35039d7c279ff6dc2fc24.tres" id="pager_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d8a9fe39d71cf846cac922faca680d795cb575d256c35822567986d94e6501a0.tres" id="button"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6f1c7e1645db6d3245f13885a74f53304cfdc047ebcbbaa8a37b9dc32ac556b0.tres" id="button_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/edc35ca1d3a35626bb775d05eafee91704270afb4c387418735646e7a37899cb.tres" id="delete"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6b6128747d7869c0b7d06e37925929cdaae84b3b1d3f62a729ff180eb6fa39f9.tres" id="delete_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7b7f87e52ea1db259f428819a97baa87e66a2e7acea2cfaff6540d10443d71f9.tres" id="check"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6312e3f04f547caa65047908ad637682868fd43d41766af2b4971879e8236a2b.tres" id="check_on"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button_script"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+[ext_resource type="Script" path="res://Scripts/Mail/official_mail.gd" id="mail"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/175d71bf3447bd6cfba22929cb328c61f871c37d349e9e8450d500859d79a1db.tres" id="type_1"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[node name="OfficialMail" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+visible = false
+z_index = 445
+mouse_filter = 0
+script = ExtResource("mail")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0, 0, 0, 0.6)
+mouse_filter = 2
+
+[node name="Window" type="Control" parent="."]
+layout_mode = 0
+offset_left = -67.303
+offset_top = -33.606
+offset_right = 892.747
+offset_bottom = 526.394
+scale = Vector2(1.8, 1.8)
+mouse_filter = 2
+
+[node name="Plate" type="TextureRect" parent="Window"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 960.05
+offset_bottom = 560
+texture = ExtResource("window")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Close" type="TextureButton" parent="Window"]
+layout_mode = 0
+offset_left = 779.92
+offset_top = 28.914
+offset_right = 842.67
+offset_bottom = 90.974
+texture_normal = ExtResource("close")
+texture_hover = ExtResource("close_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Close"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 62.75
+offset_bottom = 62.06
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Close/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 62.75
+offset_bottom = 62.06
+texture = ExtResource("close")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Count" type="Label" parent="Window"]
+layout_mode = 0
+offset_left = 241.4
+offset_top = 133.6
+offset_right = 317.68
+offset_bottom = 155.13
+text = "0/40"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+mouse_filter = 2
+
+[node name="List" type="Control" parent="Window"]
+layout_mode = 0
+offset_left = 169.9
+offset_top = 162.9
+offset_right = 386.35
+offset_bottom = 398.9
+mouse_filter = 2
+
+[node name="Row0" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+
+[node name="Plate" type="TextureRect" parent="Window/List/Row0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+texture = ExtResource("row")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Row0"]
+layout_mode = 0
+offset_left = 5.15
+offset_top = 3.65
+offset_right = 33.02
+offset_bottom = 30.53
+texture = ExtResource("type_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Check" type="TextureRect" parent="Window/List/Row0"]
+layout_mode = 0
+offset_left = 6
+offset_top = 5.65
+offset_right = 19.68
+offset_bottom = 19.28
+texture = ExtResource("check")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Subject" type="Label" parent="Window/List/Row0"]
+layout_mode = 0
+offset_left = 35.24
+offset_top = 6.46
+offset_right = 177.22
+offset_bottom = 31.44
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="New" type="TextureRect" parent="Window/List/Row0"]
+layout_mode = 0
+offset_left = 177.25
+offset_top = 10.25
+offset_right = 214.35
+offset_bottom = 26.05
+texture = ExtResource("new_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hit" type="TextureButton" parent="Window/List/Row0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Row0/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Row0/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Row1" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 0
+offset_top = 29.5
+offset_right = 216.45
+offset_bottom = 60.9
+
+[node name="Plate" type="TextureRect" parent="Window/List/Row1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+texture = ExtResource("row")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Row1"]
+layout_mode = 0
+offset_left = 5.15
+offset_top = 3.65
+offset_right = 33.02
+offset_bottom = 30.53
+texture = ExtResource("type_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Check" type="TextureRect" parent="Window/List/Row1"]
+layout_mode = 0
+offset_left = 6
+offset_top = 5.65
+offset_right = 19.68
+offset_bottom = 19.28
+texture = ExtResource("check")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Subject" type="Label" parent="Window/List/Row1"]
+layout_mode = 0
+offset_left = 35.24
+offset_top = 6.46
+offset_right = 177.22
+offset_bottom = 31.44
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="New" type="TextureRect" parent="Window/List/Row1"]
+layout_mode = 0
+offset_left = 177.25
+offset_top = 10.25
+offset_right = 214.35
+offset_bottom = 26.05
+texture = ExtResource("new_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hit" type="TextureButton" parent="Window/List/Row1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Row1/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Row1/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Row2" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 0
+offset_top = 59
+offset_right = 216.45
+offset_bottom = 90.4
+
+[node name="Plate" type="TextureRect" parent="Window/List/Row2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+texture = ExtResource("row")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Row2"]
+layout_mode = 0
+offset_left = 5.15
+offset_top = 3.65
+offset_right = 33.02
+offset_bottom = 30.53
+texture = ExtResource("type_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Check" type="TextureRect" parent="Window/List/Row2"]
+layout_mode = 0
+offset_left = 6
+offset_top = 5.65
+offset_right = 19.68
+offset_bottom = 19.28
+texture = ExtResource("check")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Subject" type="Label" parent="Window/List/Row2"]
+layout_mode = 0
+offset_left = 35.24
+offset_top = 6.46
+offset_right = 177.22
+offset_bottom = 31.44
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="New" type="TextureRect" parent="Window/List/Row2"]
+layout_mode = 0
+offset_left = 177.25
+offset_top = 10.25
+offset_right = 214.35
+offset_bottom = 26.05
+texture = ExtResource("new_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hit" type="TextureButton" parent="Window/List/Row2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Row2/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Row2/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Row3" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 0
+offset_top = 88.5
+offset_right = 216.45
+offset_bottom = 119.9
+
+[node name="Plate" type="TextureRect" parent="Window/List/Row3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+texture = ExtResource("row")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Row3"]
+layout_mode = 0
+offset_left = 5.15
+offset_top = 3.65
+offset_right = 33.02
+offset_bottom = 30.53
+texture = ExtResource("type_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Check" type="TextureRect" parent="Window/List/Row3"]
+layout_mode = 0
+offset_left = 6
+offset_top = 5.65
+offset_right = 19.68
+offset_bottom = 19.28
+texture = ExtResource("check")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Subject" type="Label" parent="Window/List/Row3"]
+layout_mode = 0
+offset_left = 35.24
+offset_top = 6.46
+offset_right = 177.22
+offset_bottom = 31.44
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="New" type="TextureRect" parent="Window/List/Row3"]
+layout_mode = 0
+offset_left = 177.25
+offset_top = 10.25
+offset_right = 214.35
+offset_bottom = 26.05
+texture = ExtResource("new_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hit" type="TextureButton" parent="Window/List/Row3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Row3/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Row3/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Row4" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 0
+offset_top = 118
+offset_right = 216.45
+offset_bottom = 149.4
+
+[node name="Plate" type="TextureRect" parent="Window/List/Row4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+texture = ExtResource("row")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Row4"]
+layout_mode = 0
+offset_left = 5.15
+offset_top = 3.65
+offset_right = 33.02
+offset_bottom = 30.53
+texture = ExtResource("type_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Check" type="TextureRect" parent="Window/List/Row4"]
+layout_mode = 0
+offset_left = 6
+offset_top = 5.65
+offset_right = 19.68
+offset_bottom = 19.28
+texture = ExtResource("check")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Subject" type="Label" parent="Window/List/Row4"]
+layout_mode = 0
+offset_left = 35.24
+offset_top = 6.46
+offset_right = 177.22
+offset_bottom = 31.44
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="New" type="TextureRect" parent="Window/List/Row4"]
+layout_mode = 0
+offset_left = 177.25
+offset_top = 10.25
+offset_right = 214.35
+offset_bottom = 26.05
+texture = ExtResource("new_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hit" type="TextureButton" parent="Window/List/Row4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Row4/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Row4/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Row5" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 0
+offset_top = 147.5
+offset_right = 216.45
+offset_bottom = 178.9
+
+[node name="Plate" type="TextureRect" parent="Window/List/Row5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+texture = ExtResource("row")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Row5"]
+layout_mode = 0
+offset_left = 5.15
+offset_top = 3.65
+offset_right = 33.02
+offset_bottom = 30.53
+texture = ExtResource("type_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Check" type="TextureRect" parent="Window/List/Row5"]
+layout_mode = 0
+offset_left = 6
+offset_top = 5.65
+offset_right = 19.68
+offset_bottom = 19.28
+texture = ExtResource("check")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Subject" type="Label" parent="Window/List/Row5"]
+layout_mode = 0
+offset_left = 35.24
+offset_top = 6.46
+offset_right = 177.22
+offset_bottom = 31.44
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="New" type="TextureRect" parent="Window/List/Row5"]
+layout_mode = 0
+offset_left = 177.25
+offset_top = 10.25
+offset_right = 214.35
+offset_bottom = 26.05
+texture = ExtResource("new_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hit" type="TextureButton" parent="Window/List/Row5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Row5/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Row5/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Row6" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 0
+offset_top = 177
+offset_right = 216.45
+offset_bottom = 208.4
+
+[node name="Plate" type="TextureRect" parent="Window/List/Row6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+texture = ExtResource("row")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Row6"]
+layout_mode = 0
+offset_left = 5.15
+offset_top = 3.65
+offset_right = 33.02
+offset_bottom = 30.53
+texture = ExtResource("type_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Check" type="TextureRect" parent="Window/List/Row6"]
+layout_mode = 0
+offset_left = 6
+offset_top = 5.65
+offset_right = 19.68
+offset_bottom = 19.28
+texture = ExtResource("check")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Subject" type="Label" parent="Window/List/Row6"]
+layout_mode = 0
+offset_left = 35.24
+offset_top = 6.46
+offset_right = 177.22
+offset_bottom = 31.44
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="New" type="TextureRect" parent="Window/List/Row6"]
+layout_mode = 0
+offset_left = 177.25
+offset_top = 10.25
+offset_right = 214.35
+offset_bottom = 26.05
+texture = ExtResource("new_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hit" type="TextureButton" parent="Window/List/Row6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Row6/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Row6/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Row7" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 0
+offset_top = 206.5
+offset_right = 216.45
+offset_bottom = 237.9
+
+[node name="Plate" type="TextureRect" parent="Window/List/Row7"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+texture = ExtResource("row")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Row7"]
+layout_mode = 0
+offset_left = 5.15
+offset_top = 3.65
+offset_right = 33.02
+offset_bottom = 30.53
+texture = ExtResource("type_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Check" type="TextureRect" parent="Window/List/Row7"]
+layout_mode = 0
+offset_left = 6
+offset_top = 5.65
+offset_right = 19.68
+offset_bottom = 19.28
+texture = ExtResource("check")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Subject" type="Label" parent="Window/List/Row7"]
+layout_mode = 0
+offset_left = 35.24
+offset_top = 6.46
+offset_right = 177.22
+offset_bottom = 31.44
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="New" type="TextureRect" parent="Window/List/Row7"]
+layout_mode = 0
+offset_left = 177.25
+offset_top = 10.25
+offset_right = 214.35
+offset_bottom = 26.05
+texture = ExtResource("new_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hit" type="TextureButton" parent="Window/List/Row7"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Row7/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Row7/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 216.45
+offset_bottom = 31.4
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Prev" type="TextureButton" parent="Window"]
+layout_mode = 0
+offset_left = 226.15
+offset_top = 415.1
+offset_right = 249.7
+offset_bottom = 438.65
+texture_normal = ExtResource("pager")
+texture_hover = ExtResource("pager_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Prev"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 23.55
+offset_bottom = 23.55
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Prev/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 23.55
+offset_bottom = 23.55
+texture = ExtResource("pager")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Next" type="TextureButton" parent="Window"]
+layout_mode = 0
+offset_left = 306.65
+offset_top = 415.1
+offset_right = 330.2
+offset_bottom = 438.65
+texture_normal = ExtResource("pager")
+texture_hover = ExtResource("pager_over")
+ignore_texture_size = true
+stretch_mode = 0
+flip_h = true
+script = ExtResource("button_script")
+hover_scale = 1.0
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Next"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 23.55
+offset_bottom = 23.55
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Next/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 23.55
+offset_bottom = 23.55
+texture = ExtResource("pager")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Page" type="Label" parent="Window"]
+layout_mode = 0
+offset_left = 248.95
+offset_top = 420.8
+offset_right = 308.95
+offset_bottom = 436.8
+text = "1/1"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.043137, 0.019608, 0.584314, 1)
+mouse_filter = 2
+
+[node name="ChooseAllBox" type="TextureRect" parent="Window"]
+layout_mode = 0
+offset_left = 176.35
+offset_top = 417
+offset_right = 190.03
+offset_bottom = 430.63
+texture = ExtResource("check")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ChooseAllLabel" type="Label" parent="Window"]
+layout_mode = 0
+offset_left = 198.35
+offset_top = 413.9
+offset_right = 275.55
+offset_bottom = 430.2
+text = "全选本页"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+mouse_filter = 2
+visible = false
+
+[node name="ChooseAllHit" type="TextureButton" parent="Window"]
+layout_mode = 0
+offset_left = 176.35
+offset_top = 413.9
+offset_right = 275.55
+offset_bottom = 430.63
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+
+[node name="ButtonContent" type="Control" parent="Window/ChooseAllHit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 99.2
+offset_bottom = 16.73
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/ChooseAllHit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 99.2
+offset_bottom = 16.73
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="MultiToggle" type="TextureButton" parent="Window"]
+layout_mode = 0
+offset_left = 238.078
+offset_top = 438.998
+offset_right = 321.018
+offset_bottom = 476.838
+texture_normal = ExtResource("button")
+texture_hover = ExtResource("button_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/MultiToggle"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.94
+offset_bottom = 37.84
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/MultiToggle/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.94
+offset_bottom = 37.84
+texture = ExtResource("button")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/MultiToggle/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0.72
+offset_right = 82.94
+offset_bottom = 38.56
+text = "多选删除"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.611765, 0.188235, 0.011765, 1)
+mouse_filter = 2
+
+[node name="Confirm" type="TextureButton" parent="Window"]
+layout_mode = 0
+offset_left = 182.728
+offset_top = 439.106
+offset_right = 265.668
+offset_bottom = 476.656
+texture_normal = ExtResource("button")
+texture_hover = ExtResource("button_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Confirm"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.94
+offset_bottom = 37.55
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Confirm/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.94
+offset_bottom = 37.55
+texture = ExtResource("button")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/Confirm/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0.72
+offset_right = 82.94
+offset_bottom = 38.27
+text = "确认删除"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.611765, 0.188235, 0.011765, 1)
+mouse_filter = 2
+
+[node name="Cancel" type="TextureButton" parent="Window"]
+layout_mode = 0
+offset_left = 290.478
+offset_top = 439.25
+offset_right = 373.418
+offset_bottom = 476.55
+texture_normal = ExtResource("button")
+texture_hover = ExtResource("button_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Cancel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.94
+offset_bottom = 37.3
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Cancel/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.94
+offset_bottom = 37.3
+texture = ExtResource("button")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/Cancel/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0.72
+offset_right = 82.94
+offset_bottom = 38.02
+text = "取消"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.188235, 0.011765, 1)
+mouse_filter = 2
+
+[node name="Detail" type="Control" parent="Window"]
+layout_mode = 0
+offset_left = 425.35
+offset_top = 101
+offset_right = 827.9
+offset_bottom = 460.7
+mouse_filter = 2
+
+[node name="Subject" type="Label" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 7.64
+offset_top = 0.01
+offset_right = 359.86
+offset_bottom = 28.38
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="TimeCaption" type="Label" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 7.5
+offset_top = 37
+offset_right = 70.64
+offset_bottom = 58.13
+text = "发件时间："
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 70.64
+offset_top = 37
+offset_right = 193.58
+offset_bottom = 58.13
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+mouse_filter = 2
+
+[node name="ExpiredCaption" type="Label" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 187
+offset_top = 37
+offset_right = 250.19
+offset_bottom = 58.13
+text = "过期时间："
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+mouse_filter = 2
+
+[node name="Expired" type="Label" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 248.69
+offset_top = 37
+offset_right = 402.59
+offset_bottom = 56.19
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+mouse_filter = 2
+
+[node name="FromCaption" type="Label" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 7.5
+offset_top = 59.5
+offset_right = 57.49
+offset_bottom = 79.66
+text = "发件人："
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+mouse_filter = 2
+
+[node name="From" type="Label" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 57.49
+offset_top = 59.5
+offset_right = 242.6
+offset_bottom = 79.66
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+mouse_filter = 2
+
+[node name="Area" type="RichTextLabel" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 5.39
+offset_top = 85.01
+offset_right = 359.38
+offset_bottom = 187
+bbcode_enabled = true
+text = ""
+fit_content = false
+scroll_active = true
+autowrap_mode = 3
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 16
+theme_override_colors/default_color = Color(0, 0.309804, 0.698039, 1)
+mouse_filter = 0
+
+[node name="Attach0" type="Control" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 13.55
+offset_top = 191.3
+offset_right = 62.08
+offset_bottom = 239.79
+
+[node name="Hit" type="TextureButton" parent="Window/Detail/Attach0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/Attach0/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/Attach0/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot" type="TextureRect" parent="Window/Detail/Attach0/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+texture = ExtResource("attach_slot")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Detail/Attach0/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Got" type="TextureRect" parent="Window/Detail/Attach0/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 16.92
+offset_right = 39.82
+offset_bottom = 33.05
+texture = ExtResource("got_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Num" type="Label" parent="Window/Detail/Attach0/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 18.79
+offset_top = 30.49
+offset_right = 46.65
+offset_bottom = 46.94
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.976471, 0.164706, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Attach1" type="Control" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 71.85
+offset_top = 191.3
+offset_right = 120.38
+offset_bottom = 239.79
+
+[node name="Hit" type="TextureButton" parent="Window/Detail/Attach1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/Attach1/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/Attach1/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot" type="TextureRect" parent="Window/Detail/Attach1/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+texture = ExtResource("attach_slot")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Detail/Attach1/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Got" type="TextureRect" parent="Window/Detail/Attach1/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 16.92
+offset_right = 39.82
+offset_bottom = 33.05
+texture = ExtResource("got_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Num" type="Label" parent="Window/Detail/Attach1/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 18.79
+offset_top = 30.49
+offset_right = 46.65
+offset_bottom = 46.94
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.976471, 0.164706, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Attach2" type="Control" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 130.15
+offset_top = 191.3
+offset_right = 178.68
+offset_bottom = 239.79
+
+[node name="Hit" type="TextureButton" parent="Window/Detail/Attach2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/Attach2/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/Attach2/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot" type="TextureRect" parent="Window/Detail/Attach2/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+texture = ExtResource("attach_slot")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Detail/Attach2/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Got" type="TextureRect" parent="Window/Detail/Attach2/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 16.92
+offset_right = 39.82
+offset_bottom = 33.05
+texture = ExtResource("got_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Num" type="Label" parent="Window/Detail/Attach2/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 18.79
+offset_top = 30.49
+offset_right = 46.65
+offset_bottom = 46.94
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.976471, 0.164706, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Attach3" type="Control" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 188.45
+offset_top = 191.3
+offset_right = 236.98
+offset_bottom = 239.79
+
+[node name="Hit" type="TextureButton" parent="Window/Detail/Attach3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/Attach3/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/Attach3/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot" type="TextureRect" parent="Window/Detail/Attach3/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+texture = ExtResource("attach_slot")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Detail/Attach3/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Got" type="TextureRect" parent="Window/Detail/Attach3/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 16.92
+offset_right = 39.82
+offset_bottom = 33.05
+texture = ExtResource("got_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Num" type="Label" parent="Window/Detail/Attach3/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 18.79
+offset_top = 30.49
+offset_right = 46.65
+offset_bottom = 46.94
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.976471, 0.164706, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Attach4" type="Control" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 246.75
+offset_top = 191.3
+offset_right = 295.28
+offset_bottom = 239.79
+
+[node name="Hit" type="TextureButton" parent="Window/Detail/Attach4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/Attach4/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/Attach4/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot" type="TextureRect" parent="Window/Detail/Attach4/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+texture = ExtResource("attach_slot")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Detail/Attach4/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Got" type="TextureRect" parent="Window/Detail/Attach4/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 16.92
+offset_right = 39.82
+offset_bottom = 33.05
+texture = ExtResource("got_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Num" type="Label" parent="Window/Detail/Attach4/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 18.79
+offset_top = 30.49
+offset_right = 46.65
+offset_bottom = 46.94
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.976471, 0.164706, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Attach5" type="Control" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 305.05
+offset_top = 191.3
+offset_right = 353.58
+offset_bottom = 239.79
+
+[node name="Hit" type="TextureButton" parent="Window/Detail/Attach5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/Attach5/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/Attach5/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot" type="TextureRect" parent="Window/Detail/Attach5/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+texture = ExtResource("attach_slot")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Detail/Attach5/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Got" type="TextureRect" parent="Window/Detail/Attach5/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 16.92
+offset_right = 39.82
+offset_bottom = 33.05
+texture = ExtResource("got_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Num" type="Label" parent="Window/Detail/Attach5/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 18.79
+offset_top = 30.49
+offset_right = 46.65
+offset_bottom = 46.94
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.976471, 0.164706, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Attach6" type="Control" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 13.55
+offset_top = 249.55
+offset_right = 62.08
+offset_bottom = 298.04
+
+[node name="Hit" type="TextureButton" parent="Window/Detail/Attach6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/Attach6/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/Attach6/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot" type="TextureRect" parent="Window/Detail/Attach6/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+texture = ExtResource("attach_slot")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Detail/Attach6/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Got" type="TextureRect" parent="Window/Detail/Attach6/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 16.92
+offset_right = 39.82
+offset_bottom = 33.05
+texture = ExtResource("got_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Num" type="Label" parent="Window/Detail/Attach6/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 18.79
+offset_top = 30.49
+offset_right = 46.65
+offset_bottom = 46.94
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.976471, 0.164706, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Attach7" type="Control" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 71.85
+offset_top = 249.55
+offset_right = 120.38
+offset_bottom = 298.04
+
+[node name="Hit" type="TextureButton" parent="Window/Detail/Attach7"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/Attach7/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/Attach7/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot" type="TextureRect" parent="Window/Detail/Attach7/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+texture = ExtResource("attach_slot")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Detail/Attach7/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Got" type="TextureRect" parent="Window/Detail/Attach7/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 16.92
+offset_right = 39.82
+offset_bottom = 33.05
+texture = ExtResource("got_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Num" type="Label" parent="Window/Detail/Attach7/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 18.79
+offset_top = 30.49
+offset_right = 46.65
+offset_bottom = 46.94
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.976471, 0.164706, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Attach8" type="Control" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 130.15
+offset_top = 249.55
+offset_right = 178.68
+offset_bottom = 298.04
+
+[node name="Hit" type="TextureButton" parent="Window/Detail/Attach8"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/Attach8/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/Attach8/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot" type="TextureRect" parent="Window/Detail/Attach8/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+texture = ExtResource("attach_slot")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Detail/Attach8/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Got" type="TextureRect" parent="Window/Detail/Attach8/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 16.92
+offset_right = 39.82
+offset_bottom = 33.05
+texture = ExtResource("got_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Num" type="Label" parent="Window/Detail/Attach8/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 18.79
+offset_top = 30.49
+offset_right = 46.65
+offset_bottom = 46.94
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.976471, 0.164706, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Attach9" type="Control" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 188.45
+offset_top = 249.55
+offset_right = 236.98
+offset_bottom = 298.04
+
+[node name="Hit" type="TextureButton" parent="Window/Detail/Attach9"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/Attach9/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/Attach9/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot" type="TextureRect" parent="Window/Detail/Attach9/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+texture = ExtResource("attach_slot")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Detail/Attach9/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Got" type="TextureRect" parent="Window/Detail/Attach9/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 16.92
+offset_right = 39.82
+offset_bottom = 33.05
+texture = ExtResource("got_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Num" type="Label" parent="Window/Detail/Attach9/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 18.79
+offset_top = 30.49
+offset_right = 46.65
+offset_bottom = 46.94
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.976471, 0.164706, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Attach10" type="Control" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 246.75
+offset_top = 249.55
+offset_right = 295.28
+offset_bottom = 298.04
+
+[node name="Hit" type="TextureButton" parent="Window/Detail/Attach10"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/Attach10/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/Attach10/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot" type="TextureRect" parent="Window/Detail/Attach10/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+texture = ExtResource("attach_slot")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Detail/Attach10/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Got" type="TextureRect" parent="Window/Detail/Attach10/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 16.92
+offset_right = 39.82
+offset_bottom = 33.05
+texture = ExtResource("got_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Num" type="Label" parent="Window/Detail/Attach10/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 18.79
+offset_top = 30.49
+offset_right = 46.65
+offset_bottom = 46.94
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.976471, 0.164706, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Attach11" type="Control" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 305.05
+offset_top = 249.55
+offset_right = 353.58
+offset_bottom = 298.04
+
+[node name="Hit" type="TextureButton" parent="Window/Detail/Attach11"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button_script")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/Attach11/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/Attach11/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot" type="TextureRect" parent="Window/Detail/Attach11/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+texture = ExtResource("attach_slot")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Detail/Attach11/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48.53
+offset_bottom = 48.49
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Got" type="TextureRect" parent="Window/Detail/Attach11/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 16.92
+offset_right = 39.82
+offset_bottom = 33.05
+texture = ExtResource("got_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Num" type="Label" parent="Window/Detail/Attach11/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 18.79
+offset_top = 30.49
+offset_right = 46.65
+offset_bottom = 46.94
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.976471, 0.164706, 0.047059, 1)
+mouse_filter = 2
+
+[node name="ClaimAll" type="TextureButton" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 140.878
+offset_top = 306.656
+offset_right = 223.818
+offset_bottom = 344.136
+texture_normal = ExtResource("button")
+texture_hover = ExtResource("button_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/ClaimAll"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.94
+offset_bottom = 37.48
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/ClaimAll/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.94
+offset_bottom = 37.48
+texture = ExtResource("button")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/Detail/ClaimAll/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0.72
+offset_right = 82.94
+offset_bottom = 38.2
+text = "一键领取"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.611765, 0.188235, 0.011765, 1)
+mouse_filter = 2
+
+[node name="Delete" type="TextureButton" parent="Window/Detail"]
+layout_mode = 0
+offset_left = 297.788
+offset_top = 325.086
+offset_right = 364.968
+offset_bottom = 359.716
+texture_normal = ExtResource("delete")
+texture_hover = ExtResource("delete_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Detail/Delete"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 67.18
+offset_bottom = 34.63
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Detail/Delete/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 67.18
+offset_bottom = 34.63
+texture = ExtResource("delete")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/Detail/Delete/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0.72
+offset_right = 67.18
+offset_bottom = 35.35
+text = "删除"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.611765, 0.188235, 0.011765, 1)
+mouse_filter = 2
+
+[node name="Empty" type="TextureRect" parent="Window"]
+layout_mode = 0
+offset_left = 488
+offset_top = 159
+offset_right = 752.45
+offset_bottom = 361.8
+texture = ExtResource("empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Feedback" parent="Window/Close" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Row0/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Row1/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Row2/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Row3/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Row4/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Row5/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Row6/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Row7/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Prev" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Next" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/ChooseAllHit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/MultiToggle" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Confirm" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Cancel" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/Attach0/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/Attach1/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/Attach2/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/Attach3/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/Attach4/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/Attach5/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/Attach6/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/Attach7/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/Attach8/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/Attach9/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/Attach10/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/Attach11/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/ClaimAll" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Detail/Delete" instance=ExtResource("button_feedback")]

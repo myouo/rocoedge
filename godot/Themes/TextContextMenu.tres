@@ -1,0 +1,46 @@
+[gd_resource type="Theme" load_steps=7 format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="atlas"]
+
+[sub_resource type="AtlasTexture" id="frame"]
+atlas = ExtResource("atlas")
+region = Rect2(628, 2, 621, 253)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="row"]
+atlas = ExtResource("atlas")
+region = Rect2(864, 662, 261, 31)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="panel"]
+texture = SubResource("frame")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="hover"]
+texture = SubResource("row")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 25
+PopupMenu/colors/font_color = Color(0.12, 0.27, 0.48, 1)
+PopupMenu/colors/font_hover_color = Color(1, 0.94, 0.68, 1)
+PopupMenu/colors/font_disabled_color = Color(0.3, 0.42, 0.55, 1)
+PopupMenu/constants/v_separation = 16
+PopupMenu/styles/panel = SubResource("panel")
+PopupMenu/styles/hover = SubResource("hover")

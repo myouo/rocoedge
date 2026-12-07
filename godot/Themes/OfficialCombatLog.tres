@@ -1,0 +1,70 @@
+[gd_resource type="Theme" load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/16daa1a1a.png" id="battle_atlas"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-storage-menu-atlas.png" id="thumb_atlas"]
+
+[sub_resource type="AtlasTexture" id="scroll_track"]
+atlas = ExtResource("battle_atlas")
+region = Rect2(2029, 346, 6, 351)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="scroll_thumb"]
+atlas = ExtResource("thumb_atlas")
+region = Rect2(92, 2, 66, 66)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="track"]
+texture = SubResource("scroll_track")
+texture_margin_top = 3.0
+texture_margin_bottom = 3.0
+content_margin_left = 4.0
+content_margin_right = 4.0
+
+[sub_resource type="StyleBoxTexture" id="thumb"]
+texture = SubResource("scroll_thumb")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+content_margin_left = 4.0
+content_margin_top = 8.0
+content_margin_right = 4.0
+content_margin_bottom = 8.0
+
+[sub_resource type="FontVariation" id="action_font"]
+base_font = ExtResource("font")
+variation_embolden = 0.4
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 18
+RichTextLabel/fonts/normal_font = ExtResource("font")
+RichTextLabel/fonts/bold_font = SubResource("action_font")
+RichTextLabel/font_sizes/normal_font_size = 18
+RichTextLabel/font_sizes/bold_font_size = 18
+RichTextLabel/colors/default_color = Color(0.93, 0.96, 1, 1)
+RichTextLabel/colors/font_selected_color = Color(1, 1, 1, 1)
+RichTextLabel/colors/selection_color = Color(0.13, 0.32, 0.56, 1)
+RichTextLabel/constants/line_separation = 5
+RichTextLabel/constants/table_h_separation = 0
+RichTextLabel/constants/table_v_separation = 0
+VScrollBar/styles/scroll = SubResource("track")
+VScrollBar/styles/scroll_focus = SubResource("track")
+VScrollBar/styles/grabber = SubResource("thumb")
+VScrollBar/styles/grabber_highlight = SubResource("thumb")
+VScrollBar/styles/grabber_pressed = SubResource("thumb")
+Label/colors/font_color = Color(0.93, 0.96, 1, 1)
+CombatLog/colors/heading = Color(1, 0.9, 0.54, 1)
+CombatLog/colors/round_rail = Color(0.72, 0.67, 0.42, 0.8)
+CombatLog/colors/mine = Color(0.52, 0.84, 1, 1)
+CombatLog/colors/rival = Color(1, 0.8, 0.55, 1)
+CombatLog/colors/damage = Color(1, 0.54, 0.54, 1)
+CombatLog/colors/heal = Color(0.62, 1, 0.75, 1)
+CombatLog/colors/neutral = Color(0.9, 0.95, 1, 1)
+CombatLog/colors/field = Color(1, 0.87, 0.52, 1)
+CombatLog/colors/summary = Color(0.72, 0.83, 0.94, 1)
+MineStatLabel/base_type = &"Label"
+MineStatLabel/colors/font_color = Color(0.52, 0.84, 1, 1)
+RivalStatLabel/base_type = &"Label"
+RivalStatLabel/colors/font_color = Color(1, 0.8, 0.55, 1)

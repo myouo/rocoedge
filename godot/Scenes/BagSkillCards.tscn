@@ -1,0 +1,742 @@
+[gd_scene load_steps=12 format=3]
+[ext_resource type="Script" path="res://Scripts/Bag/bag_skill_cards.gd" id="panel"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBagSkillButton.tscn" id="change_skills"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattleSkillTooltip.tscn" id="skill_tooltip"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="atlas_1"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1546, 2, 242, 120)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1770, 662, 138, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("atlas_1")
+region = Rect2(408, 662, 28, 35)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("atlas_1")
+region = Rect2(483, 704, 132, 20)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas_1")
+region = Rect2(304, 662, 30, 38)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas_1")
+region = Rect2(685, 662, 33, 34)
+filter_clip = true
+
+[node name="BagSkillCards" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+script = ExtResource("panel")
+z_index = 20
+mouse_filter = 2
+
+[node name="ChangeSkills" parent="." instance=ExtResource("change_skills")]
+layout_mode = 1
+
+[node name="SkillCard0" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="img_bg" type="TextureRect" parent="SkillCard0"]
+layout_mode = 0
+offset_left = 355
+offset_top = 612
+offset_right = 597
+offset_bottom = 732
+texture = SubResource("frame_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 1
+
+[node name="img_barBG" type="TextureRect" parent="SkillCard0"]
+layout_mode = 0
+offset_left = 447
+offset_top = 693.5
+offset_right = 585
+offset_bottom = 718.5
+texture = SubResource("frame_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="ppIcon" type="TextureRect" parent="SkillCard0"]
+layout_mode = 0
+offset_left = 440
+offset_top = 686.5
+offset_right = 468
+offset_bottom = 721.5
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 3
+
+[node name="SkillPpBar0" type="TextureProgressBar" parent="SkillCard0"]
+layout_mode = 0
+offset_left = 450
+offset_top = 696
+offset_right = 582
+offset_bottom = 716
+texture_progress = SubResource("frame_3")
+max_value = 1.0
+step = 0.001
+z_index = 2
+mouse_filter = 2
+
+[node name="Pp" type="Label" parent="SkillCard0"]
+layout_mode = 0
+offset_left = 464.5
+offset_top = 691
+offset_right = 575.5
+offset_bottom = 721
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+z_index = 4
+
+[node name="Power" type="Label" parent="SkillCard0"]
+layout_mode = 0
+offset_left = 505
+offset_top = 648.5
+offset_right = 575
+offset_bottom = 683.5
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="PowerCaption" type="Label" parent="SkillCard0"]
+layout_mode = 0
+offset_left = 439
+offset_top = 648.5
+offset_right = 509
+offset_bottom = 683.5
+text = "威力："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="SkillCard0"]
+layout_mode = 0
+offset_left = 432
+offset_top = 616
+offset_right = 592
+offset_bottom = 652
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+mouse_filter = 2
+
+[node name="Speed" type="Label" parent="SkillCard0"]
+layout_mode = 0
+offset_left = 354.5
+offset_top = 686.5
+offset_right = 429.5
+offset_bottom = 721.5
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+z_index = 4
+
+[node name="SkillElement0" type="TextureRect" parent="SkillCard0"]
+layout_mode = 0
+offset_left = 364
+offset_top = 621
+offset_right = 422
+offset_bottom = 679
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="SkillDamage0Physical" type="TextureRect" parent="SkillCard0"]
+layout_mode = 0
+offset_left = 557
+offset_top = 649
+offset_right = 587
+offset_bottom = 687
+texture = SubResource("frame_4")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="SkillDamage0Magic" type="TextureRect" parent="SkillCard0"]
+layout_mode = 0
+offset_left = 557
+offset_top = 649
+offset_right = 587
+offset_bottom = 687
+texture = SubResource("frame_5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="SkillCard1" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="img_bg" type="TextureRect" parent="SkillCard1"]
+layout_mode = 0
+offset_left = 625
+offset_top = 612
+offset_right = 867
+offset_bottom = 732
+texture = SubResource("frame_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 1
+
+[node name="img_barBG" type="TextureRect" parent="SkillCard1"]
+layout_mode = 0
+offset_left = 717
+offset_top = 693.5
+offset_right = 855
+offset_bottom = 718.5
+texture = SubResource("frame_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="ppIcon" type="TextureRect" parent="SkillCard1"]
+layout_mode = 0
+offset_left = 710
+offset_top = 686.5
+offset_right = 738
+offset_bottom = 721.5
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 3
+
+[node name="SkillPpBar1" type="TextureProgressBar" parent="SkillCard1"]
+layout_mode = 0
+offset_left = 720
+offset_top = 696
+offset_right = 852
+offset_bottom = 716
+texture_progress = SubResource("frame_3")
+max_value = 1.0
+step = 0.001
+z_index = 2
+mouse_filter = 2
+
+[node name="Pp" type="Label" parent="SkillCard1"]
+layout_mode = 0
+offset_left = 734.5
+offset_top = 691
+offset_right = 845.5
+offset_bottom = 721
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+z_index = 4
+
+[node name="Power" type="Label" parent="SkillCard1"]
+layout_mode = 0
+offset_left = 775
+offset_top = 648.5
+offset_right = 845
+offset_bottom = 683.5
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="PowerCaption" type="Label" parent="SkillCard1"]
+layout_mode = 0
+offset_left = 709
+offset_top = 648.5
+offset_right = 779
+offset_bottom = 683.5
+text = "威力："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="SkillCard1"]
+layout_mode = 0
+offset_left = 702
+offset_top = 616
+offset_right = 862
+offset_bottom = 652
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+mouse_filter = 2
+
+[node name="Speed" type="Label" parent="SkillCard1"]
+layout_mode = 0
+offset_left = 624.5
+offset_top = 686.5
+offset_right = 699.5
+offset_bottom = 721.5
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+z_index = 4
+
+[node name="SkillElement1" type="TextureRect" parent="SkillCard1"]
+layout_mode = 0
+offset_left = 634
+offset_top = 621
+offset_right = 692
+offset_bottom = 679
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="SkillDamage1Physical" type="TextureRect" parent="SkillCard1"]
+layout_mode = 0
+offset_left = 827
+offset_top = 649
+offset_right = 857
+offset_bottom = 687
+texture = SubResource("frame_4")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="SkillDamage1Magic" type="TextureRect" parent="SkillCard1"]
+layout_mode = 0
+offset_left = 827
+offset_top = 649
+offset_right = 857
+offset_bottom = 687
+texture = SubResource("frame_5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="SkillCard2" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="img_bg" type="TextureRect" parent="SkillCard2"]
+layout_mode = 0
+offset_left = 355
+offset_top = 743
+offset_right = 597
+offset_bottom = 863
+texture = SubResource("frame_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 1
+
+[node name="img_barBG" type="TextureRect" parent="SkillCard2"]
+layout_mode = 0
+offset_left = 447
+offset_top = 824.5
+offset_right = 585
+offset_bottom = 849.5
+texture = SubResource("frame_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="ppIcon" type="TextureRect" parent="SkillCard2"]
+layout_mode = 0
+offset_left = 440
+offset_top = 817.5
+offset_right = 468
+offset_bottom = 852.5
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 3
+
+[node name="SkillPpBar2" type="TextureProgressBar" parent="SkillCard2"]
+layout_mode = 0
+offset_left = 450
+offset_top = 827
+offset_right = 582
+offset_bottom = 847
+texture_progress = SubResource("frame_3")
+max_value = 1.0
+step = 0.001
+z_index = 2
+mouse_filter = 2
+
+[node name="Pp" type="Label" parent="SkillCard2"]
+layout_mode = 0
+offset_left = 464.5
+offset_top = 822
+offset_right = 575.5
+offset_bottom = 852
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+z_index = 4
+
+[node name="Power" type="Label" parent="SkillCard2"]
+layout_mode = 0
+offset_left = 505
+offset_top = 779.5
+offset_right = 575
+offset_bottom = 814.5
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="PowerCaption" type="Label" parent="SkillCard2"]
+layout_mode = 0
+offset_left = 439
+offset_top = 779.5
+offset_right = 509
+offset_bottom = 814.5
+text = "威力："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="SkillCard2"]
+layout_mode = 0
+offset_left = 432
+offset_top = 747
+offset_right = 592
+offset_bottom = 783
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+mouse_filter = 2
+
+[node name="Speed" type="Label" parent="SkillCard2"]
+layout_mode = 0
+offset_left = 354.5
+offset_top = 817.5
+offset_right = 429.5
+offset_bottom = 852.5
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+z_index = 4
+
+[node name="SkillElement2" type="TextureRect" parent="SkillCard2"]
+layout_mode = 0
+offset_left = 364
+offset_top = 752
+offset_right = 422
+offset_bottom = 810
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="SkillDamage2Physical" type="TextureRect" parent="SkillCard2"]
+layout_mode = 0
+offset_left = 557
+offset_top = 780
+offset_right = 587
+offset_bottom = 818
+texture = SubResource("frame_4")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="SkillDamage2Magic" type="TextureRect" parent="SkillCard2"]
+layout_mode = 0
+offset_left = 557
+offset_top = 780
+offset_right = 587
+offset_bottom = 818
+texture = SubResource("frame_5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="SkillCard3" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="img_bg" type="TextureRect" parent="SkillCard3"]
+layout_mode = 0
+offset_left = 625
+offset_top = 743
+offset_right = 867
+offset_bottom = 863
+texture = SubResource("frame_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 1
+
+[node name="img_barBG" type="TextureRect" parent="SkillCard3"]
+layout_mode = 0
+offset_left = 717
+offset_top = 824.5
+offset_right = 855
+offset_bottom = 849.5
+texture = SubResource("frame_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="ppIcon" type="TextureRect" parent="SkillCard3"]
+layout_mode = 0
+offset_left = 710
+offset_top = 817.5
+offset_right = 738
+offset_bottom = 852.5
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 3
+
+[node name="SkillPpBar3" type="TextureProgressBar" parent="SkillCard3"]
+layout_mode = 0
+offset_left = 720
+offset_top = 827
+offset_right = 852
+offset_bottom = 847
+texture_progress = SubResource("frame_3")
+max_value = 1.0
+step = 0.001
+z_index = 2
+mouse_filter = 2
+
+[node name="Pp" type="Label" parent="SkillCard3"]
+layout_mode = 0
+offset_left = 734.5
+offset_top = 822
+offset_right = 845.5
+offset_bottom = 852
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+z_index = 4
+
+[node name="Power" type="Label" parent="SkillCard3"]
+layout_mode = 0
+offset_left = 775
+offset_top = 779.5
+offset_right = 845
+offset_bottom = 814.5
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="PowerCaption" type="Label" parent="SkillCard3"]
+layout_mode = 0
+offset_left = 709
+offset_top = 779.5
+offset_right = 779
+offset_bottom = 814.5
+text = "威力："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="SkillCard3"]
+layout_mode = 0
+offset_left = 702
+offset_top = 747
+offset_right = 862
+offset_bottom = 783
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+mouse_filter = 2
+
+[node name="Speed" type="Label" parent="SkillCard3"]
+layout_mode = 0
+offset_left = 624.5
+offset_top = 817.5
+offset_right = 699.5
+offset_bottom = 852.5
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.12549, 0.294118, 0.670588, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+z_index = 4
+
+[node name="SkillElement3" type="TextureRect" parent="SkillCard3"]
+layout_mode = 0
+offset_left = 634
+offset_top = 752
+offset_right = 692
+offset_bottom = 810
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="SkillDamage3Physical" type="TextureRect" parent="SkillCard3"]
+layout_mode = 0
+offset_left = 827
+offset_top = 780
+offset_right = 857
+offset_bottom = 818
+texture = SubResource("frame_4")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="SkillDamage3Magic" type="TextureRect" parent="SkillCard3"]
+layout_mode = 0
+offset_left = 827
+offset_top = 780
+offset_right = 857
+offset_bottom = 818
+texture = SubResource("frame_5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="SkillTooltip" parent="." instance=ExtResource("skill_tooltip")]
+

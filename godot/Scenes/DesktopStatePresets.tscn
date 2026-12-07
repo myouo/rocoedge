@@ -1,0 +1,300 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://Themes/DesktopPreparation.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopStatePresetEditor.tscn" id="editor"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopStatePresetChoice.tscn" id="preset"]
+[ext_resource type="Script" path="res://Scripts/QuickActions/desktop_state_presets.gd" id="script"]
+
+[node name="Presets" type="Control"]
+layout_mode = 3
+offset_left = 0
+offset_top = 0
+offset_right = 1564
+offset_bottom = 240
+visible = false
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="ListCard" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 444
+offset_bottom = 240
+mouse_filter = 2
+theme_type_variation = &"PrepCard"
+
+[node name="DetailCard" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 453
+offset_top = 0
+offset_right = 1564
+offset_bottom = 240
+mouse_filter = 2
+theme_type_variation = &"PrepCard"
+
+[node name="SummaryCard" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 469
+offset_top = 52
+offset_right = 1548
+offset_bottom = 176
+mouse_filter = 2
+theme_type_variation = &"PrepInset"
+
+[node name="ListTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 16
+offset_top = 12
+offset_right = 276
+offset_bottom = 42
+text = "预设列表"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"CardTitle"
+
+[node name="Retry" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 294
+offset_top = 12
+offset_right = 428
+offset_bottom = 42
+text = "重新读取预设"
+mouse_default_cursor_shape = 2
+visible = false
+
+[node name="Preset0" parent="." instance=ExtResource("preset")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16
+offset_top = 48
+offset_right = 428
+offset_bottom = 82
+
+[node name="Preset1" parent="." instance=ExtResource("preset")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16
+offset_top = 86
+offset_right = 428
+offset_bottom = 120
+
+[node name="Preset2" parent="." instance=ExtResource("preset")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16
+offset_top = 124
+offset_right = 428
+offset_bottom = 158
+
+[node name="Preset3" parent="." instance=ExtResource("preset")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16
+offset_top = 162
+offset_right = 428
+offset_bottom = 196
+
+[node name="Previous" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16
+offset_top = 202
+offset_right = 120
+offset_bottom = 230
+text = "‹ 上一页"
+mouse_default_cursor_shape = 2
+
+[node name="Next" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 324
+offset_top = 202
+offset_right = 428
+offset_bottom = 230
+text = "下一页 ›"
+mouse_default_cursor_shape = 2
+
+[node name="Page" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 124
+offset_top = 202
+offset_right = 320
+offset_bottom = 230
+text = "1 / 1"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 469
+offset_top = 12
+offset_right = 1219
+offset_bottom = 46
+text = "尚无预设"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"PresetTitle"
+
+[node name="New" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1236
+offset_top = 12
+offset_right = 1336
+offset_bottom = 46
+text = "＋ 新建"
+mouse_default_cursor_shape = 2
+
+[node name="Edit" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1344
+offset_top = 12
+offset_right = 1442
+offset_bottom = 46
+text = "编辑"
+mouse_default_cursor_shape = 2
+
+[node name="Delete" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1450
+offset_top = 12
+offset_right = 1548
+offset_bottom = 46
+text = "删除"
+mouse_default_cursor_shape = 2
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 481
+offset_top = 60
+offset_right = 1536
+offset_bottom = 168
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+follow_focus = true
+
+[node name="Summary" type="Label" parent="Scroll"]
+unique_name_in_owner = true
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2
+
+[node name="RunHint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 469
+offset_top = 186
+offset_right = 1289
+offset_bottom = 228
+text = "点击「开始执行」按保存的规则立即执行压状态，或点击右上角新建 / 编辑预设。"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+autowrap_mode = 2
+max_lines_visible = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Run" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1304
+offset_top = 186
+offset_right = 1548
+offset_bottom = 228
+text = "开始执行"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Primary"
+
+[node name="Editor" parent="." instance=ExtResource("editor")]
+unique_name_in_owner = true
+
+[node name="DeleteConfirmation" type="CanvasLayer" parent="."]
+layer = 86
+visible = false
+
+[node name="DesignBounds" type="Control" parent="DeleteConfirmation"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 520
+offset_bottom = 248
+visible = false
+mouse_filter = 2
+
+[node name="Backdrop" type="Panel" parent="DeleteConfirmation"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+theme_type_variation = &"EditorBackdrop"
+mouse_filter = 0
+
+[node name="Frame" type="Panel" parent="DeleteConfirmation"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 520
+offset_bottom = 248
+theme = ExtResource("theme")
+theme_type_variation = &"EditorFrame"
+mouse_filter = 0
+
+[node name="Title" type="Label" parent="DeleteConfirmation/Frame"]
+layout_mode = 0
+offset_left = 24
+offset_top = 18
+offset_right = 496
+offset_bottom = 54
+text = "删除预设"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Heading"
+
+[node name="Body" type="Label" parent="DeleteConfirmation/Frame"]
+layout_mode = 0
+offset_left = 24
+offset_top = 72
+offset_right = 496
+offset_bottom = 162
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+autowrap_mode = 2
+
+[node name="Actions" type="HBoxContainer" parent="DeleteConfirmation/Frame"]
+layout_mode = 0
+offset_left = 24
+offset_top = 182
+offset_right = 496
+offset_bottom = 226
+alignment = 2
+theme_override_constants/separation = 12
+
+[node name="Cancel" type="Button" parent="DeleteConfirmation/Frame/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 44)
+text = "取消"
+mouse_default_cursor_shape = 2
+
+[node name="Confirm" type="Button" parent="DeleteConfirmation/Frame/Actions"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 44)
+text = "删除"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Primary"

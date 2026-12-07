@@ -1,0 +1,118 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Shader" path="res://Assets/Shaders/combat_source_number.gdshader" id="source_shader"]
+
+[ext_resource type="FontVariation" path="res://Assets/Official/Fonts/BattleSourceFont.tres" id="source_font"]
+
+[ext_resource type="FontVariation" path="res://Assets/Official/Fonts/BattleSourceSingleGlyphFont.tres" id="single_glyph_font"]
+
+[ext_resource type="Texture2D" path="res://Assets/Official/Fonts/FlashBattleSourceMask.res" id="source_mask"]
+[sub_resource type="ShaderMaterial" id="normal_heal_material"]
+resource_local_to_scene = true
+shader = ExtResource("source_shader")
+shader_parameter/bitmap_premultiplied = true
+shader_parameter/source_mask_texture = ExtResource("source_mask")
+shader_parameter/label_center = Vector2(256.25, 14.5)
+shader_parameter/original_flash = true
+shader_parameter/source_tone = 2
+shader_parameter/source_tick = 3.0
+shader_parameter/visual_seed = 13.0
+[sub_resource type="ShaderMaterial" id="critical_damage_material"]
+resource_local_to_scene = true
+shader = ExtResource("source_shader")
+shader_parameter/bitmap_premultiplied = true
+shader_parameter/source_mask_texture = ExtResource("source_mask")
+shader_parameter/label_center = Vector2(256.25, 14.5)
+shader_parameter/original_flash = true
+shader_parameter/source_tone = 4
+shader_parameter/source_tick = 3.0
+shader_parameter/visual_seed = 29.0
+[sub_resource type="ShaderMaterial" id="single_glyph_material"]
+resource_local_to_scene = true
+shader = ExtResource("source_shader")
+shader_parameter/bitmap_premultiplied = true
+shader_parameter/source_mask_texture = ExtResource("source_mask")
+shader_parameter/label_center = Vector2(256.25, 14.5)
+shader_parameter/original_flash = true
+shader_parameter/source_tone = 3
+shader_parameter/source_tick = 3.0
+shader_parameter/visual_seed = 41.0
+
+[node name="CombatNumberWarmup" type="SubViewport"]
+size = Vector2i(1024, 256)
+transparent_bg = false
+disable_3d = true
+msaa_2d = 0
+render_target_update_mode = 1
+
+[node name="NormalHeal" type="Label" parent="."]
+layout_mode = 3
+visible = true
+material = SubResource("normal_heal_material")
+offset_left = 256.0
+offset_top = 82.0
+offset_right = 768.0
+offset_bottom = 122.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.25, -0.5)
+offset_transform_visual_only = true
+mouse_filter = 2
+text = "+123"
+horizontal_alignment = 1
+vertical_alignment = 0
+custom_maximum_size = Vector2(512, 40)
+max_lines_visible = 1
+theme_override_fonts/font = ExtResource("source_font")
+theme_override_font_sizes/font_size = 20
+theme_override_constants/outline_size = 2
+theme_override_constants/line_spacing = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.266666667, 0.533333333, 0, 1)
+
+[node name="CriticalDamage" type="Label" parent="."]
+layout_mode = 3
+visible = true
+material = SubResource("critical_damage_material")
+offset_left = 256.0
+offset_top = 158.0
+offset_right = 768.0
+offset_bottom = 198.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.25, -0.5)
+offset_transform_visual_only = true
+mouse_filter = 2
+text = "-267"
+horizontal_alignment = 1
+vertical_alignment = 0
+custom_maximum_size = Vector2(512, 40)
+max_lines_visible = 1
+theme_override_fonts/font = ExtResource("source_font")
+theme_override_font_sizes/font_size = 20
+theme_override_constants/outline_size = 3
+theme_override_constants/line_spacing = 2
+theme_override_colors/font_outline_color = Color(0.294117647, 0.149019608, 0.003921569, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+[node name="SingleGlyph" type="Label" parent="."]
+layout_mode = 3
+visible = true
+material = SubResource("single_glyph_material")
+offset_left = 256.0
+offset_top = 216.0
+offset_right = 768.0
+offset_bottom = 256.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.25, -0.5)
+offset_transform_visual_only = true
+mouse_filter = 2
+text = "7"
+horizontal_alignment = 1
+vertical_alignment = 0
+custom_maximum_size = Vector2(512, 40)
+max_lines_visible = 1
+theme_override_fonts/font = ExtResource("single_glyph_font")
+theme_override_font_sizes/font_size = 20
+theme_override_constants/outline_size = 2
+theme_override_constants/line_spacing = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.007843137, 0.627450980, 0.890196078, 1)

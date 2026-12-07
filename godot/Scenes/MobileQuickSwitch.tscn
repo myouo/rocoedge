@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/QuickActions/mobile_switch.gd" id="script"]
+
+[node name="MobileSwitch" type="Button"]
+layout_mode = 3
+custom_minimum_size = Vector2(0, 44)
+toggle_mode = true
+theme_type_variation = &"Switch"
+mouse_filter = 1
+script = ExtResource("script")
+
+[node name="Content" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Content"]
+layout_mode = 2
+text = ""
+mouse_filter = 2
+size_flags_horizontal = 3
+vertical_alignment = 1
+theme_type_variation = &"Heading"
+
+[node name="Track" type="Control" parent="Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(60, 44)
+mouse_filter = 2
+
+[node name="Off" type="Panel" parent="Content/Track"]
+layout_mode = 0
+offset_top = 6.0
+offset_right = 60.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_type_variation = &"SwitchTrackOff"
+
+[node name="Thumb" type="Panel" parent="Content/Track/Off"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 30.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_type_variation = &"SwitchThumb"
+
+[node name="On" type="Panel" parent="Content/Track"]
+layout_mode = 0
+offset_top = 6.0
+offset_right = 60.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_type_variation = &"SwitchTrackOn"
+visible = false
+
+[node name="Thumb" type="Panel" parent="Content/Track/On"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 2.0
+offset_right = 58.0
+offset_bottom = 30.0
+mouse_filter = 2
+theme_type_variation = &"SwitchThumb"

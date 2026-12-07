@@ -1,0 +1,681 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/QuickActions/desktop_preparation.gd" id="script"]
+[ext_resource type="Script" path="res://Scripts/QuickActions/desktop_preparation_button.gd" id="button"]
+[ext_resource type="Theme" path="res://Themes/DesktopPreparation.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopQuickChoice.tscn" id="pet"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopPpQuickChoice.tscn" id="pp_pet"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopSkillChoice.tscn" id="skill"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopMedicineChoice.tscn" id="medicine"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopQuickSwitch.tscn" id="switch"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopStatePresets.tscn" id="presets"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopBattlePreparation.tscn" id="battle_preparation"]
+
+[node name="StatePreparation" type="Control"]
+layout_mode = 3
+offset_left = 0
+offset_top = 0
+offset_right = 1749
+offset_bottom = 240
+visible = false
+mouse_filter = 1
+theme = ExtResource("theme")
+oversampling_with_scale = 2
+script = ExtResource("script")
+
+[node name="DesignBounds" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1749
+offset_bottom = 240
+visible = false
+mouse_filter = 2
+
+[node name="Background" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1749
+offset_bottom = 240
+mouse_filter = 2
+
+[node name="Tabs" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 176
+offset_bottom = 240
+mouse_filter = 2
+
+[node name="SidebarBg" type="Panel" parent="Tabs"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 176
+offset_bottom = 240
+mouse_filter = 2
+theme_type_variation = &"PrepSidebar"
+
+[node name="Heading" type="Label" parent="Tabs"]
+layout_mode = 0
+offset_left = 16
+offset_top = 12
+offset_right = 160
+offset_bottom = 36
+text = "压状态"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+
+[node name="Tab0" type="Button" parent="Tabs"]
+layout_mode = 0
+offset_left = 10
+offset_top = 46
+offset_right = 166
+offset_bottom = 96
+text = "压血"
+mouse_default_cursor_shape = 2
+script = ExtResource("button")
+toggle_mode = true
+alignment = 0
+theme_type_variation = &"PreparationTab"
+
+[node name="Tab1" type="Button" parent="Tabs"]
+layout_mode = 0
+offset_left = 10
+offset_top = 104
+offset_right = 166
+offset_bottom = 154
+text = "压 PP"
+mouse_default_cursor_shape = 2
+script = ExtResource("button")
+toggle_mode = true
+alignment = 0
+theme_type_variation = &"PreparationTab"
+
+[node name="Tab2" type="Button" parent="Tabs"]
+layout_mode = 0
+offset_left = 10
+offset_top = 162
+offset_right = 166
+offset_bottom = 212
+text = "预设压状态"
+mouse_default_cursor_shape = 2
+script = ExtResource("button")
+toggle_mode = true
+alignment = 0
+theme_type_variation = &"PreparationTab"
+
+[node name="Context" type="Label" parent="."]
+layout_mode = 0
+offset_left = 185
+offset_top = 0
+offset_right = 1109
+offset_bottom = 32
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+
+[node name="Columns" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1749
+offset_bottom = 240
+mouse_filter = 2
+
+[node name="Hp" type="Control" parent="Columns"]
+layout_mode = 0
+offset_left = 185
+offset_top = 0
+offset_right = 1749
+offset_bottom = 240
+mouse_filter = 2
+
+[node name="PetsCard" type="Panel" parent="Columns/Hp"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 954
+offset_bottom = 240
+mouse_filter = 2
+theme_type_variation = &"PrepCard"
+
+[node name="OptionsCard" type="Panel" parent="Columns/Hp"]
+layout_mode = 0
+offset_left = 963
+offset_top = 0
+offset_right = 1564
+offset_bottom = 240
+mouse_filter = 2
+theme_type_variation = &"PrepCard"
+
+[node name="Header" type="Control" parent="Columns/Hp"]
+layout_mode = 0
+offset_left = 16
+offset_top = 12
+offset_right = 938
+offset_bottom = 44
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Columns/Hp/Header"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 560
+offset_bottom = 32
+text = "选择压血宠物（可多选 · 按顺序换宠）"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"CardTitle"
+
+[node name="Count" type="Label" parent="Columns/Hp/Header"]
+layout_mode = 0
+offset_left = 590
+offset_top = 0
+offset_right = 800
+offset_bottom = 32
+text = "已选 0 只"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"CountAccent"
+horizontal_alignment = 2
+
+[node name="Clear" type="Button" parent="Columns/Hp/Header"]
+layout_mode = 0
+offset_left = 812
+offset_top = 1
+offset_right = 922
+offset_bottom = 31
+text = "清空选择"
+mouse_default_cursor_shape = 2
+script = ExtResource("button")
+
+[node name="Pets" type="Control" parent="Columns/Hp"]
+layout_mode = 0
+offset_left = 16
+offset_top = 52
+offset_right = 938
+offset_bottom = 228
+mouse_filter = 2
+
+[node name="Pet0" parent="Columns/Hp/Pets" instance=ExtResource("pet")]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 456
+offset_bottom = 52
+
+[node name="Pet1" parent="Columns/Hp/Pets" instance=ExtResource("pet")]
+layout_mode = 0
+offset_left = 466
+offset_top = 0
+offset_right = 922
+offset_bottom = 52
+
+[node name="Pet2" parent="Columns/Hp/Pets" instance=ExtResource("pet")]
+layout_mode = 0
+offset_left = 0
+offset_top = 62
+offset_right = 456
+offset_bottom = 114
+
+[node name="Pet3" parent="Columns/Hp/Pets" instance=ExtResource("pet")]
+layout_mode = 0
+offset_left = 466
+offset_top = 62
+offset_right = 922
+offset_bottom = 114
+
+[node name="Pet4" parent="Columns/Hp/Pets" instance=ExtResource("pet")]
+layout_mode = 0
+offset_left = 0
+offset_top = 124
+offset_right = 456
+offset_bottom = 176
+
+[node name="Pet5" parent="Columns/Hp/Pets" instance=ExtResource("pet")]
+layout_mode = 0
+offset_left = 466
+offset_top = 124
+offset_right = 922
+offset_bottom = 176
+
+[node name="Options" type="Control" parent="Columns/Hp"]
+layout_mode = 0
+offset_left = 963
+offset_top = 0
+offset_right = 1564
+offset_bottom = 240
+mouse_filter = 2
+
+[node name="UsePotion" parent="Columns/Hp/Options" instance=ExtResource("switch")]
+layout_mode = 0
+offset_left = 16
+offset_top = 12
+offset_right = 166
+offset_bottom = 44
+
+caption = "压后用药"
+
+[node name="MedicineHint" type="Label" parent="Columns/Hp/Options"]
+layout_mode = 0
+offset_left = 176
+offset_top = 12
+offset_right = 585
+offset_bottom = 44
+text = "无需用药 · 压至 0 HP 后自动归位"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+
+[node name="PlanBox" type="Panel" parent="Columns/Hp/Options"]
+layout_mode = 0
+offset_left = 16
+offset_top = 52
+offset_right = 585
+offset_bottom = 176
+mouse_filter = 2
+theme_type_variation = &"PrepInset"
+
+[node name="PlanTitle" type="Label" parent="Columns/Hp/Options/PlanBox"]
+layout_mode = 0
+offset_left = 14
+offset_top = 10
+offset_right = 555
+offset_bottom = 34
+text = "当前压血计划"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"CountAccent"
+
+[node name="PlanBody" type="Label" parent="Columns/Hp/Options/PlanBox"]
+layout_mode = 0
+offset_left = 14
+offset_top = 38
+offset_right = 555
+offset_bottom = 114
+text = "请从左侧点选压血宠物（支持多选，按顺序换宠）。"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+vertical_alignment = 0
+autowrap_mode = 3
+max_lines_visible = 3
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Potions" type="Control" parent="Columns/Hp/Options"]
+layout_mode = 0
+offset_left = 16
+offset_top = 52
+offset_right = 585
+offset_bottom = 176
+visible = false
+mouse_filter = 2
+
+[node name="Potion0" parent="Columns/Hp/Options/Potions" instance=ExtResource("medicine")]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 280
+offset_bottom = 58
+
+[node name="Potion1" parent="Columns/Hp/Options/Potions" instance=ExtResource("medicine")]
+layout_mode = 0
+offset_left = 289
+offset_top = 0
+offset_right = 569
+offset_bottom = 58
+
+[node name="Potion2" parent="Columns/Hp/Options/Potions" instance=ExtResource("medicine")]
+layout_mode = 0
+offset_left = 0
+offset_top = 66
+offset_right = 280
+offset_bottom = 124
+
+[node name="Potion3" parent="Columns/Hp/Options/Potions" instance=ExtResource("medicine")]
+layout_mode = 0
+offset_left = 289
+offset_top = 66
+offset_right = 569
+offset_bottom = 124
+
+[node name="Previous" type="Button" parent="Columns/Hp/Options/Potions"]
+layout_mode = 0
+offset_left = 417
+offset_top = -40
+offset_right = 453
+offset_bottom = -8
+text = "‹"
+mouse_default_cursor_shape = 2
+script = ExtResource("button")
+
+[node name="Page" type="Label" parent="Columns/Hp/Options/Potions"]
+layout_mode = 0
+offset_left = 457
+offset_top = -40
+offset_right = 529
+offset_bottom = -8
+text = "1 / 1"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+horizontal_alignment = 1
+
+[node name="Next" type="Button" parent="Columns/Hp/Options/Potions"]
+layout_mode = 0
+offset_left = 533
+offset_top = -40
+offset_right = 569
+offset_bottom = -8
+text = "›"
+mouse_default_cursor_shape = 2
+script = ExtResource("button")
+
+[node name="Summary" type="Label" parent="Columns/Hp/Options"]
+layout_mode = 0
+offset_left = 16
+offset_top = 186
+offset_right = 331
+offset_bottom = 228
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+autowrap_mode = 2
+max_lines_visible = 2
+text_overrun_behavior = 3
+clip_text = true
+
+[node name="Execute" type="Button" parent="Columns/Hp/Options"]
+layout_mode = 0
+offset_left = 341
+offset_top = 186
+offset_right = 585
+offset_bottom = 228
+text = "开始压血"
+mouse_default_cursor_shape = 2
+script = ExtResource("button")
+theme_type_variation = &"Primary"
+
+[node name="Pp" type="Control" parent="Columns"]
+layout_mode = 0
+offset_left = 185
+offset_top = 0
+offset_right = 1749
+offset_bottom = 240
+mouse_filter = 2
+visible = false
+
+[node name="PetsCard" type="Panel" parent="Columns/Pp"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 666
+offset_bottom = 240
+mouse_filter = 2
+theme_type_variation = &"PrepCard"
+
+[node name="SkillsCard" type="Panel" parent="Columns/Pp"]
+layout_mode = 0
+offset_left = 675
+offset_top = 0
+offset_right = 1564
+offset_bottom = 240
+mouse_filter = 2
+theme_type_variation = &"PrepCard"
+
+[node name="Caption" type="Label" parent="Columns/Pp"]
+layout_mode = 0
+offset_left = 16
+offset_top = 12
+offset_right = 650
+offset_bottom = 44
+text = "选择压 PP 宠物"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"CardTitle"
+
+[node name="Hint" type="Label" parent="Columns/Pp"]
+layout_mode = 0
+offset_left = 16
+offset_top = 12
+offset_right = 650
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+autowrap_mode = 2
+max_lines_visible = 2
+text_overrun_behavior = 3
+clip_text = true
+
+[node name="Pets" type="Control" parent="Columns/Pp"]
+layout_mode = 0
+offset_left = 16
+offset_top = 52
+offset_right = 650
+offset_bottom = 228
+mouse_filter = 2
+
+[node name="Pet0" parent="Columns/Pp/Pets" instance=ExtResource("pp_pet")]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 312
+offset_bottom = 52
+
+[node name="Pet1" parent="Columns/Pp/Pets" instance=ExtResource("pp_pet")]
+layout_mode = 0
+offset_left = 322
+offset_top = 0
+offset_right = 634
+offset_bottom = 52
+
+[node name="Pet2" parent="Columns/Pp/Pets" instance=ExtResource("pp_pet")]
+layout_mode = 0
+offset_left = 0
+offset_top = 62
+offset_right = 312
+offset_bottom = 114
+
+[node name="Pet3" parent="Columns/Pp/Pets" instance=ExtResource("pp_pet")]
+layout_mode = 0
+offset_left = 322
+offset_top = 62
+offset_right = 634
+offset_bottom = 114
+
+[node name="Pet4" parent="Columns/Pp/Pets" instance=ExtResource("pp_pet")]
+layout_mode = 0
+offset_left = 0
+offset_top = 124
+offset_right = 312
+offset_bottom = 176
+
+[node name="Pet5" parent="Columns/Pp/Pets" instance=ExtResource("pp_pet")]
+layout_mode = 0
+offset_left = 322
+offset_top = 124
+offset_right = 634
+offset_bottom = 176
+
+[node name="SkillCaption" type="Label" parent="Columns/Pp"]
+layout_mode = 0
+offset_left = 691
+offset_top = 12
+offset_right = 991
+offset_bottom = 44
+text = "选择目标技能"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"CardTitle"
+
+[node name="SkillStatus" type="Label" parent="Columns/Pp"]
+layout_mode = 0
+offset_left = 995
+offset_top = 12
+offset_right = 1548
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"CountAccent"
+horizontal_alignment = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Skills" type="Control" parent="Columns/Pp"]
+layout_mode = 0
+offset_left = 691
+offset_top = 50
+offset_right = 1548
+offset_bottom = 176
+mouse_filter = 2
+
+[node name="Skill0" parent="Columns/Pp/Skills" instance=ExtResource("skill")]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 422
+offset_bottom = 58
+
+[node name="Skill1" parent="Columns/Pp/Skills" instance=ExtResource("skill")]
+layout_mode = 0
+offset_left = 435
+offset_top = 0
+offset_right = 857
+offset_bottom = 58
+
+[node name="Skill2" parent="Columns/Pp/Skills" instance=ExtResource("skill")]
+layout_mode = 0
+offset_left = 0
+offset_top = 68
+offset_right = 422
+offset_bottom = 126
+
+[node name="Skill3" parent="Columns/Pp/Skills" instance=ExtResource("skill")]
+layout_mode = 0
+offset_left = 435
+offset_top = 68
+offset_right = 857
+offset_bottom = 126
+
+[node name="Options" type="Control" parent="Columns/Pp"]
+layout_mode = 0
+offset_left = 691
+offset_top = 186
+offset_right = 1548
+offset_bottom = 228
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Columns/Pp/Options"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 72
+offset_bottom = 42
+text = "保留 PP"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"CardTitle"
+theme_override_font_sizes/font_size = 15
+
+[node name="Quick0" type="Button" parent="Columns/Pp/Options"]
+layout_mode = 0
+offset_left = 78
+offset_top = 2
+offset_right = 122
+offset_bottom = 40
+text = "0"
+mouse_default_cursor_shape = 2
+script = ExtResource("button")
+toggle_mode = true
+theme_type_variation = &"QuickChip"
+
+[node name="Quick1" type="Button" parent="Columns/Pp/Options"]
+layout_mode = 0
+offset_left = 128
+offset_top = 2
+offset_right = 172
+offset_bottom = 40
+text = "1"
+mouse_default_cursor_shape = 2
+script = ExtResource("button")
+toggle_mode = true
+theme_type_variation = &"QuickChip"
+
+[node name="Quick2" type="Button" parent="Columns/Pp/Options"]
+layout_mode = 0
+offset_left = 178
+offset_top = 2
+offset_right = 222
+offset_bottom = 40
+text = "2"
+mouse_default_cursor_shape = 2
+script = ExtResource("button")
+toggle_mode = true
+theme_type_variation = &"QuickChip"
+
+[node name="Decrease" type="Button" parent="Columns/Pp/Options"]
+layout_mode = 0
+offset_left = 240
+offset_top = 2
+offset_right = 278
+offset_bottom = 40
+text = "−"
+mouse_default_cursor_shape = 2
+script = ExtResource("button")
+theme_override_font_sizes/font_size = 18
+
+[node name="Number" type="LineEdit" parent="Columns/Pp/Options"]
+layout_mode = 0
+offset_left = 284
+offset_top = 2
+offset_right = 348
+offset_bottom = 40
+alignment = 1
+text = "0"
+select_all_on_focus = true
+theme_override_constants/minimum_character_width = 1
+
+[node name="Increase" type="Button" parent="Columns/Pp/Options"]
+layout_mode = 0
+offset_left = 354
+offset_top = 2
+offset_right = 392
+offset_bottom = 40
+text = "+"
+mouse_default_cursor_shape = 2
+script = ExtResource("button")
+theme_override_font_sizes/font_size = 18
+
+[node name="Execute" type="Button" parent="Columns/Pp/Options"]
+layout_mode = 0
+offset_left = 613
+offset_top = 0
+offset_right = 857
+offset_bottom = 42
+text = "开始压 PP"
+mouse_default_cursor_shape = 2
+script = ExtResource("button")
+theme_type_variation = &"Primary"
+
+[node name="Presets" parent="Columns" instance=ExtResource("presets")]
+layout_mode = 0
+offset_left = 185
+offset_top = 0
+offset_right = 1749
+offset_bottom = 240
+
+[node name="BattlePreparation" parent="Columns" instance=ExtResource("battle_preparation")]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1749
+offset_bottom = 240

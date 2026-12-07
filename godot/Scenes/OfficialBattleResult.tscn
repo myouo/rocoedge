@@ -1,0 +1,2402 @@
+[gd_scene load_steps=43 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_result_panel.gd" id="result_script"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialRolePreview.tscn" id="role_preview"]
+[ext_resource type="Script" path="res://Scripts/official_system_button.gd" id="button"]
+[ext_resource type="ShaderMaterial" path="res://Assets/Shaders/storage_bloodline_gray.tres" id="button_gray"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/training-dialogs.png" id="step_atlas"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/3233a410e4ed2dcc3361f054d892665c9eeda089486837984c702efff80b0218.tres" id="pet_ui_atlas"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialSkillCard.tscn" id="skill_card"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote_image"]
+[ext_resource type="AudioStreamWAV" path="res://Assets/Official/CombatAudio/result_win.wav" id="sound_win"]
+[ext_resource type="AudioStreamWAV" path="res://Assets/Official/CombatAudio/result_lose.wav" id="sound_lose"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/aee2f932393b918acb7cba8324af7efb9cda02f846f2c7dfb1ac81e62d31ef0d.tres" id="stat_pa"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b818be3521a7d1bbc212ef8a2cdc37518f3a0192254a94a19db3a490f7989037.tres" id="stat_pd"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f4899011df8c4111c86d83c3c4d3a6acc7dbb1685d7a08b0ae49db278fb7f0d7.tres" id="stat_ma"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d93e9e75903f717cb871abda86ca3a713559fbbcf901c2b47bd207430bc0f05b.tres" id="stat_md"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c8ca4564ea21dfe949a812ffc4539fce30f8b65b9d0d6ef863ee96a868b3077b.tres" id="stat_ve"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/45b813ea698c6e5c8cd5f72b81b85e8774a5fe9a6e87e0ff61a0691c59c3878c.tres" id="stat_dp"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/137b5ddf3.png" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/16daa1a1a.png" id="atlas_1"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+atlas = ExtResource("atlas_1")
+region = Rect2(979, 1545, 213, 89)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("atlas_1")
+region = Rect2(3, 799, 1220, 370)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1198, 1831, 89, 213)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("atlas_0")
+region = Rect2(3, 683, 441, 102)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas_1")
+region = Rect2(979, 1735, 213, 89)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas_0")
+region = Rect2(3, 563, 459, 114)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+atlas = ExtResource("atlas_0")
+region = Rect2(883, 617, 102, 441)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+atlas = ExtResource("atlas_1")
+region = Rect2(979, 1640, 213, 89)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+atlas = ExtResource("atlas_1")
+region = Rect2(3, 296, 1220, 497)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_9"]
+atlas = ExtResource("atlas_0")
+region = Rect2(990, 1255, 322, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_10"]
+atlas = ExtResource("atlas_1")
+region = Rect2(535, 1175, 658, 269)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_11"]
+atlas = ExtResource("atlas_0")
+region = Rect2(3, 355, 604, 202)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_12"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1607, 1198, 394, 341)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_13"]
+atlas = ExtResource("atlas_0")
+region = Rect2(990, 1325, 247, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="step_background"]
+atlas = ExtResource("step_atlas")
+region = Rect2(0, 269, 636, 450)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="step_confirm"]
+atlas = ExtResource("step_atlas")
+region = Rect2(638, 269, 125, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="step_keep_current"]
+atlas = ExtResource("step_atlas")
+region = Rect2(1384, 0, 125, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="step_progress_under"]
+resource_local_to_scene = true
+atlas = ExtResource("pet_ui_atlas")
+region = Rect2(0, 0, 138, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="step_progress_fill"]
+resource_local_to_scene = true
+atlas = ExtResource("pet_ui_atlas")
+region = Rect2(995, 0, 132, 20)
+filter_clip = true
+
+[sub_resource type="Animation" id="button_press"]
+length = 0.1
+tracks/0/type = "value"
+tracks/0/path = NodePath("ButtonContent:scale")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.1), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(1, 1), Vector2(0.8, 0.8)]}
+
+[sub_resource type="AnimationLibrary" id="button_library"]
+_data = {"press": SubResource("button_press")}
+
+[sub_resource type="Animation" id="result_experience_pulse"]
+resource_name = "result_experience_pulse"
+loop_mode = 1
+length = 0.208333
+tracks/0/type = "method"
+tracks/0/path = NodePath(".")
+tracks/0/keys = {"times": PackedFloat32Array(0.0416667, 0.0833333, 0.125, 0.166667, 0.208333), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "values": [{"method": &"_on_experience_frame_pulse", "args": []}, {"method": &"_on_experience_frame_pulse", "args": []}, {"method": &"_on_experience_frame_pulse", "args": []}, {"method": &"_on_experience_frame_pulse", "args": []}, {"method": &"_on_experience_frame_pulse", "args": []}]}
+
+[sub_resource type="AnimationLibrary" id="result_experience_library"]
+_data = {&"result_experience_pulse": SubResource("result_experience_pulse")}
+
+[node name="BattleResult" type="Control"]
+layout_mode = 3
+visible = false
+offset_right = 1600.0
+offset_bottom = 900.0
+z_index = 50
+mouse_filter = 0
+script = ExtResource("result_script")
+
+[node name="WinSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("sound_win")
+bus = &"Master"
+
+[node name="LoseSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("sound_lose")
+bus = &"Master"
+
+[node name="VictoryPanel" type="Control" parent="."]
+layout_mode = 0
+visible = false
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 0
+
+[node name="H5_2_Node" type="ColorRect" parent="VictoryPanel"]
+layout_mode = 0
+offset_left = -200
+offset_top = -150
+offset_right = 1800
+offset_bottom = 1050
+metadata/source_node = 2
+metadata/source_parent = 1
+z_index = -2
+color = Color(0, 0, 0, 0.0392157)
+
+[node name="H5_3_textBox" type="Label" parent="VictoryPanel"]
+layout_mode = 0
+offset_left = 300
+offset_top = 310
+offset_right = 1300
+offset_bottom = 470
+metadata/source_node = 3
+metadata/source_parent = 1
+text = "这是我的tips我的\n这是我的tips我的"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0196078, 0.219608, 0.529412, 1)
+
+[node name="H5_4_okBtn" type="TextureButton" parent="VictoryPanel"]
+layout_mode = 0
+offset_left = 493.5
+offset_top = 505.5
+offset_right = 706.5
+offset_bottom = 594.5
+metadata/source_node = 4
+metadata/source_parent = 1
+focus_mode = 2
+mouse_filter = 0
+script = ExtResource("button")
+texture_normal = SubResource("frame_0")
+ignore_texture_size = true
+stretch_mode = 0
+self_modulate = Color(1, 1, 1, 0)
+mouse_default_cursor_shape = 2
+
+[node name="ButtonContent" type="Control" parent="VictoryPanel/H5_4_okBtn"]
+layout_mode = 0
+offset_right = 213
+offset_bottom = 89
+pivot_offset = Vector2(106.5, 44.5)
+mouse_filter = 2
+
+[node name="PressFeedback" type="AnimationPlayer" parent="VictoryPanel/H5_4_okBtn"]
+libraries = {"": SubResource("button_library")}
+
+[node name="Artwork" type="TextureRect" parent="VictoryPanel/H5_4_okBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 213
+offset_bottom = 89
+texture = SubResource("frame_0")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_5_img_bg" type="Control" parent="VictoryPanel"]
+layout_mode = 0
+offset_left = 190
+offset_top = 265
+offset_right = 1410
+offset_bottom = 635
+metadata/source_node = 5
+metadata/source_parent = 1
+mouse_filter = 2
+z_index = -1
+
+[node name="Artwork" type="TextureRect" parent="VictoryPanel/H5_5_img_bg"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1220
+offset_bottom = 370
+texture = SubResource("frame_1")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="VipRecovery" type="TextureButton" parent="VictoryPanel"]
+layout_mode = 0
+offset_left = 893.5
+offset_top = 505.5
+offset_right = 1106.5
+offset_bottom = 594.5
+metadata/client_extension = "persistent_result_recovery"
+focus_mode = 2
+mouse_filter = 0
+script = ExtResource("button")
+texture_normal = SubResource("frame_2")
+ignore_texture_size = true
+stretch_mode = 0
+self_modulate = Color(1, 1, 1, 0)
+mouse_default_cursor_shape = 2
+
+[node name="ButtonContent" type="Control" parent="VictoryPanel/VipRecovery"]
+layout_mode = 0
+offset_right = 213
+offset_bottom = 89
+pivot_offset = Vector2(106.5, 44.5)
+mouse_filter = 2
+
+[node name="PressFeedback" type="AnimationPlayer" parent="VictoryPanel/VipRecovery"]
+libraries = {"": SubResource("button_library")}
+
+[node name="Artwork" type="TextureRect" parent="VictoryPanel/VipRecovery/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 89
+offset_right = 89
+offset_bottom = 302
+texture = SubResource("frame_2")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+material = ExtResource("button_gray")
+
+[node name="LiveConfirmationBounds" type="Control" parent="VictoryPanel"]
+layout_mode = 0
+offset_left = 493.5
+offset_top = 505.5
+offset_right = 706.5
+offset_bottom = 594.5
+visible = false
+mouse_filter = 2
+
+[node name="ReplayConfirmationBounds" type="Control" parent="VictoryPanel"]
+layout_mode = 0
+offset_left = 693.5
+offset_top = 505.5
+offset_right = 906.5
+offset_bottom = 594.5
+visible = false
+mouse_filter = 2
+
+[node name="LosePanel" type="Control" parent="."]
+layout_mode = 0
+visible = false
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 0
+
+[node name="H5_2_Node" type="ColorRect" parent="LosePanel"]
+layout_mode = 0
+offset_left = -200
+offset_top = -150
+offset_right = 1800
+offset_bottom = 1050
+metadata/source_node = 2
+metadata/source_parent = 1
+z_index = -2
+color = Color(0, 0, 0, 0.0392157)
+
+[node name="H5_3_textBox" type="Label" parent="LosePanel"]
+layout_mode = 0
+offset_left = 300
+offset_top = 310
+offset_right = 1300
+offset_bottom = 470
+metadata/source_node = 3
+metadata/source_parent = 1
+text = "这是我的tips我的\n这是我的tips我的"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0.0196078, 0.219608, 0.529412, 1)
+
+[node name="H5_4_sureBtn" type="TextureButton" parent="LosePanel"]
+layout_mode = 0
+offset_left = 493.5
+offset_top = 505.5
+offset_right = 706.5
+offset_bottom = 594.5
+metadata/source_node = 4
+metadata/source_parent = 1
+focus_mode = 2
+mouse_filter = 0
+script = ExtResource("button")
+texture_normal = SubResource("frame_0")
+ignore_texture_size = true
+stretch_mode = 0
+self_modulate = Color(1, 1, 1, 0)
+mouse_default_cursor_shape = 2
+
+[node name="ButtonContent" type="Control" parent="LosePanel/H5_4_sureBtn"]
+layout_mode = 0
+offset_right = 213
+offset_bottom = 89
+pivot_offset = Vector2(106.5, 44.5)
+mouse_filter = 2
+
+[node name="PressFeedback" type="AnimationPlayer" parent="LosePanel/H5_4_sureBtn"]
+libraries = {"": SubResource("button_library")}
+
+[node name="Artwork" type="TextureRect" parent="LosePanel/H5_4_sureBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 213
+offset_bottom = 89
+texture = SubResource("frame_0")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_5_recoverBtn" type="TextureButton" parent="LosePanel"]
+layout_mode = 0
+offset_left = 893.5
+offset_top = 505.5
+offset_right = 1106.5
+offset_bottom = 594.5
+metadata/source_node = 5
+metadata/source_parent = 1
+focus_mode = 2
+mouse_filter = 0
+script = ExtResource("button")
+texture_normal = SubResource("frame_2")
+ignore_texture_size = true
+stretch_mode = 0
+self_modulate = Color(1, 1, 1, 0)
+mouse_default_cursor_shape = 2
+
+[node name="ButtonContent" type="Control" parent="LosePanel/H5_5_recoverBtn"]
+layout_mode = 0
+offset_right = 213
+offset_bottom = 89
+pivot_offset = Vector2(106.5, 44.5)
+mouse_filter = 2
+
+[node name="PressFeedback" type="AnimationPlayer" parent="LosePanel/H5_5_recoverBtn"]
+libraries = {"": SubResource("button_library")}
+
+[node name="Artwork" type="TextureRect" parent="LosePanel/H5_5_recoverBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 89
+offset_right = 89
+offset_bottom = 302
+texture = SubResource("frame_2")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+material = ExtResource("button_gray")
+
+[node name="H5_6_tfTips" type="Label" parent="LosePanel"]
+layout_mode = 0
+offset_left = 300
+offset_top = 457
+offset_right = 1300
+offset_bottom = 507
+metadata/source_node = 6
+metadata/source_parent = 1
+text = "VIP用户可以立即恢复HP。"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(0.945098, 0.980392, 0.647059, 1)
+mouse_filter = 2
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(0.0196078, 0.219608, 0.529412, 1)
+
+[node name="H5_7_img_bg" type="Control" parent="LosePanel"]
+layout_mode = 0
+offset_left = 190
+offset_top = 265
+offset_right = 1410
+offset_bottom = 635
+metadata/source_node = 7
+metadata/source_parent = 1
+mouse_filter = 2
+z_index = -1
+
+[node name="Artwork" type="TextureRect" parent="LosePanel/H5_7_img_bg"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1220
+offset_bottom = 370
+texture = SubResource("frame_1")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_8_img_lose" type="Control" parent="LosePanel"]
+layout_mode = 0
+offset_left = 579.5
+offset_top = 223
+offset_right = 1020.5
+offset_bottom = 325
+metadata/source_node = 8
+metadata/source_parent = 1
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="LosePanel/H5_8_img_lose"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 441
+offset_bottom = 102
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="LiveConfirmationBounds" type="Control" parent="LosePanel"]
+layout_mode = 0
+offset_left = 493.5
+offset_top = 505.5
+offset_right = 706.5
+offset_bottom = 594.5
+visible = false
+mouse_filter = 2
+
+[node name="ReplayConfirmationBounds" type="Control" parent="LosePanel"]
+layout_mode = 0
+offset_left = 693.5
+offset_top = 505.5
+offset_right = 906.5
+offset_bottom = 594.5
+visible = false
+mouse_filter = 2
+
+[node name="PkPanel" type="Control" parent="."]
+layout_mode = 0
+visible = false
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 0
+
+[node name="H5_2_Node" type="ColorRect" parent="PkPanel"]
+layout_mode = 0
+offset_left = -200
+offset_top = -150
+offset_right = 1800
+offset_bottom = 1050
+metadata/source_node = 2
+metadata/source_parent = 1
+z_index = -2
+color = Color(0, 0, 0, 0.0392157)
+
+[node name="H5_5_sureBtn" type="TextureButton" parent="PkPanel"]
+layout_mode = 0
+offset_left = 389.5
+offset_top = 609.5
+offset_right = 602.5
+offset_bottom = 698.5
+metadata/source_node = 5
+metadata/source_parent = 1
+focus_mode = 2
+mouse_filter = 0
+script = ExtResource("button")
+texture_normal = SubResource("frame_4")
+ignore_texture_size = true
+stretch_mode = 0
+self_modulate = Color(1, 1, 1, 0)
+mouse_default_cursor_shape = 2
+
+[node name="ButtonContent" type="Control" parent="PkPanel/H5_5_sureBtn"]
+layout_mode = 0
+offset_right = 213
+offset_bottom = 89
+pivot_offset = Vector2(106.5, 44.5)
+mouse_filter = 2
+
+[node name="PressFeedback" type="AnimationPlayer" parent="PkPanel/H5_5_sureBtn"]
+libraries = {"": SubResource("button_library")}
+
+[node name="Artwork" type="TextureRect" parent="PkPanel/H5_5_sureBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 213
+offset_bottom = 89
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_6_nickName" type="Label" parent="PkPanel"]
+layout_mode = 0
+offset_left = 367
+offset_top = 244.5
+offset_right = 767
+offset_bottom = 319.5
+metadata/source_node = 6
+metadata/source_parent = 3
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.054902, 0.152941, 0.356863, 1)
+
+[node name="H5_7_nickName" type="Label" parent="PkPanel"]
+layout_mode = 0
+offset_left = 914
+offset_top = 612.5
+offset_right = 1314
+offset_bottom = 687.5
+metadata/source_node = 7
+metadata/source_parent = 4
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.054902, 0.152941, 0.356863, 1)
+
+[node name="H5_8_imgTitle" type="Control" parent="PkPanel"]
+layout_mode = 0
+offset_left = 587.5
+offset_top = 135
+offset_right = 1028.5
+offset_bottom = 237
+metadata/source_node = 8
+metadata/source_parent = 1
+mouse_filter = 2
+
+[node name="img_win" type="Control" parent="PkPanel/H5_8_imgTitle"]
+layout_mode = 0
+visible = true
+offset_right = 441
+offset_bottom = 102
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="PkPanel/H5_8_imgTitle/img_win"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 441
+offset_bottom = 102
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="img_lose" type="Control" parent="PkPanel/H5_8_imgTitle"]
+layout_mode = 0
+visible = false
+offset_right = 441
+offset_bottom = 102
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="PkPanel/H5_8_imgTitle/img_lose"]
+layout_mode = 0
+offset_left = 0
+offset_top = 102
+offset_right = 102
+offset_bottom = 543
+texture = SubResource("frame_6")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_9_recoverBtn" type="TextureButton" parent="PkPanel"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 609.5
+offset_right = 818.5
+offset_bottom = 698.5
+metadata/source_node = 9
+metadata/source_parent = 1
+focus_mode = 2
+mouse_filter = 0
+script = ExtResource("button")
+texture_normal = SubResource("frame_7")
+ignore_texture_size = true
+stretch_mode = 0
+self_modulate = Color(1, 1, 1, 0)
+mouse_default_cursor_shape = 2
+
+[node name="ButtonContent" type="Control" parent="PkPanel/H5_9_recoverBtn"]
+layout_mode = 0
+offset_right = 213
+offset_bottom = 89
+pivot_offset = Vector2(106.5, 44.5)
+mouse_filter = 2
+
+[node name="PressFeedback" type="AnimationPlayer" parent="PkPanel/H5_9_recoverBtn"]
+libraries = {"": SubResource("button_library")}
+
+[node name="Artwork" type="TextureRect" parent="PkPanel/H5_9_recoverBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 213
+offset_bottom = 89
+texture = SubResource("frame_7")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+material = ExtResource("button_gray")
+
+[node name="H5_10_img_bg1" type="Control" parent="PkPanel"]
+layout_mode = 0
+offset_left = 190
+offset_top = 201.5
+offset_right = 1410
+offset_bottom = 698.5
+metadata/source_node = 10
+metadata/source_parent = 1
+mouse_filter = 2
+z_index = -1
+
+[node name="Artwork" type="TextureRect" parent="PkPanel/H5_10_img_bg1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1220
+offset_bottom = 497
+texture = SubResource("frame_8")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_11_img_bg6" type="Control" parent="PkPanel"]
+layout_mode = 0
+offset_left = 406
+offset_top = 250
+offset_right = 728
+offset_bottom = 314
+metadata/source_node = 11
+metadata/source_parent = 1
+mouse_filter = 2
+z_index = -1
+
+[node name="Artwork" type="TextureRect" parent="PkPanel/H5_11_img_bg6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 322
+offset_bottom = 64
+texture = SubResource("frame_9")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_12_img_bg7" type="Control" parent="PkPanel"]
+layout_mode = 0
+offset_left = 953
+offset_top = 618
+offset_right = 1275
+offset_bottom = 682
+metadata/source_node = 12
+metadata/source_parent = 1
+mouse_filter = 2
+z_index = -1
+
+[node name="Artwork" type="TextureRect" parent="PkPanel/H5_12_img_bg7"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 322
+offset_bottom = 64
+texture = SubResource("frame_9")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_13_img" type="Control" parent="PkPanel"]
+layout_mode = 0
+offset_left = 271
+offset_top = 315.5
+offset_right = 929
+offset_bottom = 584.5
+metadata/source_node = 13
+metadata/source_parent = 3
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="PkPanel/H5_13_img"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 658
+offset_bottom = 269
+texture = SubResource("frame_10")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_14_img" type="Control" parent="PkPanel"]
+layout_mode = 0
+offset_left = 808
+offset_top = 429
+offset_right = 1412
+offset_bottom = 631
+metadata/source_node = 14
+metadata/source_parent = 4
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="PkPanel/H5_14_img"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 604
+offset_bottom = 202
+texture = SubResource("frame_11")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_15_img_bg5" type="Control" parent="PkPanel"]
+layout_mode = 0
+offset_left = 702.4
+offset_top = 313.6
+offset_right = 1017.6
+offset_bottom = 586.4
+visible = false
+metadata/source_node = 15
+metadata/source_parent = 1
+mouse_filter = 2
+z_index = 1
+
+[node name="Artwork" type="TextureRect" parent="PkPanel/H5_15_img_bg5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 315.2
+offset_bottom = 272.8
+texture = SubResource("frame_12")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_16_img_bg4" type="Control" parent="PkPanel"]
+layout_mode = 0
+offset_left = 761.2
+offset_top = 366.8
+offset_right = 958.8
+offset_bottom = 533.2
+metadata/source_node = 16
+metadata/source_parent = 1
+mouse_filter = 2
+z_index = 1
+
+[node name="Artwork" type="TextureRect" parent="PkPanel/H5_16_img_bg4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 197.6
+offset_bottom = 166.4
+texture = SubResource("frame_13")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_17_txtTips" type="Label" parent="PkPanel"]
+layout_mode = 0
+offset_left = 550
+offset_top = 584
+offset_right = 850
+offset_bottom = 614
+metadata/source_node = 17
+metadata/source_parent = 1
+text = "VIP用户可以立即恢复HP。"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="LiveConfirmationBounds" type="Control" parent="PkPanel"]
+layout_mode = 0
+offset_left = 389.5
+offset_top = 609.5
+offset_right = 602.5
+offset_bottom = 698.5
+visible = false
+mouse_filter = 2
+
+[node name="ReplayConfirmationBounds" type="Control" parent="PkPanel"]
+layout_mode = 0
+offset_left = 693.5
+offset_top = 609.5
+offset_right = 906.5
+offset_bottom = 698.5
+visible = false
+mouse_filter = 2
+
+[node name="OwnRolePreview" parent="PkPanel" instance=ExtResource("role_preview")]
+layout_mode = 1
+offset_left = 560
+offset_top = 450
+offset_right = 560
+offset_bottom = 450
+mirror = true
+
+[node name="RivalRolePreview" parent="PkPanel" instance=ExtResource("role_preview")]
+layout_mode = 1
+offset_left = 1160
+offset_top = 450
+offset_right = 1160
+offset_bottom = 450
+mirror = false
+
+[node name="StepShade" type="ColorRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = -200
+offset_top = -150
+offset_right = 1800
+offset_bottom = 1050
+z_index = 10
+color = Color(0, 0, 0, 0.16)
+mouse_filter = 0
+
+[node name="StepWindow" type="Control" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 482
+offset_top = 225
+offset_right = 1118
+offset_bottom = 675
+z_index = 11
+mouse_filter = 0
+metadata/client_extension = "typed_result_step_composition"
+
+[node name="ExperiencePulse" type="AnimationPlayer" parent="StepWindow"]
+root_node = NodePath("../..")
+callback_mode_method = 1
+libraries = {"": SubResource("result_experience_library")}
+metadata/frame_rate_hz = 24
+metadata/frames_per_level_segment = 5
+
+[node name="Background" type="TextureRect" parent="StepWindow"]
+layout_mode = 0
+offset_right = 636
+offset_bottom = 450
+texture = SubResource("step_background")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="StepWindow"]
+layout_mode = 0
+offset_left = 28
+offset_top = 18
+offset_right = 608
+offset_bottom = 58
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+z_index = 30
+
+[node name="Message" type="Label" parent="StepWindow"]
+layout_mode = 0
+offset_left = 28
+offset_top = 55
+offset_right = 608
+offset_bottom = 87
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+z_index = 30
+
+[node name="Feedback" type="Label" parent="StepWindow"]
+layout_mode = 0
+offset_left = 28
+offset_top = 350
+offset_right = 608
+offset_bottom = 378
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+z_index = 30
+
+[node name="ExperienceRows" type="Control" parent="StepWindow"]
+layout_mode = 0
+visible = false
+offset_left = 20
+offset_top = 88
+offset_right = 616
+offset_bottom = 368
+mouse_filter = 2
+
+[node name="LevelUpContent" type="Control" parent="StepWindow"]
+layout_mode = 0
+visible = false
+offset_left = 20
+offset_top = 88
+offset_right = 616
+offset_bottom = 368
+mouse_filter = 2
+
+[node name="CatchRows" type="Control" parent="StepWindow"]
+layout_mode = 0
+visible = false
+offset_left = 20
+offset_top = 88
+offset_right = 616
+offset_bottom = 368
+mouse_filter = 2
+
+[node name="NewSkillContent" type="Control" parent="StepWindow"]
+layout_mode = 0
+visible = false
+offset_left = 20
+offset_top = 88
+offset_right = 616
+offset_bottom = 368
+mouse_filter = 2
+
+[node name="SkillChangeContent" type="Control" parent="StepWindow"]
+layout_mode = 0
+visible = false
+offset_left = 20
+offset_top = 88
+offset_right = 616
+offset_bottom = 368
+mouse_filter = 2
+
+[node name="UnavailableContent" type="Control" parent="StepWindow"]
+layout_mode = 0
+visible = false
+offset_left = 20
+offset_top = 88
+offset_right = 616
+offset_bottom = 368
+mouse_filter = 2
+
+[node name="Row0" type="Control" parent="StepWindow/ExperienceRows"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 596
+offset_bottom = 43
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/ExperienceRows/Row0"]
+layout_mode = 0
+offset_right = 35
+offset_bottom = 35
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Name" type="Label" parent="StepWindow/ExperienceRows/Row0"]
+layout_mode = 0
+offset_left = 46
+offset_top = 0
+offset_right = 164
+offset_bottom = 22
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Level" type="Label" parent="StepWindow/ExperienceRows/Row0"]
+layout_mode = 0
+offset_left = 166
+offset_top = 0
+offset_right = 254
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Experience" type="Label" parent="StepWindow/ExperienceRows/Row0"]
+layout_mode = 0
+offset_left = 256
+offset_top = 0
+offset_right = 406
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Effort" type="Label" parent="StepWindow/ExperienceRows/Row0"]
+layout_mode = 0
+offset_left = 408
+offset_top = 0
+offset_right = 580
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Progress" type="TextureProgressBar" parent="StepWindow/ExperienceRows/Row0"]
+layout_mode = 0
+offset_left = 46
+offset_top = 23
+offset_right = 582
+offset_bottom = 40
+texture_under = SubResource("step_progress_under")
+texture_progress = SubResource("step_progress_fill")
+fill_mode = 0
+max_value = 100.0
+value = 0.0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_under", "texture_progress")
+
+[node name="Row1" type="Control" parent="StepWindow/ExperienceRows"]
+layout_mode = 0
+offset_left = 0
+offset_top = 45
+offset_right = 596
+offset_bottom = 43
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/ExperienceRows/Row1"]
+layout_mode = 0
+offset_right = 35
+offset_bottom = 35
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Name" type="Label" parent="StepWindow/ExperienceRows/Row1"]
+layout_mode = 0
+offset_left = 46
+offset_top = 0
+offset_right = 164
+offset_bottom = 22
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Level" type="Label" parent="StepWindow/ExperienceRows/Row1"]
+layout_mode = 0
+offset_left = 166
+offset_top = 0
+offset_right = 254
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Experience" type="Label" parent="StepWindow/ExperienceRows/Row1"]
+layout_mode = 0
+offset_left = 256
+offset_top = 0
+offset_right = 406
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Effort" type="Label" parent="StepWindow/ExperienceRows/Row1"]
+layout_mode = 0
+offset_left = 408
+offset_top = 0
+offset_right = 580
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Progress" type="TextureProgressBar" parent="StepWindow/ExperienceRows/Row1"]
+layout_mode = 0
+offset_left = 46
+offset_top = 23
+offset_right = 582
+offset_bottom = 40
+texture_under = SubResource("step_progress_under")
+texture_progress = SubResource("step_progress_fill")
+fill_mode = 0
+max_value = 100.0
+value = 0.0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_under", "texture_progress")
+
+[node name="Row2" type="Control" parent="StepWindow/ExperienceRows"]
+layout_mode = 0
+offset_left = 0
+offset_top = 90
+offset_right = 596
+offset_bottom = 43
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/ExperienceRows/Row2"]
+layout_mode = 0
+offset_right = 35
+offset_bottom = 35
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Name" type="Label" parent="StepWindow/ExperienceRows/Row2"]
+layout_mode = 0
+offset_left = 46
+offset_top = 0
+offset_right = 164
+offset_bottom = 22
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Level" type="Label" parent="StepWindow/ExperienceRows/Row2"]
+layout_mode = 0
+offset_left = 166
+offset_top = 0
+offset_right = 254
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Experience" type="Label" parent="StepWindow/ExperienceRows/Row2"]
+layout_mode = 0
+offset_left = 256
+offset_top = 0
+offset_right = 406
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Effort" type="Label" parent="StepWindow/ExperienceRows/Row2"]
+layout_mode = 0
+offset_left = 408
+offset_top = 0
+offset_right = 580
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Progress" type="TextureProgressBar" parent="StepWindow/ExperienceRows/Row2"]
+layout_mode = 0
+offset_left = 46
+offset_top = 23
+offset_right = 582
+offset_bottom = 40
+texture_under = SubResource("step_progress_under")
+texture_progress = SubResource("step_progress_fill")
+fill_mode = 0
+max_value = 100.0
+value = 0.0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_under", "texture_progress")
+
+[node name="Row3" type="Control" parent="StepWindow/ExperienceRows"]
+layout_mode = 0
+offset_left = 0
+offset_top = 135
+offset_right = 596
+offset_bottom = 43
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/ExperienceRows/Row3"]
+layout_mode = 0
+offset_right = 35
+offset_bottom = 35
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Name" type="Label" parent="StepWindow/ExperienceRows/Row3"]
+layout_mode = 0
+offset_left = 46
+offset_top = 0
+offset_right = 164
+offset_bottom = 22
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Level" type="Label" parent="StepWindow/ExperienceRows/Row3"]
+layout_mode = 0
+offset_left = 166
+offset_top = 0
+offset_right = 254
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Experience" type="Label" parent="StepWindow/ExperienceRows/Row3"]
+layout_mode = 0
+offset_left = 256
+offset_top = 0
+offset_right = 406
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Effort" type="Label" parent="StepWindow/ExperienceRows/Row3"]
+layout_mode = 0
+offset_left = 408
+offset_top = 0
+offset_right = 580
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Progress" type="TextureProgressBar" parent="StepWindow/ExperienceRows/Row3"]
+layout_mode = 0
+offset_left = 46
+offset_top = 23
+offset_right = 582
+offset_bottom = 40
+texture_under = SubResource("step_progress_under")
+texture_progress = SubResource("step_progress_fill")
+fill_mode = 0
+max_value = 100.0
+value = 0.0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_under", "texture_progress")
+
+[node name="Row4" type="Control" parent="StepWindow/ExperienceRows"]
+layout_mode = 0
+offset_left = 0
+offset_top = 180
+offset_right = 596
+offset_bottom = 43
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/ExperienceRows/Row4"]
+layout_mode = 0
+offset_right = 35
+offset_bottom = 35
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Name" type="Label" parent="StepWindow/ExperienceRows/Row4"]
+layout_mode = 0
+offset_left = 46
+offset_top = 0
+offset_right = 164
+offset_bottom = 22
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Level" type="Label" parent="StepWindow/ExperienceRows/Row4"]
+layout_mode = 0
+offset_left = 166
+offset_top = 0
+offset_right = 254
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Experience" type="Label" parent="StepWindow/ExperienceRows/Row4"]
+layout_mode = 0
+offset_left = 256
+offset_top = 0
+offset_right = 406
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Effort" type="Label" parent="StepWindow/ExperienceRows/Row4"]
+layout_mode = 0
+offset_left = 408
+offset_top = 0
+offset_right = 580
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Progress" type="TextureProgressBar" parent="StepWindow/ExperienceRows/Row4"]
+layout_mode = 0
+offset_left = 46
+offset_top = 23
+offset_right = 582
+offset_bottom = 40
+texture_under = SubResource("step_progress_under")
+texture_progress = SubResource("step_progress_fill")
+fill_mode = 0
+max_value = 100.0
+value = 0.0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_under", "texture_progress")
+
+[node name="Row5" type="Control" parent="StepWindow/ExperienceRows"]
+layout_mode = 0
+offset_left = 0
+offset_top = 225
+offset_right = 596
+offset_bottom = 43
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/ExperienceRows/Row5"]
+layout_mode = 0
+offset_right = 35
+offset_bottom = 35
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Name" type="Label" parent="StepWindow/ExperienceRows/Row5"]
+layout_mode = 0
+offset_left = 46
+offset_top = 0
+offset_right = 164
+offset_bottom = 22
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Level" type="Label" parent="StepWindow/ExperienceRows/Row5"]
+layout_mode = 0
+offset_left = 166
+offset_top = 0
+offset_right = 254
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Experience" type="Label" parent="StepWindow/ExperienceRows/Row5"]
+layout_mode = 0
+offset_left = 256
+offset_top = 0
+offset_right = 406
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Effort" type="Label" parent="StepWindow/ExperienceRows/Row5"]
+layout_mode = 0
+offset_left = 408
+offset_top = 0
+offset_right = 580
+offset_bottom = 22
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Progress" type="TextureProgressBar" parent="StepWindow/ExperienceRows/Row5"]
+layout_mode = 0
+offset_left = 46
+offset_top = 23
+offset_right = 582
+offset_bottom = 40
+texture_under = SubResource("step_progress_under")
+texture_progress = SubResource("step_progress_fill")
+fill_mode = 0
+max_value = 100.0
+value = 0.0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_under", "texture_progress")
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_right = 42
+offset_bottom = 42
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Spirit" type="Label" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 48
+offset_top = 0
+offset_right = 580
+offset_bottom = 34
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Level" type="Label" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 48
+offset_top = 34
+offset_right = 580
+offset_bottom = 62
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="AttackIcon" type="TextureRect" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 28
+offset_top = 78
+offset_right = 62
+offset_bottom = 112
+texture = ExtResource("stat_pa")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Attack" type="Label" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 66
+offset_top = 78
+offset_right = 316
+offset_bottom = 116
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="DefenseIcon" type="TextureRect" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 313
+offset_top = 78
+offset_right = 347
+offset_bottom = 112
+texture = ExtResource("stat_pd")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Defense" type="Label" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 351
+offset_top = 78
+offset_right = 601
+offset_bottom = 116
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="MagicAttackIcon" type="TextureRect" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 28
+offset_top = 124
+offset_right = 62
+offset_bottom = 158
+texture = ExtResource("stat_ma")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="MagicAttack" type="Label" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 66
+offset_top = 124
+offset_right = 316
+offset_bottom = 162
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="MagicDefenseIcon" type="TextureRect" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 313
+offset_top = 124
+offset_right = 347
+offset_bottom = 158
+texture = ExtResource("stat_md")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="MagicDefense" type="Label" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 351
+offset_top = 124
+offset_right = 601
+offset_bottom = 162
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="EnergyIcon" type="TextureRect" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 28
+offset_top = 170
+offset_right = 62
+offset_bottom = 204
+texture = ExtResource("stat_ve")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Energy" type="Label" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 66
+offset_top = 170
+offset_right = 316
+offset_bottom = 208
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="DPIcon" type="TextureRect" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 313
+offset_top = 170
+offset_right = 347
+offset_bottom = 204
+texture = ExtResource("stat_dp")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="DP" type="Label" parent="StepWindow/LevelUpContent"]
+layout_mode = 0
+offset_left = 351
+offset_top = 170
+offset_right = 601
+offset_bottom = 208
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Row0" type="Control" parent="StepWindow/CatchRows"]
+layout_mode = 0
+offset_left = 32
+offset_top = 0
+offset_right = 564
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/CatchRows/Row0"]
+layout_mode = 0
+offset_right = 38
+offset_bottom = 38
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Name" type="Label" parent="StepWindow/CatchRows/Row0"]
+layout_mode = 0
+offset_left = 44
+offset_top = 0
+offset_right = 374
+offset_bottom = 38
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Level" type="Label" parent="StepWindow/CatchRows/Row0"]
+layout_mode = 0
+offset_left = 380
+offset_top = 0
+offset_right = 532
+offset_bottom = 38
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Row1" type="Control" parent="StepWindow/CatchRows"]
+layout_mode = 0
+offset_left = 32
+offset_top = 43
+offset_right = 564
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/CatchRows/Row1"]
+layout_mode = 0
+offset_right = 38
+offset_bottom = 38
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Name" type="Label" parent="StepWindow/CatchRows/Row1"]
+layout_mode = 0
+offset_left = 44
+offset_top = 0
+offset_right = 374
+offset_bottom = 38
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Level" type="Label" parent="StepWindow/CatchRows/Row1"]
+layout_mode = 0
+offset_left = 380
+offset_top = 0
+offset_right = 532
+offset_bottom = 38
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Row2" type="Control" parent="StepWindow/CatchRows"]
+layout_mode = 0
+offset_left = 32
+offset_top = 86
+offset_right = 564
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/CatchRows/Row2"]
+layout_mode = 0
+offset_right = 38
+offset_bottom = 38
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Name" type="Label" parent="StepWindow/CatchRows/Row2"]
+layout_mode = 0
+offset_left = 44
+offset_top = 0
+offset_right = 374
+offset_bottom = 38
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Level" type="Label" parent="StepWindow/CatchRows/Row2"]
+layout_mode = 0
+offset_left = 380
+offset_top = 0
+offset_right = 532
+offset_bottom = 38
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Row3" type="Control" parent="StepWindow/CatchRows"]
+layout_mode = 0
+offset_left = 32
+offset_top = 129
+offset_right = 564
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/CatchRows/Row3"]
+layout_mode = 0
+offset_right = 38
+offset_bottom = 38
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Name" type="Label" parent="StepWindow/CatchRows/Row3"]
+layout_mode = 0
+offset_left = 44
+offset_top = 0
+offset_right = 374
+offset_bottom = 38
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Level" type="Label" parent="StepWindow/CatchRows/Row3"]
+layout_mode = 0
+offset_left = 380
+offset_top = 0
+offset_right = 532
+offset_bottom = 38
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Row4" type="Control" parent="StepWindow/CatchRows"]
+layout_mode = 0
+offset_left = 32
+offset_top = 172
+offset_right = 564
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/CatchRows/Row4"]
+layout_mode = 0
+offset_right = 38
+offset_bottom = 38
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Name" type="Label" parent="StepWindow/CatchRows/Row4"]
+layout_mode = 0
+offset_left = 44
+offset_top = 0
+offset_right = 374
+offset_bottom = 38
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Level" type="Label" parent="StepWindow/CatchRows/Row4"]
+layout_mode = 0
+offset_left = 380
+offset_top = 0
+offset_right = 532
+offset_bottom = 38
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Row5" type="Control" parent="StepWindow/CatchRows"]
+layout_mode = 0
+offset_left = 32
+offset_top = 215
+offset_right = 564
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/CatchRows/Row5"]
+layout_mode = 0
+offset_right = 38
+offset_bottom = 38
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Name" type="Label" parent="StepWindow/CatchRows/Row5"]
+layout_mode = 0
+offset_left = 44
+offset_top = 0
+offset_right = 374
+offset_bottom = 38
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Level" type="Label" parent="StepWindow/CatchRows/Row5"]
+layout_mode = 0
+offset_left = 380
+offset_top = 0
+offset_right = 532
+offset_bottom = 38
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/NewSkillContent"]
+layout_mode = 0
+offset_right = 38
+offset_bottom = 38
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Spirit" type="Label" parent="StepWindow/NewSkillContent"]
+layout_mode = 0
+offset_left = 44
+offset_top = 0
+offset_right = 578
+offset_bottom = 34
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Caption" type="Label" parent="StepWindow/NewSkillContent"]
+layout_mode = 0
+offset_left = 18
+offset_top = 38
+offset_right = 578
+offset_bottom = 68
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Card" parent="StepWindow/NewSkillContent" instance=ExtResource("skill_card")]
+layout_mode = 1
+offset_left = 177
+offset_top = 72
+offset_right = 419
+offset_bottom = 192
+
+[node name="Portrait" type="TextureRect" parent="StepWindow/SkillChangeContent"]
+layout_mode = 0
+offset_right = 34
+offset_bottom = 34
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+metadata/client_extension = "result_pet_icon"
+
+[node name="Spirit" type="Label" parent="StepWindow/SkillChangeContent"]
+layout_mode = 0
+offset_left = 40
+offset_top = 0
+offset_right = 578
+offset_bottom = 28
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="NewSkill" type="Label" parent="StepWindow/SkillChangeContent"]
+layout_mode = 0
+offset_left = 18
+offset_top = 28
+offset_right = 578
+offset_bottom = 56
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="ChoiceStatus" type="Label" parent="StepWindow/SkillChangeContent"]
+layout_mode = 0
+offset_left = 18
+offset_top = 240
+offset_right = 578
+offset_bottom = 264
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="Choice0" parent="StepWindow/SkillChangeContent" instance=ExtResource("skill_card")]
+layout_mode = 1
+offset_left = 42
+offset_top = 64
+offset_right = 224
+offset_bottom = 154
+scale = Vector2(0.75, 0.75)
+
+[node name="Choice1" parent="StepWindow/SkillChangeContent" instance=ExtResource("skill_card")]
+layout_mode = 1
+offset_left = 335
+offset_top = 64
+offset_right = 517
+offset_bottom = 154
+scale = Vector2(0.75, 0.75)
+
+[node name="Choice2" parent="StepWindow/SkillChangeContent" instance=ExtResource("skill_card")]
+layout_mode = 1
+offset_left = 42
+offset_top = 170
+offset_right = 224
+offset_bottom = 260
+scale = Vector2(0.75, 0.75)
+
+[node name="Choice3" parent="StepWindow/SkillChangeContent" instance=ExtResource("skill_card")]
+layout_mode = 1
+offset_left = 335
+offset_top = 170
+offset_right = 517
+offset_bottom = 260
+scale = Vector2(0.75, 0.75)
+
+[node name="Reason" type="Label" parent="StepWindow/UnavailableContent"]
+layout_mode = 0
+offset_left = 22
+offset_top = 40
+offset_right = 574
+offset_bottom = 220
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.058824, 0.168627, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+
+[node name="ConfirmButton" type="TextureButton" parent="StepWindow"]
+layout_mode = 0
+offset_left = 255.5
+offset_top = 388
+offset_right = 380.5
+offset_bottom = 438
+focus_mode = 2
+mouse_filter = 0
+z_index = 30
+script = ExtResource("button")
+texture_normal = SubResource("step_confirm")
+ignore_texture_size = true
+stretch_mode = 0
+self_modulate = Color(1, 1, 1, 0)
+mouse_default_cursor_shape = 2
+
+[node name="ButtonContent" type="Control" parent="StepWindow/ConfirmButton"]
+layout_mode = 0
+offset_right = 125
+offset_bottom = 50
+pivot_offset = Vector2(62.5, 25)
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StepWindow/ConfirmButton/ButtonContent"]
+layout_mode = 0
+offset_right = 125
+offset_bottom = 50
+texture = SubResource("step_confirm")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="PressFeedback" type="AnimationPlayer" parent="StepWindow/ConfirmButton"]
+libraries = {"": SubResource("button_library")}
+
+[node name="KeepCurrentButton" type="TextureButton" parent="StepWindow"]
+layout_mode = 0
+offset_left = 255.5
+offset_top = 388
+offset_right = 380.5
+offset_bottom = 438
+focus_mode = 2
+mouse_filter = 0
+z_index = 30
+script = ExtResource("button")
+texture_normal = SubResource("step_keep_current")
+ignore_texture_size = true
+stretch_mode = 0
+self_modulate = Color(1, 1, 1, 0)
+mouse_default_cursor_shape = 2
+
+[node name="ButtonContent" type="Control" parent="StepWindow/KeepCurrentButton"]
+layout_mode = 0
+offset_right = 125
+offset_bottom = 50
+pivot_offset = Vector2(62.5, 25)
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StepWindow/KeepCurrentButton/ButtonContent"]
+layout_mode = 0
+offset_right = 125
+offset_bottom = 50
+texture = SubResource("step_keep_current")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="PressFeedback" type="AnimationPlayer" parent="StepWindow/KeepCurrentButton"]
+libraries = {"": SubResource("button_library")}

@@ -1,0 +1,277 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/QuickActions/desktop_battle_preparation.gd" id="script"]
+[ext_resource type="Theme" path="res://Themes/DesktopPreparation.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopBattlePresetChoice.tscn" id="preset"]
+
+[node name="BattlePreparation" type="Control"]
+layout_mode = 3
+offset_left = 0
+offset_top = 0
+offset_right = 1749
+offset_bottom = 240
+visible = false
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+[node name="ListCard" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1030
+offset_bottom = 240
+mouse_filter = 2
+theme_type_variation = &"PrepCard"
+
+[node name="SegmentTrack" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 100
+offset_top = 12
+offset_right = 324
+offset_bottom = 48
+mouse_filter = 2
+theme_type_variation = &"PrepInset"
+
+[node name="DetailCard" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1039
+offset_top = 0
+offset_right = 1749
+offset_bottom = 240
+mouse_filter = 2
+theme_type_variation = &"PrepCard"
+
+[node name="SummaryCard" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1055
+offset_top = 52
+offset_right = 1733
+offset_bottom = 176
+mouse_filter = 2
+theme_type_variation = &"PrepInset"
+
+[node name="BadgeBg" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1633
+offset_top = 16
+offset_right = 1733
+offset_bottom = 42
+mouse_filter = 2
+theme_type_variation = &"BadgeMuted"
+
+[node name="BadgeText" type="Label" parent="BadgeBg"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 100
+offset_bottom = 26
+text = "已关闭"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"BadgeMutedText"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="."]
+layout_mode = 0
+offset_left = 16
+offset_top = 12
+offset_right = 96
+offset_bottom = 48
+text = "自动执行"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"CardTitle"
+
+[node name="Off" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 104
+offset_top = 15
+offset_right = 204
+offset_bottom = 45
+text = "关闭"
+toggle_mode = true
+mouse_default_cursor_shape = 2
+theme_type_variation = &"SegmentButton"
+
+[node name="On" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 208
+offset_top = 15
+offset_right = 320
+offset_bottom = 45
+text = "战后执行"
+toggle_mode = true
+mouse_default_cursor_shape = 2
+theme_type_variation = &"SegmentButton"
+
+[node name="Trigger" type="Label" parent="."]
+layout_mode = 0
+offset_left = 338
+offset_top = 12
+offset_right = 578
+offset_bottom = 48
+text = "天梯战后自动触发"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+
+[node name="Manage" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 884
+offset_top = 13
+offset_right = 1014
+offset_bottom = 47
+text = "管理预设"
+mouse_default_cursor_shape = 2
+
+[node name="Preset0" parent="." instance=ExtResource("preset")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16
+offset_top = 56
+offset_right = 508
+offset_bottom = 116
+
+[node name="Preset1" parent="." instance=ExtResource("preset")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 522
+offset_top = 56
+offset_right = 1014
+offset_bottom = 116
+
+[node name="Preset2" parent="." instance=ExtResource("preset")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16
+offset_top = 126
+offset_right = 508
+offset_bottom = 186
+
+[node name="Preset3" parent="." instance=ExtResource("preset")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 522
+offset_top = 126
+offset_right = 1014
+offset_bottom = 186
+
+[node name="Empty" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16
+offset_top = 56
+offset_right = 1014
+offset_bottom = 186
+text = "暂无预设，点击右上角「管理预设」新建"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+horizontal_alignment = 1
+
+[node name="Previous" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 380
+offset_top = 198
+offset_right = 472
+offset_bottom = 228
+text = "‹ 上一页"
+mouse_default_cursor_shape = 2
+
+[node name="Next" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 558
+offset_top = 198
+offset_right = 650
+offset_bottom = 228
+text = "下一页 ›"
+mouse_default_cursor_shape = 2
+
+[node name="Page" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 476
+offset_top = 198
+offset_right = 554
+offset_bottom = 228
+text = "1 / 1"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1055
+offset_top = 12
+offset_right = 1623
+offset_bottom = 46
+text = "选择执行预设"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"PresetTitle"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="SummaryScroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 1067
+offset_top = 60
+offset_right = 1721
+offset_bottom = 168
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+follow_focus = true
+
+[node name="Summary" type="Label" parent="SummaryScroll"]
+unique_name_in_owner = true
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2
+
+[node name="Status" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1055
+offset_top = 186
+offset_right = 1379
+offset_bottom = 228
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+autowrap_mode = 2
+max_lines_visible = 2
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Reload" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1389
+offset_top = 187
+offset_right = 1483
+offset_bottom = 227
+text = "重读"
+mouse_default_cursor_shape = 2
+
+[node name="Apply" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1493
+offset_top = 186
+offset_right = 1733
+offset_bottom = 228
+text = "应用设置"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Primary"

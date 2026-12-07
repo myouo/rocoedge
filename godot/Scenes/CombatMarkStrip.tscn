@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_mark_strip.gd" id="script"]
+[ext_resource type="PackedScene" path="res://Scenes/CombatMarkIcon.tscn" id="icon"]
+
+[node name="CombatMarkStrip" type="HFlowContainer"]
+layout_mode = 0
+custom_minimum_size = Vector2(0, 24)
+mouse_filter = 2
+alignment = 0
+last_wrap_alignment = 0
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 2
+script = ExtResource("script")
+
+[node name="Mark0" parent="." instance=ExtResource("icon")]
+layout_mode = 2
+
+[node name="Mark1" parent="." instance=ExtResource("icon")]
+layout_mode = 2
+
+[node name="Mark2" parent="." instance=ExtResource("icon")]
+layout_mode = 2
+
+[node name="Mark3" parent="." instance=ExtResource("icon")]
+layout_mode = 2
+
+[node name="Mark4" parent="." instance=ExtResource("icon")]
+layout_mode = 2
+
+[node name="Mark5" parent="." instance=ExtResource("icon")]
+layout_mode = 2
+
+[node name="Mark6" parent="." instance=ExtResource("icon")]
+layout_mode = 2
+
+[node name="Mark7" parent="." instance=ExtResource("icon")]
+layout_mode = 2

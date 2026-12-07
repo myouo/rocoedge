@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/QuickActions/desktop_preparation_choice.gd" id="script"]
+
+[node name="DesktopBattlePresetChoice" type="Button"]
+layout_mode = 3
+offset_left = 0
+offset_top = 0
+offset_right = 492
+offset_bottom = 60
+custom_minimum_size = Vector2(492, 60)
+toggle_mode = true
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChoiceCard"
+script = ExtResource("script")
+
+[node name="Content" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 492
+offset_bottom = 60
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 12
+offset_top = 0
+offset_right = 366
+offset_bottom = 60
+mouse_filter = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+theme_type_variation = &"ChoiceName"
+theme_override_font_sizes/font_size = 15
+
+[node name="Detail" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 368
+offset_top = 0
+offset_right = 480
+offset_bottom = 60
+mouse_filter = 2
+vertical_alignment = 1
+horizontal_alignment = 2
+theme_type_variation = &"Detail"

@@ -1,0 +1,74 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Brand/rocoedge-boot.png" id="statement"]
+
+[sub_resource type="Animation" id="reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:visible")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [true]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Picture:modulate")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 0)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Background:modulate")
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 1)]}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:mouse_filter")
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="Animation" id="intro"]
+resource_name = "intro"
+length = 3.8
+tracks/0/type = "value"
+tracks/0/path = NodePath("Picture:modulate")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.5, 3.1, 3.6), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Background:modulate")
+tracks/1/keys = {"times": PackedFloat32Array(0, 3.6, 3.8), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:visible")
+tracks/2/keys = {"times": PackedFloat32Array(0, 3.8), "transitions": PackedFloat32Array(1, 1), "update": 1, "values": [true, false]}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:mouse_filter")
+tracks/3/keys = {"times": PackedFloat32Array(0, 3.6), "transitions": PackedFloat32Array(1, 1), "update": 1, "values": [0, 2]}
+
+[sub_resource type="AnimationLibrary" id="animations"]
+_data = {&"RESET": SubResource("reset"), &"intro": SubResource("intro")}
+
+[node name="StartupDeclaration" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.055, 0.09, 1)
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("statement")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("animations")}
+autoplay = "intro"

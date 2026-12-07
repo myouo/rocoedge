@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/OfficialItemTooltip.tscn" id="base"]
+[ext_resource type="Script" path="res://Scripts/Widgets/auto_recovery_tooltip.gd" id="script"]
+
+[node name="AutoRecoveryTooltip" instance=ExtResource("base")]
+script = ExtResource("script")
+maximum_height = 160.0
+maximum_width = 360.0

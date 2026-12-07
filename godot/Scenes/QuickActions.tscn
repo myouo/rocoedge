@@ -1,0 +1,355 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/QuickActions/quick_actions.gd" id="script"]
+[ext_resource type="Texture2D" path="res://Assets/Brand/rocoedge-icon.png" id="brand"]
+[ext_resource type="Theme" path="res://Themes/QuickTools.tres" id="legacy_theme"]
+[ext_resource type="Theme" path="res://Themes/MobileQuickTools.tres" id="theme"]
+[ext_resource type="Theme" path="res://Themes/MobileQuickToolsDark.tres" id="dark_theme"]
+[ext_resource type="PackedScene" path="res://Scenes/MobileQuickActions.tscn" id="mobile"]
+[ext_resource type="PackedScene" path="res://Scenes/BackgroundSettings.tscn" id="background"]
+[ext_resource type="PackedScene" path="res://Scenes/MusicSettings.tscn" id="music"]
+
+[sub_resource type="StyleBoxEmpty" id="icon_only"]
+
+[node name="QuickActions" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+mouse_filter = 2
+oversampling_with_scale = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+mobile_light_theme = ExtResource("theme")
+mobile_dark_theme = ExtResource("dark_theme")
+
+[node name="Shield" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+visible = false
+
+[node name="Entry" type="Button" parent="."]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 64.0
+toggle_mode = true
+theme_override_styles/normal = SubResource("icon_only")
+theme_override_styles/hover = SubResource("icon_only")
+theme_override_styles/pressed = SubResource("icon_only")
+theme_override_styles/hover_pressed = SubResource("icon_only")
+theme_override_styles/disabled = SubResource("icon_only")
+theme_override_styles/focus = SubResource("icon_only")
+
+[node name="Logo" type="TextureRect" parent="Entry"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_right = -6.0
+mouse_filter = 2
+texture = ExtResource("brand")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Menu" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 560.0
+visible = false
+
+[node name="Content" type="VBoxContainer" parent="Menu"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Mobile" parent="Menu/Content" instance=ExtResource("mobile")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BackgroundSettings" parent="Menu/Content" instance=ExtResource("background")]
+layout_mode = 2
+visible = false
+theme = ExtResource("legacy_theme")
+
+[node name="MusicSettings" parent="Menu/Content" instance=ExtResource("music")]
+layout_mode = 2
+visible = false
+theme = ExtResource("legacy_theme")
+
+[node name="Scroll" type="ScrollContainer" parent="Menu/Content"]
+layout_mode = 2
+visible = false
+theme = ExtResource("legacy_theme")
+
+[node name="Actions" type="Control" parent="Menu/Content/Scroll"]
+layout_mode = 2
+
+[node name="RuntimeLogs" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 44)
+text = "RuntimeLogs"
+mouse_filter = 1
+
+[node name="BattleBackground" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 44)
+text = "BattleBackground"
+mouse_filter = 1
+
+[node name="BattleMusic" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 44)
+text = "BattleMusic"
+mouse_filter = 1
+
+[node name="Theatre" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 44)
+text = "Theatre"
+mouse_filter = 1
+
+[node name="RecoverAll" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 44)
+text = "RecoverAll"
+mouse_filter = 1
+
+[node name="CancelMaintenance" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 44)
+text = "CancelMaintenance"
+mouse_filter = 1
+
+[node name="StoreAll" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 44)
+text = "一键入库"
+mouse_filter = 1
+tooltip_text = "将当前背包的全部宠物移入仓库"
+
+[node name="CombatMusicMute" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 44)
+text = "CombatMusicMute"
+mouse_filter = 1
+toggle_mode = true
+
+[node name="MapTitle" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+text = ""
+mouse_filter = 2
+
+[node name="MapName" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+text = ""
+mouse_filter = 2
+
+[node name="PetTitle" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+text = ""
+mouse_filter = 2
+
+[node name="HpSecondPetLabel" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+text = ""
+mouse_filter = 2
+
+[node name="HpRoute" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+text = ""
+mouse_filter = 2
+
+[node name="MaintenanceRoute" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+text = ""
+mouse_filter = 2
+
+[node name="MaintenanceHint" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+text = ""
+mouse_filter = 2
+
+[node name="Status" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+text = ""
+mouse_filter = 2
+
+[node name="MapChoices" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+item_count = 1024
+
+[node name="Pet" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+item_count = 6
+
+[node name="PpPet" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+item_count = 6
+
+[node name="HpMode" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+item_count = 2
+selected = 0
+popup/item_0/text = "单宠"
+popup/item_1/text = "双宠"
+
+[node name="HpSecondPet" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+item_count = 6
+
+[node name="HpPotion" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+item_count = 64
+
+[node name="Skill" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+item_count = 4
+
+[node name="RecoveryMethod" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+item_count = 4
+selected = 0
+popup/item_0/text = "自动"
+popup/item_1/text = "VIP"
+popup/item_2/text = "医院"
+popup/item_3/text = "洛克贝"
+popup/item_0/id = 1
+popup/item_1/id = 2
+popup/item_2/id = 3
+popup/item_3/id = 4
+
+[node name="MapRow" type="Control" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+
+[node name="SessionActions" type="Control" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+
+[node name="PpRow" type="Control" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+
+[node name="MaintenanceActions" type="Control" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+
+[node name="Id" type="SpinBox" parent="Menu/Content/Scroll/Actions/MapRow"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+max_value = 65535.0
+
+[node name="Target" type="SpinBox" parent="Menu/Content/Scroll/Actions/PpRow"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+max_value = 0.0
+
+[node name="Go" type="Button" parent="Menu/Content/Scroll/Actions/MapRow"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 44)
+text = "MapRow/Go"
+mouse_filter = 1
+
+[node name="SwitchServer" type="Button" parent="Menu/Content/Scroll/Actions/SessionActions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 44)
+text = "SessionActions/SwitchServer"
+mouse_filter = 1
+
+[node name="Relogin" type="Button" parent="Menu/Content/Scroll/Actions/SessionActions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 44)
+text = "SessionActions/Relogin"
+mouse_filter = 1
+
+[node name="Hp" type="Button" parent="Menu/Content/Scroll/Actions/MaintenanceActions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 44)
+text = "MaintenanceActions/Hp"
+mouse_filter = 1
+
+[node name="Pp" type="Button" parent="Menu/Content/Scroll/Actions/MaintenanceActions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 44)
+text = "MaintenanceActions/Pp"
+mouse_filter = 1
+
+[node name="AutoRecovery" type="CheckBox" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+
+[node name="StatePresets" type="Control" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0

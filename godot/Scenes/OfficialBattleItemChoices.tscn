@@ -1,0 +1,648 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_item_panel.gd" id="panel_script"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote_image"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialItemTooltip.tscn" id="item_tooltip"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/137b5ddf3.png" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/16daa1a1a.png" id="atlas_1"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+atlas = ExtResource("atlas_0")
+region = Rect2(881, 1366, 101, 91)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("atlas_0")
+region = Rect2(881, 1569, 100, 91)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("atlas_1")
+region = Rect2(2023, 830, 21, 181)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("atlas_0")
+region = Rect2(466, 912, 141, 142)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas_0")
+region = Rect2(733, 1664, 140, 140)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas_0")
+region = Rect2(602, 1666, 125, 125)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+atlas = ExtResource("atlas_0")
+region = Rect2(456, 1429, 45, 46)
+filter_clip = true
+
+[node name="BattleItemChoices" type="Control"]
+layout_mode = 3
+visible = false
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+script = ExtResource("panel_script")
+
+[node name="ItemCell0" type="Button" parent="."]
+layout_mode = 0
+offset_left = 422
+offset_top = 736
+offset_right = 542
+offset_bottom = 856
+flat = true
+focus_mode = 2
+metadata/slot = 0
+
+[node name="EmptyArt" type="TextureRect" parent="ItemCell0"]
+layout_mode = 0
+offset_left = -2.5
+offset_top = -2.5
+offset_right = 122.5
+offset_bottom = 122.5
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="NormalArt" type="TextureRect" parent="ItemCell0"]
+layout_mode = 0
+offset_left = -10
+offset_top = -10
+offset_right = 130
+offset_bottom = 130
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="HighlightArt" type="TextureRect" parent="ItemCell0"]
+layout_mode = 0
+offset_left = -10.5
+offset_top = -11
+offset_right = 130.5
+offset_bottom = 131
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="CountArt" type="TextureRect" parent="ItemCell0"]
+layout_mode = 0
+offset_left = 81
+offset_top = 124.5
+offset_right = 126
+offset_bottom = 170.5
+texture = SubResource("frame_6")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="Icon" type="TextureRect" parent="ItemCell0"]
+layout_mode = 0
+visible = false
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 110.0
+offset_bottom = 110.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Count" type="Label" parent="ItemCell0"]
+layout_mode = 0
+visible = false
+offset_left = 82
+offset_top = 84
+offset_right = 122
+offset_bottom = 116
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="ItemCell1" type="Button" parent="."]
+layout_mode = 0
+offset_left = 558
+offset_top = 736
+offset_right = 678
+offset_bottom = 856
+flat = true
+focus_mode = 2
+metadata/slot = 1
+
+[node name="EmptyArt" type="TextureRect" parent="ItemCell1"]
+layout_mode = 0
+offset_left = -2.5
+offset_top = -2.5
+offset_right = 122.5
+offset_bottom = 122.5
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="NormalArt" type="TextureRect" parent="ItemCell1"]
+layout_mode = 0
+offset_left = -10
+offset_top = -10
+offset_right = 130
+offset_bottom = 130
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="HighlightArt" type="TextureRect" parent="ItemCell1"]
+layout_mode = 0
+offset_left = -10.5
+offset_top = -11
+offset_right = 130.5
+offset_bottom = 131
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="CountArt" type="TextureRect" parent="ItemCell1"]
+layout_mode = 0
+offset_left = 81
+offset_top = 124.5
+offset_right = 126
+offset_bottom = 170.5
+texture = SubResource("frame_6")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="Icon" type="TextureRect" parent="ItemCell1"]
+layout_mode = 0
+visible = false
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 110.0
+offset_bottom = 110.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Count" type="Label" parent="ItemCell1"]
+layout_mode = 0
+visible = false
+offset_left = 82
+offset_top = 84
+offset_right = 122
+offset_bottom = 116
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="ItemCell2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 694
+offset_top = 736
+offset_right = 814
+offset_bottom = 856
+flat = true
+focus_mode = 2
+metadata/slot = 2
+
+[node name="EmptyArt" type="TextureRect" parent="ItemCell2"]
+layout_mode = 0
+offset_left = -2.5
+offset_top = -2.5
+offset_right = 122.5
+offset_bottom = 122.5
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="NormalArt" type="TextureRect" parent="ItemCell2"]
+layout_mode = 0
+offset_left = -10
+offset_top = -10
+offset_right = 130
+offset_bottom = 130
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="HighlightArt" type="TextureRect" parent="ItemCell2"]
+layout_mode = 0
+offset_left = -10.5
+offset_top = -11
+offset_right = 130.5
+offset_bottom = 131
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="CountArt" type="TextureRect" parent="ItemCell2"]
+layout_mode = 0
+offset_left = 81
+offset_top = 124.5
+offset_right = 126
+offset_bottom = 170.5
+texture = SubResource("frame_6")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="Icon" type="TextureRect" parent="ItemCell2"]
+layout_mode = 0
+visible = false
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 110.0
+offset_bottom = 110.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Count" type="Label" parent="ItemCell2"]
+layout_mode = 0
+visible = false
+offset_left = 82
+offset_top = 84
+offset_right = 122
+offset_bottom = 116
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="ItemCell3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 830
+offset_top = 736
+offset_right = 950
+offset_bottom = 856
+flat = true
+focus_mode = 2
+metadata/slot = 3
+
+[node name="EmptyArt" type="TextureRect" parent="ItemCell3"]
+layout_mode = 0
+offset_left = -2.5
+offset_top = -2.5
+offset_right = 122.5
+offset_bottom = 122.5
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="NormalArt" type="TextureRect" parent="ItemCell3"]
+layout_mode = 0
+offset_left = -10
+offset_top = -10
+offset_right = 130
+offset_bottom = 130
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="HighlightArt" type="TextureRect" parent="ItemCell3"]
+layout_mode = 0
+offset_left = -10.5
+offset_top = -11
+offset_right = 130.5
+offset_bottom = 131
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="CountArt" type="TextureRect" parent="ItemCell3"]
+layout_mode = 0
+offset_left = 81
+offset_top = 124.5
+offset_right = 126
+offset_bottom = 170.5
+texture = SubResource("frame_6")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="Icon" type="TextureRect" parent="ItemCell3"]
+layout_mode = 0
+visible = false
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 110.0
+offset_bottom = 110.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Count" type="Label" parent="ItemCell3"]
+layout_mode = 0
+visible = false
+offset_left = 82
+offset_top = 84
+offset_right = 122
+offset_bottom = 116
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="ItemCell4" type="Button" parent="."]
+layout_mode = 0
+offset_left = 966
+offset_top = 736
+offset_right = 1086
+offset_bottom = 856
+flat = true
+focus_mode = 2
+metadata/slot = 4
+
+[node name="EmptyArt" type="TextureRect" parent="ItemCell4"]
+layout_mode = 0
+offset_left = -2.5
+offset_top = -2.5
+offset_right = 122.5
+offset_bottom = 122.5
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="NormalArt" type="TextureRect" parent="ItemCell4"]
+layout_mode = 0
+offset_left = -10
+offset_top = -10
+offset_right = 130
+offset_bottom = 130
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="HighlightArt" type="TextureRect" parent="ItemCell4"]
+layout_mode = 0
+offset_left = -10.5
+offset_top = -11
+offset_right = 130.5
+offset_bottom = 131
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="CountArt" type="TextureRect" parent="ItemCell4"]
+layout_mode = 0
+offset_left = 81
+offset_top = 124.5
+offset_right = 126
+offset_bottom = 170.5
+texture = SubResource("frame_6")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="Icon" type="TextureRect" parent="ItemCell4"]
+layout_mode = 0
+visible = false
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 110.0
+offset_bottom = 110.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Count" type="Label" parent="ItemCell4"]
+layout_mode = 0
+visible = false
+offset_left = 82
+offset_top = 84
+offset_right = 122
+offset_bottom = 116
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="ItemCell5" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1102
+offset_top = 736
+offset_right = 1222
+offset_bottom = 856
+flat = true
+focus_mode = 2
+metadata/slot = 5
+
+[node name="EmptyArt" type="TextureRect" parent="ItemCell5"]
+layout_mode = 0
+offset_left = -2.5
+offset_top = -2.5
+offset_right = 122.5
+offset_bottom = 122.5
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="NormalArt" type="TextureRect" parent="ItemCell5"]
+layout_mode = 0
+offset_left = -10
+offset_top = -10
+offset_right = 130
+offset_bottom = 130
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="HighlightArt" type="TextureRect" parent="ItemCell5"]
+layout_mode = 0
+offset_left = -10.5
+offset_top = -11
+offset_right = 130.5
+offset_bottom = 131
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="CountArt" type="TextureRect" parent="ItemCell5"]
+layout_mode = 0
+offset_left = 81
+offset_top = 124.5
+offset_right = 126
+offset_bottom = 170.5
+texture = SubResource("frame_6")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="Icon" type="TextureRect" parent="ItemCell5"]
+layout_mode = 0
+visible = false
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 110.0
+offset_bottom = 110.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Count" type="Label" parent="ItemCell5"]
+layout_mode = 0
+visible = false
+offset_left = 82
+offset_top = 84
+offset_right = 122
+offset_bottom = 116
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="PagePrev" type="Button" parent="."]
+layout_mode = 0
+offset_left = 331.5
+offset_top = 758.5
+offset_right = 432.5
+offset_bottom = 849.5
+flat = true
+focus_mode = 2
+
+[node name="Artwork" type="TextureRect" parent="PagePrev"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 101
+offset_bottom = 91
+texture = SubResource("frame_0")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="PageNext" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1214
+offset_top = 758.5
+offset_right = 1314
+offset_bottom = 849.5
+flat = true
+focus_mode = 2
+
+[node name="Artwork" type="TextureRect" parent="PageNext"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 100
+offset_bottom = 91
+texture = SubResource("frame_1")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="PageBackground" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 735.5
+offset_top = 898.5
+offset_right = 756.5
+offset_bottom = 1079.5
+texture = SubResource("frame_2")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="PageText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 776
+offset_top = 871
+offset_right = 876
+offset_bottom = 903
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="EmptyMessage" type="Label" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 570.0
+offset_top = 765.0
+offset_right = 1030.0
+offset_bottom = 825.0
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+mouse_filter = 2
+
+[node name="ItemTooltip" parent="." instance=ExtResource("item_tooltip")]

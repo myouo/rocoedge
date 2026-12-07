@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://Assets/Shaders/combat_inspector_equipment.gdshader" id="mask"]
+
+[resource]
+shader = ExtResource("mask")
+shader_parameter/corner_radius = 0.31
+shader_parameter/desaturated = true

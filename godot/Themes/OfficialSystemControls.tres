@@ -1,0 +1,112 @@
+[gd_resource type="Theme" load_steps=16 format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-filter-atlas.png" id="field_atlas"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="bag_atlas"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/training-dialogs.png" id="panel_atlas"]
+
+[sub_resource type="AtlasTexture" id="panel_texture"]
+atlas = ExtResource("panel_atlas")
+region = Rect2(0, 269, 636, 450)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="panel"]
+texture = SubResource("panel_texture")
+texture_margin_left = 28.0
+texture_margin_top = 28.0
+texture_margin_right = 28.0
+texture_margin_bottom = 58.0
+
+[sub_resource type="AtlasTexture" id="row_texture"]
+atlas = ExtResource("field_atlas")
+region = Rect2(840, 2, 184, 50)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="row"]
+texture = SubResource("row_texture")
+texture_margin_left = 22.0
+texture_margin_top = 18.0
+texture_margin_right = 22.0
+texture_margin_bottom = 18.0
+
+; Official blank button skins, also used by OfficialAuthDialog.tscn.
+[sub_resource type="AtlasTexture" id="button_light"]
+atlas = ExtResource("field_atlas")
+region = Rect2(840, 2, 184, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="button_blue"]
+atlas = ExtResource("bag_atlas")
+region = Rect2(864, 662, 261, 31)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = SubResource("button_light")
+texture_margin_left = 24.0
+texture_margin_top = 18.0
+texture_margin_right = 24.0
+texture_margin_bottom = 18.0
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="hover"]
+texture = SubResource("button_blue")
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="pressed"]
+texture = SubResource("button_blue")
+modulate_color = Color(0.8, 0.9, 1, 1)
+texture_margin_left = 16.0
+texture_margin_top = 12.0
+texture_margin_right = 16.0
+texture_margin_bottom = 12.0
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="disabled"]
+texture = SubResource("button_light")
+modulate_color = Color(0.78, 0.83, 0.9, 1)
+texture_margin_left = 24.0
+texture_margin_top = 18.0
+texture_margin_right = 24.0
+texture_margin_bottom = 18.0
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxEmpty" id="focus"]
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 25
+Label/colors/font_color = Color(0.0666667, 0.35, 0.68, 1)
+Panel/styles/panel = SubResource("panel")
+OfficialSettingsRow/base_type = &"Panel"
+OfficialSettingsRow/styles/panel = SubResource("row")
+Button/colors/font_color = Color(0.12, 0.27, 0.48, 1)
+Button/colors/font_hover_color = Color(1, 0.94, 0.68, 1)
+Button/colors/font_pressed_color = Color(1, 0.94, 0.68, 1)
+Button/colors/font_disabled_color = Color(0.3, 0.42, 0.55, 1)
+Button/styles/normal = SubResource("normal")
+Button/styles/hover = SubResource("hover")
+Button/styles/pressed = SubResource("pressed")
+Button/styles/disabled = SubResource("disabled")
+Button/styles/focus = SubResource("focus")
+TextEdit/colors/font_color = Color(0.12, 0.27, 0.48, 1)
+TextEdit/colors/font_placeholder_color = Color(0.2, 0.36, 0.53, 1)
+TextEdit/colors/caret_color = Color(0.12, 0.27, 0.48, 1)
+TextEdit/styles/normal = SubResource("focus")
+TextEdit/styles/focus = SubResource("focus")
+TextEdit/styles/read_only = SubResource("focus")

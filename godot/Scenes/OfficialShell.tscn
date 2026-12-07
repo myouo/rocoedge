@@ -1,0 +1,236 @@
+[gd_scene format=3 uid="uid://d2gs0ym7vr1tv"]
+
+[ext_resource type="Script" uid="uid://dernkcnhorn3c" path="res://Scripts/Shell/official_shell.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialAuthDialog.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialLadderPanels.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialSeriesPanels.tscn" id="series_panels"]
+[ext_resource type="PackedScene" path="res://Scenes/ShellLogin.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://Scenes/ShellServers.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://Scenes/ShellHome.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://Scenes/ShellLadder.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://Scenes/ShellMatching.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialVersusMenu.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialFreePvpArena.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialFreePvpInvite.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialFreePvpWaiting.tscn" id="free_pvp_waiting"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialLadderFailure.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://Scenes/StorageExchangePanel.tscn" id="14"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d5b88a5b744a22603e574448fa996cda2f88b0e1593511b67dcc4d63fa0ceafa.tres" id="versus_background"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialSystemPanel.tscn" id="system_panel"]
+[ext_resource type="Script" path="res://Scripts/Core/view_slot.gd" id="view_slot"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialServerLoading.tscn" id="server_loading"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialLoginConflict.tscn" id="login_conflict"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCommonAlert.tscn" id="session_notice"]
+[ext_resource type="PackedScene" path="res://Scenes/DiagnosticDialog.tscn" id="problem_feedback"]
+[ext_resource type="PackedScene" path="res://Scenes/UpdaterPanel.tscn" id="updater"]
+
+[node name="OfficialShellView" type="Control" unique_id=548276782]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="WindowWarmTimer" type="Timer" parent="."]
+wait_time = 0.05
+
+[node name="OfficialShellCanvas" type="Control" parent="." unique_id=265788023]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+
+[node name="VersusBackground" type="TextureRect" parent="OfficialShellCanvas"]
+layout_mode = 0
+visible = false
+offset_right = 1600.0
+offset_bottom = 900.0
+texture = ExtResource("versus_background")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LoginScreen" parent="OfficialShellCanvas" unique_id=1950040609 instance=ExtResource("5")]
+layout_mode = 1
+
+[node name="ServersScreen" parent="OfficialShellCanvas" unique_id=1858326046 instance=ExtResource("6")]
+visible = false
+layout_mode = 1
+
+[node name="HomeScreen" parent="OfficialShellCanvas" unique_id=118522671 instance=ExtResource("7")]
+visible = false
+layout_mode = 1
+
+[node name="LadderScreen" parent="OfficialShellCanvas" unique_id=1432371004 instance=ExtResource("8")]
+visible = false
+layout_mode = 1
+
+[node name="MatchingScreen" parent="OfficialShellCanvas" unique_id=1925666603 instance=ExtResource("9")]
+visible = false
+layout_mode = 1
+
+[node name="LadderPanels" parent="OfficialShellCanvas" unique_id=609094795 instance=ExtResource("4")]
+layout_mode = 1
+
+[node name="SeriesPanels" parent="OfficialShellCanvas" instance=ExtResource("series_panels")]
+layout_mode = 1
+visible = false
+
+[node name="VersusMenu" parent="OfficialShellCanvas" instance=ExtResource("10")]
+visible = false
+
+[node name="FreePvpArena" parent="OfficialShellCanvas" instance=ExtResource("11")]
+visible = false
+
+[node name="FreePvpInvite" parent="OfficialShellCanvas" instance=ExtResource("12")]
+visible = false
+
+[node name="FreePvpWaiting" parent="OfficialShellCanvas" instance=ExtResource("free_pvp_waiting")]
+visible = false
+
+[node name="LadderFailure" parent="OfficialShellCanvas" instance=ExtResource("13")]
+visible = false
+
+[node name="LadderNotice" parent="OfficialShellCanvas" instance=ExtResource("14")]
+visible = false
+z_index = 410
+
+[node name="SystemPanel" parent="OfficialShellCanvas" instance=ExtResource("system_panel")]
+visible = false
+
+[node name="SpiritBook" type="Control" parent="OfficialShellCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialSpiritBook.tscn"
+mounted_name = "SpiritBookView"
+
+[node name="Mail" type="Control" parent="OfficialShellCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialMail.tscn"
+mounted_name = "MailView"
+
+[node name="Shop" type="Control" parent="OfficialShellCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialShop.tscn"
+mounted_name = "ShopView"
+
+[node name="Market" type="Control" parent="OfficialShellCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialMarket.tscn"
+mounted_name = "MarketView"
+
+[node name="GiftCenter" type="Control" parent="OfficialShellCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialGiftCenter.tscn"
+mounted_name = "GiftCenterView"
+
+[node name="GiftDailyLogin" type="Control" parent="OfficialShellCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialGiftDailyLogin.tscn"
+mounted_name = "GiftDailyLoginView"
+
+[node name="GiftOnlineTime" type="Control" parent="OfficialShellCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialGiftOnlineTime.tscn"
+mounted_name = "GiftOnlineTimeView"
+
+[node name="GiftConsumption" type="Control" parent="OfficialShellCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialGiftConsumption.tscn"
+mounted_name = "GiftConsumptionView"
+
+[node name="MemoryChallenge" type="Control" parent="OfficialShellCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialMemoryChallenge.tscn"
+mounted_name = "MemoryChallengeView"
+
+[node name="ServerLoading" parent="OfficialShellCanvas" instance=ExtResource("server_loading")]
+visible = false
+z_index = 420
+
+[node name="OfficialAuthDialog" parent="OfficialShellCanvas" unique_id=1998400788 instance=ExtResource("2")]
+
+[node name="SessionNotice" parent="OfficialShellCanvas" instance=ExtResource("session_notice")]
+visible = false
+
+[node name="ProblemFeedback" parent="OfficialShellCanvas" instance=ExtResource("problem_feedback")]
+visible = false
+
+[node name="Updater" parent="OfficialShellCanvas" instance=ExtResource("updater")]
+
+
+[node name="LoginConflictLayer" type="CanvasLayer" parent="."]
+layer = 120
+
+[node name="LoginConflict" parent="LoginConflictLayer" instance=ExtResource("login_conflict")]
+
+[editable path="OfficialShellCanvas/LoginScreen"]
+[editable path="OfficialShellCanvas/ServersScreen"]
+[editable path="OfficialShellCanvas/HomeScreen"]
+[editable path="OfficialShellCanvas/LadderScreen"]
+[editable path="OfficialShellCanvas/MatchingScreen"]
+[editable path="OfficialShellCanvas/OfficialAuthDialog"]

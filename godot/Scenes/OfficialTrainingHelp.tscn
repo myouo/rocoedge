@@ -1,0 +1,120 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/training-dialogs.png" id="atlas"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 0, 603, 267)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("atlas")
+region = Rect2(605, 0, 176, 34)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("atlas")
+region = Rect2(783, 0, 507, 41)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("atlas")
+region = Rect2(1292, 0, 2, 2)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("atlas")
+region = Rect2(1296, 0, 86, 85)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("atlas")
+region = Rect2(1384, 0, 125, 50)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 269, 636, 450)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("atlas")
+region = Rect2(638, 269, 125, 50)
+filter_clip = true
+[node name="TrainingHelp" type="Control"]
+layout_mode = 3
+visible = false
+z_index = 500
+mouse_filter = 0
+offset_right = 1600
+offset_bottom = 900
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 482
+offset_top = 225
+offset_right = 1118
+offset_bottom = 675
+texture = SubResource("f6")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="TitleBackground" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 546.5
+offset_top = 279.5
+offset_right = 1053.5
+offset_bottom = 320.5
+texture = SubResource("f2")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Title" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 712
+offset_top = 265
+offset_right = 888
+offset_bottom = 299
+texture = SubResource("f1")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Close" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1049
+offset_top = 203.5
+offset_right = 1135
+offset_bottom = 288.5
+texture_normal = SubResource("f4")
+ignore_texture_size = true
+script = ExtResource("button")
+
+[node name="ButtonContent" type="Control" parent="Close"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 85
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Close/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 85
+texture = SubResource("f4")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Explanation" type="Label" parent="."]
+layout_mode = 0
+offset_left = 524
+offset_top = 338
+offset_right = 1074
+offset_bottom = 638
+text = "★ 宠物努力值初始为0，可以通过后天使用努力\n \t\t\t 果实来提升。\n★ 宠物满级时，每4点努力值会提升对应能力1点\n \t\t\t 数值。\n★ 单项能力努力值上限为255，6项能力努力值总\n \t\t\t 和上限为510。\n★ 遗忘果实可以遗忘已分配努力值，并可保留部\n \t\t\t 分努力值用于重新分配。"
+clip_text = true
+autowrap_mode = 3
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_constants/line_spacing = 11
+
+[node name="Feedback" parent="Close" instance=ExtResource("button_feedback")]

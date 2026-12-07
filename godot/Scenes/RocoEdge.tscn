@@ -1,0 +1,229 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/ToolNotification.tscn" id="tool_notification"]
+[ext_resource type="Script" path="res://Scripts/rocoedge_root.gd" id="1_xkejv"]
+[ext_resource type="PackedScene" path="res://Scenes/RuntimeLogPanel.tscn" id="runtime_logs"]
+[ext_resource type="PackedScene" path="res://Scenes/CombatClient.tscn" id="combat_client"]
+[ext_resource type="PackedScene" path="res://Scenes/ReplayClient.tscn" id="replay_client"]
+[ext_resource type="Script" path="res://Scripts/Ladder/ladder_client.gd" id="27_qsu6a"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialShell.tscn" id="official_shell"]
+[ext_resource type="Script" path="res://Scripts/Core/view_slot.gd" id="view_slot"]
+[ext_resource type="PackedScene" path="res://Scenes/ControlBindings.tscn" id="control_bindings"]
+[ext_resource type="PackedScene" path="res://Scenes/SessionDisconnectDialog.tscn" id="session_disconnect"]
+[ext_resource type="PackedScene" path="res://Scenes/SessionNavigationDialog.tscn" id="session_navigation"]
+[ext_resource type="PackedScene" path="res://Scenes/StartupDeclaration.tscn" id="startup_declaration"]
+[ext_resource type="PackedScene" path="res://Scenes/TextContextMenu.tscn" id="text_context_menu"]
+[ext_resource type="Script" path="res://Scripts/Settings/desktop_workspace.gd" id="desktop_workspace"]
+
+[node name="RocoEdge" type="Control" unique_id=1643803365]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xkejv")
+
+[node name="ControlBindings" parent="." instance=ExtResource("control_bindings")]
+host_path = NodePath("../Runtime/RuntimeHost")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1603852723]
+z_index = -100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.055, 0.09, 1)
+
+[node name="DesktopSurface" type="ColorRect" parent="."]
+visible = false
+z_index = -90
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.975, 0.981, 0.993, 1)
+
+[node name="DesktopInspectorOverlay" type="CanvasLayer" parent="."]
+layer = 80
+
+[node name="DesktopInspectorSlot" type="Control" parent="DesktopInspectorOverlay"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/DesktopCombatInspector.tscn"
+mounted_name = "DesktopCombatInspector"
+
+[node name="Screens" type="Control" parent="." unique_id=1564927038]
+layout_mode = 0
+anchors_preset = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+script = ExtResource("desktop_workspace")
+desktop_surface_path = NodePath("../DesktopSurface")
+
+[node name="OfficialShellView" parent="Screens" instance=ExtResource("official_shell")]
+unique_name_in_owner = true
+z_index = 20
+
+[node name="OfficialBattleSlot" type="Control" parent="Screens"]
+unique_name_in_owner = true
+visible = false
+z_index = 30
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialBattle.tscn"
+mounted_name = "OfficialBattleView"
+
+[node name="OfficialBagSlot" type="Control" parent="Screens"]
+unique_name_in_owner = true
+visible = false
+z_index = 40
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialBag.tscn"
+mounted_name = "OfficialBagView"
+
+[node name="OfficialStorageSlot" type="Control" parent="Screens"]
+unique_name_in_owner = true
+visible = false
+z_index = 50
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialStorage.tscn"
+mounted_name = "OfficialStorageView"
+
+[node name="RecordingsSlot" type="Control" parent="Screens"]
+unique_name_in_owner = true
+visible = false
+z_index = 2000
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/RecordingPanel.tscn"
+mounted_name = "Recordings"
+
+[node name="Overlays" type="Control" parent="." unique_id=1573773379]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="RuntimeLogOverlay" type="CanvasLayer" parent="Overlays"]
+layer = 100
+
+[node name="RuntimeLogPanel" parent="Overlays/RuntimeLogOverlay" instance=ExtResource("runtime_logs")]
+unique_name_in_owner = true
+content_bounds_path = NodePath("../../../Screens")
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+clip_contents = true
+
+[node name="QuickActionsOverlay" type="CanvasLayer" parent="Overlays"]
+layer = 90
+
+[node name="QuickActionsSlot" type="Control" parent="Overlays/QuickActionsOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/QuickActions.tscn"
+mounted_name = "QuickActions"
+
+[node name="SessionNavigationOverlay" type="CanvasLayer" parent="Overlays"]
+layer = 110
+
+[node name="SessionNavigationDialog" parent="Overlays/SessionNavigationOverlay" instance=ExtResource("session_navigation")]
+
+[node name="SessionDisconnectOverlay" type="CanvasLayer" parent="Overlays"]
+layer = 120
+
+[node name="SessionDisconnectDialog" parent="Overlays/SessionDisconnectOverlay" instance=ExtResource("session_disconnect")]
+content_bounds_path = NodePath("../../../Screens")
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+clip_contents = true
+
+[node name="StartupDeclarationOverlay" type="CanvasLayer" parent="Overlays"]
+layer = 200
+
+[node name="StartupDeclaration" parent="Overlays/StartupDeclarationOverlay" instance=ExtResource("startup_declaration")]
+
+[node name="Runtime" type="Node" parent="." unique_id=461986765]
+
+[node name="WindowTitleTimer" type="Timer" parent="Runtime"]
+wait_time = 30.0
+
+[node name="RuntimeHost" type="RocoEdgeRuntimeHost" parent="Runtime" unique_id=808133606]
+unique_name_in_owner = true
+
+[node name="CombatClient" parent="Runtime" instance=ExtResource("combat_client")]
+unique_name_in_owner = true
+
+[node name="LadderClient" type="Node" parent="Runtime" unique_id=159927496]
+unique_name_in_owner = true
+script = ExtResource("27_qsu6a")
+
+[node name="ReplayClient" parent="Runtime" instance=ExtResource("replay_client")]
+unique_name_in_owner = true
+
+[node name="GameRuntimeSlot" type="Control" parent="Runtime"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/GameRuntime.tscn"
+mounted_name = "GameRuntime"
+
+[node name="TextContextMenu" parent="." instance=ExtResource("text_context_menu")]
+
+[node name="ToolNotificationOverlay" type="CanvasLayer" parent="Overlays"]
+layer = 210
+
+[node name="ToolNotification" parent="Overlays/ToolNotificationOverlay" instance=ExtResource("tool_notification")]

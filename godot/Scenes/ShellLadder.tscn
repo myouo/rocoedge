@@ -1,0 +1,1754 @@
+[gd_scene load_steps=41 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Shell/official_ladder_screen.gd" id="screen"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Ladder/ladder-panels-0.png" id="atlas0"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7bce93d339d5cc81b571e28c1dec4f386735640a726f70ce56b593d4fea71082.tres" id="atlas1"]
+[ext_resource type="Script" path="res://Scripts/Ladder/official_ladder_label.gd" id="ladder_label"]
+[ext_resource type="Theme" path="res://Themes/GamePanels.tres" id="recording_theme"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="frame0"]
+atlas = ExtResource("atlas0")
+region = Rect2(2, 2, 1565, 894)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame1"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas1")
+region = Rect2(1571, 2, 438, 188)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame2"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas1")
+region = Rect2(2, 900, 267, 109)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame3"]
+atlas = ExtResource("atlas0")
+region = Rect2(2, 2443, 77, 78)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame4"]
+atlas = ExtResource("atlas0")
+region = Rect2(2, 2873, 149, 56)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame5"]
+atlas = ExtResource("atlas0")
+region = Rect2(2, 2097, 392, 141)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame6"]
+atlas = ExtResource("atlas0")
+region = Rect2(990, 2805, 340, 62)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame7"]
+atlas = ExtResource("atlas0")
+region = Rect2(1535, 1903, 291, 180)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame8"]
+atlas = ExtResource("atlas0")
+region = Rect2(1038, 1665, 297, 198)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame9"]
+atlas = ExtResource("atlas0")
+region = Rect2(308, 1665, 290, 216)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame10"]
+atlas = ExtResource("atlas0")
+region = Rect2(2, 1665, 302, 234)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame11"]
+atlas = ExtResource("atlas0")
+region = Rect2(1448, 900, 298, 240)
+filter_clip = true
+
+[sub_resource type="Animation" id="rank_state_0"]
+resource_name = "Rank0"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("icon:texture")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("frame7")]}
+
+tracks/1/type = "value"
+tracks/1/path = NodePath("icon:size")
+tracks/1/interp = 1
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(291, 180)]}
+
+tracks/2/type = "value"
+tracks/2/path = NodePath("icon:position")
+tracks/2/interp = 1
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(663.233, 219.905)]}
+
+
+[sub_resource type="Animation" id="rank_state_1"]
+resource_name = "Rank1"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("icon:texture")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("frame8")]}
+
+tracks/1/type = "value"
+tracks/1/path = NodePath("icon:size")
+tracks/1/interp = 1
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(297, 198)]}
+
+tracks/2/type = "value"
+tracks/2/path = NodePath("icon:position")
+tracks/2/interp = 1
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(660.233, 210.905)]}
+
+
+[sub_resource type="Animation" id="rank_state_2"]
+resource_name = "Rank2"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("icon:texture")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("frame9")]}
+
+tracks/1/type = "value"
+tracks/1/path = NodePath("icon:size")
+tracks/1/interp = 1
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(290, 216)]}
+
+tracks/2/type = "value"
+tracks/2/path = NodePath("icon:position")
+tracks/2/interp = 1
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(663.733, 201.905)]}
+
+
+[sub_resource type="Animation" id="rank_state_3"]
+resource_name = "Rank3"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("icon:texture")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("frame10")]}
+
+tracks/1/type = "value"
+tracks/1/path = NodePath("icon:size")
+tracks/1/interp = 1
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(302, 234)]}
+
+tracks/2/type = "value"
+tracks/2/path = NodePath("icon:position")
+tracks/2/interp = 1
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(657.733, 192.905)]}
+
+
+[sub_resource type="Animation" id="rank_state_4"]
+resource_name = "Rank4"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("icon:texture")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("frame11")]}
+
+tracks/1/type = "value"
+tracks/1/path = NodePath("icon:size")
+tracks/1/interp = 1
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(298, 240)]}
+
+tracks/2/type = "value"
+tracks/2/path = NodePath("icon:position")
+tracks/2/interp = 1
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(659.733, 189.905)]}
+
+
+[sub_resource type="AnimationLibrary" id="rank_states"]
+_data = {&"Rank0": SubResource("rank_state_0"), &"Rank1": SubResource("rank_state_1"), &"Rank2": SubResource("rank_state_2"), &"Rank3": SubResource("rank_state_3"), &"Rank4": SubResource("rank_state_4")}
+
+[sub_resource type="AtlasTexture" id="frame12"]
+atlas = ExtResource("atlas0")
+region = Rect2(2, 2525, 370, 72)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame13"]
+atlas = ExtResource("atlas0")
+region = Rect2(398, 2097, 115, 128)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame14"]
+atlas = ExtResource("atlas0")
+region = Rect2(1596, 2242, 88, 97)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame15"]
+atlas = ExtResource("atlas0")
+region = Rect2(1688, 2242, 88, 97)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame16"]
+atlas = ExtResource("atlas0")
+region = Rect2(1504, 2242, 88, 97)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame17"]
+atlas = ExtResource("atlas0")
+region = Rect2(1412, 2242, 88, 97)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame18"]
+atlas = ExtResource("atlas0")
+region = Rect2(1487, 2348, 102, 80)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame19"]
+atlas = ExtResource("atlas0")
+region = Rect2(1852, 2443, 76, 75)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame20"]
+atlas = ExtResource("atlas0")
+region = Rect2(2, 2979, 849, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame21"]
+atlas = ExtResource("atlas0")
+region = Rect2(2, 3005, 813, 14)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame22"]
+atlas = ExtResource("atlas0")
+region = Rect2(855, 2979, 813, 14)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame23"]
+atlas = ExtResource("atlas0")
+region = Rect2(517, 2097, 124, 124)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame24"]
+atlas = ExtResource("atlas0")
+region = Rect2(1735, 2933, 36, 36)
+filter_clip = true
+
+[node name="LadderScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("screen")
+mouse_filter = 2
+
+[node name="img_bg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+texture = SubResource("frame0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_index = 0
+metadata/shell_binding = ""
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+z_index = 2
+
+[node name="img_laddermatchtitle" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 571.259
+offset_top = 7.383
+offset_right = 1009.26
+offset_bottom = 195.383
+texture = SubResource("frame1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_index = 1
+metadata/shell_binding = ""
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+z_index = 156
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btnMain" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 669.845
+offset_top = 557.765
+offset_right = 936.845
+offset_bottom = 666.765
+texture_normal = SubResource("frame2")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 2
+metadata/shell_binding = "Match"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+z_index = 37
+press_scale = 1.2
+press_duration = 0.1
+hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btnMain"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 267
+offset_bottom = 109
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnMain/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 267
+offset_bottom = 109
+texture = SubResource("frame2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btnClose" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1456.45
+offset_top = 134.412
+offset_right = 1533.45
+offset_bottom = 212.412
+texture_normal = SubResource("frame3")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 3
+metadata/shell_binding = "Back"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+z_index = 43
+press_scale = 1.2
+press_duration = 0.1
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="btnClose"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 77
+offset_bottom = 78
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnClose/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 77
+offset_bottom = 78
+texture = SubResource("frame3")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="CountCaption" type="Label" parent="."]
+layout_mode = 0
+offset_left = 170.733
+offset_top = 261.799
+offset_right = 320.733
+offset_bottom = 297.799
+text = "当前赛季："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0823529, 0.368627, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 24
+source_line_height = 24
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+metadata/shell_label = "CountCaption"
+z_index = 14
+
+[node name="Battles" type="Label" parent="."]
+layout_mode = 0
+offset_left = 290.733
+offset_top = 261.799
+offset_right = 520.733
+offset_bottom = 297.799
+text = "0"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0823529, 0.368627, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 24
+source_line_height = 24
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+metadata/shell_label = "Battles"
+z_index = 15
+
+[node name="ScoreCaption" type="Label" parent="."]
+layout_mode = 0
+offset_left = 170.733
+offset_top = 295.256
+offset_right = 320.733
+offset_bottom = 331.256
+text = "赛季胜点："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0823529, 0.368627, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 24
+source_line_height = 24
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+metadata/shell_label = "ScoreCaption"
+z_index = 16
+
+[node name="Score" type="Label" parent="."]
+layout_mode = 0
+offset_left = 290.733
+offset_top = 296.013
+offset_right = 520.733
+offset_bottom = 332.013
+text = "0"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0823529, 0.368627, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 24
+source_line_height = 24
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+metadata/shell_label = "Score"
+z_index = 17
+
+[node name="WinsCaption" type="Label" parent="."]
+layout_mode = 0
+offset_left = 170.733
+offset_top = 330.386
+offset_right = 320.733
+offset_bottom = 366.386
+text = "赛季胜场："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0823529, 0.368627, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 24
+source_line_height = 24
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+metadata/shell_label = "WinsCaption"
+z_index = 18
+
+[node name="Wins" type="Label" parent="."]
+layout_mode = 0
+offset_left = 290.733
+offset_top = 330.227
+offset_right = 520.733
+offset_bottom = 366.227
+text = "0"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0823529, 0.368627, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 24
+source_line_height = 24
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+metadata/shell_label = "Wins"
+z_index = 19
+
+[node name="RemainingCaption" type="Label" parent="."]
+layout_mode = 0
+offset_left = 703.339
+offset_top = 505.869
+offset_right = 853.339
+offset_bottom = 541.869
+text = "今日次数："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0823529, 0.368627, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 24
+source_line_height = 24
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+metadata/shell_label = "RemainingCaption"
+z_index = 27
+
+[node name="Remaining" type="Label" parent="."]
+layout_mode = 0
+offset_left = 826.485
+offset_top = 505.869
+offset_right = 976.485
+offset_bottom = 541.869
+text = "10/10"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0823529, 0.368627, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 24
+source_line_height = 24
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+metadata/shell_label = "Remaining"
+z_index = 28
+
+[node name="OpenReplay" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1470.75
+offset_top = 545.98
+offset_right = 1558.75
+offset_bottom = 642.98
+z_index = 36
+theme = ExtResource("recording_theme")
+text = "回放"
+theme_type_variation = &"GamePrimary"
+theme_override_font_sizes/font_size = 22
+metadata/shell_action = "Replay"
+tooltip_text = "查看本地对局录制与导入回放"
+mouse_default_cursor_shape = 2
+
+[node name="btnShowIntroduce" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 165.5
+offset_top = 121.537
+offset_right = 314.5
+offset_bottom = 177.537
+texture_normal = SubResource("frame4")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/ladder_source_index = 14
+z_index = 3
+metadata/shell_action = "LadderModal:rule"
+press_scale = 1.2
+press_duration = 0.1
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="btnShowIntroduce"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 149
+offset_bottom = 56
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnShowIntroduce/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 149
+offset_bottom = 56
+texture = SubResource("frame4")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="view_1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 142.733
+offset_top = 243.405
+offset_right = 534.733
+offset_bottom = 384.405
+texture = SubResource("frame5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/ladder_source_index = 2
+z_index = 13
+
+[node name="img_badgebg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 639.001
+offset_top = 413.22
+offset_right = 979.001
+offset_bottom = 475.22
+texture = SubResource("frame6")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/ladder_source_index = 55
+z_index = 20
+
+[node name="icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 663.233
+offset_top = 219.905
+offset_right = 954.233
+offset_bottom = 399.905
+texture = SubResource("frame7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/ladder_source_index = 29
+z_index = 22
+metadata/rank_frames = [SubResource("frame7"), SubResource("frame8"), SubResource("frame9"), SubResource("frame10"), SubResource("frame11")]
+
+[node name="RankPlayback" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("rank_states")}
+
+[node name="btnShowBanSpirit" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 142.823
+offset_top = 437.454
+offset_right = 512.823
+offset_bottom = 509.454
+texture_normal = SubResource("frame12")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/ladder_source_index = 5
+z_index = 23
+metadata/shell_action = "LadderModal:banned"
+press_scale = 1.2
+press_duration = 0.1
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="btnShowBanSpirit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 370
+offset_bottom = 72
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnShowBanSpirit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 370
+offset_bottom = 72
+texture = SubResource("frame12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="LadderBanLabel" type="Label" parent="btnShowBanSpirit/ButtonContent"]
+layout_mode = 0
+offset_left = 22.295
+offset_top = 21.774
+offset_right = 222.545
+offset_bottom = 57.774
+text = "魔力与本周禁赛>"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0823529, 0.368627, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 24
+source_line_height = 24
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+metadata/ladder_source_index = 30
+z_index = 0
+
+[node name="btnShowDayTask" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 143.196
+offset_top = 567
+offset_right = 513.196
+offset_bottom = 639
+texture_normal = SubResource("frame12")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/ladder_source_index = 6
+z_index = 25
+metadata/shell_action = "LadderModal:day_task"
+press_scale = 1.2
+press_duration = 0.1
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="btnShowDayTask"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 370
+offset_bottom = 72
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnShowDayTask/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 370
+offset_bottom = 72
+texture = SubResource("frame12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="LadderDayTaskLabel" type="Label" parent="btnShowDayTask/ButtonContent"]
+layout_mode = 0
+offset_left = 24.173
+offset_top = 21.311
+offset_right = 224.423
+offset_bottom = 57.311
+text = "奖励与今日任务>"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0823529, 0.368627, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 24
+source_line_height = 24
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+metadata/ladder_source_index = 31
+z_index = 0
+
+[node name="btn_peakgray" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1213.58
+offset_top = 386
+offset_right = 1328.58
+offset_bottom = 514
+texture = SubResource("frame13")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/ladder_source_index = 56
+z_index = 31
+
+[node name="btnShowRewardIntroduce" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1370.19
+offset_top = 238.331
+offset_right = 1458.19
+offset_bottom = 335.331
+texture_normal = SubResource("frame14")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/ladder_source_index = 36
+z_index = 32
+metadata/shell_action = "LadderModal:reward"
+press_scale = 1.2
+press_duration = 0.1
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="btnShowRewardIntroduce"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88
+offset_bottom = 97
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnShowRewardIntroduce/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88
+offset_bottom = 97
+texture = SubResource("frame14")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="btnShowRank" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1370.75
+offset_top = 342.009
+offset_right = 1458.75
+offset_bottom = 439.009
+texture_normal = SubResource("frame15")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/ladder_source_index = 37
+z_index = 33
+metadata/shell_action = "LadderModal:rank"
+press_scale = 1.2
+press_duration = 0.1
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="btnShowRank"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88
+offset_bottom = 97
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnShowRank/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88
+offset_bottom = 97
+texture = SubResource("frame15")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="btnReward" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1372.16
+offset_top = 443.994
+offset_right = 1460.16
+offset_bottom = 540.994
+texture_normal = SubResource("frame16")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/ladder_source_index = 38
+z_index = 34
+metadata/shell_action = "LadderModal:exchange"
+press_scale = 1.2
+press_duration = 0.1
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="btnReward"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88
+offset_bottom = 97
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnReward/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88
+offset_bottom = 97
+texture = SubResource("frame16")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="btnShowHistory" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1370.75
+offset_top = 545.98
+offset_right = 1458.75
+offset_bottom = 642.98
+texture_normal = SubResource("frame17")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/ladder_source_index = 39
+z_index = 35
+metadata/shell_action = "LadderModal:history"
+press_scale = 1.2
+press_duration = 0.1
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="btnShowHistory"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88
+offset_bottom = 97
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnShowHistory/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88
+offset_bottom = 97
+texture = SubResource("frame17")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="lab-003" type="Label" parent="."]
+layout_mode = 0
+offset_left = 243.809
+offset_top = 703.79
+offset_right = 343.809
+offset_bottom = 793.79
+text = "参赛宠物"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 41
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0823529, 0.368627, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 41
+source_line_height = 41.45
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+metadata/ladder_source_index = 42
+z_index = 38
+
+[node name="txtProgress" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1207.01
+offset_top = 653.68
+offset_right = 1437.01
+offset_bottom = 689.68
+text = "12/15"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0823529, 0.368627, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 24
+source_line_height = 24
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+metadata/ladder_source_index = 43
+z_index = 39
+
+[node name="LadderOpenLineup" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1213.03
+offset_top = 716.284
+offset_right = 1307.03
+offset_bottom = 789.284
+texture_normal = SubResource("frame18")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/ladder_source_index = 44
+z_index = 40
+metadata/shell_action = "Pets"
+press_scale = 1.2
+press_duration = 0.1
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="LadderOpenLineup"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 94
+offset_bottom = 73
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="LadderOpenLineup/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 94
+offset_bottom = 73
+texture = SubResource("frame18")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="LadderRecoverAll" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1332.44
+offset_top = 711.938
+offset_right = 1408.44
+offset_bottom = 786.938
+texture_normal = SubResource("frame19")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/ladder_source_index = 45
+z_index = 41
+metadata/shell_action = "RecoverAll"
+press_scale = 1.2
+press_duration = 0.1
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="LadderRecoverAll"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 76
+offset_bottom = 75
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="LadderRecoverAll/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 76
+offset_bottom = 75
+texture = SubResource("frame19")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="bottomdes" type="Label" parent="."]
+layout_mode = 0
+offset_left = 429.024
+offset_top = 826.642
+offset_right = 1179.02
+offset_bottom = 861.642
+text = "本竞赛杜绝一切使用非正常手段获取胜利的行为，违规者长期封号。"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.8, 0.8, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.0666667, 0.0823529, 0.368627, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 25
+source_line_height = 24.75
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+metadata/ladder_source_index = 46
+z_index = 42
+
+[node name="redprogress" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 349.018
+offset_top = 659.918
+offset_right = 1198.02
+offset_bottom = 685.918
+texture = SubResource("frame20")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/ladder_source_index = 7
+z_index = 44
+
+[node name="LadderRedFill" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 366.774
+offset_top = 665.834
+offset_right = 1179.77
+offset_bottom = 679.834
+texture = SubResource("frame21")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/ladder_source_index = 57
+z_index = 45
+
+[node name="progress" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 349.018
+offset_top = 659.918
+offset_right = 1198.02
+offset_bottom = 685.918
+texture = SubResource("frame20")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/ladder_source_index = 8
+z_index = 46
+
+[node name="LadderBlueFill" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 366.774
+offset_top = 665.834
+offset_right = 366.774
+offset_bottom = 679.834
+texture = SubResource("frame22")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/ladder_source_index = 58
+z_index = 47
+
+[node name="LadderRankTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 679.037
+offset_top = 431.823
+offset_right = 939.037
+offset_bottom = 467.823
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 37
+theme_override_colors/font_color = Color(0.607843, 0.290196, 0.00784314, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(1, 0.996078, 0.74902, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 37
+source_line_height = 37
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/LadderMatchMain_1600"
+z_index = 21
+metadata/unranked_text = "证明你的实力"
+
+[node name="LadderTeam0" type="Control" parent="."]
+layout_mode = 0
+offset_left = 354.016
+offset_top = 688
+offset_right = 478.016
+offset_bottom = 812
+z_index = 80
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+metadata/team_slot = 0
+
+[node name="TeamFrame" type="TextureRect" parent="LadderTeam0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 124
+texture = SubResource("frame23")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="TeamCostBadge" type="TextureRect" parent="LadderTeam0"]
+layout_mode = 0
+offset_left = 80
+offset_top = 9
+offset_right = 116
+offset_bottom = 45
+texture = SubResource("frame24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 5
+
+[node name="TeamPetIcon" type="TextureRect" parent="LadderTeam0"]
+layout_mode = 0
+offset_left = 12
+offset_top = 15
+offset_right = 112
+offset_bottom = 115
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+z_index = 2
+script = ExtResource("remote")
+
+[node name="TeamCost" type="Label" parent="LadderTeam0"]
+layout_mode = 0
+offset_left = 86.594
+offset_top = 13.379
+offset_right = 106.594
+offset_bottom = 38.579
+text = "5"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.4, 0, 0, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 25
+source_line_height = 20
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "item/fightPetIcon_1600"
+z_index = 6
+
+[node name="TeamLevel" type="Label" parent="LadderTeam0"]
+layout_mode = 0
+offset_left = 24.0621
+offset_top = 68.59
+offset_right = 101.656
+offset_bottom = 118.99
+text = "lv.100"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.8, 0.909804, 0.811765, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 30
+source_line_height = 40
+source_shrink = false
+autowrap_mode = 0
+metadata/source_prefab = "item/fightPetIcon_1600"
+z_index = 6
+
+[node name="LadderTeam1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 498
+offset_top = 688
+offset_right = 622
+offset_bottom = 812
+z_index = 80
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+metadata/team_slot = 1
+
+[node name="TeamFrame" type="TextureRect" parent="LadderTeam1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 124
+texture = SubResource("frame23")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="TeamCostBadge" type="TextureRect" parent="LadderTeam1"]
+layout_mode = 0
+offset_left = 80
+offset_top = 9
+offset_right = 116
+offset_bottom = 45
+texture = SubResource("frame24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 5
+
+[node name="TeamPetIcon" type="TextureRect" parent="LadderTeam1"]
+layout_mode = 0
+offset_left = 12
+offset_top = 15
+offset_right = 112
+offset_bottom = 115
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+z_index = 2
+script = ExtResource("remote")
+
+[node name="TeamCost" type="Label" parent="LadderTeam1"]
+layout_mode = 0
+offset_left = 86.594
+offset_top = 13.379
+offset_right = 106.594
+offset_bottom = 38.579
+text = "5"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.4, 0, 0, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 25
+source_line_height = 20
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "item/fightPetIcon_1600"
+z_index = 6
+
+[node name="TeamLevel" type="Label" parent="LadderTeam1"]
+layout_mode = 0
+offset_left = 24.0621
+offset_top = 68.59
+offset_right = 101.656
+offset_bottom = 118.99
+text = "lv.100"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.8, 0.909804, 0.811765, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 30
+source_line_height = 40
+source_shrink = false
+autowrap_mode = 0
+metadata/source_prefab = "item/fightPetIcon_1600"
+z_index = 6
+
+[node name="LadderTeam2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 640
+offset_top = 688
+offset_right = 764
+offset_bottom = 812
+z_index = 80
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+metadata/team_slot = 2
+
+[node name="TeamFrame" type="TextureRect" parent="LadderTeam2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 124
+texture = SubResource("frame23")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="TeamCostBadge" type="TextureRect" parent="LadderTeam2"]
+layout_mode = 0
+offset_left = 80
+offset_top = 9
+offset_right = 116
+offset_bottom = 45
+texture = SubResource("frame24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 5
+
+[node name="TeamPetIcon" type="TextureRect" parent="LadderTeam2"]
+layout_mode = 0
+offset_left = 12
+offset_top = 15
+offset_right = 112
+offset_bottom = 115
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+z_index = 2
+script = ExtResource("remote")
+
+[node name="TeamCost" type="Label" parent="LadderTeam2"]
+layout_mode = 0
+offset_left = 86.594
+offset_top = 13.379
+offset_right = 106.594
+offset_bottom = 38.579
+text = "5"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.4, 0, 0, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 25
+source_line_height = 20
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "item/fightPetIcon_1600"
+z_index = 6
+
+[node name="TeamLevel" type="Label" parent="LadderTeam2"]
+layout_mode = 0
+offset_left = 24.0621
+offset_top = 68.59
+offset_right = 101.656
+offset_bottom = 118.99
+text = "lv.100"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.8, 0.909804, 0.811765, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 30
+source_line_height = 40
+source_shrink = false
+autowrap_mode = 0
+metadata/source_prefab = "item/fightPetIcon_1600"
+z_index = 6
+
+[node name="LadderTeam3" type="Control" parent="."]
+layout_mode = 0
+offset_left = 785
+offset_top = 688
+offset_right = 909
+offset_bottom = 812
+z_index = 80
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+metadata/team_slot = 3
+
+[node name="TeamFrame" type="TextureRect" parent="LadderTeam3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 124
+texture = SubResource("frame23")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="TeamCostBadge" type="TextureRect" parent="LadderTeam3"]
+layout_mode = 0
+offset_left = 80
+offset_top = 9
+offset_right = 116
+offset_bottom = 45
+texture = SubResource("frame24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 5
+
+[node name="TeamPetIcon" type="TextureRect" parent="LadderTeam3"]
+layout_mode = 0
+offset_left = 12
+offset_top = 15
+offset_right = 112
+offset_bottom = 115
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+z_index = 2
+script = ExtResource("remote")
+
+[node name="TeamCost" type="Label" parent="LadderTeam3"]
+layout_mode = 0
+offset_left = 86.594
+offset_top = 13.379
+offset_right = 106.594
+offset_bottom = 38.579
+text = "5"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.4, 0, 0, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 25
+source_line_height = 20
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "item/fightPetIcon_1600"
+z_index = 6
+
+[node name="TeamLevel" type="Label" parent="LadderTeam3"]
+layout_mode = 0
+offset_left = 24.0621
+offset_top = 68.59
+offset_right = 101.656
+offset_bottom = 118.99
+text = "lv.100"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.8, 0.909804, 0.811765, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 30
+source_line_height = 40
+source_shrink = false
+autowrap_mode = 0
+metadata/source_prefab = "item/fightPetIcon_1600"
+z_index = 6
+
+[node name="LadderTeam4" type="Control" parent="."]
+layout_mode = 0
+offset_left = 928
+offset_top = 688
+offset_right = 1052
+offset_bottom = 812
+z_index = 80
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+metadata/team_slot = 4
+
+[node name="TeamFrame" type="TextureRect" parent="LadderTeam4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 124
+texture = SubResource("frame23")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="TeamCostBadge" type="TextureRect" parent="LadderTeam4"]
+layout_mode = 0
+offset_left = 80
+offset_top = 9
+offset_right = 116
+offset_bottom = 45
+texture = SubResource("frame24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 5
+
+[node name="TeamPetIcon" type="TextureRect" parent="LadderTeam4"]
+layout_mode = 0
+offset_left = 12
+offset_top = 15
+offset_right = 112
+offset_bottom = 115
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+z_index = 2
+script = ExtResource("remote")
+
+[node name="TeamCost" type="Label" parent="LadderTeam4"]
+layout_mode = 0
+offset_left = 86.594
+offset_top = 13.379
+offset_right = 106.594
+offset_bottom = 38.579
+text = "5"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.4, 0, 0, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 25
+source_line_height = 20
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "item/fightPetIcon_1600"
+z_index = 6
+
+[node name="TeamLevel" type="Label" parent="LadderTeam4"]
+layout_mode = 0
+offset_left = 24.0621
+offset_top = 68.59
+offset_right = 101.656
+offset_bottom = 118.99
+text = "lv.100"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.8, 0.909804, 0.811765, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 30
+source_line_height = 40
+source_shrink = false
+autowrap_mode = 0
+metadata/source_prefab = "item/fightPetIcon_1600"
+z_index = 6
+
+[node name="LadderTeam5" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1071
+offset_top = 688
+offset_right = 1195
+offset_bottom = 812
+z_index = 80
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+metadata/team_slot = 5
+
+[node name="TeamFrame" type="TextureRect" parent="LadderTeam5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 124
+texture = SubResource("frame23")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="TeamCostBadge" type="TextureRect" parent="LadderTeam5"]
+layout_mode = 0
+offset_left = 80
+offset_top = 9
+offset_right = 116
+offset_bottom = 45
+texture = SubResource("frame24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 5
+
+[node name="TeamPetIcon" type="TextureRect" parent="LadderTeam5"]
+layout_mode = 0
+offset_left = 12
+offset_top = 15
+offset_right = 112
+offset_bottom = 115
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+z_index = 2
+script = ExtResource("remote")
+
+[node name="TeamCost" type="Label" parent="LadderTeam5"]
+layout_mode = 0
+offset_left = 86.594
+offset_top = 13.379
+offset_right = 106.594
+offset_bottom = 38.579
+text = "5"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.4, 0, 0, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 25
+source_line_height = 20
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "item/fightPetIcon_1600"
+z_index = 6
+
+[node name="TeamLevel" type="Label" parent="LadderTeam5"]
+layout_mode = 0
+offset_left = 24.0621
+offset_top = 68.59
+offset_right = 101.656
+offset_bottom = 118.99
+text = "lv.100"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.8, 0.909804, 0.811765, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+mouse_filter = 2
+script = ExtResource("ladder_label")
+source_font_size = 30
+source_line_height = 40
+source_shrink = false
+autowrap_mode = 0
+metadata/source_prefab = "item/fightPetIcon_1600"
+z_index = 6
+
+[node name="ShellStatus" type="Label" parent="."]
+layout_mode = 0
+offset_left = 460
+offset_top = 860
+offset_right = 1160
+offset_bottom = 890
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.219608, 0.203922, 0.321569, 1)
+mouse_filter = 2
+autowrap_mode = 3
+clip_text = false
+
+[node name="Feedback" parent="btnMain" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnClose" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnShowIntroduce" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnShowBanSpirit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnShowDayTask" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnShowRewardIntroduce" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnShowRank" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnReward" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnShowHistory" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="LadderOpenLineup" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="LadderRecoverAll" instance=ExtResource("button_feedback")]

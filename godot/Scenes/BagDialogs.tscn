@@ -1,0 +1,910 @@
+[gd_scene load_steps=31 format=3]
+
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="ShaderMaterial" path="res://Assets/Shaders/combat_spirit_icon.tres" id="round_owner"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCommonAlert.tscn" id="common_alert"]
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="menu_feedback"]
+[ext_resource type="Theme" path="res://Themes/OfficialSystemControls.tres" id="official_controls"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/080970006c45994b900517adc7f69c86afd08783b50637383c3340423b83966c.tres" id="alert_atlas"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="atlas_1"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1473, 662, 39, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("atlas_1")
+region = Rect2(711, 704, 401, 8)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="quantity_track"]
+texture = SubResource("frame_1")
+modulate_color = Color(1, 1, 1, 1)
+texture_margin_left = 4.0
+texture_margin_right = 4.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="quantity_fill"]
+texture = SubResource("frame_1")
+modulate_color = Color(0.42, 0.8, 1, 1)
+texture_margin_left = 4.0
+texture_margin_right = 4.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("atlas_1")
+region = Rect2(2, 2, 621, 410)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1407, 2, 135, 134)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas_1")
+region = Rect2(261, 662, 39, 38)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas_1")
+region = Rect2(132, 662, 39, 38)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+atlas = ExtResource("atlas_1")
+region = Rect2(114, 606, 125, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+atlas = ExtResource("atlas_1")
+region = Rect2(372, 606, 125, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+atlas = ExtResource("atlas_1")
+region = Rect2(2, 662, 61, 38)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_9"]
+atlas = ExtResource("atlas_1")
+region = Rect2(550, 416, 66, 99)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_10"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1959, 662, 43, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_11"]
+atlas = ExtResource("atlas_1")
+region = Rect2(49, 704, 42, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_12"]
+atlas = ExtResource("atlas_1")
+region = Rect2(2, 704, 43, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_13"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1912, 662, 43, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="alert_0"]
+resource_local_to_scene = true
+atlas = ExtResource("alert_atlas")
+region = Rect2(2, 2, 603, 267)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="alert_1"]
+resource_local_to_scene = true
+atlas = ExtResource("alert_atlas")
+region = Rect2(609, 2, 125, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="alert_2"]
+resource_local_to_scene = true
+atlas = ExtResource("alert_atlas")
+region = Rect2(738, 2, 125, 50)
+filter_clip = true
+
+[sub_resource type="StyleBoxFlat" id="empty"]
+bg_color = Color(0.0, 0.0, 0.0, 0.0)
+border_width_left = 0
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+border_color = Color(0.0, 0.0, 0.0, 0.0)
+
+[node name="BagDialogs" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+mouse_filter = 2
+
+[node name="InventoryDialog" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+visible = false
+z_index = 100
+mouse_filter = 0
+
+[node name="UseQuantity" type="LineEdit" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 746
+offset_top = 458
+offset_right = 846
+offset_bottom = 498
+alignment = 1
+max_length = 5
+z_index = 30
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/focus = SubResource("empty")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.10196078431372549, 0.2980392156862745, 0.6, 1.0)
+
+[node name="QuantitySlider" type="HSlider" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 613.5
+offset_top = 498
+offset_right = 986.5
+offset_bottom = 546
+min_value = 1.0
+step = 1.0
+z_index = 24
+theme_override_styles/slider = SubResource("quantity_track")
+theme_override_styles/grabber_area = SubResource("quantity_fill")
+theme_override_styles/grabber_area_highlight = SubResource("quantity_fill")
+theme_override_icons/grabber = SubResource("frame_0")
+theme_override_icons/grabber_highlight = SubResource("frame_0")
+theme_override_icons/grabber_disabled = SubResource("frame_0")
+
+[node name="DialogItemIcon" type="TextureRect" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 574
+offset_top = 318
+offset_right = 674
+offset_bottom = 418
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+z_index = 30
+script = ExtResource("remote")
+
+[node name="img_bg" type="TextureRect" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 489.5
+offset_top = 245
+offset_right = 1110.5
+offset_bottom = 655
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 22
+metadata/source_path = "quantity/img_bg"
+
+[node name="img_bg2" type="TextureRect" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 556.5
+offset_top = 301
+offset_right = 691.5
+offset_bottom = 435
+texture = SubResource("frame_3")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 25
+metadata/source_path = "quantity/img_bg2"
+
+[node name="Handle" type="TextureRect" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 607.5
+offset_top = 510
+offset_right = 646.5
+offset_bottom = 540
+texture = SubResource("frame_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+z_index = 25
+metadata/source_path = "quantity/slider/Handle"
+
+[node name="btn_add" type="TextureButton" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 986.5
+offset_top = 505
+offset_right = 1025.5
+offset_bottom = 543
+texture_normal = SubResource("frame_4")
+texture_disabled = SubResource("frame_4")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+hit_uses_full_rect = true
+dim_when_disabled = false
+z_index = 25
+metadata/source_path = "quantity/btn_add"
+
+[node name="ButtonContent" type="Control" parent="InventoryDialog/btn_add"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="InventoryDialog/btn_add/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btn_min" type="TextureButton" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 574.5
+offset_top = 505
+offset_right = 613.5
+offset_bottom = 543
+texture_normal = SubResource("frame_5")
+texture_disabled = SubResource("frame_5")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+hit_uses_full_rect = true
+dim_when_disabled = false
+z_index = 25
+metadata/source_path = "quantity/btn_min"
+
+[node name="ButtonContent" type="Control" parent="InventoryDialog/btn_min"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="InventoryDialog/btn_min/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_5")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btn_cancel" type="TextureButton" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 877.5
+offset_top = 559
+offset_right = 1002.5
+offset_bottom = 609
+texture_normal = SubResource("frame_6")
+texture_disabled = SubResource("frame_6")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+z_index = 25
+metadata/source_path = "quantity/btn_cancel"
+
+[node name="ButtonContent" type="Control" parent="InventoryDialog/btn_cancel"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="InventoryDialog/btn_cancel/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+texture = SubResource("frame_6")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btn_use" type="TextureButton" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 597.5
+offset_top = 559
+offset_right = 722.5
+offset_bottom = 609
+texture_normal = SubResource("frame_7")
+texture_disabled = SubResource("frame_7")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+z_index = 25
+metadata/source_path = "quantity/btn_use"
+
+[node name="ButtonContent" type="Control" parent="InventoryDialog/btn_use"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="InventoryDialog/btn_use/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+texture = SubResource("frame_7")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="txt_name" type="Label" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 724
+offset_top = 303
+offset_right = 1024
+offset_bottom = 333
+text = "道具名称"
+horizontal_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.0, 0.30980392156862746, 0.6980392156862745, 1.0)
+mouse_filter = 2
+z_index = 25
+metadata/source_path = "quantity/txt_name"
+
+[node name="Label" type="Label" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 724
+offset_top = 403
+offset_right = 839
+offset_bottom = 433
+text = "拥有数量："
+horizontal_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.0, 0.30980392156862746, 0.6980392156862745, 1.0)
+mouse_filter = 2
+z_index = 25
+metadata/source_path = "quantity/Label"
+
+[node name="img_bg0" type="TextureRect" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 766.5
+offset_top = 459
+offset_right = 827.5
+offset_bottom = 497
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 25
+metadata/source_path = "quantity/img_bg0"
+
+[node name="txt_haveNum" type="Label" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 838
+offset_top = 403
+offset_right = 953
+offset_bottom = 433
+text = "999"
+horizontal_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.0, 0.30980392156862746, 0.6980392156862745, 1.0)
+mouse_filter = 2
+z_index = 25
+metadata/source_path = "quantity/txt_haveNum"
+
+[node name="txt_desc" type="RichTextLabel" parent="InventoryDialog"]
+layout_mode = 0
+offset_left = 724
+offset_top = 342
+offset_right = 1074
+offset_bottom = 402
+text = ""
+bbcode_enabled = false
+fit_content = false
+scroll_active = true
+clip_contents = true
+autowrap_mode = 3
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 22
+theme_override_colors/default_color = Color(0.0, 0.30980392156862746, 0.6980392156862745, 1.0)
+z_index = 25
+metadata/source_path = "quantity/txt_desc"
+
+[node name="SingleItemDialog" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+visible = false
+z_index = 100
+mouse_filter = 0
+
+[node name="Shade" type="ColorRect" parent="SingleItemDialog"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0, 0, 0, 0.18)
+
+[node name="Panel" type="NinePatchRect" parent="SingleItemDialog"]
+layout_mode = 0
+offset_left = 489.5
+offset_top = 285
+offset_right = 1110.5
+offset_bottom = 615
+texture = SubResource("frame_2")
+patch_margin_left = 36
+patch_margin_right = 36
+patch_margin_top = 42
+patch_margin_bottom = 42
+mouse_filter = 2
+
+[node name="IconFrame" type="TextureRect" parent="SingleItemDialog"]
+layout_mode = 0
+offset_left = 543
+offset_top = 337
+offset_right = 678
+offset_bottom = 471
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="SingleItemDialog"]
+layout_mode = 0
+offset_left = 560
+offset_top = 354
+offset_right = 660
+offset_bottom = 454
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Name" type="Label" parent="SingleItemDialog"]
+layout_mode = 0
+offset_left = 705
+offset_top = 330
+offset_right = 1050
+offset_bottom = 370
+autowrap_mode = 3
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.31, 0.7, 1)
+
+[node name="Description" type="RichTextLabel" parent="SingleItemDialog"]
+layout_mode = 0
+offset_left = 705
+offset_top = 374
+offset_right = 1050
+offset_bottom = 464
+autowrap_mode = 3
+clip_contents = true
+scroll_active = true
+fit_content = false
+selection_enabled = true
+context_menu_enabled = false
+mouse_filter = 0
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 22
+theme_override_colors/default_color = Color(0, 0.31, 0.7, 1)
+
+[node name="Status" type="Label" parent="SingleItemDialog"]
+layout_mode = 0
+offset_left = 546
+offset_top = 476
+offset_right = 1054
+offset_bottom = 516
+autowrap_mode = 3
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.31, 0.7, 1)
+
+[node name="Use" type="Button" parent="SingleItemDialog"]
+layout_mode = 0
+offset_left = 607
+offset_top = 535
+offset_right = 732
+offset_bottom = 585
+text = "使用"
+theme = ExtResource("official_controls")
+mouse_default_cursor_shape = 2
+focus_mode = 2
+
+[node name="Cancel" type="Button" parent="SingleItemDialog"]
+layout_mode = 0
+offset_left = 868
+offset_top = 535
+offset_right = 993
+offset_bottom = 585
+text = "取消"
+theme = ExtResource("official_controls")
+mouse_default_cursor_shape = 2
+focus_mode = 2
+
+[node name="EquipmentMenuOverlay" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+visible = false
+z_index = 90
+mouse_filter = 0
+
+[node name="EquipmentMenu" type="Control" parent="EquipmentMenuOverlay"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 66
+offset_bottom = 99
+mouse_filter = 0
+
+[node name="EquipmentMenuHit0" type="Button" parent="EquipmentMenuOverlay/EquipmentMenu"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 66
+offset_bottom = 30
+flat = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+mouse_filter = 0
+z_index = 26
+
+[node name="ClickFeedback" type="ColorRect" parent="EquipmentMenuOverlay/EquipmentMenu/EquipmentMenuHit0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 66
+offset_bottom = 30
+color = Color(0.25, 0.65, 1.0, 0.2)
+mouse_filter = 2
+visible = false
+
+[node name="EquipmentMenuHit1" type="Button" parent="EquipmentMenuOverlay/EquipmentMenu"]
+layout_mode = 0
+offset_left = 0
+offset_top = 30
+offset_right = 66
+offset_bottom = 60
+flat = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+mouse_filter = 0
+z_index = 26
+
+[node name="ClickFeedback" type="ColorRect" parent="EquipmentMenuOverlay/EquipmentMenu/EquipmentMenuHit1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 66
+offset_bottom = 30
+color = Color(0.25, 0.65, 1.0, 0.2)
+mouse_filter = 2
+visible = false
+
+[node name="EquipmentMenuHit2" type="Button" parent="EquipmentMenuOverlay/EquipmentMenu"]
+layout_mode = 0
+offset_left = 0
+offset_top = 60
+offset_right = 66
+offset_bottom = 90
+flat = true
+focus_mode = 0
+mouse_default_cursor_shape = 2
+mouse_filter = 0
+z_index = 26
+
+[node name="ClickFeedback" type="ColorRect" parent="EquipmentMenuOverlay/EquipmentMenu/EquipmentMenuHit2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 66
+offset_bottom = 30
+color = Color(0.25, 0.65, 1.0, 0.2)
+mouse_filter = 2
+visible = false
+
+[node name="img_bg_2" type="TextureRect" parent="EquipmentMenuOverlay/EquipmentMenu"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 66
+offset_bottom = 99
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 25
+metadata/source_path = "equipmentMenu/state/img_bg"
+
+[node name="img_bg0_2" type="TextureButton" parent="EquipmentMenuOverlay/EquipmentMenu"]
+layout_mode = 0
+offset_left = 11.5
+offset_top = 7
+offset_right = 54.5
+offset_bottom = 32
+texture_normal = SubResource("frame_10")
+texture_disabled = SubResource("frame_10")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+mouse_filter = 2
+z_index = 25
+metadata/source_path = "equipmentMenu/state/equipBtn/img_bg0"
+
+[node name="ButtonContent" type="Control" parent="EquipmentMenuOverlay/EquipmentMenu/img_bg0_2"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentMenuOverlay/EquipmentMenu/img_bg0_2/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 43
+offset_bottom = 25
+texture = SubResource("frame_10")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="img_bg2_2" type="TextureButton" parent="EquipmentMenuOverlay/EquipmentMenu"]
+layout_mode = 0
+offset_left = 12
+offset_top = 37.5
+offset_right = 54
+offset_bottom = 61.5
+texture_normal = SubResource("frame_11")
+texture_disabled = SubResource("frame_11")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+mouse_filter = 2
+z_index = 25
+metadata/source_path = "equipmentMenu/state/sellBtn/img_bg2"
+
+[node name="ButtonContent" type="Control" parent="EquipmentMenuOverlay/EquipmentMenu/img_bg2_2"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentMenuOverlay/EquipmentMenu/img_bg2_2/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 42
+offset_bottom = 24
+texture = SubResource("frame_11")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="img_bg3" type="TextureButton" parent="EquipmentMenuOverlay/EquipmentMenu"]
+layout_mode = 0
+offset_left = 11.5
+offset_top = 67.5
+offset_right = 54.5
+offset_bottom = 91.5
+texture_normal = SubResource("frame_12")
+texture_disabled = SubResource("frame_12")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+mouse_filter = 2
+z_index = 25
+metadata/source_path = "equipmentMenu/state/puttobagBtn/img_bg3"
+
+[node name="ButtonContent" type="Control" parent="EquipmentMenuOverlay/EquipmentMenu/img_bg3"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentMenuOverlay/EquipmentMenu/img_bg3/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 43
+offset_bottom = 24
+texture = SubResource("frame_12")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="img_bg1" type="TextureButton" parent="EquipmentMenuOverlay/EquipmentMenu"]
+layout_mode = 0
+offset_left = 11.5
+offset_top = 7
+offset_right = 54.5
+offset_bottom = 32
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+mouse_filter = 2
+z_index = 25
+metadata/source_path = "equipmentMenu/state/getOffBtn/img_bg1"
+
+[node name="ButtonContent" type="Control" parent="EquipmentMenuOverlay/EquipmentMenu/img_bg1"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentMenuOverlay/EquipmentMenu/img_bg1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 43
+offset_bottom = 25
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Feedback" parent="EquipmentMenuOverlay/EquipmentMenu/EquipmentMenuHit0" instance=ExtResource("menu_feedback")]
+
+[node name="Feedback" parent="EquipmentMenuOverlay/EquipmentMenu/EquipmentMenuHit1" instance=ExtResource("menu_feedback")]
+
+[node name="Feedback" parent="EquipmentMenuOverlay/EquipmentMenu/EquipmentMenuHit2" instance=ExtResource("menu_feedback")]
+
+[node name="EquipmentSaleConfirmation" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+visible = false
+z_index = 120
+mouse_filter = 0
+
+[node name="Shade" type="ColorRect" parent="EquipmentSaleConfirmation"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0.0, 0.0, 0.0, 0.58)
+mouse_filter = 0
+
+[node name="img_bg1" type="TextureRect" parent="EquipmentSaleConfirmation"]
+layout_mode = 0
+offset_left = 498.5
+offset_top = 316.5
+offset_right = 1101.5
+offset_bottom = 583.5
+texture = SubResource("alert_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="EquipmentSaleText" type="Label" parent="EquipmentSaleConfirmation"]
+layout_mode = 0
+offset_left = 550
+offset_top = 367
+offset_right = 1050
+offset_bottom = 441
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.22, 0.15, 0.32, 1.0)
+
+[node name="EquipmentSaleConfirm" type="TextureButton" parent="EquipmentSaleConfirmation"]
+layout_mode = 0
+offset_left = 627.5
+offset_top = 483
+offset_right = 752.5
+offset_bottom = 533
+texture_normal = SubResource("alert_1")
+texture_disabled = SubResource("alert_1")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
+
+[node name="ButtonContent" type="Control" parent="EquipmentSaleConfirmation/EquipmentSaleConfirm"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentSaleConfirmation/EquipmentSaleConfirm/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+texture = SubResource("alert_1")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="closeBtn" type="TextureButton" parent="EquipmentSaleConfirmation"]
+layout_mode = 0
+offset_left = 847.5
+offset_top = 483
+offset_right = 972.5
+offset_bottom = 533
+texture_normal = SubResource("alert_2")
+texture_disabled = SubResource("alert_2")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
+
+[node name="ButtonContent" type="Control" parent="EquipmentSaleConfirmation/closeBtn"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentSaleConfirmation/closeBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+texture = SubResource("alert_2")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="EquipmentSaleSafeCodeLabel" type="Label" parent="EquipmentSaleConfirmation"]
+layout_mode = 0
+offset_left = 560
+offset_top = 443
+offset_right = 685
+offset_bottom = 477
+visible = false
+text = "安全码（如需）"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.22, 0.15, 0.32, 1.0)
+
+[node name="EquipmentSaleSafeCode" type="LineEdit" parent="EquipmentSaleConfirmation"]
+layout_mode = 0
+offset_left = 686
+offset_top = 443
+offset_right = 921
+offset_bottom = 477
+visible = false
+max_length = 6
+secret = true
+placeholder_text = "六位数字安全码"
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+
+[node name="ForgetItemConfirmation" parent="." instance=ExtResource("common_alert")]
+
+[node name="RecoveryConfirmation" parent="." instance=ExtResource("common_alert")]
+
+[node name="Feedback" parent="InventoryDialog/btn_add" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="InventoryDialog/btn_min" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="InventoryDialog/btn_cancel" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="InventoryDialog/btn_use" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentMenuOverlay/EquipmentMenu/img_bg0_2" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentMenuOverlay/EquipmentMenu/img_bg2_2" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentMenuOverlay/EquipmentMenu/img_bg3" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentMenuOverlay/EquipmentMenu/img_bg1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentSaleConfirmation/EquipmentSaleConfirm" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentSaleConfirmation/closeBtn" instance=ExtResource("button_feedback")]

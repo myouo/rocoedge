@@ -1,0 +1,1330 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Settings/preferences_settings.gd" id="script"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopDropdown.tscn" id="dropdown"]
+[ext_resource type="PackedScene" path="res://Scenes/CombatBackgroundSettings.tscn" id="background"]
+[ext_resource type="PackedScene" path="res://Scenes/CombatMusicSettings.tscn" id="music"]
+[ext_resource type="PackedScene" path="res://Scenes/CombatShortcutSettings.tscn" id="shortcuts"]
+[ext_resource type="PackedScene" path="res://Scenes/PetModelPackSettings.tscn" id="petmodels"]
+
+[node name="CombatPreferencesSettings" type="VBoxContainer"]
+layout_mode = 3
+mouse_filter = 0
+theme_override_constants/separation = 0
+script = ExtResource("script")
+
+[node name="HeaderBar" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="Row" type="HBoxContainer" parent="HeaderBar"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="HeaderBar/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = "设置"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 22
+
+[node name="Subtitle" type="Label" parent="HeaderBar/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = "偏好、界面与对战体验配置"
+vertical_alignment = 1
+text_overrun_behavior = 0
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+
+[node name="Close" type="Button" parent="HeaderBar/Row"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(92, 36)
+size_flags_vertical = 4
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+text = "关闭"
+tooltip_text = "关闭设置窗口 (Esc)"
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 15
+
+[node name="HeaderDivider" type="HSeparator" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="Body" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="Sidebar" type="PanelContainer" parent="Body"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(236, 0)
+size_flags_vertical = 3
+theme_type_variation = &"InspectorModalSidebar"
+
+[node name="Nav" type="VBoxContainer" parent="Body/Sidebar"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="PrefsGroup" type="Label" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+text = "偏好设置"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+
+[node name="NavDisplay" type="Button" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+alignment = 0
+toggle_mode = true
+button_pressed = true
+text = "透视与界面"
+theme_type_variation = &"InspectorModalNavItem"
+theme_override_font_sizes/font_size = 16
+
+[node name="NavCombat" type="Button" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+alignment = 0
+toggle_mode = true
+button_pressed = false
+text = "对战与恢复"
+theme_type_variation = &"InspectorModalNavItem"
+theme_override_font_sizes/font_size = 16
+
+[node name="NavReplay" type="Button" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+alignment = 0
+toggle_mode = true
+button_pressed = false
+text = "录像与回放"
+theme_type_variation = &"InspectorModalNavItem"
+theme_override_font_sizes/font_size = 16
+
+[node name="NavSpacerTop" type="Control" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 6)
+
+[node name="NavDivider" type="HSeparator" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="NavSpacerBottom" type="Control" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 4)
+
+[node name="ModulesGroup" type="Label" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+text = "自定义与控制"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+
+[node name="NavBackground" type="Button" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+alignment = 0
+toggle_mode = true
+button_pressed = false
+text = "对战背景"
+theme_type_variation = &"InspectorModalNavItem"
+theme_override_font_sizes/font_size = 16
+
+[node name="NavMusic" type="Button" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+alignment = 0
+toggle_mode = true
+button_pressed = false
+text = "战斗音乐"
+theme_type_variation = &"InspectorModalNavItem"
+theme_override_font_sizes/font_size = 16
+
+[node name="NavPetModels" type="Button" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+alignment = 0
+toggle_mode = true
+button_pressed = false
+text = "宠物模型"
+theme_type_variation = &"InspectorModalNavItem"
+theme_override_font_sizes/font_size = 16
+
+[node name="NavShortcuts" type="Button" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+alignment = 0
+toggle_mode = true
+button_pressed = false
+text = "快捷键"
+theme_type_variation = &"InspectorModalNavItem"
+theme_override_font_sizes/font_size = 16
+
+[node name="NavSpacerMaintenance" type="Control" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 6)
+
+[node name="NavDividerMaintenance" type="HSeparator" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="MaintenanceGroup" type="Label" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+text = "维护"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+
+[node name="NavCache" type="Button" parent="Body/Sidebar/Nav"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 44)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+alignment = 0
+toggle_mode = true
+button_pressed = false
+text = "存储与缓存"
+theme_type_variation = &"InspectorModalNavItem"
+theme_override_font_sizes/font_size = 16
+
+[node name="RightPane" type="MarginContainer" parent="Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_bottom = 24
+
+[node name="Stack" type="VBoxContainer" parent="Body/RightPane"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="PageHeader" type="VBoxContainer" parent="Body/RightPane/Stack"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Body/RightPane/Stack/PageHeader"]
+layout_mode = 2
+mouse_filter = 2
+text = "透视与界面"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 21
+
+[node name="Subtitle" type="Label" parent="Body/RightPane/Stack/PageHeader"]
+layout_mode = 2
+mouse_filter = 2
+text = "自定义桌面端透视面板的显示区域、布局方式与亮暗配色"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="PageDivider" type="HSeparator" parent="Body/RightPane/Stack"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="PageBody" type="MarginContainer" parent="Body/RightPane/Stack"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PrefsScroll" type="ScrollContainer" parent="Body/RightPane/Stack/PageBody"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 1
+
+[node name="PrefsPages" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="DisplayPage" type="PanelContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="Body" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="ScopeRow" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Info" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/ScopeRow"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/ScopeRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "透视范围"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="Hint" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/ScopeRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "控制桌面端透视显示区域；仅底栏模式支持快捷键切换双方阵容"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Control" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/ScopeRow" instance=ExtResource("dropdown")]
+layout_mode = 2
+custom_minimum_size = Vector2(244, 40)
+size_flags_vertical = 4
+items = PackedStringArray("双方阵容", "仅我方", "仅敌方 · 底栏", "关闭透视")
+selected = 0
+
+[node name="DividerPlacement" type="HSeparator" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="PlacementRow" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Info" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PlacementRow"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PlacementRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "侧栏位置"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="Hint" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PlacementRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "设置我方阵容与战斗简报停靠在战斗舞台的左侧或右侧"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Control" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PlacementRow" instance=ExtResource("dropdown")]
+layout_mode = 2
+custom_minimum_size = Vector2(244, 40)
+size_flags_vertical = 4
+items = PackedStringArray("舞台左侧", "舞台右侧")
+selected = 1
+
+[node name="DividerLogLayout" type="HSeparator" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="LogLayoutRow" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Info" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/LogLayoutRow"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/LogLayoutRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "侧栏顺序"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="Hint" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/LogLayoutRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "调整侧栏中我方宠物透视与战斗简报的上下排布顺序"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Control" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/LogLayoutRow" instance=ExtResource("dropdown")]
+layout_mode = 2
+custom_minimum_size = Vector2(244, 40)
+size_flags_vertical = 4
+items = PackedStringArray("宠物在上", "日志在上")
+selected = 0
+
+[node name="DividerCellLayout" type="HSeparator" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="CellLayoutRow" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Info" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/CellLayoutRow"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/CellLayoutRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "透视视图"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="Hint" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/CellLayoutRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "单列透视将四个技能竖排在左侧，右侧分块展示标记与强化"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Control" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/CellLayoutRow" instance=ExtResource("dropdown")]
+layout_mode = 2
+custom_minimum_size = Vector2(244, 40)
+size_flags_vertical = 4
+items = PackedStringArray("双列透视", "单列透视")
+selected = 1
+
+[node name="DividerAppearance" type="HSeparator" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="AppearanceRow" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Info" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/AppearanceRow"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/AppearanceRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "界面外观"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="Hint" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/AppearanceRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "切换透视、工具栏与设置窗口的亮暗配色，与底栏按钮双向同步"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Control" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/AppearanceRow" instance=ExtResource("dropdown")]
+layout_mode = 2
+custom_minimum_size = Vector2(244, 40)
+size_flags_vertical = 4
+items = PackedStringArray("浅色外观", "深色外观")
+selected = 0
+
+[node name="DividerPpBar" type="HSeparator" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="PpBarRow" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Info" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PpBarRow"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PpBarRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "技能 PP 背景条"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="Hint" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PpBarRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "开启后在每个技能行后方显示一条整行同色的浅色背景条，颜色随该技能剩余 PP 由蓝转红；默认关闭"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Control" type="Button" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PpBarRow"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(112, 36)
+size_flags_vertical = 4
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = false
+text = ""
+theme_type_variation = &"InspectorSwitchButton"
+
+[node name="Layout" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PpBarRow/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+alignment = 2
+theme_override_constants/separation = 10
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PpBarRow/Control/Layout"]
+layout_mode = 2
+mouse_filter = 2
+text = "已关闭"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+
+[node name="Track" type="Control" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PpBarRow/Control/Layout"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(46, 26)
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Off" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PpBarRow/Control/Layout/Track"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 46
+offset_bottom = 26
+mouse_filter = 2
+visible = true
+theme_type_variation = &"InspectorSwitchTrackOff"
+
+[node name="Thumb" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PpBarRow/Control/Layout/Track/Off"]
+layout_mode = 0
+offset_left = 3
+offset_top = 3
+offset_right = 23
+offset_bottom = 23
+mouse_filter = 2
+theme_type_variation = &"InspectorSwitchThumb"
+
+[node name="On" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PpBarRow/Control/Layout/Track"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 46
+offset_bottom = 26
+mouse_filter = 2
+visible = false
+theme_type_variation = &"InspectorSwitchTrackOn"
+
+[node name="Thumb" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/DisplayPage/Body/PpBarRow/Control/Layout/Track/On"]
+layout_mode = 0
+offset_left = 23
+offset_top = 3
+offset_right = 43
+offset_bottom = 23
+mouse_filter = 2
+theme_type_variation = &"InspectorSwitchThumb"
+
+[node name="CombatPage" type="PanelContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="Body" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="AutoRecoveryRow" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Info" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/AutoRecoveryRow"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/AutoRecoveryRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "战后自动恢复"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="Hint" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/AutoRecoveryRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "对局结束后自动按所选路线恢复背包宠物，与底栏开关同步"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Control" type="Button" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/AutoRecoveryRow"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(112, 36)
+size_flags_vertical = 4
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = false
+text = ""
+theme_type_variation = &"InspectorSwitchButton"
+
+[node name="Layout" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/AutoRecoveryRow/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+alignment = 2
+theme_override_constants/separation = 10
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/AutoRecoveryRow/Control/Layout"]
+layout_mode = 2
+mouse_filter = 2
+text = "已关闭"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+
+[node name="Track" type="Control" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/AutoRecoveryRow/Control/Layout"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(46, 26)
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Off" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/AutoRecoveryRow/Control/Layout/Track"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 46
+offset_bottom = 26
+mouse_filter = 2
+visible = true
+theme_type_variation = &"InspectorSwitchTrackOff"
+
+[node name="Thumb" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/AutoRecoveryRow/Control/Layout/Track/Off"]
+layout_mode = 0
+offset_left = 3
+offset_top = 3
+offset_right = 23
+offset_bottom = 23
+mouse_filter = 2
+theme_type_variation = &"InspectorSwitchThumb"
+
+[node name="On" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/AutoRecoveryRow/Control/Layout/Track"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 46
+offset_bottom = 26
+mouse_filter = 2
+visible = false
+theme_type_variation = &"InspectorSwitchTrackOn"
+
+[node name="Thumb" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/AutoRecoveryRow/Control/Layout/Track/On"]
+layout_mode = 0
+offset_left = 23
+offset_top = 3
+offset_right = 43
+offset_bottom = 23
+mouse_filter = 2
+theme_type_variation = &"InspectorSwitchThumb"
+
+[node name="DividerRecoveryMethod" type="HSeparator" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="RecoveryMethodRow" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Info" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/RecoveryMethodRow"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/RecoveryMethodRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "战后恢复方式"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="Hint" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/RecoveryMethodRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "选择后自动开启战后恢复；一键恢复始终按自动路线执行"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Control" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/RecoveryMethodRow" instance=ExtResource("dropdown")]
+layout_mode = 2
+custom_minimum_size = Vector2(244, 40)
+size_flags_vertical = 4
+items = PackedStringArray("自动（VIP／医院／洛克贝）", "VIP 恢复", "宠物医院", "洛克贝恢复")
+item_ids = PackedInt32Array(1, 2, 3, 4)
+selected = 0
+
+[node name="DividerCommunity" type="HSeparator" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="CommunityRow" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Info" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/CommunityRow"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/CommunityRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "社区技能解析"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="Hint" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/CommunityRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "开启后仅在透视界面悬停技能时使用社区解析替换官方说明"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Control" type="Button" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/CommunityRow"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(112, 36)
+size_flags_vertical = 4
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = false
+text = ""
+theme_type_variation = &"InspectorSwitchButton"
+
+[node name="Layout" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/CommunityRow/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+alignment = 2
+theme_override_constants/separation = 10
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/CommunityRow/Control/Layout"]
+layout_mode = 2
+mouse_filter = 2
+text = "已关闭"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+
+[node name="Track" type="Control" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/CommunityRow/Control/Layout"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(46, 26)
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Off" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/CommunityRow/Control/Layout/Track"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 46
+offset_bottom = 26
+mouse_filter = 2
+visible = true
+theme_type_variation = &"InspectorSwitchTrackOff"
+
+[node name="Thumb" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/CommunityRow/Control/Layout/Track/Off"]
+layout_mode = 0
+offset_left = 3
+offset_top = 3
+offset_right = 23
+offset_bottom = 23
+mouse_filter = 2
+theme_type_variation = &"InspectorSwitchThumb"
+
+[node name="On" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/CommunityRow/Control/Layout/Track"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 46
+offset_bottom = 26
+mouse_filter = 2
+visible = false
+theme_type_variation = &"InspectorSwitchTrackOn"
+
+[node name="Thumb" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/CommunityRow/Control/Layout/Track/On"]
+layout_mode = 0
+offset_left = 23
+offset_top = 3
+offset_right = 43
+offset_bottom = 23
+mouse_filter = 2
+theme_type_variation = &"InspectorSwitchThumb"
+
+[node name="DividerMusicMute" type="HSeparator" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="MusicMuteRow" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Info" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/MusicMuteRow"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/MusicMuteRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "战斗音乐静音"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="Hint" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/MusicMuteRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "静音战斗场景背景音乐，与战斗音乐配置页实时同步"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Control" type="Button" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/MusicMuteRow"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(112, 36)
+size_flags_vertical = 4
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = false
+text = ""
+theme_type_variation = &"InspectorSwitchButton"
+
+[node name="Layout" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/MusicMuteRow/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+alignment = 2
+theme_override_constants/separation = 10
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/MusicMuteRow/Control/Layout"]
+layout_mode = 2
+mouse_filter = 2
+text = "已关闭"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+
+[node name="Track" type="Control" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/MusicMuteRow/Control/Layout"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(46, 26)
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Off" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/MusicMuteRow/Control/Layout/Track"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 46
+offset_bottom = 26
+mouse_filter = 2
+visible = true
+theme_type_variation = &"InspectorSwitchTrackOff"
+
+[node name="Thumb" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/MusicMuteRow/Control/Layout/Track/Off"]
+layout_mode = 0
+offset_left = 3
+offset_top = 3
+offset_right = 23
+offset_bottom = 23
+mouse_filter = 2
+theme_type_variation = &"InspectorSwitchThumb"
+
+[node name="On" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/MusicMuteRow/Control/Layout/Track"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 46
+offset_bottom = 26
+mouse_filter = 2
+visible = false
+theme_type_variation = &"InspectorSwitchTrackOn"
+
+[node name="Thumb" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CombatPage/Body/MusicMuteRow/Control/Layout/Track/On"]
+layout_mode = 0
+offset_left = 23
+offset_top = 3
+offset_right = 43
+offset_bottom = 23
+mouse_filter = 2
+theme_type_variation = &"InspectorSwitchThumb"
+
+[node name="ReplayPage" type="PanelContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="Body" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/ReplayPage"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="ReplayClickRow" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/ReplayPage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Info" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/ReplayPage/Body/ReplayClickRow"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/ReplayPage/Body/ReplayClickRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "回放模拟点击"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="Hint" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/ReplayPage/Body/ReplayClickRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "回放时按录像顺序模拟点击技能；关闭后直接播放录像结果"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Control" type="Button" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/ReplayPage/Body/ReplayClickRow"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(112, 36)
+size_flags_vertical = 4
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = true
+text = ""
+theme_type_variation = &"InspectorSwitchButton"
+
+[node name="Layout" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/ReplayPage/Body/ReplayClickRow/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+alignment = 2
+theme_override_constants/separation = 10
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/ReplayPage/Body/ReplayClickRow/Control/Layout"]
+layout_mode = 2
+mouse_filter = 2
+text = "已开启"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+
+[node name="Track" type="Control" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/ReplayPage/Body/ReplayClickRow/Control/Layout"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(46, 26)
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Off" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/ReplayPage/Body/ReplayClickRow/Control/Layout/Track"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 46
+offset_bottom = 26
+mouse_filter = 2
+visible = false
+theme_type_variation = &"InspectorSwitchTrackOff"
+
+[node name="Thumb" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/ReplayPage/Body/ReplayClickRow/Control/Layout/Track/Off"]
+layout_mode = 0
+offset_left = 3
+offset_top = 3
+offset_right = 23
+offset_bottom = 23
+mouse_filter = 2
+theme_type_variation = &"InspectorSwitchThumb"
+
+[node name="On" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/ReplayPage/Body/ReplayClickRow/Control/Layout/Track"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 46
+offset_bottom = 26
+mouse_filter = 2
+visible = true
+theme_type_variation = &"InspectorSwitchTrackOn"
+
+[node name="Thumb" type="Panel" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/ReplayPage/Body/ReplayClickRow/Control/Layout/Track/On"]
+layout_mode = 0
+offset_left = 23
+offset_top = 3
+offset_right = 43
+offset_bottom = 23
+mouse_filter = 2
+theme_type_variation = &"InspectorSwitchThumb"
+
+[node name="CachePage" type="PanelContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="Body" type="VBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CachePage"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="CacheTitle" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CachePage/Body"]
+layout_mode = 2
+mouse_filter = 2
+text = "战斗资源缓存"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="CacheHint" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CachePage/Body"]
+layout_mode = 2
+mouse_filter = 2
+text = "缓存已下载的宠物 GAF、图集与界面资源，避免每次进入战斗重新下载。清理时会保留当前宠物背包中的缓存，其余资源再次使用时会重新下载；战斗或资源准备期间不能清理。"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="UsageRow" type="HBoxContainer" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CachePage/Body"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="Usage" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CachePage/Body/UsageRow"]
+layout_mode = 2
+mouse_filter = 2
+text = "当前占用：—"
+vertical_alignment = 1
+text_overrun_behavior = 0
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 15
+
+[node name="ClearKeepBagHint" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CachePage/Body/UsageRow"]
+layout_mode = 2
+mouse_filter = 2
+text = "清理时保留宠物背包中的缓存"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+
+[node name="Clear" type="Button" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CachePage/Body/UsageRow"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(132, 42)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+text = "清理缓存"
+tooltip_text = "删除本机已下载的战斗与界面资源（保留当前宠物背包中的缓存）；战斗中不会执行"
+theme_type_variation = &"InspectorToolPrimary"
+theme_override_font_sizes/font_size = 15
+
+[node name="Status" type="Label" parent="Body/RightPane/Stack/PageBody/PrefsScroll/PrefsPages/CachePage/Body"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 0
+visible = false
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="CacheConfirmTimer" type="Timer" parent="."]
+one_shot = true
+wait_time = 4.0
+
+[node name="BackgroundWrap" type="PanelContainer" parent="Body/RightPane/Stack/PageBody"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="Background" parent="Body/RightPane/Stack/PageBody/BackgroundWrap" instance=ExtResource("background")]
+layout_mode = 2
+visible = false
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MusicWrap" type="PanelContainer" parent="Body/RightPane/Stack/PageBody"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="Music" parent="Body/RightPane/Stack/PageBody/MusicWrap" instance=ExtResource("music")]
+layout_mode = 2
+visible = false
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PetModelsWrap" type="PanelContainer" parent="Body/RightPane/Stack/PageBody"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="PetModels" parent="Body/RightPane/Stack/PageBody/PetModelsWrap" instance=ExtResource("petmodels")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ShortcutsWrap" type="PanelContainer" parent="Body/RightPane/Stack/PageBody"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="Shortcuts" parent="Body/RightPane/Stack/PageBody/ShortcutsWrap" instance=ExtResource("shortcuts")]
+layout_mode = 2
+compact = true

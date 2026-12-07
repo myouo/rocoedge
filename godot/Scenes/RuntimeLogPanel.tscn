@@ -1,0 +1,151 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Diagnostics/runtime_log_panel.gd" id="script"]
+[ext_resource type="Theme" path="res://Themes/OfficialSystemControls.tres" id="controls"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/080970006c45994b900517adc7f69c86afd08783b50637383c3340423b83966c.tres" id="frame_atlas"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f9dcc5fc5b765b4ab3d08ed6c5f07bd3b0a62679551d308a5ac838896961a6b8.tres" id="input_atlas"]
+
+[sub_resource type="AtlasTexture" id="frame"]
+resource_local_to_scene = true
+atlas = ExtResource("frame_atlas")
+region = Rect2(2, 2, 603, 267)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="input"]
+resource_local_to_scene = true
+atlas = ExtResource("input_atlas")
+region = Rect2(852, 1120, 737, 66)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="selected_blue"]
+resource_local_to_scene = true
+atlas = ExtResource("input_atlas")
+region = Rect2(864, 662, 261, 31)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="selection_skin"]
+resource_local_to_scene = true
+texture = SubResource("selected_blue")
+texture_margin_left = 8.0
+texture_margin_right = 8.0
+texture_margin_top = 6.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="panel_skin"]
+resource_local_to_scene = true
+texture = SubResource("frame")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 32.0
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxTexture" id="content_skin"]
+resource_local_to_scene = true
+texture = SubResource("input")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+
+[node name="RuntimeLogPanel" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("controls")
+script = ExtResource("script")
+
+[node name="Panel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.08
+anchor_right = 0.92
+anchor_bottom = 0.91
+theme_override_styles/panel = SubResource("panel_skin")
+metadata/deferred_ui_properties = PackedStringArray("theme_override_styles/panel")
+
+[node name="Layout" type="VBoxContainer" parent="Panel" unique_id=1109782485]
+layout_mode = 2
+
+[node name="Toolbar" type="HFlowContainer" parent="Panel/Layout" unique_id=677928635]
+layout_mode = 2
+
+[node name="LevelFilter" type="OptionButton" parent="Panel/Layout/Toolbar" unique_id=319130734]
+layout_mode = 2
+selected = 0
+item_count = 6
+popup/item_0/text = "全部"
+popup/item_0/id = -1
+popup/item_1/text = "错误"
+popup/item_1/id = 0
+popup/item_2/text = "警告"
+popup/item_2/id = 1
+popup/item_3/text = "信息"
+popup/item_3/id = 2
+popup/item_4/text = "调试"
+popup/item_4/id = 3
+popup/item_5/text = "跟踪"
+popup/item_5/id = 4
+
+[node name="Search" type="LineEdit" parent="Panel/Layout/Toolbar" unique_id=1016159411]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 0)
+size_flags_horizontal = 3
+placeholder_text = "筛选来源或内容"
+size_flags_stretch_ratio = 2.0
+
+[node name="Status" type="Label" parent="Panel/Layout/Toolbar" unique_id=1076241743]
+layout_mode = 2
+
+[node name="ClearButton" type="Button" parent="Panel/Layout/Toolbar" unique_id=564786573]
+layout_mode = 2
+text = "清空"
+tooltip_text = "清空当前列表；诊断记录仍按保留策略清理"
+
+[node name="Body" type="HSplitContainer" parent="Panel/Layout" unique_id=2040708765]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Records" type="ItemList" parent="Panel/Layout/Body" unique_id=641015044]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("content_skin")
+theme_override_styles/focus = SubResource("content_skin")
+theme_override_colors/font_color = Color(0.08, 0.22, 0.38, 1)
+theme_override_colors/font_selected_color = Color(1, 0.94, 0.7, 1)
+theme_override_styles/selected = SubResource("selection_skin")
+theme_override_styles/selected_focus = SubResource("selection_skin")
+metadata/deferred_ui_properties = PackedStringArray("theme_override_styles/panel", "theme_override_styles/focus", "theme_override_styles/selected", "theme_override_styles/selected_focus")
+
+[node name="Detail" type="RichTextLabel" parent="Panel/Layout/Body" unique_id=417916930]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+theme_override_styles/normal = SubResource("content_skin")
+theme_override_colors/default_color = Color(0.08, 0.22, 0.38, 1)
+selection_enabled = true
+metadata/deferred_ui_properties = PackedStringArray("theme_override_styles/normal")
+
+[node name="CloseButton" type="Button" parent="Panel/Layout/Toolbar"]
+layout_mode = 2
+text = "关闭"
+tooltip_text = "关闭运行日志（Esc）"
+
+[node name="DiagnosticsButton" type="Button" parent="Panel/Layout/Toolbar"]
+layout_mode = 2
+text = "故障诊断"
+tooltip_text = "导出或上传脱敏诊断包"

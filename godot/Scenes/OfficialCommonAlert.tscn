@@ -1,0 +1,176 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://Scripts/Widgets/official_common_alert.gd" id="alert"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/training-dialogs.png" id="atlas"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 0, 603, 267)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("atlas")
+region = Rect2(605, 0, 176, 34)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("atlas")
+region = Rect2(783, 0, 507, 41)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("atlas")
+region = Rect2(1292, 0, 2, 2)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("atlas")
+region = Rect2(1296, 0, 86, 85)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("atlas")
+region = Rect2(1384, 0, 125, 50)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("atlas")
+region = Rect2(0, 269, 636, 450)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("atlas")
+region = Rect2(638, 269, 125, 50)
+filter_clip = true
+[node name="OfficialAlert" type="Control"]
+layout_mode = 3
+visible = false
+offset_right = 1600
+offset_bottom = 900
+z_index = 550
+mouse_filter = 0
+script = ExtResource("alert")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -200
+offset_top = -150
+offset_right = 1800
+offset_bottom = 1050
+color = Color(0, 0, 0, 0.039215686)
+mouse_filter = 0
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 498.5
+offset_top = 316.5
+offset_right = 1101.5
+offset_bottom = 583.5
+texture = SubResource("f0")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Okay" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 587.5
+offset_top = 493
+offset_right = 712.5
+offset_bottom = 543
+texture_normal = SubResource("f7")
+ignore_texture_size = true
+script = ExtResource("button")
+
+[node name="ButtonContent" type="Control" parent="Okay"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Okay/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+texture = SubResource("f7")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Cancel" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 887.5
+offset_top = 493
+offset_right = 1012.5
+offset_bottom = 543
+texture_normal = SubResource("f5")
+ignore_texture_size = true
+script = ExtResource("button")
+
+[node name="ButtonContent" type="Control" parent="Cancel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Cancel/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+texture = SubResource("f5")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 500
+offset_top = 332
+offset_right = 1100
+offset_bottom = 368
+text = ""
+clip_text = true
+autowrap_mode = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[node name="Message" type="Label" parent="."]
+layout_mode = 0
+offset_left = 540
+offset_top = 358
+offset_right = 1060
+offset_bottom = 478
+text = ""
+clip_text = true
+autowrap_mode = 3
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+
+[node name="ConfirmPosition" type="Control" parent="."]
+layout_mode = 0
+offset_left = 587.5
+offset_top = 493
+offset_right = 712.5
+offset_bottom = 543
+visible = false
+mouse_filter = 2
+
+[node name="AcknowledgePosition" type="Control" parent="."]
+layout_mode = 0
+offset_left = 737.5
+offset_top = 493
+offset_right = 862.5
+offset_bottom = 543
+visible = false
+mouse_filter = 2
+
+[node name="Feedback" parent="Okay" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Cancel" instance=ExtResource("button_feedback")]

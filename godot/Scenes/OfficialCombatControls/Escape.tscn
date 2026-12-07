@@ -1,0 +1,111 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_control_button.gd" id="script"]
+[ext_resource type="Shader" path="res://Assets/Shaders/h5_sprite_gray.gdshader" id="gray"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/137b5ddf3.png" id="atlas_0"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="ShaderMaterial" id="gray_material"]
+resource_local_to_scene = true
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="AtlasTexture" id="state_0"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1231, 1702, 80, 94)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="state_1"]
+atlas = ExtResource("atlas_0")
+region = Rect2(377, 1179, 80, 97)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="state_2"]
+atlas = ExtResource("atlas_0")
+region = Rect2(377, 1179, 80, 97)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="state_3"]
+atlas = ExtResource("atlas_0")
+region = Rect2(348, 1695, 98, 98)
+filter_clip = true
+
+[node name="Escape" type="TextureButton"]
+layout_mode = 3
+offset_right = 94
+offset_bottom = 80
+texture_normal = SubResource("state_0")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("script")
+material = SubResource("gray_material")
+dim_when_disabled = false
+press_scale = 1.0
+hover_scale = 1.0
+metadata/official_selector = "escapeButton"
+
+[node name="ButtonContent" type="Control" parent="."]
+layout_mode = 0
+offset_right = 94
+offset_bottom = 80
+use_parent_material = true
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ButtonContent"]
+layout_mode = 0
+visible = true
+use_parent_material = true
+offset_left = 0
+offset_top = 80
+offset_right = 80
+offset_bottom = 174
+rotation = -1.5707964
+texture = SubResource("state_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Hover" type="TextureRect" parent="ButtonContent"]
+layout_mode = 0
+visible = false
+use_parent_material = true
+offset_left = -1.5
+offset_top = 80
+offset_right = 78.5
+offset_bottom = 177
+rotation = -1.5707964
+texture = SubResource("state_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Press" type="TextureRect" parent="ButtonContent"]
+layout_mode = 0
+visible = false
+use_parent_material = true
+offset_left = -1.5
+offset_top = 80
+offset_right = 78.5
+offset_bottom = 177
+rotation = -1.5707964
+texture = SubResource("state_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Selected" type="TextureRect" parent="ButtonContent"]
+layout_mode = 0
+visible = false
+use_parent_material = true
+offset_left = -2
+offset_top = -9
+offset_right = 96
+offset_bottom = 89
+rotation = 0
+texture = SubResource("state_3")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Feedback" parent="." instance=ExtResource("button_feedback")]

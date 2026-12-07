@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_mark_icon.gd" id="script"]
+[ext_resource type="Script" path="res://Scripts/Core/view_slot.gd" id="composition_slot"]
+
+[node name="CombatMarkIcon" type="TextureRect"]
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(24, 24)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="CompositionSlot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("composition_slot")
+mounted_name = "Composition"
+
+[node name="Amount" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+horizontal_alignment = 2
+vertical_alignment = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.0588235, 0.0862745, 0.117647, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 11

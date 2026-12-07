@@ -1,0 +1,348 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Shell/official_server_loading.gd" id="script"]
+[ext_resource type="Script" path="res://Scripts/Widgets/official_prefab_label.gd" id="label"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/811d2373a14e6ef14576f8e41f1e2d8c5aa5a18c2c30011812ffd9c0fe22c354.tres" id="atlas"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+resource_local_to_scene = true
+resource_name = "img_bg"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2, 658, 313)
+filter_clip = true
+metadata/source_uuid = "6e0N+b2xtFp7zgXbf2/2rO@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+resource_local_to_scene = true
+resource_name = "img_bg1"
+atlas = ExtResource("atlas")
+region = Rect2(2, 319, 365, 246)
+filter_clip = true
+metadata/source_uuid = "d6hTcN4fRGI5JbAh8MvsMU@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+resource_local_to_scene = true
+resource_name = "img_bg2"
+atlas = ExtResource("atlas")
+region = Rect2(2, 569, 396, 188)
+filter_clip = true
+metadata/source_uuid = "63IGJoMrlJGKbBLAex3H6j@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+resource_local_to_scene = true
+resource_name = "img_01"
+atlas = ExtResource("atlas")
+region = Rect2(2, 761, 95, 86)
+filter_clip = true
+metadata/source_uuid = "6dqsLrUwxAAZAk0oY+oEtA@f9941"
+metadata/source_trim = false
+margin = Rect2(1, 1, 5, 6)
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+resource_local_to_scene = true
+resource_name = "img_bgBar"
+atlas = ExtResource("atlas")
+region = Rect2(2, 851, 274, 11)
+filter_clip = true
+metadata/source_uuid = "4aah4PS91L05QrOLDXH9R+@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+resource_local_to_scene = true
+resource_name = "img_bar"
+atlas = ExtResource("atlas")
+region = Rect2(2, 866, 274, 11)
+filter_clip = true
+metadata/source_uuid = "e6xUdOl/VJU55g/2XsGq1o@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+resource_local_to_scene = true
+resource_name = "img_bgBar1"
+atlas = ExtResource("atlas")
+region = Rect2(2, 881, 278, 14)
+filter_clip = true
+metadata/source_uuid = "b2En1aO2dPJJkSP23qJx0t@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+resource_local_to_scene = true
+resource_name = "img_02"
+atlas = ExtResource("atlas")
+region = Rect2(2, 899, 90, 86)
+filter_clip = true
+metadata/source_uuid = "a8FAzO31FEC5T3FC+qGVYD@f9941"
+metadata/source_trim = false
+margin = Rect2(1, 1, 6, 6)
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+resource_local_to_scene = true
+resource_name = "img_03"
+atlas = ExtResource("atlas")
+region = Rect2(2, 989, 94, 87)
+filter_clip = true
+metadata/source_uuid = "77scY26TVNgZDlv25CvYNw@f9941"
+metadata/source_trim = false
+margin = Rect2(1, 1, 6, 6)
+
+[sub_resource type="AtlasTexture" id="frame_9"]
+resource_local_to_scene = true
+resource_name = "img_04"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1080, 91, 86)
+filter_clip = true
+metadata/source_uuid = "e21AK+w2dJqqJShoYKDi9e@f9941"
+metadata/source_trim = false
+margin = Rect2(1, 1, 6, 6)
+
+[sub_resource type="AtlasTexture" id="frame_10"]
+resource_local_to_scene = true
+resource_name = "img_05"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1170, 90, 86)
+filter_clip = true
+metadata/source_uuid = "15jpXgXJFKkqWha8t2+9Qb@f9941"
+metadata/source_trim = false
+margin = Rect2(1, 1, 5, 6)
+
+[sub_resource type="AtlasTexture" id="frame_11"]
+resource_local_to_scene = true
+resource_name = "img_06"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1260, 93, 86)
+filter_clip = true
+metadata/source_uuid = "aaNNqbaFVGzL5YBAs1ecTt@f9941"
+metadata/source_trim = false
+margin = Rect2(1, 1, 6, 6)
+
+[sub_resource type="AtlasTexture" id="frame_12"]
+resource_local_to_scene = true
+resource_name = "img_07"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1350, 89, 86)
+filter_clip = true
+metadata/source_uuid = "4bOd+CZ6xFgJ9SOExv2fj4@f9941"
+metadata/source_trim = false
+margin = Rect2(1, 1, 6, 6)
+
+[sub_resource type="AtlasTexture" id="frame_13"]
+resource_local_to_scene = true
+resource_name = "img_08"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1440, 88, 86)
+filter_clip = true
+metadata/source_uuid = "f9UD3iE/dGzJcdIfy7zK/s@f9941"
+metadata/source_trim = false
+margin = Rect2(1, 1, 6, 6)
+
+[sub_resource type="AtlasTexture" id="frame_14"]
+resource_local_to_scene = true
+resource_name = "img_09"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1530, 35, 87)
+filter_clip = true
+metadata/source_uuid = "d7D0EuNDdJfJi3+OAyqjrL@f9941"
+metadata/source_trim = false
+margin = Rect2(1, 1, 6, 5)
+
+[sub_resource type="AtlasTexture" id="frame_15"]
+resource_local_to_scene = true
+resource_name = "img_010"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1621, 93, 86)
+filter_clip = true
+metadata/source_uuid = "361Uu9juRKB6BnTDEWW7b4@f9941"
+metadata/source_trim = false
+margin = Rect2(1, 1, 6, 6)
+
+[sub_resource type="Animation" id="entry"]
+resource_local_to_scene = true
+resource_name = "animation-001"
+length = 10
+loop_mode = 1
+step = 1
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("simpleLoadingUI1/animation:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [SubResource("frame_3"), SubResource("frame_7"), SubResource("frame_8"), SubResource("frame_9"), SubResource("frame_10"), SubResource("frame_11"), SubResource("frame_12"), SubResource("frame_13"), SubResource("frame_14"), SubResource("frame_15")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("simpleLoadingUI1/animation:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(-148, 16.5), Vector2(-146, 16.5), Vector2(-148, 16), Vector2(-146.5, 16.5), Vector2(-145.5, 16.5), Vector2(-147.5, 16.5), Vector2(-145.5, 16.5), Vector2(-145, 16.5), Vector2(-118.5, 16.5), Vector2(-147.5, 16.5)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("simpleLoadingUI1/animation:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(100, 92), Vector2(96, 92), Vector2(100, 93), Vector2(97, 92), Vector2(95, 92), Vector2(99, 92), Vector2(95, 92), Vector2(94, 92), Vector2(41, 92), Vector2(99, 92)]}
+
+[sub_resource type="AnimationLibrary" id="library"]
+resource_local_to_scene = true
+_data = {"entry": SubResource("entry")}
+
+[sub_resource type="Animation" id="progress_start"]
+resource_name = "progress_start"
+length = 6.26
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/path = NodePath("simpleLoadingUI1/bar/Bar:size:x")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0.0, 6.25, 6.26), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [0.0, 274.0, 274.0]}
+tracks/0/loop_wrap = false
+
+[sub_resource type="Animation" id="progress_loop"]
+resource_name = "progress_loop"
+length = 6.24
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("simpleLoadingUI1/bar/Bar:size:x")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0.0, 6.2375, 6.24), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [0.548, 274.0, 274.0]}
+tracks/0/loop_wrap = false
+
+[sub_resource type="AnimationLibrary" id="progress_library"]
+_data = {&"progress_start": SubResource("progress_start"), &"progress_loop": SubResource("progress_loop")}
+
+[node name="ServerLoading" type="Control"]
+layout_mode = 3
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 0
+script = ExtResource("script")
+
+[node name="simpleLoadingUI1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 770
+offset_top = 418.5
+offset_right = 830
+offset_bottom = 481.5
+mouse_filter = 2
+metadata/source_node = 1
+
+[node name="Node-001" type="ColorRect" parent="simpleLoadingUI1"]
+layout_mode = 0
+offset_left = -970
+offset_top = -568.5
+offset_right = 1030
+offset_bottom = 631.5
+color = Color(0, 0, 0, 1)
+modulate = Color(1, 1, 1, 0.00392157)
+mouse_filter = 0
+metadata/source_node = 3
+
+[node name="img_bg" type="TextureRect" parent="simpleLoadingUI1"]
+layout_mode = 0
+offset_left = -299
+offset_top = -81
+offset_right = 359
+offset_bottom = 232
+texture = SubResource("frame_0")
+expand_mode = 1
+mouse_filter = 2
+metadata/source_node = 5
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_bg1" type="TextureRect" parent="simpleLoadingUI1"]
+layout_mode = 0
+offset_left = -70.5
+offset_top = -47.5
+offset_right = 294.5
+offset_bottom = 198.5
+texture = SubResource("frame_1")
+expand_mode = 1
+mouse_filter = 2
+metadata/source_node = 6
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_bg2" type="TextureRect" parent="simpleLoadingUI1"]
+layout_mode = 0
+offset_left = -134
+offset_top = -166.5
+offset_right = 262
+offset_bottom = 21.5
+texture = SubResource("frame_2")
+expand_mode = 1
+mouse_filter = 2
+metadata/source_node = 7
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Label" type="Label" parent="simpleLoadingUI1"]
+layout_mode = 0
+offset_left = -131
+offset_top = -144.5
+offset_right = 259
+offset_bottom = -44.5
+text = "正在努力进入王国，\n请稍等!"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(0.470588, 0.262745, 0.0823529, 1)
+script = ExtResource("label")
+source_line_height = 40
+metadata/source_node = 8
+
+[node name="animation" type="TextureRect" parent="simpleLoadingUI1"]
+layout_mode = 0
+offset_left = -148
+offset_top = 16.5
+offset_right = -48
+offset_bottom = 108.5
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+metadata/source_node = 4
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="bar" type="TextureRect" parent="simpleLoadingUI1"]
+layout_mode = 0
+offset_left = -225
+offset_top = 128
+offset_right = 49
+offset_bottom = 139
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+metadata/source_node = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Bar" type="TextureRect" parent="simpleLoadingUI1/bar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 274
+offset_bottom = 11
+texture = SubResource("frame_5")
+expand_mode = 1
+mouse_filter = 2
+metadata/source_node = 9
+metadata/total_length = 274
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_bgBar1" type="TextureRect" parent="simpleLoadingUI1/bar"]
+layout_mode = 0
+offset_left = -2
+offset_top = -1.5
+offset_right = 276
+offset_bottom = 12.5
+texture = SubResource("frame_6")
+expand_mode = 1
+mouse_filter = 2
+metadata/source_node = 10
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("library")}
+metadata/deferred_ui_properties = PackedStringArray("libraries")
+
+[node name="ProgressPlayback" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("progress_library")}

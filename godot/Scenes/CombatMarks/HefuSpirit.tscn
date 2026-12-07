@@ -1,0 +1,87 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_mark_composition.gd" id="script"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatMarks/hefu.spirit-unit.svg" id="part0"]
+
+[node name="Composition" type="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("script")
+mark_id = "hefu.spirit"
+kind = 0
+
+[node name="Unit0" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.104166666667
+anchor_top = 0.8125
+anchor_right = 0.229166666667
+anchor_bottom = 0.9375
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part0")
+
+[node name="Unit1" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.270833333333
+anchor_top = 0.8125
+anchor_right = 0.395833333333
+anchor_bottom = 0.9375
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part0")
+
+[node name="Unit2" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.4375
+anchor_top = 0.8125
+anchor_right = 0.5625
+anchor_bottom = 0.9375
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part0")
+
+[node name="Unit3" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.604166666667
+anchor_top = 0.8125
+anchor_right = 0.729166666667
+anchor_bottom = 0.9375
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part0")
+
+[node name="Unit4" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.770833333333
+anchor_top = 0.8125
+anchor_right = 0.895833333333
+anchor_bottom = 0.9375
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part0")

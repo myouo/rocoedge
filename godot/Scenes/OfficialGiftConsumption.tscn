@@ -1,0 +1,6743 @@
+[gd_scene load_steps=47 format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button_script"]
+[ext_resource type="Script" path="res://Scripts/GiftConsumption/official_gift_consumption.gd" id="presenter"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCommonAlert.tscn" id="common_alert"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialItemTooltip.tscn" id="item_tooltip"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ea44f3c6d2448840ba82126ad1c9688a5cdd85df462457ac35165d97eafaa565.tres" id="g1475-c1"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6ccc6bb952698bcc269584fda4cc382f6990aa7d3daeca1cb4073d8fa2940b3c.tres" id="g1475-c100"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0d91a1ff4f52d7a0dec39c4d4718bb9e7de91763ddfc57ce76367ca6641ab0cf.tres" id="g1475-c102"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b630f09b0f518f276b9b4a68d1e7f70f92de14df630ae887ceb9298671a86fee.tres" id="g1475-c104"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/01f6ef8b7ea50d75f7a6b5c9169aef38205aebf0fe02143fec59ffa402dd9fde.tres" id="g1475-c108"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/beb8332d76794b9992e884545634ff6db56132a9fc1be6ac8f76a7cf42d57cfd.tres" id="g1475-c11"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/03eb9f1577ffaad4082b97cab62e9b678c79b9fb02a3ad3586d6283e3d96d41c.tres" id="g1475-c14"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ff9da1ac520dcf15ffe062df1ca0b75e81c10f04490d2437db06a6df9d09d6a5.tres" id="g1475-c16"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ca72ee1f860ac3b9e77c3cc6e9eca87781fb2083d59b8b79398861a816f2e310.tres" id="g1475-c18"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/425a370429383f72a61b766ded57a7b70867cb0b3df24b46a24a4a1119fadbd4.tres" id="g1475-c2"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d333494cd2e3bca9fa5a165da83b937e8c7567b8e85ab5c6746bc9212e356651.tres" id="g1475-c20"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f11f695296bbe4c3d1e1d361e3802798159ac2b71788d82b4145eaaf48aa7d35.tres" id="g1475-c24"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b940867731ebef7ce5366a852fb3b66fde862de4a3ac70d4cd65fc7ac1b95c0a.tres" id="g1475-c25"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/411b4d7e5ac39f4292e283ac10346768dacd5e730b6c908e6044d8306e5c49f2.tres" id="g1475-c27"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b940867731ebef7ce5366a852fb3b66fde862de4a3ac70d4cd65fc7ac1b95c0a.tres" id="g1475-c29"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d35f2e58607ab0b8191a7a819ec478d8883ac758d2e01ec082cef322a26af135.tres" id="g1475-c30"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/328cdf09662b8c81424a7289bccd3cb8f4c43a8c9b9402462944571e57f4041e.tres" id="g1475-c34"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7a88bd3bc8a9f0a9eebc07c0b7c83cd833216ec8cff20bb2495db10b88e22eb3.tres" id="g1475-c36"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/73193f1c49d7a8f55407ace5a11c820683cd29285117943a3a9067d199799cad.tres" id="g1475-c4"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/122c4cd9687fb40005cce14b483264c66868f39e77329ebf242fcfd2fdcb5514.tres" id="g1475-c42"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b82e22f8c059093f1aa40103a2f046076201b1675640f6cc8e958c6026821c46.tres" id="g1475-c44"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1205151db541248366c9cb474a665f52531158f5fc1794840f73136abd1bb313.tres" id="g1475-c46"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a8feaa999a0fc03b649bc7479dad742e9ca254d0d69b7a70e93a39a988dd3776.tres" id="g1475-c47"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/026d461ea77c41d9858870b898398f395e431fd44ee0d4e909a3077fc55f0b02.tres" id="g1475-c5"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f78d8959d7dd65e41cf95936dbf89bae14491ecb89f6cea15f7a6cb7b344e271.tres" id="g1475-c52"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/234b3c7e623ab6310d1b8c7e84949bf21c0da9e92563f8ac0b38e179364edf30.tres" id="g1475-c56"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6a4f04b1469510ef607f8902ea8b40e6b9b0d5a2c731adf4352eb0d857a2f296.tres" id="g1475-c57"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/bfb83b1d5033414c4d4c4fd8dbd5b9ec5a7c4775f20a47e9924a3994ae227d50.tres" id="g1475-c59"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7185f7bcff901232da4351f1158df06282068e8fca21c43fb45b5e9e5a7d9b16.tres" id="g1475-c6"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b7403ed1ab4adcd7815a89897ad8a96503ec4bcfd359a2e6f3dd53ee84bbda50.tres" id="g1475-c62"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/01a074a43c127c69dc1d648107696e939c36faa06a41663f2ca3bda3af6f5b2f.tres" id="g1475-c64"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ac9a750da122754798b23777f7d08d51f524ae76f7be0341161cb51e635b990a.tres" id="g1475-c70"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/4106c76b1abc32828c8ea44f68e0d93804e7f60305a1204700d16bf4250471f2.tres" id="g1475-c75"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/69a1df3b2114001fc7e59c956bf0b4c16a2ed5c9d6dd85c2ba576a889c920d46.tres" id="g1475-c76"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9fca02f8b4774a68a203a5a771f03990f8277efa603bb30ba855f8c4aba1580d.tres" id="g1475-c80"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/303f357659b361eea6f01db657fd0182fe86dd7cc4b2e48fb4358c8053f3bff1.tres" id="g1475-c81"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/99f7a4d18993d7c14d71ce0c1682e3f236bcfdce3fd028396e63e560ee631fcc.tres" id="g1475-c83"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/5c53c7930cd5df1d737456f433483840a5cfc11b06e2603a3ca77a2a9f22fa46.tres" id="g1475-c9"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/257c8f631f244128cfe8df79693115f2644ad4e62229ea27f7c525629e35063c.tres" id="g1475-c91"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1b33a7496b5ec943318ba7d7a5601052d99d348511933b042eb204883bc762f5.tres" id="g1475-c96"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[node name="OfficialGiftConsumption" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+visible = false
+z_index = 445
+mouse_filter = 2
+script = ExtResource("presenter")
+
+[node name="Window" type="Control" parent="."]
+layout_mode = 0
+offset_left = 230
+offset_top = 18.9
+offset_right = 1670
+offset_bottom = 858.9
+mouse_filter = 2
+clip_contents = true
+
+[node name="UIResMain" type="Control" parent="Window"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1440
+offset_bottom = 840
+mouse_filter = 2
+
+[node name="c1" type="TextureRect" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 171.15
+offset_top = 92.625
+offset_right = 1271.7
+offset_bottom = 769.425
+texture = ExtResource("g1475-c1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c3" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 205.65
+offset_top = 196.65
+offset_right = 1237.2
+offset_bottom = 746.025
+mouse_filter = 2
+
+[node name="c2" type="TextureRect" parent="Window/UIResMain/c3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1031.55
+offset_bottom = 549.375
+texture = ExtResource("g1475-c2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c4" type="TextureRect" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 218.1
+offset_top = 204
+offset_right = 1224.97
+offset_bottom = 738.6
+texture = ExtResource("g1475-c4")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c8" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 193.839
+offset_top = 117.511
+offset_right = 1261.26
+offset_bottom = 737.475
+mouse_filter = 2
+
+[node name="c5" type="TextureRect" parent="Window/UIResMain/c8"]
+layout_mode = 0
+offset_left = 25.386
+offset_top = 87.6135
+offset_right = 1030.01
+offset_bottom = 619.963
+texture = ExtResource("g1475-c5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+clip_children = 1
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c7" type="Control" parent="Window/UIResMain/c8/c5"]
+layout_mode = 0
+offset_left = -25.386
+offset_top = -87.6135
+offset_right = 369.396
+offset_bottom = 324.057
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.25)
+
+[node name="c6" type="TextureRect" parent="Window/UIResMain/c8/c5/c7"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 394.782
+offset_bottom = 411.671
+texture = ExtResource("g1475-c6")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c7_2" type="Control" parent="Window/UIResMain/c8/c5"]
+layout_mode = 0
+offset_left = 572.558
+offset_top = -54.4755
+offset_right = 1042.03
+offset_bottom = 435.086
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.25)
+
+[node name="c6" type="TextureRect" parent="Window/UIResMain/c8/c5/c7_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 469.476
+offset_bottom = 489.561
+texture = ExtResource("g1475-c6")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c10" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 175.275
+offset_top = 96.75
+offset_right = 803.925
+offset_bottom = 765.3
+mouse_filter = 2
+
+[node name="c9" type="TextureRect" parent="Window/UIResMain/c10"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 628.65
+offset_bottom = 668.55
+texture = ExtResource("g1475-c9")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c10_2" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 638.925
+offset_top = 96.75
+offset_right = 1267.58
+offset_bottom = 765.3
+mouse_filter = 2
+
+[node name="c9" type="TextureRect" parent="Window/UIResMain/c10_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 628.65
+offset_bottom = 668.55
+texture = ExtResource("g1475-c9")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btnClose" type="TextureButton" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 1174.39
+offset_top = 108.188
+offset_right = 1262.61
+offset_bottom = 196.407
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/UIResMain/btnClose"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88.2195
+offset_bottom = 88.2195
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/UIResMain/btnClose/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88.2195
+offset_bottom = 88.2195
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c12" type="Control" parent="Window/UIResMain/btnClose"]
+layout_mode = 0
+offset_left = 1.3125
+offset_top = 1.3125
+offset_right = 86.9625
+offset_bottom = 86.9625
+mouse_filter = 2
+
+[node name="c11" type="TextureRect" parent="Window/UIResMain/btnClose/c12"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.65
+offset_bottom = 85.65
+texture = ExtResource("g1475-c11")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hover" type="Control" parent="Window/UIResMain/btnClose"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88.2195
+offset_bottom = 88.2195
+mouse_filter = 2
+visible = false
+
+[node name="c12_2" type="Control" parent="Window/UIResMain/btnClose/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88.2195
+offset_bottom = 88.2195
+mouse_filter = 2
+
+[node name="c11" type="TextureRect" parent="Window/UIResMain/btnClose/Hover/c12_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88.2195
+offset_bottom = 88.2195
+texture = ExtResource("g1475-c11")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Pressed" type="Control" parent="Window/UIResMain/btnClose"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88.2195
+offset_bottom = 88.2195
+mouse_filter = 2
+visible = false
+
+[node name="c12_3" type="Control" parent="Window/UIResMain/btnClose/Pressed"]
+layout_mode = 0
+offset_left = 1.3125
+offset_top = 1.3125
+offset_right = 86.9625
+offset_bottom = 86.9625
+mouse_filter = 2
+
+[node name="c11" type="TextureRect" parent="Window/UIResMain/btnClose/Pressed/c12_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.65
+offset_bottom = 85.65
+texture = ExtResource("g1475-c11")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c15" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 400.05
+offset_top = 81.225
+offset_right = 1042.72
+offset_bottom = 180.3
+mouse_filter = 2
+
+[node name="c14" type="TextureRect" parent="Window/UIResMain/c15"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 642.675
+offset_bottom = 99.075
+texture = ExtResource("g1475-c14")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c17" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 467.475
+offset_top = 73.2
+offset_right = 975.225
+offset_bottom = 161.55
+mouse_filter = 2
+
+[node name="c16" type="TextureRect" parent="Window/UIResMain/c17"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 507.75
+offset_bottom = 88.35
+texture = ExtResource("g1475-c16")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c19" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 392.7
+offset_top = 87.225
+offset_right = 444.075
+offset_bottom = 145.8
+mouse_filter = 2
+
+[node name="c18" type="TextureRect" parent="Window/UIResMain/c19"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51.375
+offset_bottom = 58.575
+texture = ExtResource("g1475-c18")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c21" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 996.525
+offset_top = 87.225
+offset_right = 1035.3
+offset_bottom = 149.475
+mouse_filter = 2
+
+[node name="c20" type="TextureRect" parent="Window/UIResMain/c21"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 38.775
+offset_bottom = 62.25
+texture = ExtResource("g1475-c20")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="txtNum" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 1064.4
+offset_top = 246.45
+offset_right = 1259.93
+offset_bottom = 280.725
+text = "720/720"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.4, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 8
+clip_text = true
+mouse_filter = 2
+
+[node name="c24" type="TextureRect" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 331.2
+offset_top = 317.85
+offset_right = 1186.73
+offset_bottom = 731.475
+texture = ExtResource("g1475-c24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c26" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 344.25
+offset_top = 330.675
+offset_right = 1173.68
+offset_bottom = 718.65
+mouse_filter = 2
+
+[node name="c25" type="TextureRect" parent="Window/UIResMain/c26"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 829.425
+offset_bottom = 387.975
+texture = ExtResource("g1475-c25")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c28" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 333.075
+offset_top = 319.725
+offset_right = 1184.85
+offset_bottom = 729.6
+mouse_filter = 2
+
+[node name="c27" type="TextureRect" parent="Window/UIResMain/c28"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 851.775
+offset_bottom = 409.875
+texture = ExtResource("g1475-c27")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c33" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 60.15
+offset_top = 133.725
+offset_right = 1277.18
+offset_bottom = 743.475
+mouse_filter = 2
+
+[node name="c29" type="TextureRect" parent="Window/UIResMain/c33"]
+layout_mode = 0
+offset_left = 284.1
+offset_top = 196.95
+offset_right = 1113.53
+offset_bottom = 584.925
+texture = ExtResource("g1475-c29")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+clip_children = 1
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c32" type="Control" parent="Window/UIResMain/c33/c29"]
+layout_mode = 0
+offset_left = -284.1
+offset_top = -196.95
+offset_right = 932.925
+offset_bottom = 412.8
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.2891)
+
+[node name="c31" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 70.725
+offset_top = 0
+offset_right = 156
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_2" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 141.525
+offset_top = 0
+offset_right = 226.8
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_3" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 212.175
+offset_top = 0
+offset_right = 297.45
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_4" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 282.9
+offset_top = 0
+offset_right = 368.175
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_5" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 353.7
+offset_top = 0
+offset_right = 438.975
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_6" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 424.5
+offset_top = 0
+offset_right = 509.775
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_7" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 495.15
+offset_top = 0
+offset_right = 580.425
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_7"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_8" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 565.875
+offset_top = 0
+offset_right = 651.15
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_8"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_9" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 636.6
+offset_top = 0
+offset_right = 721.875
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_9"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_10" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 707.4
+offset_top = 0
+offset_right = 792.675
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_10"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_11" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 778.05
+offset_top = 0
+offset_right = 863.325
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_11"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_12" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 848.775
+offset_top = 0
+offset_right = 934.05
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_12"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_13" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 919.575
+offset_top = 0
+offset_right = 1004.85
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_13"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_14" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 990.375
+offset_top = 0
+offset_right = 1075.65
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_14"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_15" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 1061.03
+offset_top = 0
+offset_right = 1146.3
+offset_bottom = 84.6
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_15"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_16" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 70.725
+offset_top = 87.525
+offset_right = 156
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_16"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_17" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 141.525
+offset_top = 87.525
+offset_right = 226.8
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_17"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_18" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 212.175
+offset_top = 87.525
+offset_right = 297.45
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_18"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_19" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 282.9
+offset_top = 87.525
+offset_right = 368.175
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_19"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_20" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 353.7
+offset_top = 87.525
+offset_right = 438.975
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_20"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_21" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 424.5
+offset_top = 87.525
+offset_right = 509.775
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_21"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_22" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 495.15
+offset_top = 87.525
+offset_right = 580.425
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_22"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_23" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 565.875
+offset_top = 87.525
+offset_right = 651.15
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_23"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_24" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 636.6
+offset_top = 87.525
+offset_right = 721.875
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_24"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_25" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 707.4
+offset_top = 87.525
+offset_right = 792.675
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_25"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_26" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 778.05
+offset_top = 87.525
+offset_right = 863.325
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_26"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_27" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 848.775
+offset_top = 87.525
+offset_right = 934.05
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_27"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_28" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 919.575
+offset_top = 87.525
+offset_right = 1004.85
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_28"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_29" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 990.375
+offset_top = 87.525
+offset_right = 1075.65
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_29"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_30" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 1061.03
+offset_top = 87.525
+offset_right = 1146.3
+offset_bottom = 172.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_30"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_31" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 70.725
+offset_top = 175.05
+offset_right = 156
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_31"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_32" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 141.525
+offset_top = 175.05
+offset_right = 226.8
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_32"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_33" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 212.175
+offset_top = 175.05
+offset_right = 297.45
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_33"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_34" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 282.9
+offset_top = 175.05
+offset_right = 368.175
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_34"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_35" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 353.7
+offset_top = 175.05
+offset_right = 438.975
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_35"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_36" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 424.5
+offset_top = 175.05
+offset_right = 509.775
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_36"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_37" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 495.15
+offset_top = 175.05
+offset_right = 580.425
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_37"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_38" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 565.875
+offset_top = 175.05
+offset_right = 651.15
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_38"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_39" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 636.6
+offset_top = 175.05
+offset_right = 721.875
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_39"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_40" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 707.4
+offset_top = 175.05
+offset_right = 792.675
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_40"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_41" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 778.05
+offset_top = 175.05
+offset_right = 863.325
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_41"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_42" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 848.775
+offset_top = 175.05
+offset_right = 934.05
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_42"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_43" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 919.575
+offset_top = 175.05
+offset_right = 1004.85
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_43"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_44" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 990.375
+offset_top = 175.05
+offset_right = 1075.65
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_44"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_45" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 1061.03
+offset_top = 175.05
+offset_right = 1146.3
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_45"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_46" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 0
+offset_top = 175.05
+offset_right = 85.275
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_46"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_47" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 1131.75
+offset_top = 175.05
+offset_right = 1217.03
+offset_bottom = 259.65
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_47"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_48" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 70.725
+offset_top = 525.15
+offset_right = 156
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_48"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_49" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 141.525
+offset_top = 525.15
+offset_right = 226.8
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_49"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_50" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 212.175
+offset_top = 525.15
+offset_right = 297.45
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_50"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_51" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 282.9
+offset_top = 525.15
+offset_right = 368.175
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_51"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_52" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 353.7
+offset_top = 525.15
+offset_right = 438.975
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_52"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_53" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 424.5
+offset_top = 525.15
+offset_right = 509.775
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_53"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_54" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 495.15
+offset_top = 525.15
+offset_right = 580.425
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_54"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_55" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 565.875
+offset_top = 525.15
+offset_right = 651.15
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_55"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_56" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 636.6
+offset_top = 525.15
+offset_right = 721.875
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_56"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_57" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 707.4
+offset_top = 525.15
+offset_right = 792.675
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_57"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_58" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 778.05
+offset_top = 525.15
+offset_right = 863.325
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_58"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_59" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 848.775
+offset_top = 525.15
+offset_right = 934.05
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_59"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_60" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 919.575
+offset_top = 525.15
+offset_right = 1004.85
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_60"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_61" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 990.375
+offset_top = 525.15
+offset_right = 1075.65
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_61"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_62" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 1061.03
+offset_top = 525.15
+offset_right = 1146.3
+offset_bottom = 609.75
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_62"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_63" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 70.725
+offset_top = 262.575
+offset_right = 156
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_63"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_64" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 141.525
+offset_top = 262.575
+offset_right = 226.8
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_64"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_65" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 212.175
+offset_top = 262.575
+offset_right = 297.45
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_65"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_66" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 282.9
+offset_top = 262.575
+offset_right = 368.175
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_66"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_67" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 353.7
+offset_top = 262.575
+offset_right = 438.975
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_67"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_68" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 424.5
+offset_top = 262.575
+offset_right = 509.775
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_68"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_69" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 495.15
+offset_top = 262.575
+offset_right = 580.425
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_69"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_70" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 565.875
+offset_top = 262.575
+offset_right = 651.15
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_70"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_71" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 636.6
+offset_top = 262.575
+offset_right = 721.875
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_71"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_72" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 707.4
+offset_top = 262.575
+offset_right = 792.675
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_72"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_73" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 778.05
+offset_top = 262.575
+offset_right = 863.325
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_73"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_74" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 848.775
+offset_top = 262.575
+offset_right = 934.05
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_74"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_75" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 919.575
+offset_top = 262.575
+offset_right = 1004.85
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_75"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_76" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 990.375
+offset_top = 262.575
+offset_right = 1075.65
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_76"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_77" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 1061.03
+offset_top = 262.575
+offset_right = 1146.3
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_77"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_78" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 0
+offset_top = 262.575
+offset_right = 85.275
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_78"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_79" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 1131.75
+offset_top = 262.575
+offset_right = 1217.03
+offset_bottom = 347.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_79"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_80" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 70.725
+offset_top = 350.1
+offset_right = 156
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_80"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_81" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 141.525
+offset_top = 350.1
+offset_right = 226.8
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_81"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_82" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 212.175
+offset_top = 350.1
+offset_right = 297.45
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_82"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_83" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 282.9
+offset_top = 350.1
+offset_right = 368.175
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_83"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_84" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 353.7
+offset_top = 350.1
+offset_right = 438.975
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_84"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_85" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 424.5
+offset_top = 350.1
+offset_right = 509.775
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_85"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_86" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 495.15
+offset_top = 350.1
+offset_right = 580.425
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_86"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_87" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 565.875
+offset_top = 350.1
+offset_right = 651.15
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_87"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_88" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 636.6
+offset_top = 350.1
+offset_right = 721.875
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_88"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_89" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 707.4
+offset_top = 350.1
+offset_right = 792.675
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_89"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_90" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 778.05
+offset_top = 350.1
+offset_right = 863.325
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_90"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_91" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 848.775
+offset_top = 350.1
+offset_right = 934.05
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_91"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_92" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 919.575
+offset_top = 350.1
+offset_right = 1004.85
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_93" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 990.375
+offset_top = 350.1
+offset_right = 1075.65
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_93"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_94" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 1061.03
+offset_top = 350.1
+offset_right = 1146.3
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_94"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_95" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 0
+offset_top = 350.1
+offset_right = 85.275
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_95"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_96" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 1131.75
+offset_top = 350.1
+offset_right = 1217.03
+offset_bottom = 434.7
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_96"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_97" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 70.725
+offset_top = 437.625
+offset_right = 156
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_97"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_98" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 141.525
+offset_top = 437.625
+offset_right = 226.8
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_98"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_99" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 212.175
+offset_top = 437.625
+offset_right = 297.45
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_99"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_100" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 282.9
+offset_top = 437.625
+offset_right = 368.175
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_100"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_101" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 353.7
+offset_top = 437.625
+offset_right = 438.975
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_101"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_102" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 424.5
+offset_top = 437.625
+offset_right = 509.775
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_102"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_103" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 495.15
+offset_top = 437.625
+offset_right = 580.425
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_103"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_104" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 565.875
+offset_top = 437.625
+offset_right = 651.15
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_104"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_105" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 636.6
+offset_top = 437.625
+offset_right = 721.875
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_105"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_106" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 707.4
+offset_top = 437.625
+offset_right = 792.675
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_106"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_107" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 778.05
+offset_top = 437.625
+offset_right = 863.325
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_107"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_108" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 848.775
+offset_top = 437.625
+offset_right = 934.05
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_108"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_109" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 919.575
+offset_top = 437.625
+offset_right = 1004.85
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_109"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_110" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 990.375
+offset_top = 437.625
+offset_right = 1075.65
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_110"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_111" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 1061.03
+offset_top = 437.625
+offset_right = 1146.3
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_111"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_112" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 0
+offset_top = 437.625
+offset_right = 85.275
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_112"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c31_113" type="Control" parent="Window/UIResMain/c33/c29/c32"]
+layout_mode = 0
+offset_left = 1131.75
+offset_top = 437.625
+offset_right = 1217.03
+offset_bottom = 522.225
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c30" type="TextureRect" parent="Window/UIResMain/c33/c29/c32/c31_113"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.275
+offset_bottom = 84.6
+texture = ExtResource("g1475-c30")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c35" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 348.675
+offset_top = 334.575
+offset_right = 410.353
+offset_bottom = 396.314
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c34" type="TextureRect" parent="Window/UIResMain/c35"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 61.6785
+offset_bottom = 61.7385
+texture = ExtResource("g1475-c34")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c35_2" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 348.675
+offset_top = 652.937
+offset_right = 410.353
+offset_bottom = 714.675
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c34" type="TextureRect" parent="Window/UIResMain/c35_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 61.6785
+offset_bottom = 61.7385
+texture = ExtResource("g1475-c34")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c35_3" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 1107.57
+offset_top = 334.575
+offset_right = 1169.25
+offset_bottom = 396.314
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c34" type="TextureRect" parent="Window/UIResMain/c35_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 61.6785
+offset_bottom = 61.7385
+texture = ExtResource("g1475-c34")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c35_4" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 1107.57
+offset_top = 652.937
+offset_right = 1169.25
+offset_bottom = 714.675
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c34" type="TextureRect" parent="Window/UIResMain/c35_4"]
+layout_mode = 0
+offset_left = 61.6785
+offset_top = 61.7385
+offset_right = 123.357
+offset_bottom = 123.477
+texture = ExtResource("g1475-c34")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 3.14159
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c37" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 257.7
+offset_top = 321.375
+offset_right = 309.3
+offset_bottom = 517.95
+mouse_filter = 2
+
+[node name="c36" type="TextureRect" parent="Window/UIResMain/c37"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51.6
+offset_bottom = 196.575
+texture = ExtResource("g1475-c36")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c39" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 272.25
+offset_top = 366.6
+offset_right = 296.25
+offset_bottom = 390.6
+text = "基"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.898039, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+theme_override_colors/font_shadow_color = Color(0.4, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 5
+mouse_filter = 2
+
+[node name="c39_line2" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 272.25
+offset_top = 393.6
+offset_right = 296.25
+offset_bottom = 417.6
+text = "础"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.898039, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+theme_override_colors/font_shadow_color = Color(0.4, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 5
+mouse_filter = 2
+
+[node name="c39_line3" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 272.25
+offset_top = 420.6
+offset_right = 296.25
+offset_bottom = 444.6
+text = "奖"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.898039, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+theme_override_colors/font_shadow_color = Color(0.4, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 5
+mouse_filter = 2
+
+[node name="c39_line4" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 272.25
+offset_top = 447.6
+offset_right = 296.25
+offset_bottom = 471.6
+text = "励"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.898039, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+theme_override_colors/font_shadow_color = Color(0.4, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 5
+mouse_filter = 2
+
+[node name="c37_2" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 257.7
+offset_top = 529.725
+offset_right = 309.3
+offset_bottom = 726.3
+mouse_filter = 2
+
+[node name="c36" type="TextureRect" parent="Window/UIResMain/c37_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51.6
+offset_bottom = 196.575
+texture = ExtResource("g1475-c36")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c40" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 260.775
+offset_top = 565.125
+offset_right = 306.975
+offset_bottom = 589.125
+text = "VIP"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_colors/font_shadow_color = Color(1, 1, 0.4, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 5
+mouse_filter = 2
+
+[node name="c40_line2" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 272.775
+offset_top = 592.125
+offset_right = 296.775
+offset_bottom = 616.125
+text = "特"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_colors/font_shadow_color = Color(1, 1, 0.4, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 5
+mouse_filter = 2
+
+[node name="c40_line3" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 272.775
+offset_top = 619.125
+offset_right = 296.775
+offset_bottom = 643.125
+text = "权"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.4, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_colors/font_shadow_color = Color(1, 1, 0.4, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 5
+mouse_filter = 2
+
+[node name="c41" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 274.2
+offset_top = 642.45
+offset_right = 298.2
+offset_bottom = 666.45
+text = "奖"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.898039, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+theme_override_colors/font_shadow_color = Color(0.4, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 5
+mouse_filter = 2
+
+[node name="c41_line2" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 274.2
+offset_top = 669.45
+offset_right = 298.2
+offset_bottom = 693.45
+text = "励"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.898039, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+theme_override_colors/font_shadow_color = Color(0.4, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/shadow_outline_size = 5
+mouse_filter = 2
+
+[node name="c45" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 597.075
+offset_top = 530.1
+offset_right = 728.4
+offset_bottom = 661.425
+mouse_filter = 2
+
+[node name="c43" type="Control" parent="Window/UIResMain/c45"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+mouse_filter = 2
+
+[node name="c42" type="TextureRect" parent="Window/UIResMain/c45/c43"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+texture = ExtResource("g1475-c42")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c44" type="TextureRect" parent="Window/UIResMain/c45"]
+layout_mode = 0
+offset_left = 1.575
+offset_top = 2.475
+offset_right = 129.675
+offset_bottom = 128.85
+texture = ExtResource("g1475-c44")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c49" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 615.84
+offset_top = 576.731
+offset_right = 661.139
+offset_bottom = 615.879
+mouse_filter = 2
+
+[node name="c46" type="TextureRect" parent="Window/UIResMain/c49"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 45.2985
+offset_bottom = 39.1485
+texture = ExtResource("g1475-c46")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c48" type="Control" parent="Window/UIResMain/c49"]
+layout_mode = 0
+offset_left = 14.079
+offset_top = 9.705
+offset_right = 32.4225
+offset_bottom = 27.393
+mouse_filter = 2
+
+[node name="c47" type="TextureRect" parent="Window/UIResMain/c49/c48"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 18.3435
+offset_bottom = 17.688
+texture = ExtResource("g1475-c47")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c50" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 663.975
+offset_top = 593.775
+offset_right = 719.625
+offset_bottom = 613.35
+text = "X60"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.8, 0.2, 0, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c45_2" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 786.375
+offset_top = 530.1
+offset_right = 917.7
+offset_bottom = 661.425
+mouse_filter = 2
+
+[node name="c43" type="Control" parent="Window/UIResMain/c45_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+mouse_filter = 2
+
+[node name="c42" type="TextureRect" parent="Window/UIResMain/c45_2/c43"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+texture = ExtResource("g1475-c42")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c44" type="TextureRect" parent="Window/UIResMain/c45_2"]
+layout_mode = 0
+offset_left = 1.575
+offset_top = 2.475
+offset_right = 129.675
+offset_bottom = 128.85
+texture = ExtResource("g1475-c44")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c52" type="TextureRect" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 812.925
+offset_top = 571.725
+offset_right = 861.375
+offset_bottom = 620.175
+texture = ExtResource("g1475-c52")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c54" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 861.375
+offset_top = 593.775
+offset_right = 900.75
+offset_bottom = 613.35
+text = "X1"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.8, 0.2, 0, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c45_3" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 975.675
+offset_top = 530.1
+offset_right = 1107
+offset_bottom = 661.425
+mouse_filter = 2
+
+[node name="c43" type="Control" parent="Window/UIResMain/c45_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+mouse_filter = 2
+
+[node name="c42" type="TextureRect" parent="Window/UIResMain/c45_3/c43"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+texture = ExtResource("g1475-c42")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c44" type="TextureRect" parent="Window/UIResMain/c45_3"]
+layout_mode = 0
+offset_left = 1.575
+offset_top = 2.475
+offset_right = 129.675
+offset_bottom = 128.85
+texture = ExtResource("g1475-c44")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c54_2" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 1050.68
+offset_top = 593.775
+offset_right = 1090.05
+offset_bottom = 613.35
+text = "X1"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.8, 0.2, 0, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c56" type="TextureRect" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 995.4
+offset_top = 568.5
+offset_right = 1044.9
+offset_bottom = 618
+texture = ExtResource("g1475-c56")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c60" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 410.85
+offset_top = 368.25
+offset_right = 542.175
+offset_bottom = 499.575
+mouse_filter = 2
+
+[node name="c58" type="Control" parent="Window/UIResMain/c60"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+mouse_filter = 2
+
+[node name="c57" type="TextureRect" parent="Window/UIResMain/c60/c58"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+texture = ExtResource("g1475-c57")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c59" type="TextureRect" parent="Window/UIResMain/c60"]
+layout_mode = 0
+offset_left = 1.575
+offset_top = 2.475
+offset_right = 129.675
+offset_bottom = 128.85
+texture = ExtResource("g1475-c59")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c62" type="TextureRect" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 435.525
+offset_top = 398.925
+offset_right = 494.925
+offset_bottom = 458.325
+texture = ExtResource("g1475-c62")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c63" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 491.7
+offset_top = 437.7
+offset_right = 531.075
+offset_bottom = 457.275
+text = "X1"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c60_2" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 599.1
+offset_top = 368.25
+offset_right = 730.425
+offset_bottom = 499.575
+mouse_filter = 2
+
+[node name="c58" type="Control" parent="Window/UIResMain/c60_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+mouse_filter = 2
+
+[node name="c57" type="TextureRect" parent="Window/UIResMain/c60_2/c58"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+texture = ExtResource("g1475-c57")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c59" type="TextureRect" parent="Window/UIResMain/c60_2"]
+layout_mode = 0
+offset_left = 1.575
+offset_top = 2.475
+offset_right = 129.675
+offset_bottom = 128.85
+texture = ExtResource("g1475-c59")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c62_2" type="TextureRect" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 601.05
+offset_top = 378.975
+offset_right = 660.45
+offset_bottom = 438.375
+texture = ExtResource("g1475-c62")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c63_2" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 647.325
+offset_top = 408.9
+offset_right = 686.7
+offset_bottom = 428.475
+text = "X1"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c65" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 668.175
+offset_top = 381.225
+offset_right = 708.568
+offset_bottom = 426.298
+mouse_filter = 2
+
+[node name="c64" type="TextureRect" parent="Window/UIResMain/c65"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 40.3935
+offset_bottom = 45.0735
+texture = ExtResource("g1475-c64")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c66" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 698.475
+offset_top = 408.9
+offset_right = 742.125
+offset_bottom = 428.475
+text = "X5"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c49_2" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 617.865
+offset_top = 438.956
+offset_right = 663.163
+offset_bottom = 478.104
+mouse_filter = 2
+
+[node name="c46" type="TextureRect" parent="Window/UIResMain/c49_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 45.2985
+offset_bottom = 39.1485
+texture = ExtResource("g1475-c46")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c48" type="Control" parent="Window/UIResMain/c49_2"]
+layout_mode = 0
+offset_left = 14.079
+offset_top = 9.705
+offset_right = 32.4225
+offset_bottom = 27.393
+mouse_filter = 2
+
+[node name="c47" type="TextureRect" parent="Window/UIResMain/c49_2/c48"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 18.3435
+offset_bottom = 17.688
+texture = ExtResource("g1475-c47")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c67" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 659.925
+offset_top = 456
+offset_right = 723.3
+offset_bottom = 475.575
+text = "X100"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c60_3" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 787.35
+offset_top = 368.25
+offset_right = 918.675
+offset_bottom = 499.575
+mouse_filter = 2
+
+[node name="c58" type="Control" parent="Window/UIResMain/c60_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+mouse_filter = 2
+
+[node name="c57" type="TextureRect" parent="Window/UIResMain/c60_3/c58"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+texture = ExtResource("g1475-c57")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c59" type="TextureRect" parent="Window/UIResMain/c60_3"]
+layout_mode = 0
+offset_left = 1.575
+offset_top = 2.475
+offset_right = 129.675
+offset_bottom = 128.85
+texture = ExtResource("g1475-c59")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c62_3" type="TextureRect" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 787.2
+offset_top = 378.975
+offset_right = 846.6
+offset_bottom = 438.375
+texture = ExtResource("g1475-c62")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c68" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 831.375
+offset_top = 408.9
+offset_right = 875.025
+offset_bottom = 428.475
+text = "X6"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c70" type="TextureRect" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 855.525
+offset_top = 382.875
+offset_right = 900.075
+offset_bottom = 427.425
+texture = ExtResource("g1475-c70")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c71" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 888.3
+offset_top = 408.9
+offset_right = 931.95
+offset_bottom = 428.475
+text = "X8"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c52_2" type="TextureRect" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 817.2
+offset_top = 430.65
+offset_right = 865.65
+offset_bottom = 479.1
+texture = ExtResource("g1475-c52")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c72" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 865.425
+offset_top = 456
+offset_right = 909.075
+offset_bottom = 475.575
+text = "X2"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c60_4" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 975.675
+offset_top = 368.25
+offset_right = 1107
+offset_bottom = 499.575
+mouse_filter = 2
+
+[node name="c58" type="Control" parent="Window/UIResMain/c60_4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+mouse_filter = 2
+
+[node name="c57" type="TextureRect" parent="Window/UIResMain/c60_4/c58"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 131.325
+offset_bottom = 131.325
+texture = ExtResource("g1475-c57")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c59" type="TextureRect" parent="Window/UIResMain/c60_4"]
+layout_mode = 0
+offset_left = 1.575
+offset_top = 2.475
+offset_right = 129.675
+offset_bottom = 128.85
+texture = ExtResource("g1475-c59")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c62_4" type="TextureRect" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 974.475
+offset_top = 378.975
+offset_right = 1033.88
+offset_bottom = 438.375
+texture = ExtResource("g1475-c62")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c71_2" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 1018.65
+offset_top = 408.9
+offset_right = 1062.3
+offset_bottom = 428.475
+text = "X8"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c70_2" type="TextureRect" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 1043.32
+offset_top = 382.875
+offset_right = 1087.87
+offset_bottom = 427.425
+texture = ExtResource("g1475-c70")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c73" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 1072.2
+offset_top = 408.9
+offset_right = 1123.57
+offset_bottom = 428.475
+text = "X15"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c52_3" type="TextureRect" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 1005.53
+offset_top = 430.65
+offset_right = 1053.98
+offset_bottom = 479.1
+texture = ExtResource("g1475-c52")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c74" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 1053.75
+offset_top = 456
+offset_right = 1097.4
+offset_bottom = 475.575
+text = "X3"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="progress" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = -211.208
+offset_top = 235.839
+offset_right = 1048.04
+offset_bottom = 289.334
+mouse_filter = 2
+
+[node name="Frame1" type="Control" parent="Window/UIResMain/progress"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1259.24
+offset_bottom = 53.4945
+mouse_filter = 2
+
+[node name="c75" type="TextureRect" parent="Window/UIResMain/progress/Frame1"]
+layout_mode = 0
+offset_left = 619.294
+offset_top = 12.117
+offset_right = 1259.24
+offset_bottom = 47.367
+texture = ExtResource("g1475-c75")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c77" type="Control" parent="Window/UIResMain/progress/Frame1"]
+layout_mode = 0
+offset_left = 621.938
+offset_top = 13.935
+offset_right = 1258.47
+offset_bottom = 45.5595
+mouse_filter = 2
+
+[node name="c76" type="TextureRect" parent="Window/UIResMain/progress/Frame1/c77"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 636.531
+offset_bottom = 31.6245
+texture = ExtResource("g1475-c76")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c79" type="Control" parent="Window/UIResMain/progress/Frame1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 625.286
+offset_bottom = 51.636
+mouse_filter = 2
+clip_contents = true
+
+[node name="c84" type="Control" parent="Window/UIResMain/progress/Frame1/c79"]
+layout_mode = 0
+offset_left = 629.328
+offset_top = 18.795
+offset_right = 1251.98
+offset_bottom = 40.656
+mouse_filter = 2
+
+[node name="c80" type="TextureRect" parent="Window/UIResMain/progress/Frame1/c79/c84"]
+layout_mode = 0
+offset_left = 622.65
+offset_top = 0
+offset_right = 644.511
+offset_bottom = 622.65
+texture = ExtResource("g1475-c80")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82" type="Control" parent="Window/UIResMain/progress/Frame1/c79/c84"]
+layout_mode = 0
+offset_left = 7.287
+offset_top = 2.529
+offset_right = 184.549
+offset_bottom = 18.837
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame1/c79/c84/c82"]
+layout_mode = 0
+offset_left = 177.262
+offset_top = 0
+offset_right = 193.57
+offset_bottom = 177.262
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_2" type="Control" parent="Window/UIResMain/progress/Frame1/c79/c84"]
+layout_mode = 0
+offset_left = 292.513
+offset_top = 2.181
+offset_right = 469.776
+offset_bottom = 18.4905
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame1/c79/c84/c82_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.262
+offset_bottom = 16.3095
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_3" type="Control" parent="Window/UIResMain/progress/Frame1/c79/c84"]
+layout_mode = 0
+offset_left = 429.921
+offset_top = 3.024
+offset_right = 607.185
+offset_bottom = 19.332
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame1/c79/c84/c82_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.264
+offset_bottom = 16.308
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c83" type="TextureRect" parent="Window/UIResMain/progress/Frame1/c79/c84"]
+layout_mode = 0
+offset_left = 611.448
+offset_top = 1.6365
+offset_right = 615.511
+offset_bottom = 597.768
+texture = ExtResource("g1475-c83")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_4" type="Control" parent="Window/UIResMain/progress/Frame1/c79/c84"]
+layout_mode = 0
+offset_left = 167.001
+offset_top = 2.478
+offset_right = 344.265
+offset_bottom = 18.7875
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame1/c79/c84/c82_4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.264
+offset_bottom = 16.3095
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame2" type="Control" parent="Window/UIResMain/progress"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1259.24
+offset_bottom = 53.4945
+mouse_filter = 2
+visible = false
+
+[node name="c75" type="TextureRect" parent="Window/UIResMain/progress/Frame2"]
+layout_mode = 0
+offset_left = 619.294
+offset_top = 12.117
+offset_right = 1259.24
+offset_bottom = 47.367
+texture = ExtResource("g1475-c75")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c77" type="Control" parent="Window/UIResMain/progress/Frame2"]
+layout_mode = 0
+offset_left = 621.938
+offset_top = 13.935
+offset_right = 1258.47
+offset_bottom = 45.5595
+mouse_filter = 2
+
+[node name="c76" type="TextureRect" parent="Window/UIResMain/progress/Frame2/c77"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 636.531
+offset_bottom = 31.6245
+texture = ExtResource("g1475-c76")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c79" type="Control" parent="Window/UIResMain/progress/Frame2"]
+layout_mode = 0
+offset_left = 67.3335
+offset_top = 1.8585
+offset_right = 692.619
+offset_bottom = 53.4945
+mouse_filter = 2
+clip_contents = true
+
+[node name="c84" type="Control" parent="Window/UIResMain/progress/Frame2/c79"]
+layout_mode = 0
+offset_left = 561.995
+offset_top = 16.9365
+offset_right = 1184.64
+offset_bottom = 38.7975
+mouse_filter = 2
+
+[node name="c80" type="TextureRect" parent="Window/UIResMain/progress/Frame2/c79/c84"]
+layout_mode = 0
+offset_left = 622.65
+offset_top = 0
+offset_right = 644.511
+offset_bottom = 622.65
+texture = ExtResource("g1475-c80")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82" type="Control" parent="Window/UIResMain/progress/Frame2/c79/c84"]
+layout_mode = 0
+offset_left = 7.287
+offset_top = 2.529
+offset_right = 184.549
+offset_bottom = 18.837
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame2/c79/c84/c82"]
+layout_mode = 0
+offset_left = 177.262
+offset_top = 0
+offset_right = 193.57
+offset_bottom = 177.262
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_2" type="Control" parent="Window/UIResMain/progress/Frame2/c79/c84"]
+layout_mode = 0
+offset_left = 292.513
+offset_top = 2.181
+offset_right = 469.776
+offset_bottom = 18.4905
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame2/c79/c84/c82_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.262
+offset_bottom = 16.3095
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_3" type="Control" parent="Window/UIResMain/progress/Frame2/c79/c84"]
+layout_mode = 0
+offset_left = 429.921
+offset_top = 3.024
+offset_right = 607.185
+offset_bottom = 19.332
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame2/c79/c84/c82_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.264
+offset_bottom = 16.308
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c83" type="TextureRect" parent="Window/UIResMain/progress/Frame2/c79/c84"]
+layout_mode = 0
+offset_left = 611.448
+offset_top = 1.6365
+offset_right = 615.511
+offset_bottom = 597.768
+texture = ExtResource("g1475-c83")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_4" type="Control" parent="Window/UIResMain/progress/Frame2/c79/c84"]
+layout_mode = 0
+offset_left = 167.001
+offset_top = 2.478
+offset_right = 344.265
+offset_bottom = 18.7875
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame2/c79/c84/c82_4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.264
+offset_bottom = 16.3095
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame3" type="Control" parent="Window/UIResMain/progress"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1259.24
+offset_bottom = 53.4945
+mouse_filter = 2
+visible = false
+
+[node name="c75" type="TextureRect" parent="Window/UIResMain/progress/Frame3"]
+layout_mode = 0
+offset_left = 619.294
+offset_top = 12.117
+offset_right = 1259.24
+offset_bottom = 47.367
+texture = ExtResource("g1475-c75")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c77" type="Control" parent="Window/UIResMain/progress/Frame3"]
+layout_mode = 0
+offset_left = 621.938
+offset_top = 13.935
+offset_right = 1258.47
+offset_bottom = 45.5595
+mouse_filter = 2
+
+[node name="c76" type="TextureRect" parent="Window/UIResMain/progress/Frame3/c77"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 636.531
+offset_bottom = 31.6245
+texture = ExtResource("g1475-c76")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c79" type="Control" parent="Window/UIResMain/progress/Frame3"]
+layout_mode = 0
+offset_left = 251.78
+offset_top = 1.446
+offset_right = 877.065
+offset_bottom = 53.082
+mouse_filter = 2
+clip_contents = true
+
+[node name="c84" type="Control" parent="Window/UIResMain/progress/Frame3/c79"]
+layout_mode = 0
+offset_left = 377.548
+offset_top = 17.349
+offset_right = 1000.2
+offset_bottom = 39.21
+mouse_filter = 2
+
+[node name="c80" type="TextureRect" parent="Window/UIResMain/progress/Frame3/c79/c84"]
+layout_mode = 0
+offset_left = 622.65
+offset_top = 0
+offset_right = 644.511
+offset_bottom = 622.65
+texture = ExtResource("g1475-c80")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82" type="Control" parent="Window/UIResMain/progress/Frame3/c79/c84"]
+layout_mode = 0
+offset_left = 7.287
+offset_top = 2.529
+offset_right = 184.549
+offset_bottom = 18.837
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame3/c79/c84/c82"]
+layout_mode = 0
+offset_left = 177.262
+offset_top = 0
+offset_right = 193.57
+offset_bottom = 177.262
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_2" type="Control" parent="Window/UIResMain/progress/Frame3/c79/c84"]
+layout_mode = 0
+offset_left = 292.513
+offset_top = 2.181
+offset_right = 469.776
+offset_bottom = 18.4905
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame3/c79/c84/c82_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.262
+offset_bottom = 16.3095
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_3" type="Control" parent="Window/UIResMain/progress/Frame3/c79/c84"]
+layout_mode = 0
+offset_left = 429.921
+offset_top = 3.024
+offset_right = 607.185
+offset_bottom = 19.332
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame3/c79/c84/c82_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.264
+offset_bottom = 16.308
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c83" type="TextureRect" parent="Window/UIResMain/progress/Frame3/c79/c84"]
+layout_mode = 0
+offset_left = 611.448
+offset_top = 1.6365
+offset_right = 615.511
+offset_bottom = 597.768
+texture = ExtResource("g1475-c83")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_4" type="Control" parent="Window/UIResMain/progress/Frame3/c79/c84"]
+layout_mode = 0
+offset_left = 167.001
+offset_top = 2.478
+offset_right = 344.265
+offset_bottom = 18.7875
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame3/c79/c84/c82_4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.264
+offset_bottom = 16.3095
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame4" type="Control" parent="Window/UIResMain/progress"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1259.24
+offset_bottom = 53.4945
+mouse_filter = 2
+visible = false
+
+[node name="c75" type="TextureRect" parent="Window/UIResMain/progress/Frame4"]
+layout_mode = 0
+offset_left = 619.294
+offset_top = 12.117
+offset_right = 1259.24
+offset_bottom = 47.367
+texture = ExtResource("g1475-c75")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c77" type="Control" parent="Window/UIResMain/progress/Frame4"]
+layout_mode = 0
+offset_left = 621.938
+offset_top = 13.935
+offset_right = 1258.47
+offset_bottom = 45.5595
+mouse_filter = 2
+
+[node name="c76" type="TextureRect" parent="Window/UIResMain/progress/Frame4/c77"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 636.531
+offset_bottom = 31.6245
+texture = ExtResource("g1475-c76")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c79" type="Control" parent="Window/UIResMain/progress/Frame4"]
+layout_mode = 0
+offset_left = 441.941
+offset_top = 1.446
+offset_right = 1067.22
+offset_bottom = 53.082
+mouse_filter = 2
+clip_contents = true
+
+[node name="c84" type="Control" parent="Window/UIResMain/progress/Frame4/c79"]
+layout_mode = 0
+offset_left = 187.387
+offset_top = 17.349
+offset_right = 810.038
+offset_bottom = 39.21
+mouse_filter = 2
+
+[node name="c80" type="TextureRect" parent="Window/UIResMain/progress/Frame4/c79/c84"]
+layout_mode = 0
+offset_left = 622.65
+offset_top = 0
+offset_right = 644.511
+offset_bottom = 622.65
+texture = ExtResource("g1475-c80")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82" type="Control" parent="Window/UIResMain/progress/Frame4/c79/c84"]
+layout_mode = 0
+offset_left = 7.287
+offset_top = 2.529
+offset_right = 184.549
+offset_bottom = 18.837
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame4/c79/c84/c82"]
+layout_mode = 0
+offset_left = 177.262
+offset_top = 0
+offset_right = 193.57
+offset_bottom = 177.262
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_2" type="Control" parent="Window/UIResMain/progress/Frame4/c79/c84"]
+layout_mode = 0
+offset_left = 292.513
+offset_top = 2.181
+offset_right = 469.776
+offset_bottom = 18.4905
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame4/c79/c84/c82_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.262
+offset_bottom = 16.3095
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_3" type="Control" parent="Window/UIResMain/progress/Frame4/c79/c84"]
+layout_mode = 0
+offset_left = 429.921
+offset_top = 3.024
+offset_right = 607.185
+offset_bottom = 19.332
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame4/c79/c84/c82_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.264
+offset_bottom = 16.308
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c83" type="TextureRect" parent="Window/UIResMain/progress/Frame4/c79/c84"]
+layout_mode = 0
+offset_left = 611.448
+offset_top = 1.6365
+offset_right = 615.511
+offset_bottom = 597.768
+texture = ExtResource("g1475-c83")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_4" type="Control" parent="Window/UIResMain/progress/Frame4/c79/c84"]
+layout_mode = 0
+offset_left = 167.001
+offset_top = 2.478
+offset_right = 344.265
+offset_bottom = 18.7875
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame4/c79/c84/c82_4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.264
+offset_bottom = 16.3095
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame5" type="Control" parent="Window/UIResMain/progress"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1259.24
+offset_bottom = 53.4945
+mouse_filter = 2
+visible = false
+
+[node name="c75" type="TextureRect" parent="Window/UIResMain/progress/Frame5"]
+layout_mode = 0
+offset_left = 619.294
+offset_top = 12.117
+offset_right = 1259.24
+offset_bottom = 47.367
+texture = ExtResource("g1475-c75")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c77" type="Control" parent="Window/UIResMain/progress/Frame5"]
+layout_mode = 0
+offset_left = 621.938
+offset_top = 13.935
+offset_right = 1258.47
+offset_bottom = 45.5595
+mouse_filter = 2
+
+[node name="c76" type="TextureRect" parent="Window/UIResMain/progress/Frame5/c77"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 636.531
+offset_bottom = 31.6245
+texture = ExtResource("g1475-c76")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c79" type="Control" parent="Window/UIResMain/progress/Frame5"]
+layout_mode = 0
+offset_left = 626.456
+offset_top = 1.446
+offset_right = 1251.74
+offset_bottom = 53.082
+mouse_filter = 2
+clip_contents = true
+
+[node name="c84" type="Control" parent="Window/UIResMain/progress/Frame5/c79"]
+layout_mode = 0
+offset_left = 2.8725
+offset_top = 17.349
+offset_right = 625.523
+offset_bottom = 39.21
+mouse_filter = 2
+
+[node name="c80" type="TextureRect" parent="Window/UIResMain/progress/Frame5/c79/c84"]
+layout_mode = 0
+offset_left = 622.65
+offset_top = 0
+offset_right = 644.511
+offset_bottom = 622.65
+texture = ExtResource("g1475-c80")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82" type="Control" parent="Window/UIResMain/progress/Frame5/c79/c84"]
+layout_mode = 0
+offset_left = 7.287
+offset_top = 2.529
+offset_right = 184.549
+offset_bottom = 18.837
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame5/c79/c84/c82"]
+layout_mode = 0
+offset_left = 177.262
+offset_top = 0
+offset_right = 193.57
+offset_bottom = 177.262
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_2" type="Control" parent="Window/UIResMain/progress/Frame5/c79/c84"]
+layout_mode = 0
+offset_left = 292.513
+offset_top = 2.181
+offset_right = 469.776
+offset_bottom = 18.4905
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame5/c79/c84/c82_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.262
+offset_bottom = 16.3095
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_3" type="Control" parent="Window/UIResMain/progress/Frame5/c79/c84"]
+layout_mode = 0
+offset_left = 429.921
+offset_top = 3.024
+offset_right = 607.185
+offset_bottom = 19.332
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame5/c79/c84/c82_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.264
+offset_bottom = 16.308
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c83" type="TextureRect" parent="Window/UIResMain/progress/Frame5/c79/c84"]
+layout_mode = 0
+offset_left = 611.448
+offset_top = 1.6365
+offset_right = 615.511
+offset_bottom = 597.768
+texture = ExtResource("g1475-c83")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = 1.5708
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c82_4" type="Control" parent="Window/UIResMain/progress/Frame5/c79/c84"]
+layout_mode = 0
+offset_left = 167.001
+offset_top = 2.478
+offset_right = 344.265
+offset_bottom = 18.7875
+mouse_filter = 2
+
+[node name="c81" type="TextureRect" parent="Window/UIResMain/progress/Frame5/c79/c84/c82_4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 177.264
+offset_bottom = 16.3095
+texture = ExtResource("g1475-c81")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c86" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 675.525
+offset_top = 279.6
+offset_right = 706.2
+offset_bottom = 299.175
+text = "-"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+rotation = 1.5708
+
+[node name="c87" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 640.575
+offset_top = 294.075
+offset_right = 715.8
+offset_bottom = 315.9
+text = "360钻"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.4, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c88" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 828.825
+offset_top = 294.075
+offset_right = 904.05
+offset_bottom = 315.9
+text = "540钻"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.4, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c86_2" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 863.775
+offset_top = 279.6
+offset_right = 894.45
+offset_bottom = 299.175
+text = "-"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+rotation = 1.5708
+
+[node name="c89" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 1017.15
+offset_top = 294.075
+offset_right = 1092
+offset_bottom = 315.9
+text = "720钻"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.4, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c86_3" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 1052.1
+offset_top = 279.6
+offset_right = 1082.77
+offset_bottom = 299.175
+text = "-"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+rotation = 1.5708
+
+[node name="c86_4" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 491.775
+offset_top = 279.6
+offset_right = 522.45
+offset_bottom = 299.175
+text = "-"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+rotation = 1.5708
+
+[node name="c90" type="Label" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 460.275
+offset_top = 294.075
+offset_right = 519.375
+offset_bottom = 315.9
+text = "15钻"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.4, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.2, 0.8, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="ctlGift1" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 620.156
+offset_top = 639.258
+offset_right = 705.252
+offset_bottom = 694.167
+mouse_filter = 2
+
+[node name="Frame1" type="Control" parent="Window/UIResMain/ctlGift1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 54.909
+mouse_filter = 2
+
+[node name="c94" type="Control" parent="Window/UIResMain/ctlGift1/Frame1"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 9.162
+offset_right = 83.868
+offset_bottom = 45.666
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift1/Frame1/c94"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift1/Frame1/c94/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift1/Frame1/c94"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Frame2" type="Control" parent="Window/UIResMain/ctlGift1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 54.909
+mouse_filter = 2
+visible = false
+
+[node name="btnGet" type="TextureButton" parent="Window/UIResMain/ctlGift1/Frame2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 8.589
+offset_right = 85.0965
+offset_bottom = 46.188
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/UIResMain/ctlGift1/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/UIResMain/ctlGift1/Frame2/btnGet/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c94" type="Control" parent="Window/UIResMain/ctlGift1/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 0.573
+offset_right = 83.868
+offset_bottom = 37.077
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift1/Frame2/btnGet/c94"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift1/Frame2/btnGet/c94/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift1/Frame2/btnGet/c94"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Hover" type="Control" parent="Window/UIResMain/ctlGift1/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+visible = false
+
+[node name="c94_2" type="Control" parent="Window/UIResMain/ctlGift1/Frame2/btnGet/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift1/Frame2/btnGet/Hover/c94_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift1/Frame2/btnGet/Hover/c94_2/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift1/Frame2/btnGet/Hover/c94_2"]
+layout_mode = 0
+offset_left = 19.9665
+offset_top = 7.398
+offset_right = 64.9065
+offset_bottom = 27.7545
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20.0232
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Pressed" type="Control" parent="Window/UIResMain/ctlGift1/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+visible = false
+
+[node name="c94_3" type="Control" parent="Window/UIResMain/ctlGift1/Frame2/btnGet/Pressed"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 0.573
+offset_right = 83.868
+offset_bottom = 37.077
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift1/Frame2/btnGet/Pressed/c94_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift1/Frame2/btnGet/Pressed/c94_3/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift1/Frame2/btnGet/Pressed/c94_3"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Frame3" type="Control" parent="Window/UIResMain/ctlGift1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 54.909
+mouse_filter = 2
+visible = false
+
+[node name="c94" type="Control" parent="Window/UIResMain/ctlGift1/Frame3"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 9.162
+offset_right = 83.868
+offset_bottom = 45.666
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift1/Frame3/c94"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift1/Frame3/c94/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift1/Frame3/c94"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c97" type="Control" parent="Window/UIResMain/ctlGift1/Frame3"]
+layout_mode = 0
+offset_left = 3.0945
+offset_top = 0
+offset_right = 81.942
+offset_bottom = 54.909
+mouse_filter = 2
+
+[node name="c96" type="TextureRect" parent="Window/UIResMain/ctlGift1/Frame3/c97"]
+layout_mode = 0
+offset_left = 0
+offset_top = 21.3416
+offset_right = 71.6229
+offset_bottom = 56.5064
+texture = ExtResource("g1475-c96")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -0.302568
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c98" type="Label" parent="Window/UIResMain/ctlGift1/Frame3"]
+layout_mode = 0
+offset_left = 12.5715
+offset_top = 25.5074
+offset_right = 70.392
+offset_bottom = 48.2729
+text = "已领取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21.4456
+theme_override_colors/font_color = Color(0.843137, 0.2, 0, 1)
+theme_override_colors/font_outline_color = Color(0.968627, 0.960784, 0.972549, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+rotation = -0.314303
+
+[node name="ctlGift0" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 433.93
+offset_top = 639.258
+offset_right = 519.027
+offset_bottom = 694.167
+mouse_filter = 2
+
+[node name="Frame1" type="Control" parent="Window/UIResMain/ctlGift0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 54.909
+mouse_filter = 2
+
+[node name="c94" type="Control" parent="Window/UIResMain/ctlGift0/Frame1"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 9.162
+offset_right = 83.868
+offset_bottom = 45.666
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift0/Frame1/c94"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift0/Frame1/c94/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift0/Frame1/c94"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Frame2" type="Control" parent="Window/UIResMain/ctlGift0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 54.909
+mouse_filter = 2
+visible = false
+
+[node name="btnGet" type="TextureButton" parent="Window/UIResMain/ctlGift0/Frame2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 8.589
+offset_right = 85.0965
+offset_bottom = 46.188
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/UIResMain/ctlGift0/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/UIResMain/ctlGift0/Frame2/btnGet/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c94" type="Control" parent="Window/UIResMain/ctlGift0/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 0.573
+offset_right = 83.868
+offset_bottom = 37.077
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift0/Frame2/btnGet/c94"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift0/Frame2/btnGet/c94/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift0/Frame2/btnGet/c94"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Hover" type="Control" parent="Window/UIResMain/ctlGift0/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+visible = false
+
+[node name="c94_2" type="Control" parent="Window/UIResMain/ctlGift0/Frame2/btnGet/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift0/Frame2/btnGet/Hover/c94_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift0/Frame2/btnGet/Hover/c94_2/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift0/Frame2/btnGet/Hover/c94_2"]
+layout_mode = 0
+offset_left = 19.9665
+offset_top = 7.398
+offset_right = 64.9065
+offset_bottom = 27.7545
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20.0232
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Pressed" type="Control" parent="Window/UIResMain/ctlGift0/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+visible = false
+
+[node name="c94_3" type="Control" parent="Window/UIResMain/ctlGift0/Frame2/btnGet/Pressed"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 0.573
+offset_right = 83.868
+offset_bottom = 37.077
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift0/Frame2/btnGet/Pressed/c94_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift0/Frame2/btnGet/Pressed/c94_3/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift0/Frame2/btnGet/Pressed/c94_3"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Frame3" type="Control" parent="Window/UIResMain/ctlGift0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 54.909
+mouse_filter = 2
+visible = false
+
+[node name="c94" type="Control" parent="Window/UIResMain/ctlGift0/Frame3"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 9.162
+offset_right = 83.868
+offset_bottom = 45.666
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift0/Frame3/c94"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift0/Frame3/c94/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift0/Frame3/c94"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c97" type="Control" parent="Window/UIResMain/ctlGift0/Frame3"]
+layout_mode = 0
+offset_left = 3.0945
+offset_top = 0
+offset_right = 81.942
+offset_bottom = 54.909
+mouse_filter = 2
+
+[node name="c96" type="TextureRect" parent="Window/UIResMain/ctlGift0/Frame3/c97"]
+layout_mode = 0
+offset_left = 0
+offset_top = 21.3416
+offset_right = 71.6229
+offset_bottom = 56.5064
+texture = ExtResource("g1475-c96")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -0.302568
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c98" type="Label" parent="Window/UIResMain/ctlGift0/Frame3"]
+layout_mode = 0
+offset_left = 12.5715
+offset_top = 25.5074
+offset_right = 70.392
+offset_bottom = 48.2729
+text = "已领取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21.4456
+theme_override_colors/font_color = Color(0.843137, 0.2, 0, 1)
+theme_override_colors/font_outline_color = Color(0.968627, 0.960784, 0.972549, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+rotation = -0.314303
+
+[node name="ctlGift2" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 809.455
+offset_top = 639.258
+offset_right = 894.552
+offset_bottom = 694.167
+mouse_filter = 2
+
+[node name="Frame1" type="Control" parent="Window/UIResMain/ctlGift2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 54.909
+mouse_filter = 2
+
+[node name="c94" type="Control" parent="Window/UIResMain/ctlGift2/Frame1"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 9.162
+offset_right = 83.868
+offset_bottom = 45.666
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift2/Frame1/c94"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift2/Frame1/c94/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift2/Frame1/c94"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Frame2" type="Control" parent="Window/UIResMain/ctlGift2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 54.909
+mouse_filter = 2
+visible = false
+
+[node name="btnGet" type="TextureButton" parent="Window/UIResMain/ctlGift2/Frame2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 8.589
+offset_right = 85.0965
+offset_bottom = 46.188
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/UIResMain/ctlGift2/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/UIResMain/ctlGift2/Frame2/btnGet/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c94" type="Control" parent="Window/UIResMain/ctlGift2/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 0.573
+offset_right = 83.868
+offset_bottom = 37.077
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift2/Frame2/btnGet/c94"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift2/Frame2/btnGet/c94/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift2/Frame2/btnGet/c94"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Hover" type="Control" parent="Window/UIResMain/ctlGift2/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+visible = false
+
+[node name="c94_2" type="Control" parent="Window/UIResMain/ctlGift2/Frame2/btnGet/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift2/Frame2/btnGet/Hover/c94_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift2/Frame2/btnGet/Hover/c94_2/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift2/Frame2/btnGet/Hover/c94_2"]
+layout_mode = 0
+offset_left = 19.9665
+offset_top = 7.398
+offset_right = 64.9065
+offset_bottom = 27.7545
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20.0232
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Pressed" type="Control" parent="Window/UIResMain/ctlGift2/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+visible = false
+
+[node name="c94_3" type="Control" parent="Window/UIResMain/ctlGift2/Frame2/btnGet/Pressed"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 0.573
+offset_right = 83.868
+offset_bottom = 37.077
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift2/Frame2/btnGet/Pressed/c94_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift2/Frame2/btnGet/Pressed/c94_3/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift2/Frame2/btnGet/Pressed/c94_3"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Frame3" type="Control" parent="Window/UIResMain/ctlGift2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 54.909
+mouse_filter = 2
+visible = false
+
+[node name="c94" type="Control" parent="Window/UIResMain/ctlGift2/Frame3"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 9.162
+offset_right = 83.868
+offset_bottom = 45.666
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift2/Frame3/c94"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift2/Frame3/c94/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift2/Frame3/c94"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c97" type="Control" parent="Window/UIResMain/ctlGift2/Frame3"]
+layout_mode = 0
+offset_left = 3.0945
+offset_top = 0
+offset_right = 81.942
+offset_bottom = 54.909
+mouse_filter = 2
+
+[node name="c96" type="TextureRect" parent="Window/UIResMain/ctlGift2/Frame3/c97"]
+layout_mode = 0
+offset_left = 0
+offset_top = 21.3416
+offset_right = 71.6229
+offset_bottom = 56.5064
+texture = ExtResource("g1475-c96")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -0.302568
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c98" type="Label" parent="Window/UIResMain/ctlGift2/Frame3"]
+layout_mode = 0
+offset_left = 12.5715
+offset_top = 25.5074
+offset_right = 70.392
+offset_bottom = 48.2729
+text = "已领取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21.4456
+theme_override_colors/font_color = Color(0.843137, 0.2, 0, 1)
+theme_override_colors/font_outline_color = Color(0.968627, 0.960784, 0.972549, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+rotation = -0.314303
+
+[node name="ctlGift3" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 998.755
+offset_top = 639.258
+offset_right = 1083.85
+offset_bottom = 694.167
+mouse_filter = 2
+
+[node name="Frame1" type="Control" parent="Window/UIResMain/ctlGift3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 54.909
+mouse_filter = 2
+
+[node name="c94" type="Control" parent="Window/UIResMain/ctlGift3/Frame1"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 9.162
+offset_right = 83.868
+offset_bottom = 45.666
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift3/Frame1/c94"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift3/Frame1/c94/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift3/Frame1/c94"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Frame2" type="Control" parent="Window/UIResMain/ctlGift3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 54.909
+mouse_filter = 2
+visible = false
+
+[node name="btnGet" type="TextureButton" parent="Window/UIResMain/ctlGift3/Frame2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 8.589
+offset_right = 85.0965
+offset_bottom = 46.188
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/UIResMain/ctlGift3/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/UIResMain/ctlGift3/Frame2/btnGet/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c94" type="Control" parent="Window/UIResMain/ctlGift3/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 0.573
+offset_right = 83.868
+offset_bottom = 37.077
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift3/Frame2/btnGet/c94"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift3/Frame2/btnGet/c94/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift3/Frame2/btnGet/c94"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Hover" type="Control" parent="Window/UIResMain/ctlGift3/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+visible = false
+
+[node name="c94_2" type="Control" parent="Window/UIResMain/ctlGift3/Frame2/btnGet/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift3/Frame2/btnGet/Hover/c94_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift3/Frame2/btnGet/Hover/c94_2/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift3/Frame2/btnGet/Hover/c94_2"]
+layout_mode = 0
+offset_left = 19.9665
+offset_top = 7.398
+offset_right = 64.9065
+offset_bottom = 27.7545
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20.0232
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Pressed" type="Control" parent="Window/UIResMain/ctlGift3/Frame2/btnGet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 37.599
+mouse_filter = 2
+visible = false
+
+[node name="c94_3" type="Control" parent="Window/UIResMain/ctlGift3/Frame2/btnGet/Pressed"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 0.573
+offset_right = 83.868
+offset_bottom = 37.077
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift3/Frame2/btnGet/Pressed/c94_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift3/Frame2/btnGet/Pressed/c94_3/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift3/Frame2/btnGet/Pressed/c94_3"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Frame3" type="Control" parent="Window/UIResMain/ctlGift3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85.0965
+offset_bottom = 54.909
+mouse_filter = 2
+visible = false
+
+[node name="c94" type="Control" parent="Window/UIResMain/ctlGift3/Frame3"]
+layout_mode = 0
+offset_left = 1.2495
+offset_top = 9.162
+offset_right = 83.868
+offset_bottom = 45.666
+mouse_filter = 2
+
+[node name="c92" type="Control" parent="Window/UIResMain/ctlGift3/Frame3/c94"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+mouse_filter = 2
+
+[node name="c91" type="TextureRect" parent="Window/UIResMain/ctlGift3/Frame3/c94/c92"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.6185
+offset_bottom = 36.504
+texture = ExtResource("g1475-c91")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c93" type="Label" parent="Window/UIResMain/ctlGift3/Frame3/c94"]
+layout_mode = 0
+offset_left = 19.386
+offset_top = 7.182
+offset_right = 63.0165
+offset_bottom = 26.946
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.44
+theme_override_colors/font_color = Color(0.623529, 0.188235, 0.00392157, 1)
+theme_override_colors/font_outline_color = Color(1, 0.905882, 0.0352941, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c97" type="Control" parent="Window/UIResMain/ctlGift3/Frame3"]
+layout_mode = 0
+offset_left = 3.0945
+offset_top = 0
+offset_right = 81.942
+offset_bottom = 54.909
+mouse_filter = 2
+
+[node name="c96" type="TextureRect" parent="Window/UIResMain/ctlGift3/Frame3/c97"]
+layout_mode = 0
+offset_left = 0
+offset_top = 21.3416
+offset_right = 71.6229
+offset_bottom = 56.5064
+texture = ExtResource("g1475-c96")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -0.302568
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c98" type="Label" parent="Window/UIResMain/ctlGift3/Frame3"]
+layout_mode = 0
+offset_left = 12.5715
+offset_top = 25.5074
+offset_right = 70.392
+offset_bottom = 48.2729
+text = "已领取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21.4456
+theme_override_colors/font_color = Color(0.843137, 0.2, 0, 1)
+theme_override_colors/font_outline_color = Color(0.968627, 0.960784, 0.972549, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+rotation = -0.314303
+
+[node name="c101" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 393.45
+offset_top = 343.125
+offset_right = 561.45
+offset_bottom = 706.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c100" type="TextureRect" parent="Window/UIResMain/c101"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 168
+offset_bottom = 363
+texture = ExtResource("g1475-c100")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c101_2" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 580.725
+offset_top = 343.125
+offset_right = 748.725
+offset_bottom = 706.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c100" type="TextureRect" parent="Window/UIResMain/c101_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 168
+offset_bottom = 363
+texture = ExtResource("g1475-c100")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c101_3" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 768
+offset_top = 343.125
+offset_right = 936
+offset_bottom = 706.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c100" type="TextureRect" parent="Window/UIResMain/c101_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 168
+offset_bottom = 363
+texture = ExtResource("g1475-c100")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c101_4" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 955.425
+offset_top = 343.125
+offset_right = 1123.43
+offset_bottom = 706.125
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="c100" type="TextureRect" parent="Window/UIResMain/c101_4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 168
+offset_bottom = 363
+texture = ExtResource("g1475-c100")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c107" type="TextureButton" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 813.555
+offset_top = 82.689
+offset_right = 1205.13
+offset_bottom = 416.275
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_follows_drawing = true
+
+[node name="ButtonContent" type="Control" parent="Window/UIResMain/c107"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 391.577
+offset_bottom = 333.587
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/UIResMain/c107/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 391.577
+offset_bottom = 333.587
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c103" type="Control" parent="Window/UIResMain/c107"]
+layout_mode = 0
+offset_left = 232.32
+offset_top = 0.786
+offset_right = 282.795
+offset_bottom = 51.261
+mouse_filter = 2
+
+[node name="c102" type="TextureRect" parent="Window/UIResMain/c107/c103"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 50.475
+offset_bottom = 50.475
+texture = ExtResource("g1475-c102")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hover" type="Control" parent="Window/UIResMain/c107"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 391.577
+offset_bottom = 333.587
+mouse_filter = 2
+visible = false
+
+[node name="c103_2" type="Control" parent="Window/UIResMain/c107/Hover"]
+layout_mode = 0
+offset_left = 231.534
+offset_top = 0
+offset_right = 283.522
+offset_bottom = 51.9885
+mouse_filter = 2
+
+[node name="c102" type="TextureRect" parent="Window/UIResMain/c107/Hover/c103_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51.9885
+offset_bottom = 51.9885
+texture = ExtResource("g1475-c102")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c105" type="Control" parent="Window/UIResMain/c107/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 30.684
+offset_right = 391.577
+offset_bottom = 333.587
+mouse_filter = 2
+
+[node name="c104" type="TextureRect" parent="Window/UIResMain/c107/Hover/c105"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 391.577
+offset_bottom = 302.903
+texture = ExtResource("g1475-c104")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c106" type="Label" parent="Window/UIResMain/c107/Hover"]
+layout_mode = 0
+offset_left = 12.945
+offset_top = 98.286
+offset_right = 366.345
+offset_bottom = 116.286
+text = "1.消费达到对应档位后，可领取该档位奖励。"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="c106_line2" type="Label" parent="Window/UIResMain/c107/Hover"]
+layout_mode = 0
+offset_left = 12.945
+offset_top = 123.786
+offset_right = 376.92
+offset_bottom = 141.786
+text = "2.部分档位VIP用户可领取额外奖励。每档奖励"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="c106_line3" type="Label" parent="Window/UIResMain/c107/Hover"]
+layout_mode = 0
+offset_left = 12.945
+offset_top = 147.786
+offset_right = 368.445
+offset_bottom = 165.786
+text = "仅可领取1次，若领取奖励时为非VIP则视为放"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="c106_line4" type="Label" parent="Window/UIResMain/c107/Hover"]
+layout_mode = 0
+offset_left = 12.945
+offset_top = 171.786
+offset_right = 181.845
+offset_bottom = 189.786
+text = "弃本档VIP特权奖励。"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="c106_line5" type="Label" parent="Window/UIResMain/c107/Hover"]
+layout_mode = 0
+offset_left = 12.945
+offset_top = 195.786
+offset_right = 370.02
+offset_bottom = 213.786
+text = "3.所有档位奖励领取完成后，本轮累计洛克钻"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="c106_line6" type="Label" parent="Window/UIResMain/c107/Hover"]
+layout_mode = 0
+offset_left = 12.945
+offset_top = 219.786
+offset_right = 372.945
+offset_bottom = 237.786
+text = "消费礼包将会重置，可再次参与并进行领取。"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="c106_line7" type="Label" parent="Window/UIResMain/c107/Hover"]
+layout_mode = 0
+offset_left = 12.945
+offset_top = 243.786
+offset_right = 370.02
+offset_bottom = 261.786
+text = "4.超出当次礼包最高档位部分的进度会延续至"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="c106_line8" type="Label" parent="Window/UIResMain/c107/Hover"]
+layout_mode = 0
+offset_left = 12.945
+offset_top = 267.786
+offset_right = 378.045
+offset_bottom = 285.786
+text = "下一次礼包，最多累积3600进度，记得及时领"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="c106_line9" type="Label" parent="Window/UIResMain/c107/Hover"]
+layout_mode = 0
+offset_left = 12.945
+offset_top = 291.786
+offset_right = 102.945
+offset_bottom = 309.786
+text = "取奖励哦！"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="Pressed" type="Control" parent="Window/UIResMain/c107"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 391.577
+offset_bottom = 333.587
+mouse_filter = 2
+visible = false
+
+[node name="c103_3" type="Control" parent="Window/UIResMain/c107/Pressed"]
+layout_mode = 0
+offset_left = 232.32
+offset_top = 0.786
+offset_right = 282.795
+offset_bottom = 51.261
+mouse_filter = 2
+
+[node name="c102" type="TextureRect" parent="Window/UIResMain/c107/Pressed/c103_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 50.475
+offset_bottom = 50.475
+texture = ExtResource("g1475-c102")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ctlTip_0" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 416.25
+offset_top = 383.175
+offset_right = 537.675
+offset_bottom = 485.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+
+[node name="c108" type="TextureRect" parent="Window/UIResMain/ctlTip_0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 121.425
+offset_bottom = 102
+texture = ExtResource("g1475-c108")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ctlTip_1" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 605.25
+offset_top = 383.175
+offset_right = 726.675
+offset_bottom = 485.175
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+
+[node name="c108" type="TextureRect" parent="Window/UIResMain/ctlTip_1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 121.425
+offset_bottom = 102
+texture = ExtResource("g1475-c108")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ctlTip_2" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 792.75
+offset_top = 381
+offset_right = 914.175
+offset_bottom = 483
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+
+[node name="c108" type="TextureRect" parent="Window/UIResMain/ctlTip_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 121.425
+offset_bottom = 102
+texture = ExtResource("g1475-c108")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ctlTip_3" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 981.075
+offset_top = 381
+offset_right = 1102.5
+offset_bottom = 483
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+
+[node name="c108" type="TextureRect" parent="Window/UIResMain/ctlTip_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 121.425
+offset_bottom = 102
+texture = ExtResource("g1475-c108")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ctlVipTip_0" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 602.25
+offset_top = 545.1
+offset_right = 723.675
+offset_bottom = 647.1
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+
+[node name="c108" type="TextureRect" parent="Window/UIResMain/ctlVipTip_0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 121.425
+offset_bottom = 102
+texture = ExtResource("g1475-c108")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ctlVipTip_1" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 791.25
+offset_top = 545.1
+offset_right = 912.675
+offset_bottom = 647.1
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+
+[node name="c108" type="TextureRect" parent="Window/UIResMain/ctlVipTip_1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 121.425
+offset_bottom = 102
+texture = ExtResource("g1475-c108")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ctlVipTip_2" type="Control" parent="Window/UIResMain"]
+layout_mode = 0
+offset_left = 981.075
+offset_top = 545.1
+offset_right = 1102.5
+offset_bottom = 647.1
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+
+[node name="c108" type="TextureRect" parent="Window/UIResMain/ctlVipTip_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 121.425
+offset_bottom = 102
+texture = ExtResource("g1475-c108")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Confirm" parent="." instance=ExtResource("common_alert")]
+
+[node name="Tooltip" parent="." instance=ExtResource("item_tooltip")]
+
+[node name="Feedback" parent="Window/UIResMain/btnClose" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/UIResMain/ctlGift1/Frame2/btnGet" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/UIResMain/ctlGift0/Frame2/btnGet" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/UIResMain/ctlGift2/Frame2/btnGet" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/UIResMain/ctlGift3/Frame2/btnGet" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/UIResMain/c107" instance=ExtResource("button_feedback")]

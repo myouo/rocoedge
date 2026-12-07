@@ -1,0 +1,117 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="atlas"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+
+[ext_resource type="Script" path="res://Scripts/tooltip_bubble.gd" id="bubble_script"]
+
+[sub_resource type="AtlasTexture" id="background"]
+atlas = ExtResource("atlas")
+region = Rect2(1234, 526, 158, 63)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="arrow"]
+atlas = ExtResource("atlas")
+region = Rect2(694, 704, 13, 10)
+filter_clip = true
+
+[node name="SkillTooltip" type="Control"]
+layout_mode = 3
+visible = false
+offset_right = 248.0
+offset_bottom = 150.0
+z_index = 100
+mouse_filter = 1
+script = ExtResource("bubble_script")
+metadata/bubble_node_source_node = 1
+
+[node name="SkinNode" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/bubble_node_source_node = 3
+
+[node name="BubbleSkin" type="Control" parent="SkinNode"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/bubble_skin_source_node = 1
+
+[node name="Background" type="NinePatchRect" parent="SkinNode/BubbleSkin"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("background")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+mouse_filter = 2
+metadata/bubble_skin_source_node = 3
+
+[node name="Arrow" type="TextureRect" parent="SkinNode/BubbleSkin"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 140.0
+offset_right = 35.0
+offset_bottom = 150.0
+texture = SubResource("arrow")
+expand_mode = 1
+mouse_filter = 2
+metadata/bubble_skin_source_node = 2
+
+[node name="SkinMessage" type="RichTextLabel" parent="SkinNode/BubbleSkin"]
+layout_mode = 0
+visible = false
+offset_bottom = 25.2
+mouse_filter = 2
+metadata/bubble_skin_source_node = 4
+
+[node name="Content" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_bottom = 6
+mouse_filter = 1
+
+[node name="Scroll" type="ScrollContainer" parent="Content"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+mouse_filter = 0
+
+[node name="Description" type="RichTextLabel" parent="Content/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 3
+scroll_active = false
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+metadata/bubble_node_source_node = 2
+
+[node name="DismissDelay" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true

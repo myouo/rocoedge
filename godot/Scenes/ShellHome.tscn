@@ -1,0 +1,1688 @@
+[gd_scene load_steps=37 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Shell/official_home_screen.gd" id="screen"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7d11d9b32ebb801a4fff259dfdaffdae450f8571d22c0bc8eb03da86ccc576d5.tres" id="home_bg"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/decaac28f189eb8310d03e3156bf0dd8840612b4c5809c747ef1ad38d1668999.tres" id="atlas0"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2957a2c6eb0b9ff71a605a6560eea2b3c647d0421cc9ee65645f94e851ff113b.tres" id="atlas1"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialHomeBadge.tscn" id="badge"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialHomeLuna.tscn" id="luna"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="frame0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(2, 1111, 1591, 171)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame1"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(681, 906, 322, 191)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame2"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(334, 906, 343, 198)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame3"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(2, 906, 328, 201)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame4"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(1606, 2, 349, 209)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame5"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(497, 1286, 91, 83)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame6"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(779, 1286, 92, 81)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame7"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas1")
+region = Rect2(0, 0, 91, 83)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame8"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(1602, 1286, 40, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame9"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(1547, 1286, 51, 45)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame10"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(1260, 1286, 94, 76)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame11"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(1068, 1286, 85, 77)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame12"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(686, 1286, 89, 82)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame13"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(962, 1286, 102, 80)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame14"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(1157, 1286, 99, 76)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame15"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(1358, 1286, 88, 76)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame16"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(1738, 1286, 24, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame17"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(1710, 1286, 24, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame18"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(1597, 1111, 421, 114)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame19"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(1450, 1286, 93, 75)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame20"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(286, 1286, 99, 88)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame21"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(389, 1286, 104, 85)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame22"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(2, 1286, 280, 108)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame23"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(875, 1286, 83, 81)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame24"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(592, 1286, 90, 83)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame25"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(1646, 1286, 60, 28)
+filter_clip = true
+
+[node name="HomeScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("screen")
+mouse_filter = 2
+
+[node name="bgNode" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+texture = ExtResource("home_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_index = 0
+metadata/shell_binding = ""
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+z_index = -40
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_menu_bg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 6
+offset_top = 765
+offset_right = 1597
+offset_bottom = 936
+texture = SubResource("frame0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_index = 1
+metadata/shell_binding = ""
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="versusBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 927
+offset_top = 336.5
+offset_right = 1249
+offset_bottom = 527.5
+texture_normal = SubResource("frame1")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 3
+metadata/shell_binding = "Versus"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="versusBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 322
+offset_bottom = 191
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="versusBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 322
+offset_bottom = 191
+texture = SubResource("frame1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="pveBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1248.5
+offset_top = 333
+offset_right = 1591.5
+offset_bottom = 531
+texture_normal = SubResource("frame2")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 4
+metadata/shell_binding = "Unavailable"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="pveBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 343
+offset_bottom = 198
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="pveBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 343
+offset_bottom = 198
+texture = SubResource("frame2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_guide" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 929
+offset_top = 519.5
+offset_right = 1257
+offset_bottom = 720.5
+texture_normal = SubResource("frame3")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 5
+metadata/shell_binding = "Unavailable"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btn_guide"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 328
+offset_bottom = 201
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_guide/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 328
+offset_bottom = 201
+texture = SubResource("frame3")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_summon" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1249.5
+offset_top = 525.5
+offset_right = 1598.5
+offset_bottom = 734.5
+texture_normal = SubResource("frame4")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 6
+metadata/shell_binding = "Unavailable"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btn_summon"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 349
+offset_bottom = 209
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_summon/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 349
+offset_bottom = 209
+texture = SubResource("frame4")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="giftBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1395
+offset_top = 18.5
+offset_right = 1486
+offset_bottom = 101.5
+texture_normal = SubResource("frame5")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 7
+metadata/shell_binding = "GiftCenter"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="giftBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 91
+offset_bottom = 83
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="giftBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 91
+offset_bottom = 83
+texture = SubResource("frame5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="feedbackBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1294
+offset_top = 19.5
+offset_right = 1386
+offset_bottom = 100.5
+texture_normal = SubResource("frame6")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 8
+metadata/shell_binding = "ProblemFeedback"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="feedbackBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 92
+offset_bottom = 81
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="feedbackBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 92
+offset_bottom = 81
+texture = SubResource("frame6")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="mailBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1495
+offset_top = 18.5
+offset_right = 1586
+offset_bottom = 101.5
+texture_normal = SubResource("frame7")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 9
+metadata/shell_binding = "Mail"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="mailBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 91
+offset_bottom = 83
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="mailBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 91
+offset_bottom = 83
+texture = SubResource("frame7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_money" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 16
+offset_top = 12
+offset_right = 56
+offset_bottom = 52
+texture = SubResource("frame8")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_index = 10
+metadata/shell_binding = ""
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_diamond" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 179.5
+offset_top = 9.5
+offset_right = 230.5
+offset_bottom = 54.5
+texture = SubResource("frame9")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_index = 11
+metadata/shell_binding = ""
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_illustrate" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 469
+offset_top = 823
+offset_right = 563
+offset_bottom = 899
+texture_normal = SubResource("frame10")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 12
+metadata/shell_binding = "ToggleBooks"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btn_illustrate"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 94
+offset_bottom = 76
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_illustrate/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 94
+offset_bottom = 76
+texture = SubResource("frame10")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_system" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 243.5
+offset_top = 826
+offset_right = 328.5
+offset_bottom = 902
+texture_normal = SubResource("frame11")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 13
+metadata/shell_binding = "System"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btn_system"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85
+offset_bottom = 76
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_system/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 85
+offset_bottom = 76
+texture = SubResource("frame11")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_shop" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1439.5
+offset_top = 819
+offset_right = 1528.5
+offset_bottom = 901
+texture_normal = SubResource("frame12")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 14
+metadata/shell_binding = "ToggleShop"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btn_shop"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 89
+offset_bottom = 82
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_shop/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 89
+offset_bottom = 82
+texture = SubResource("frame12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_spiritBag" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 949
+offset_top = 824
+offset_right = 1051
+offset_bottom = 904
+texture_normal = SubResource("frame13")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 15
+metadata/shell_binding = "Pets"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btn_spiritBag"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 102
+offset_bottom = 80
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_spiritBag/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 102
+offset_bottom = 80
+texture = SubResource("frame13")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_bag" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 715
+offset_top = 826
+offset_right = 813
+offset_bottom = 902
+texture_normal = SubResource("frame14")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 16
+metadata/shell_binding = "Unavailable"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btn_bag"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 98
+offset_bottom = 76
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_bag/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 98
+offset_bottom = 76
+texture = SubResource("frame14")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_storage" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1194.5
+offset_top = 825
+offset_right = 1285.5
+offset_bottom = 903
+texture_normal = SubResource("frame15")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 17
+metadata/shell_binding = "Storage"
+metadata/shell_group = ""
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btn_storage"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 91
+offset_bottom = 78
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_storage/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 91
+offset_bottom = 78
+texture = SubResource("frame15")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_show" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 601
+offset_top = 854.5
+offset_right = 625
+offset_bottom = 829.5
+texture_normal = SubResource("frame16")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 18
+metadata/shell_binding = "ToggleBooks"
+metadata/shell_group = ""
+metadata/shell_toggle = 39
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btn_show"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 24
+offset_bottom = -25
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_show/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 24
+offset_bottom = -25
+texture = SubResource("frame16")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_hide" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 625
+offset_top = 829.5
+offset_right = 601
+offset_bottom = 854.5
+texture_normal = SubResource("frame17")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 19
+metadata/shell_binding = "ToggleBooks"
+metadata/shell_group = ""
+metadata/shell_toggle = 40
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btn_hide"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = -24
+offset_bottom = 25
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_hide/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = -24
+offset_bottom = 25
+texture = SubResource("frame17")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="showShopBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1544
+offset_top = 854.5
+offset_right = 1568
+offset_bottom = 829.5
+texture_normal = SubResource("frame16")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 20
+metadata/shell_binding = "ToggleShop"
+metadata/shell_group = ""
+metadata/shell_toggle = 43
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="showShopBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 24
+offset_bottom = -25
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="showShopBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 24
+offset_bottom = -25
+texture = SubResource("frame16")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="hideShopBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1568
+offset_top = 829.5
+offset_right = 1544
+offset_bottom = 854.5
+texture_normal = SubResource("frame17")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 21
+metadata/shell_binding = "ToggleShop"
+metadata/shell_group = ""
+metadata/shell_toggle = 44
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="hideShopBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = -24
+offset_bottom = 25
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="hideShopBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = -24
+offset_bottom = 25
+texture = SubResource("frame17")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_illustrate_bg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 299.5
+offset_top = 689
+offset_right = 720.5
+offset_bottom = 803
+texture = SubResource("frame18")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_index = 22
+metadata/shell_binding = ""
+metadata/shell_group = "Books"
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_pet" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 335.5
+offset_top = 716.5
+offset_right = 428.5
+offset_bottom = 791.5
+texture_normal = SubResource("frame19")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 23
+metadata/shell_binding = "SpiritBook"
+metadata/shell_group = "Books"
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btn_pet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 93
+offset_bottom = 75
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_pet/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 93
+offset_bottom = 75
+texture = SubResource("frame19")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_rank" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 468.5
+offset_top = 708
+offset_right = 567.5
+offset_bottom = 796
+texture_normal = SubResource("frame20")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 24
+metadata/shell_binding = "Unavailable"
+metadata/shell_group = "Books"
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btn_rank"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 99
+offset_bottom = 88
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_rank/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 99
+offset_bottom = 88
+texture = SubResource("frame20")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_evernote" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 596
+offset_top = 709.5
+offset_right = 700
+offset_bottom = 794.5
+texture_normal = SubResource("frame21")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 25
+metadata/shell_binding = "Unavailable"
+metadata/shell_group = "Books"
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="btn_evernote"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 85
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_evernote/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 85
+texture = SubResource("frame21")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_bg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1246
+offset_top = 692
+offset_right = 1526
+offset_bottom = 800
+texture = SubResource("frame22")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_index = 26
+metadata/shell_binding = ""
+metadata/shell_group = "Shop"
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="marketBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1281.13
+offset_top = 711.5
+offset_right = 1364.13
+offset_bottom = 792.5
+texture_normal = SubResource("frame23")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 27
+metadata/shell_binding = "Market"
+metadata/shell_group = "Shop"
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="marketBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 83
+offset_bottom = 81
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="marketBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 83
+offset_bottom = 81
+texture = SubResource("frame23")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="shopBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1407.63
+offset_top = 710.5
+offset_right = 1497.63
+offset_bottom = 793.5
+texture_normal = SubResource("frame24")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+metadata/source_index = 28
+metadata/shell_binding = "Shop"
+metadata/shell_group = "Shop"
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="shopBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 90
+offset_bottom = 83
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="shopBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 90
+offset_bottom = 83
+texture = SubResource("frame24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="AccountName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 195
+offset_top = 202
+offset_right = 445
+offset_bottom = 242
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+mouse_filter = 2
+metadata/shell_label = "AccountName"
+
+[node name="Coins" type="Label" parent="."]
+layout_mode = 0
+offset_left = 70
+offset_top = 16
+offset_right = 180
+offset_bottom = 48
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+mouse_filter = 2
+metadata/shell_label = "Coins"
+
+[node name="Diamonds" type="Label" parent="."]
+layout_mode = 0
+offset_left = 247
+offset_top = 16
+offset_right = 357
+offset_bottom = 48
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+mouse_filter = 2
+metadata/shell_label = "Diamonds"
+
+[node name="AccountAvatar" type="Control" parent="."]
+layout_mode = 0
+offset_left = 150
+offset_top = 258
+offset_right = 490
+offset_bottom = 728
+mouse_filter = 2
+
+[node name="Layer0" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer1" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer2" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer3" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer4" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer5" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer6" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer7" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer8" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer9" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer10" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer11" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer12" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer13" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer14" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer15" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer16" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer17" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer18" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer19" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer20" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer21" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer22" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer23" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer24" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer25" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer26" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer27" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer28" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer29" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer30" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Layer31" type="TextureRect" parent="AccountAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 340
+offset_bottom = 470
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="badgeNode" parent="." instance=ExtResource("badge")]
+layout_mode = 1
+offset_left = 140
+offset_top = 184
+offset_right = 220
+offset_bottom = 264
+mouse_filter = 2
+
+[node name="vipNode" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 434
+offset_top = 210
+offset_right = 494
+offset_bottom = 238
+texture = SubResource("frame25")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="tfUserTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 195
+offset_top = 235
+offset_right = 445
+offset_bottom = 275
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8, 0.4, 0.2, 1)
+theme_override_constants/outline_size = 4
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="node_luna" parent="." instance=ExtResource("luna")]
+layout_mode = 1
+offset_left = 18
+offset_top = 700
+offset_right = 226
+offset_bottom = 908
+mouse_filter = 2
+
+[node name="vip" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 106
+offset_top = 870
+offset_right = 166
+offset_bottom = 898
+texture = SubResource("frame25")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_index = 2
+metadata/shell_binding = ""
+metadata/shell_group = "Vip"
+metadata/shell_toggle = 0
+metadata/shell_room = -1
+metadata/shell_part = ""
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ShellStatus" type="Label" parent="."]
+layout_mode = 0
+offset_left = 400
+offset_top = 720
+offset_right = 1100
+offset_bottom = 762
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.219608, 0.203922, 0.321569, 1)
+mouse_filter = 2
+autowrap_mode = 3
+clip_text = false
+
+[node name="Feedback" parent="versusBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="pveBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_guide" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_summon" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="giftBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="feedbackBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="mailBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_illustrate" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_system" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_shop" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_spiritBag" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_bag" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_storage" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_show" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_hide" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="showShopBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="hideShopBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_pet" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_rank" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_evernote" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="marketBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="shopBtn" instance=ExtResource("button_feedback")]

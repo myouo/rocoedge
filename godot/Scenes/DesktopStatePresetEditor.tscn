@@ -1,0 +1,683 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://Themes/DesktopPreparation.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopPresetSkillChoice.tscn" id="skill"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopStateAnchorChoice.tscn" id="anchor"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopStateRuleChoice.tscn" id="rule"]
+[ext_resource type="Script" path="res://Scripts/QuickActions/desktop_state_preset_editor.gd" id="script"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopPresetMedicineChoice.tscn" id="choice"]
+
+[node name="PresetEditor" type="CanvasLayer"]
+layer = 84
+visible = false
+script = ExtResource("script")
+
+[node name="DesignBounds" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 820
+offset_bottom = 560
+visible = false
+mouse_filter = 2
+
+[node name="Backdrop" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+theme_type_variation = &"EditorBackdrop"
+mouse_filter = 0
+
+[node name="Frame" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 820
+offset_bottom = 560
+theme = ExtResource("theme")
+theme_type_variation = &"EditorFrame"
+mouse_filter = 0
+
+[node name="Sidebar" type="Panel" parent="Frame"]
+layout_mode = 0
+offset_left = 12
+offset_top = 64
+offset_right = 238
+offset_bottom = 496
+mouse_filter = 2
+theme_type_variation = &"EditorSidebar"
+
+[node name="NameRow" type="HBoxContainer" parent="Frame"]
+theme_override_constants/separation = 8
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = 52.0
+grow_horizontal = 2
+
+[node name="Caption" type="Label" parent="Frame/NameRow"]
+text = "预设名称"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"RequiredField"
+layout_mode = 2
+
+[node name="Required" type="Label" parent="Frame/NameRow"]
+text = "*"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"RequiredMark"
+layout_mode = 2
+
+[node name="Name" type="LineEdit" parent="Frame/NameRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_length = 32
+theme_type_variation = &"PresetName"
+
+[node name="Appearance" type="Button" parent="Frame/NameRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(104, 36)
+text = "切为深色"
+mouse_default_cursor_shape = 2
+
+[node name="Body" type="HBoxContainer" parent="Frame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 20.0
+offset_top = 70.0
+offset_right = -20.0
+offset_bottom = -66.0
+theme_override_constants/separation = 16
+
+[node name="SavedRules" type="VBoxContainer" parent="Frame/Body"]
+layout_mode = 2
+theme_override_constants/separation = 8
+custom_minimum_size = Vector2(210,0)
+
+[node name="NewRule" type="Button" parent="Frame/Body/SavedRules"]
+layout_mode = 2
+custom_minimum_size = Vector2(210, 32)
+text = "＋ 新增规则"
+mouse_default_cursor_shape = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Frame/Body/SavedRules"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+follow_focus = true
+
+[node name="Rules" type="VBoxContainer" parent="Frame/Body/SavedRules/Scroll"]
+layout_mode = 2
+theme_override_constants/separation = 8
+size_flags_horizontal = 3
+
+[node name="Rule0" parent="Frame/Body/SavedRules/Scroll/Rules" instance=ExtResource("rule")]
+layout_mode = 2
+
+[node name="Rule1" parent="Frame/Body/SavedRules/Scroll/Rules" instance=ExtResource("rule")]
+layout_mode = 2
+
+[node name="Rule2" parent="Frame/Body/SavedRules/Scroll/Rules" instance=ExtResource("rule")]
+layout_mode = 2
+
+[node name="Rule3" parent="Frame/Body/SavedRules/Scroll/Rules" instance=ExtResource("rule")]
+layout_mode = 2
+
+[node name="Rule4" parent="Frame/Body/SavedRules/Scroll/Rules" instance=ExtResource("rule")]
+layout_mode = 2
+
+[node name="Rule5" parent="Frame/Body/SavedRules/Scroll/Rules" instance=ExtResource("rule")]
+layout_mode = 2
+
+[node name="Rule6" parent="Frame/Body/SavedRules/Scroll/Rules" instance=ExtResource("rule")]
+layout_mode = 2
+
+[node name="Rule7" parent="Frame/Body/SavedRules/Scroll/Rules" instance=ExtResource("rule")]
+layout_mode = 2
+
+[node name="Rule8" parent="Frame/Body/SavedRules/Scroll/Rules" instance=ExtResource("rule")]
+layout_mode = 2
+
+[node name="Rule9" parent="Frame/Body/SavedRules/Scroll/Rules" instance=ExtResource("rule")]
+layout_mode = 2
+
+[node name="Rule10" parent="Frame/Body/SavedRules/Scroll/Rules" instance=ExtResource("rule")]
+layout_mode = 2
+
+[node name="Rule11" parent="Frame/Body/SavedRules/Scroll/Rules" instance=ExtResource("rule")]
+layout_mode = 2
+
+[node name="EditorColumn" type="VBoxContainer" parent="Frame/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(540,0)
+theme_override_constants/separation = 12
+
+[node name="FormScroll" type="ScrollContainer" parent="Frame/Body/EditorColumn"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+follow_focus = true
+
+[node name="Form" type="VBoxContainer" parent="Frame/Body/EditorColumn/FormScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(540,0)
+theme_override_constants/separation = 10
+
+[node name="AnchorMode" type="HBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Caption" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/AnchorMode"]
+text = "目标"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+custom_minimum_size = Vector2(64, 32)
+
+[node name="Mode0" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/AnchorMode"]
+layout_mode = 2
+custom_minimum_size = Vector2(106, 32)
+text = "按槽位"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Mode1" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/AnchorMode"]
+layout_mode = 2
+custom_minimum_size = Vector2(106, 32)
+text = "按宠物"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Slots" type="HBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Slot0" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Slots"]
+layout_mode = 2
+custom_minimum_size = Vector2(68, 32)
+text = "1"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Slot1" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Slots"]
+layout_mode = 2
+custom_minimum_size = Vector2(68, 32)
+text = "2"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Slot2" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Slots"]
+layout_mode = 2
+custom_minimum_size = Vector2(68, 32)
+text = "3"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Slot3" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Slots"]
+layout_mode = 2
+custom_minimum_size = Vector2(68, 32)
+text = "4"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Slot4" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Slots"]
+layout_mode = 2
+custom_minimum_size = Vector2(68, 32)
+text = "5"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Slot5" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Slots"]
+layout_mode = 2
+custom_minimum_size = Vector2(68, 32)
+text = "6"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Anchors" type="GridContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
+layout_mode = 2
+columns = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="Pet0" parent="Frame/Body/EditorColumn/FormScroll/Form/Anchors" instance=ExtResource("anchor")]
+layout_mode = 2
+
+[node name="Pet1" parent="Frame/Body/EditorColumn/FormScroll/Form/Anchors" instance=ExtResource("anchor")]
+layout_mode = 2
+
+[node name="Pet2" parent="Frame/Body/EditorColumn/FormScroll/Form/Anchors" instance=ExtResource("anchor")]
+layout_mode = 2
+
+[node name="Pet3" parent="Frame/Body/EditorColumn/FormScroll/Form/Anchors" instance=ExtResource("anchor")]
+layout_mode = 2
+
+[node name="Pet4" parent="Frame/Body/EditorColumn/FormScroll/Form/Anchors" instance=ExtResource("anchor")]
+layout_mode = 2
+
+[node name="Pet5" parent="Frame/Body/EditorColumn/FormScroll/Form/Anchors" instance=ExtResource("anchor")]
+layout_mode = 2
+
+[node name="Region" type="HBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Caption" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Region"]
+text = "范围"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+custom_minimum_size = Vector2(64, 32)
+
+[node name="Region0" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Region"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(106, 32)
+text = "自身"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Region1" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Region"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(106, 32)
+text = "左邻"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Region2" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Region"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(106, 32)
+text = "右邻"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Region3" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Region"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(106, 32)
+text = "左右邻居"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Action" type="HBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Caption" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Action"]
+text = "操作"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+custom_minimum_size = Vector2(64, 32)
+
+[node name="Action0" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Action"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(106, 32)
+text = "压至 0 HP"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Action1" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Action"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(106, 32)
+text = "压 PP"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Hp" type="VBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Caption" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp"]
+text = "用药"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+
+[node name="RecipeScroll" type="ScrollContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,40)
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+follow_focus = true
+
+[node name="Recipe" type="VBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Dose0" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
+layout_mode = 2
+custom_minimum_size = Vector2(526, 28)
+text = ""
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Dose1" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
+layout_mode = 2
+custom_minimum_size = Vector2(526, 28)
+text = ""
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Dose2" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
+layout_mode = 2
+custom_minimum_size = Vector2(526, 28)
+text = ""
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Dose3" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
+layout_mode = 2
+custom_minimum_size = Vector2(526, 28)
+text = ""
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Dose4" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
+layout_mode = 2
+custom_minimum_size = Vector2(526, 28)
+text = ""
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Dose5" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
+layout_mode = 2
+custom_minimum_size = Vector2(526, 28)
+text = ""
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Dose6" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
+layout_mode = 2
+custom_minimum_size = Vector2(526, 28)
+text = ""
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Dose7" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
+layout_mode = 2
+custom_minimum_size = Vector2(526, 28)
+text = ""
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="DoseCount" type="HBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Caption" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/DoseCount"]
+text = "瓶数"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+custom_minimum_size = Vector2(64, 32)
+
+[node name="Decrease" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/DoseCount"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 32)
+text = "−"
+mouse_default_cursor_shape = 2
+
+[node name="Number" type="LineEdit" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/DoseCount"]
+layout_mode = 2
+custom_minimum_size = Vector2(58,32)
+text = "1"
+alignment = 1
+select_all_on_focus = true
+theme_override_constants/minimum_character_width = 1
+
+[node name="Increase" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/DoseCount"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 32)
+text = "+"
+mouse_default_cursor_shape = 2
+
+[node name="Remove" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/DoseCount"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 32)
+text = "移除此项"
+mouse_default_cursor_shape = 2
+
+[node name="AddMedicine" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 30)
+text = "＋ 添加药剂"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+
+[node name="Medicines" type="GridContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="Potion0" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/Medicines" instance=ExtResource("choice")]
+layout_mode = 2
+
+[node name="Potion1" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/Medicines" instance=ExtResource("choice")]
+layout_mode = 2
+
+[node name="Potion2" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/Medicines" instance=ExtResource("choice")]
+layout_mode = 2
+
+[node name="Potion3" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/Medicines" instance=ExtResource("choice")]
+layout_mode = 2
+
+[node name="Pager" type="Control" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,32)
+size_flags_horizontal = 3
+
+[node name="Previous" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/Pager"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -132
+offset_right = -52
+offset_bottom = 32.0
+text = "上一页"
+mouse_default_cursor_shape = 2
+
+[node name="Next" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/Pager"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 52
+offset_right = 132
+offset_bottom = 32.0
+text = "下一页"
+mouse_default_cursor_shape = 2
+
+[node name="Page" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/Pager"]
+text = "1 / 1"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -36.0
+offset_right = 36.0
+offset_bottom = 32.0
+horizontal_alignment = 1
+
+[node name="Pp" type="VBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Targets" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp"]
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="Skills" type="GridContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp"]
+layout_mode = 2
+theme_override_constants/separation = 8
+columns = 2
+
+[node name="Skill0" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp/Skills" instance=ExtResource("skill")]
+layout_mode = 2
+
+[node name="Skill1" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp/Skills" instance=ExtResource("skill")]
+layout_mode = 2
+
+[node name="Skill2" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp/Skills" instance=ExtResource("skill")]
+layout_mode = 2
+
+[node name="Skill3" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp/Skills" instance=ExtResource("skill")]
+layout_mode = 2
+
+[node name="Target" type="HBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Caption" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp/Target"]
+text = "保留 PP"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+custom_minimum_size = Vector2(64, 32)
+
+[node name="Decrease" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp/Target"]
+layout_mode = 2
+custom_minimum_size = Vector2(40, 38)
+text = "−"
+mouse_default_cursor_shape = 2
+
+[node name="Number" type="LineEdit" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp/Target"]
+layout_mode = 2
+custom_minimum_size = Vector2(82,38)
+alignment = 1
+text = "0"
+select_all_on_focus = true
+theme_override_constants/minimum_character_width = 1
+
+[node name="Increase" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp/Target"]
+layout_mode = 2
+custom_minimum_size = Vector2(40, 38)
+text = "+"
+mouse_default_cursor_shape = 2
+
+[node name="RuleActions" type="Control" parent="Frame/Body/EditorColumn"]
+layout_mode = 2
+custom_minimum_size = Vector2(0,38)
+size_flags_horizontal = 3
+
+[node name="Apply" type="Button" parent="Frame/Body/EditorColumn/RuleActions"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -66
+offset_right = 66
+offset_bottom = 36.0
+text = "应用修改"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Primary"
+
+[node name="Remove" type="Button" parent="Frame/Body/EditorColumn/RuleActions"]
+layout_mode = 1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 74
+offset_right = 186
+offset_bottom = 36.0
+text = "删除规则"
+mouse_default_cursor_shape = 2
+
+[node name="Footer" type="HBoxContainer" parent="Frame"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -52.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="Feedback" type="Label" parent="Frame/Footer"]
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Hint"
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 2
+max_lines_visible = 2
+text_overrun_behavior = 3
+
+[node name="Reload" type="Button" parent="Frame/Footer"]
+layout_mode = 2
+custom_minimum_size = Vector2(76, 36)
+text = "重读"
+mouse_default_cursor_shape = 2
+
+[node name="Cancel" type="Button" parent="Frame/Footer"]
+layout_mode = 2
+custom_minimum_size = Vector2(80, 36)
+text = "取消"
+mouse_default_cursor_shape = 2
+
+[node name="Save" type="Button" parent="Frame/Footer"]
+layout_mode = 2
+custom_minimum_size = Vector2(132, 36)
+text = "保存预设"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Primary"
+
+[node name="SavingShield" type="Panel" parent="Frame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+visible = false
+theme_type_variation = &"EditorSaving"
+mouse_filter = 0
+
+[node name="Status" type="Label" parent="Frame/SavingShield"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 820
+offset_bottom = 560
+text = "正在保存…"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Heading"
+horizontal_alignment = 1

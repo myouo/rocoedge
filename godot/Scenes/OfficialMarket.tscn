@@ -1,0 +1,5766 @@
+[gd_scene load_steps=42 format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/DFPHaiBaoW12.ttf" id="font_haibao"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button_script"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+[ext_resource type="Script" path="res://Scripts/Market/official_market.gd" id="market"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCommonAlert.tscn" id="common_alert"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/735ff8148ddae97f003ef82fa11d989ca6185d51c5918272b709442d6d39a18e.tres" id="add"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/5cdbeda3d3c73b7e7c1a63998d45ac6850598b24a4407d721a43053ae0943f2f.tres" id="add_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/08617fd82f072ffe266e33ec334e36292492aded3ee1e07d27a783a68989826a.tres" id="bar_avatar_1"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/71d841542ed73eaaf01fc4695691a3d1dec080414347f8af9b2083f60e967853.tres" id="bar_avatar_2"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9902f9b1860b3ac8b48b9a498a781e4bb47e1471b4e3dcd7d38875242ffce8d8.tres" id="bar_bag_1"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/cde2238631280cc17b389005391ba01ba1b91558bd8c222729cbf1cbb3282391.tres" id="bar_bag_2"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Shop/button.png" id="button"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Shop/button-over.png" id="button_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/328d1e2500fe1389a6fe4a0f8250aa11258df3a2a7163eeda186f0d7746f416f.tres" id="buy"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ef15c67b74f5e6553980b1ab4f5e9eb4987e88e74b5404fa2ba549dea6a5a186.tres" id="buy_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/44099cc79d8f9a93867bb269bb723612aae827214817efb40f67db06cfaf9335.tres" id="card"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/be6f717304e07b414a5d4538bccf21bf9ff96341d217732a6d7038ef4d9214a7.tres" id="card_flag"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ef320263a4d855e7fd69de547797c74ebbec95fb532760e4f419539b995559c2.tres" id="card_tips"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/aa5c789f7cb341cf3a3bd5e0d33aad4781bbbacd94562f74ec3aeecc2f3e82f4.tres" id="category"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6cb6fe3756b8d0de1a191e13ebfec0357f1fa2b1fff63e7292ccdaa0e8e30d4a.tres" id="category_on"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/85af69e294dd719d9f71483e30221a29a7a4809abc0512d6d2a16018183ae779.tres" id="category_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/50174180491597704ac568cdcc52951ab75394a00e6332ef4a138c7955508f21.tres" id="close"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2f42abbc0a1fd874445254a5786f1bb90dd07c0ca296e7b6722b7fcbadec744d.tres" id="close_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/faac1c9e97d99a3ac272a4b3afc1b390771d19493ac777a5e63f2e7bfd25529c.tres" id="coin"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/3c2741add1123bab6fedd441b8d81165b6e725755a41637dccbd665a6e58ef1b.tres" id="confirm_buy"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/aa3c2f5b6a802470480e1df5ee9566b0ea20b3da9d267679087c0f90975d4cd1.tres" id="confirm_suit"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a747fdc597bafdb7d7bc7f968ddc7d0318636e46d7d8ec4cfc11c377fbcd688c.tres" id="empty"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/26c2b0c3df95ef885e51936485e3e62479cc0c011cc4ce88edc35332f58158f2.tres" id="hotnew"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/17141f966cc1959ee73355f2b35ef79459741e78cb9dbf5222d505b479707c91.tres" id="minus"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1c18886591148a69fe9c133a8d6017191339d44a7005c272beb1964b17657c1c.tres" id="minus_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f61d8c1ae224a2d21c55e732e4014372b5d12ecdc5777d0385b381259ce5c0b0.tres" id="pager"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/da76b5d5d38d37ad2199d1feb64956a4d720ddbaa5740c4b6389242b1dd9ce7e.tres" id="pager_bg"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/15474ea55db670d9d5967426eded43ebd2d7304e79597cd80b673363b2a51437.tres" id="pager_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/07f155373001b2736d84680d888f2f10aa349808cd439ea5d0a176c6e8286fbb.tres" id="suit"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e8a99d868db02e05f0e70291970bb1efbaca0d53468acfd1bfc6aabe09c497f9.tres" id="suit_cell"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7aef13333fd33341c9d8de2bf65c6f47a89b7ea9063192e95e948e58c84b6765.tres" id="suit_tick"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/99817090047bdca8029ca17144806f79011192972c82d804b7ec1eb979865912.tres" id="sure"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/5b734bca58fd6ad1b10f849992c910025835dfabc2f6658307cbafc6c43d86d6.tres" id="sure_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9957e608358040d35fe65b1e0866806598fb148938e8fa01cb99797ffd2d6109.tres" id="window"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[node name="OfficialMarket" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+visible = false
+z_index = 446
+mouse_filter = 0
+script = ExtResource("market")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0, 0, 0, 0.6)
+mouse_filter = 2
+
+[node name="Window" type="Control" parent="."]
+layout_mode = 0
+offset_left = 67.1225
+offset_top = 29.1225
+offset_right = 1027.12
+offset_bottom = 589.123
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+
+[node name="Plate" type="TextureRect" parent="Window"]
+layout_mode = 0
+offset_left = 15.28
+offset_top = 4.28
+offset_right = 946.61
+offset_bottom = 552.61
+texture = ExtResource("window")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="BarBag" type="Control" parent="Window"]
+layout_mode = 0
+offset_left = 225.45
+offset_top = 65.4
+offset_right = 902.45
+offset_bottom = 113.067
+mouse_filter = 2
+visible = false
+
+[node name="Row1" type="TextureRect" parent="Window/BarBag"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 677
+offset_bottom = 47.667
+texture = ExtResource("bar_bag_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Row2" type="TextureRect" parent="Window/BarBag"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 677
+offset_bottom = 47.667
+texture = ExtResource("bar_bag_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Tab0" type="TextureButton" parent="Window/BarBag"]
+layout_mode = 0
+offset_left = 12.25
+offset_top = 0
+offset_right = 84.2
+offset_bottom = 36
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/BarBag/Tab0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 71.95
+offset_bottom = 36
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/BarBag/Tab0/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 71.95
+offset_bottom = 36
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Tab1" type="TextureButton" parent="Window/BarBag"]
+layout_mode = 0
+offset_left = 112.15
+offset_top = 1.9
+offset_right = 184.1
+offset_bottom = 37.9
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/BarBag/Tab1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 71.95
+offset_bottom = 36
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/BarBag/Tab1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 71.95
+offset_bottom = 36
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="BarAvatar" type="Control" parent="Window"]
+layout_mode = 0
+offset_left = 225.8
+offset_top = 65.9
+offset_right = 902.8
+offset_bottom = 113.567
+mouse_filter = 2
+visible = false
+
+[node name="Row1" type="TextureRect" parent="Window/BarAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 677
+offset_bottom = 47.667
+texture = ExtResource("bar_avatar_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Row2" type="TextureRect" parent="Window/BarAvatar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 677
+offset_bottom = 47.667
+texture = ExtResource("bar_avatar_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Tab0" type="TextureButton" parent="Window/BarAvatar"]
+layout_mode = 0
+offset_left = 12.25
+offset_top = 2.05
+offset_right = 84.2
+offset_bottom = 38.05
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/BarAvatar/Tab0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 71.95
+offset_bottom = 36
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/BarAvatar/Tab0/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 71.95
+offset_bottom = 36
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Tab1" type="TextureButton" parent="Window/BarAvatar"]
+layout_mode = 0
+offset_left = 110.15
+offset_top = 1.9
+offset_right = 182.1
+offset_bottom = 37.9
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/BarAvatar/Tab1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 71.95
+offset_bottom = 36
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/BarAvatar/Tab1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 71.95
+offset_bottom = 36
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="TopBar" type="Control" parent="Window"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 960
+offset_bottom = 560
+mouse_filter = 2
+
+[node name="VipLevel" type="Label" parent="Window/TopBar"]
+layout_mode = 0
+offset_left = 58.6
+offset_top = 31.2
+offset_right = 224.55
+offset_bottom = 54.05
+text = "当前VIP等级:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="CoinCount" type="Label" parent="Window/TopBar"]
+layout_mode = 0
+offset_left = 351.55
+offset_top = 31.2
+offset_right = 448.85
+offset_bottom = 54.05
+text = "x9999"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="CoinBackdrop" type="ColorRect" parent="Window/TopBar"]
+layout_mode = 0
+offset_left = 316
+offset_top = 27.5
+offset_right = 351
+offset_bottom = 59
+color = Color(0.482353, 0.694118, 0.984314, 1)
+mouse_filter = 2
+
+[node name="Coin" type="TextureRect" parent="Window/TopBar"]
+layout_mode = 0
+offset_left = 318.93
+offset_top = 29.292
+offset_right = 346.986
+offset_bottom = 57.212
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="OpenVip" type="TextureButton" parent="Window/TopBar"]
+layout_mode = 0
+offset_left = 222.565
+offset_top = 24.33
+offset_right = 293.387
+offset_bottom = 60.87
+texture_normal = ExtResource("button")
+texture_hover = ExtResource("button_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/TopBar/OpenVip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.822
+offset_bottom = 36.54
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/TopBar/OpenVip/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.822
+offset_bottom = 36.54
+texture = ExtResource("button")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Window/TopBar/OpenVip/ButtonContent"]
+layout_mode = 0
+offset_left = 18.58
+offset_top = 9.32
+offset_right = 52.204
+offset_bottom = 27.101
+text = "开通"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+mouse_filter = 2
+
+[node name="Close" type="TextureButton" parent="Window/TopBar"]
+layout_mode = 0
+offset_left = 871.783
+offset_top = 5.533
+offset_right = 929.27
+offset_bottom = 63.02
+texture_normal = ExtResource("close")
+texture_hover = ExtResource("close_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/TopBar/Close"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 57.487
+offset_bottom = 57.487
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/TopBar/Close/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 57.487
+offset_bottom = 57.487
+texture = ExtResource("close")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Categories" type="Control" parent="Window"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 960
+offset_bottom = 560
+mouse_filter = 2
+
+[node name="Category0" type="TextureButton" parent="Window/Categories"]
+layout_mode = 0
+offset_left = 77.749
+offset_top = 80.777
+offset_right = 191.572
+offset_bottom = 121.695
+texture_normal = ExtResource("category")
+texture_hover = ExtResource("category_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+suppress_hover_when_selected = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Categories/Category0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 113.823
+offset_bottom = 40.918
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Categories/Category0/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 113.823
+offset_bottom = 40.918
+texture = ExtResource("category")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Selected" type="TextureRect" parent="Window/Categories/Category0/ButtonContent"]
+layout_mode = 0
+offset_left = -13.221
+offset_top = 1.178
+offset_right = 123.126
+offset_bottom = 44.738
+texture = ExtResource("category_on")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/Categories/Category0/ButtonContent"]
+layout_mode = 0
+offset_left = 20.251
+offset_top = 11.178
+offset_right = 90.271
+offset_bottom = 28.728
+text = "服饰装扮"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font_haibao")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.196078, 0.341176, 0.670588, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="SelectedCaption" type="Label" parent="Window/Categories/Category0/ButtonContent"]
+layout_mode = 0
+offset_left = 20.401
+offset_top = 11.383
+offset_right = 90.42
+offset_bottom = 28.933
+text = "服饰装扮"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font_haibao")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_outline_color = Color(0.713725, 0.439216, 0, 1)
+theme_override_constants/outline_size = 2
+clip_text = true
+mouse_filter = 2
+visible = false
+
+[node name="Category1" type="TextureButton" parent="Window/Categories"]
+layout_mode = 0
+offset_left = 77.796
+offset_top = 131.177
+offset_right = 191.619
+offset_bottom = 172.095
+texture_normal = ExtResource("category")
+texture_hover = ExtResource("category_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+suppress_hover_when_selected = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Categories/Category1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 113.823
+offset_bottom = 40.918
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Categories/Category1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 113.823
+offset_bottom = 40.918
+texture = ExtResource("category")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Selected" type="TextureRect" parent="Window/Categories/Category1/ButtonContent"]
+layout_mode = 0
+offset_left = -13.268
+offset_top = 1.478
+offset_right = 123.079
+offset_bottom = 45.038
+texture = ExtResource("category_on")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/Categories/Category1/ButtonContent"]
+layout_mode = 0
+offset_left = 20.519
+offset_top = 9.963
+offset_right = 89.684
+offset_bottom = 27.828
+text = "战斗道具"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font_haibao")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.196078, 0.341176, 0.670588, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="SelectedCaption" type="Label" parent="Window/Categories/Category1/ButtonContent"]
+layout_mode = 0
+offset_left = 20.624
+offset_top = 11.368
+offset_right = 89.788
+offset_bottom = 29.233
+text = "战斗道具"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font_haibao")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.996078, 0, 1)
+theme_override_colors/font_outline_color = Color(0.713725, 0.439216, 0, 1)
+theme_override_constants/outline_size = 2
+clip_text = true
+mouse_filter = 2
+visible = false
+
+[node name="Reminder" type="Label" parent="Window"]
+layout_mode = 0
+offset_left = 77.15
+offset_top = 495
+offset_right = 229.7
+offset_bottom = 511.2
+text = "适度娱乐  理性消费"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.760784, 0.901961, 0.996078, 1)
+mouse_filter = 2
+
+[node name="List" type="Control" parent="Window"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 960
+offset_bottom = 560
+mouse_filter = 2
+
+[node name="Card0" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 182.3
+offset_top = 72.75
+offset_right = 449.75
+offset_bottom = 289.7
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/List/Card0"]
+layout_mode = 0
+offset_left = 61.4
+offset_top = 46.95
+offset_right = 267.45
+offset_bottom = 216.95
+texture = ExtResource("card")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Card0"]
+layout_mode = 0
+offset_left = 134.45
+offset_top = 104.9
+offset_right = 194.45
+offset_bottom = 164.9
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/List/Card0"]
+layout_mode = 0
+offset_left = 74.4
+offset_top = 52.35
+offset_right = 255.4
+offset_bottom = 75.2
+text = "名牌名称"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Card0"]
+layout_mode = 0
+offset_left = 64.4
+offset_top = 78.6
+offset_right = 263.4
+offset_bottom = 99.05
+text = "距离结束：XX天XX小时"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Limit" type="Label" parent="Window/List/Card0"]
+layout_mode = 0
+offset_left = 96.65
+offset_top = 150.5
+offset_right = 230.65
+offset_bottom = 170.95
+text = "（限购:0/N）"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/List/Card0"]
+layout_mode = 0
+offset_left = 75.1
+offset_top = 171.7
+offset_right = 164.4
+offset_bottom = 192.15
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/List/Card0"]
+layout_mode = 0
+offset_left = 75.1
+offset_top = 190.95
+offset_right = 163.4
+offset_bottom = 211.4
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Diamond" type="TextureRect" parent="Window/List/Card0"]
+layout_mode = 0
+offset_left = 140.947
+offset_top = 171.819
+offset_right = 159.072
+offset_bottom = 189.841
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="VipDiamond" type="TextureRect" parent="Window/List/Card0"]
+layout_mode = 0
+offset_left = 140.947
+offset_top = 192.319
+offset_right = 159.072
+offset_bottom = 210.341
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Buy" type="TextureButton" parent="Window/List/Card0"]
+layout_mode = 0
+offset_left = 173.476
+offset_top = 172.89
+offset_right = 244.297
+offset_bottom = 209.43
+texture_normal = ExtResource("buy")
+texture_hover = ExtResource("buy_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+dim_when_disabled = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Card0/Buy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Card0/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+texture = ExtResource("buy")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/List/Card0/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 18.372
+offset_top = 9.161
+offset_right = 51.947
+offset_bottom = 27.439
+text = "购买"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+mouse_filter = 2
+
+[node name="Ribbon" type="Control" parent="Window/List/Card0"]
+layout_mode = 0
+offset_left = 65.118
+offset_top = 42.401
+offset_right = 97.788
+offset_bottom = 122.321
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card0/Ribbon"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32.67
+offset_bottom = 79.92
+texture = ExtResource("hotnew")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word1" type="Label" parent="Window/List/Card0/Ribbon"]
+layout_mode = 0
+offset_left = 7.86
+offset_top = 16.4
+offset_right = 32.77
+offset_bottom = 49.53
+text = "推
+荐"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+
+[node name="Word2" type="Label" parent="Window/List/Card0/Ribbon"]
+layout_mode = 0
+offset_left = 8.14
+offset_top = 16.89
+offset_right = 32.76
+offset_bottom = 49.41
+text = "限
+时"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word3" type="Label" parent="Window/List/Card0/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 13.36
+offset_right = 32.4
+offset_bottom = 52.08
+text = "VIP
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word4" type="Label" parent="Window/List/Card0/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+2
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word5" type="Label" parent="Window/List/Card0/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+3
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word6" type="Label" parent="Window/List/Card0/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+4
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word7" type="Label" parent="Window/List/Card0/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+5
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Flag" type="Control" parent="Window/List/Card0"]
+layout_mode = 0
+offset_left = 176.556
+offset_top = 169.451
+offset_right = 241.573
+offset_bottom = 212.711
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card0/Flag"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 65.017
+offset_bottom = 43.26
+texture = ExtResource("card_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word" type="Label" parent="Window/List/Card0/Flag"]
+layout_mode = 0
+offset_left = 6.565
+offset_top = 6.112
+offset_right = 57.958
+offset_bottom = 35.585
+text = "已售完"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(1, 0.2, 0, 1)
+mouse_filter = 2
+
+[node name="Tips" type="Control" parent="Window/List/Card0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 180.35
+offset_bottom = 137.5
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card0/Tips"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 180.35
+offset_bottom = 137.5
+texture = ExtResource("card_tips")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="NameCaption" type="Label" parent="Window/List/Card0/Tips"]
+layout_mode = 0
+offset_left = 3.65
+offset_top = 6.65
+offset_right = 61
+offset_bottom = 25.75
+text = "物品名："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="TimeCaption" type="Label" parent="Window/List/Card0/Tips"]
+layout_mode = 0
+offset_left = 3.05
+offset_top = 26.75
+offset_right = 73.55
+offset_bottom = 45.85
+text = "出售时间："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Card0/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 26.3
+offset_right = 164.6
+offset_bottom = 56.3
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Window/List/Card0/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 6.95
+offset_right = 173.65
+offset_bottom = 23.95
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="DescCaption" type="Label" parent="Window/List/Card0/Tips"]
+layout_mode = 0
+offset_left = 3.05
+offset_top = 59.3
+offset_right = 73.55
+offset_bottom = 78.4
+text = "物品介绍："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="Info" type="Label" parent="Window/List/Card0/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 61.4
+offset_right = 173.65
+offset_bottom = 129.9
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Card1" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 400.55
+offset_top = 72.75
+offset_right = 668
+offset_bottom = 289.7
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/List/Card1"]
+layout_mode = 0
+offset_left = 61.4
+offset_top = 46.95
+offset_right = 267.45
+offset_bottom = 216.95
+texture = ExtResource("card")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Card1"]
+layout_mode = 0
+offset_left = 134.45
+offset_top = 104.9
+offset_right = 194.45
+offset_bottom = 164.9
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/List/Card1"]
+layout_mode = 0
+offset_left = 74.4
+offset_top = 52.35
+offset_right = 255.4
+offset_bottom = 75.2
+text = "名牌名称"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Card1"]
+layout_mode = 0
+offset_left = 64.4
+offset_top = 78.6
+offset_right = 263.4
+offset_bottom = 99.05
+text = "距离结束：XX天XX小时"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Limit" type="Label" parent="Window/List/Card1"]
+layout_mode = 0
+offset_left = 96.65
+offset_top = 150.5
+offset_right = 230.65
+offset_bottom = 170.95
+text = "（限购:0/N）"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/List/Card1"]
+layout_mode = 0
+offset_left = 75.1
+offset_top = 171.7
+offset_right = 164.4
+offset_bottom = 192.15
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/List/Card1"]
+layout_mode = 0
+offset_left = 75.1
+offset_top = 190.95
+offset_right = 163.4
+offset_bottom = 211.4
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Diamond" type="TextureRect" parent="Window/List/Card1"]
+layout_mode = 0
+offset_left = 140.947
+offset_top = 171.819
+offset_right = 159.072
+offset_bottom = 189.841
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="VipDiamond" type="TextureRect" parent="Window/List/Card1"]
+layout_mode = 0
+offset_left = 140.947
+offset_top = 192.319
+offset_right = 159.072
+offset_bottom = 210.341
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Buy" type="TextureButton" parent="Window/List/Card1"]
+layout_mode = 0
+offset_left = 173.476
+offset_top = 172.89
+offset_right = 244.297
+offset_bottom = 209.43
+texture_normal = ExtResource("buy")
+texture_hover = ExtResource("buy_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+dim_when_disabled = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Card1/Buy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Card1/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+texture = ExtResource("buy")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/List/Card1/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 18.372
+offset_top = 9.161
+offset_right = 51.947
+offset_bottom = 27.439
+text = "购买"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+mouse_filter = 2
+
+[node name="Ribbon" type="Control" parent="Window/List/Card1"]
+layout_mode = 0
+offset_left = 65.118
+offset_top = 42.401
+offset_right = 97.788
+offset_bottom = 122.321
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card1/Ribbon"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32.67
+offset_bottom = 79.92
+texture = ExtResource("hotnew")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word1" type="Label" parent="Window/List/Card1/Ribbon"]
+layout_mode = 0
+offset_left = 7.86
+offset_top = 16.4
+offset_right = 32.77
+offset_bottom = 49.53
+text = "推
+荐"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+
+[node name="Word2" type="Label" parent="Window/List/Card1/Ribbon"]
+layout_mode = 0
+offset_left = 8.14
+offset_top = 16.89
+offset_right = 32.76
+offset_bottom = 49.41
+text = "限
+时"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word3" type="Label" parent="Window/List/Card1/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 13.36
+offset_right = 32.4
+offset_bottom = 52.08
+text = "VIP
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word4" type="Label" parent="Window/List/Card1/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+2
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word5" type="Label" parent="Window/List/Card1/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+3
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word6" type="Label" parent="Window/List/Card1/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+4
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word7" type="Label" parent="Window/List/Card1/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+5
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Flag" type="Control" parent="Window/List/Card1"]
+layout_mode = 0
+offset_left = 176.556
+offset_top = 169.451
+offset_right = 241.573
+offset_bottom = 212.711
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card1/Flag"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 65.017
+offset_bottom = 43.26
+texture = ExtResource("card_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word" type="Label" parent="Window/List/Card1/Flag"]
+layout_mode = 0
+offset_left = 6.565
+offset_top = 6.112
+offset_right = 57.958
+offset_bottom = 35.585
+text = "已售完"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(1, 0.2, 0, 1)
+mouse_filter = 2
+
+[node name="Tips" type="Control" parent="Window/List/Card1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 180.35
+offset_bottom = 137.5
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card1/Tips"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 180.35
+offset_bottom = 137.5
+texture = ExtResource("card_tips")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="NameCaption" type="Label" parent="Window/List/Card1/Tips"]
+layout_mode = 0
+offset_left = 3.65
+offset_top = 6.65
+offset_right = 61
+offset_bottom = 25.75
+text = "物品名："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="TimeCaption" type="Label" parent="Window/List/Card1/Tips"]
+layout_mode = 0
+offset_left = 3.05
+offset_top = 26.75
+offset_right = 73.55
+offset_bottom = 45.85
+text = "出售时间："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Card1/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 26.3
+offset_right = 164.6
+offset_bottom = 56.3
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Window/List/Card1/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 6.95
+offset_right = 173.65
+offset_bottom = 23.95
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="DescCaption" type="Label" parent="Window/List/Card1/Tips"]
+layout_mode = 0
+offset_left = 3.05
+offset_top = 59.3
+offset_right = 73.55
+offset_bottom = 78.4
+text = "物品介绍："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="Info" type="Label" parent="Window/List/Card1/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 61.4
+offset_right = 173.65
+offset_bottom = 129.9
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Card2" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 618.8
+offset_top = 72.75
+offset_right = 886.25
+offset_bottom = 289.7
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/List/Card2"]
+layout_mode = 0
+offset_left = 61.4
+offset_top = 46.95
+offset_right = 267.45
+offset_bottom = 216.95
+texture = ExtResource("card")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Card2"]
+layout_mode = 0
+offset_left = 134.45
+offset_top = 104.9
+offset_right = 194.45
+offset_bottom = 164.9
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/List/Card2"]
+layout_mode = 0
+offset_left = 74.4
+offset_top = 52.35
+offset_right = 255.4
+offset_bottom = 75.2
+text = "名牌名称"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Card2"]
+layout_mode = 0
+offset_left = 64.4
+offset_top = 78.6
+offset_right = 263.4
+offset_bottom = 99.05
+text = "距离结束：XX天XX小时"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Limit" type="Label" parent="Window/List/Card2"]
+layout_mode = 0
+offset_left = 96.65
+offset_top = 150.5
+offset_right = 230.65
+offset_bottom = 170.95
+text = "（限购:0/N）"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/List/Card2"]
+layout_mode = 0
+offset_left = 75.1
+offset_top = 171.7
+offset_right = 164.4
+offset_bottom = 192.15
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/List/Card2"]
+layout_mode = 0
+offset_left = 75.1
+offset_top = 190.95
+offset_right = 163.4
+offset_bottom = 211.4
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Diamond" type="TextureRect" parent="Window/List/Card2"]
+layout_mode = 0
+offset_left = 140.947
+offset_top = 171.819
+offset_right = 159.072
+offset_bottom = 189.841
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="VipDiamond" type="TextureRect" parent="Window/List/Card2"]
+layout_mode = 0
+offset_left = 140.947
+offset_top = 192.319
+offset_right = 159.072
+offset_bottom = 210.341
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Buy" type="TextureButton" parent="Window/List/Card2"]
+layout_mode = 0
+offset_left = 173.476
+offset_top = 172.89
+offset_right = 244.297
+offset_bottom = 209.43
+texture_normal = ExtResource("buy")
+texture_hover = ExtResource("buy_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+dim_when_disabled = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Card2/Buy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Card2/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+texture = ExtResource("buy")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/List/Card2/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 18.372
+offset_top = 9.161
+offset_right = 51.947
+offset_bottom = 27.439
+text = "购买"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+mouse_filter = 2
+
+[node name="Ribbon" type="Control" parent="Window/List/Card2"]
+layout_mode = 0
+offset_left = 65.118
+offset_top = 42.401
+offset_right = 97.788
+offset_bottom = 122.321
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card2/Ribbon"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32.67
+offset_bottom = 79.92
+texture = ExtResource("hotnew")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word1" type="Label" parent="Window/List/Card2/Ribbon"]
+layout_mode = 0
+offset_left = 7.86
+offset_top = 16.4
+offset_right = 32.77
+offset_bottom = 49.53
+text = "推
+荐"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+
+[node name="Word2" type="Label" parent="Window/List/Card2/Ribbon"]
+layout_mode = 0
+offset_left = 8.14
+offset_top = 16.89
+offset_right = 32.76
+offset_bottom = 49.41
+text = "限
+时"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word3" type="Label" parent="Window/List/Card2/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 13.36
+offset_right = 32.4
+offset_bottom = 52.08
+text = "VIP
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word4" type="Label" parent="Window/List/Card2/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+2
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word5" type="Label" parent="Window/List/Card2/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+3
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word6" type="Label" parent="Window/List/Card2/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+4
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word7" type="Label" parent="Window/List/Card2/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+5
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Flag" type="Control" parent="Window/List/Card2"]
+layout_mode = 0
+offset_left = 176.556
+offset_top = 169.451
+offset_right = 241.573
+offset_bottom = 212.711
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card2/Flag"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 65.017
+offset_bottom = 43.26
+texture = ExtResource("card_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word" type="Label" parent="Window/List/Card2/Flag"]
+layout_mode = 0
+offset_left = 6.565
+offset_top = 6.112
+offset_right = 57.958
+offset_bottom = 35.585
+text = "已售完"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(1, 0.2, 0, 1)
+mouse_filter = 2
+
+[node name="Tips" type="Control" parent="Window/List/Card2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 180.35
+offset_bottom = 137.5
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card2/Tips"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 180.35
+offset_bottom = 137.5
+texture = ExtResource("card_tips")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="NameCaption" type="Label" parent="Window/List/Card2/Tips"]
+layout_mode = 0
+offset_left = 3.65
+offset_top = 6.65
+offset_right = 61
+offset_bottom = 25.75
+text = "物品名："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="TimeCaption" type="Label" parent="Window/List/Card2/Tips"]
+layout_mode = 0
+offset_left = 3.05
+offset_top = 26.75
+offset_right = 73.55
+offset_bottom = 45.85
+text = "出售时间："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Card2/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 26.3
+offset_right = 164.6
+offset_bottom = 56.3
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Window/List/Card2/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 6.95
+offset_right = 173.65
+offset_bottom = 23.95
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="DescCaption" type="Label" parent="Window/List/Card2/Tips"]
+layout_mode = 0
+offset_left = 3.05
+offset_top = 59.3
+offset_right = 73.55
+offset_bottom = 78.4
+text = "物品介绍："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="Info" type="Label" parent="Window/List/Card2/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 61.4
+offset_right = 173.65
+offset_bottom = 129.9
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Card3" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 182.3
+offset_top = 259.25
+offset_right = 449.75
+offset_bottom = 476.2
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/List/Card3"]
+layout_mode = 0
+offset_left = 61.4
+offset_top = 46.95
+offset_right = 267.45
+offset_bottom = 216.95
+texture = ExtResource("card")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Card3"]
+layout_mode = 0
+offset_left = 134.45
+offset_top = 104.9
+offset_right = 194.45
+offset_bottom = 164.9
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/List/Card3"]
+layout_mode = 0
+offset_left = 74.4
+offset_top = 52.35
+offset_right = 255.4
+offset_bottom = 75.2
+text = "名牌名称"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Card3"]
+layout_mode = 0
+offset_left = 64.4
+offset_top = 78.6
+offset_right = 263.4
+offset_bottom = 99.05
+text = "距离结束：XX天XX小时"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Limit" type="Label" parent="Window/List/Card3"]
+layout_mode = 0
+offset_left = 96.65
+offset_top = 150.5
+offset_right = 230.65
+offset_bottom = 170.95
+text = "（限购:0/N）"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/List/Card3"]
+layout_mode = 0
+offset_left = 75.1
+offset_top = 171.7
+offset_right = 164.4
+offset_bottom = 192.15
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/List/Card3"]
+layout_mode = 0
+offset_left = 75.1
+offset_top = 190.95
+offset_right = 163.4
+offset_bottom = 211.4
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Diamond" type="TextureRect" parent="Window/List/Card3"]
+layout_mode = 0
+offset_left = 140.947
+offset_top = 171.819
+offset_right = 159.072
+offset_bottom = 189.841
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="VipDiamond" type="TextureRect" parent="Window/List/Card3"]
+layout_mode = 0
+offset_left = 140.947
+offset_top = 192.319
+offset_right = 159.072
+offset_bottom = 210.341
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Buy" type="TextureButton" parent="Window/List/Card3"]
+layout_mode = 0
+offset_left = 173.476
+offset_top = 172.89
+offset_right = 244.297
+offset_bottom = 209.43
+texture_normal = ExtResource("buy")
+texture_hover = ExtResource("buy_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+dim_when_disabled = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Card3/Buy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Card3/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+texture = ExtResource("buy")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/List/Card3/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 18.372
+offset_top = 9.161
+offset_right = 51.947
+offset_bottom = 27.439
+text = "购买"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+mouse_filter = 2
+
+[node name="Ribbon" type="Control" parent="Window/List/Card3"]
+layout_mode = 0
+offset_left = 65.118
+offset_top = 42.401
+offset_right = 97.788
+offset_bottom = 122.321
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card3/Ribbon"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32.67
+offset_bottom = 79.92
+texture = ExtResource("hotnew")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word1" type="Label" parent="Window/List/Card3/Ribbon"]
+layout_mode = 0
+offset_left = 7.86
+offset_top = 16.4
+offset_right = 32.77
+offset_bottom = 49.53
+text = "推
+荐"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+
+[node name="Word2" type="Label" parent="Window/List/Card3/Ribbon"]
+layout_mode = 0
+offset_left = 8.14
+offset_top = 16.89
+offset_right = 32.76
+offset_bottom = 49.41
+text = "限
+时"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word3" type="Label" parent="Window/List/Card3/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 13.36
+offset_right = 32.4
+offset_bottom = 52.08
+text = "VIP
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word4" type="Label" parent="Window/List/Card3/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+2
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word5" type="Label" parent="Window/List/Card3/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+3
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word6" type="Label" parent="Window/List/Card3/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+4
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word7" type="Label" parent="Window/List/Card3/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+5
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Flag" type="Control" parent="Window/List/Card3"]
+layout_mode = 0
+offset_left = 176.556
+offset_top = 169.451
+offset_right = 241.573
+offset_bottom = 212.711
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card3/Flag"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 65.017
+offset_bottom = 43.26
+texture = ExtResource("card_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word" type="Label" parent="Window/List/Card3/Flag"]
+layout_mode = 0
+offset_left = 6.565
+offset_top = 6.112
+offset_right = 57.958
+offset_bottom = 35.585
+text = "已售完"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(1, 0.2, 0, 1)
+mouse_filter = 2
+
+[node name="Tips" type="Control" parent="Window/List/Card3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 180.35
+offset_bottom = 137.5
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card3/Tips"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 180.35
+offset_bottom = 137.5
+texture = ExtResource("card_tips")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="NameCaption" type="Label" parent="Window/List/Card3/Tips"]
+layout_mode = 0
+offset_left = 3.65
+offset_top = 6.65
+offset_right = 61
+offset_bottom = 25.75
+text = "物品名："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="TimeCaption" type="Label" parent="Window/List/Card3/Tips"]
+layout_mode = 0
+offset_left = 3.05
+offset_top = 26.75
+offset_right = 73.55
+offset_bottom = 45.85
+text = "出售时间："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Card3/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 26.3
+offset_right = 164.6
+offset_bottom = 56.3
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Window/List/Card3/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 6.95
+offset_right = 173.65
+offset_bottom = 23.95
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="DescCaption" type="Label" parent="Window/List/Card3/Tips"]
+layout_mode = 0
+offset_left = 3.05
+offset_top = 59.3
+offset_right = 73.55
+offset_bottom = 78.4
+text = "物品介绍："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="Info" type="Label" parent="Window/List/Card3/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 61.4
+offset_right = 173.65
+offset_bottom = 129.9
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Card4" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 400.55
+offset_top = 259.25
+offset_right = 668
+offset_bottom = 476.2
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/List/Card4"]
+layout_mode = 0
+offset_left = 61.4
+offset_top = 46.95
+offset_right = 267.45
+offset_bottom = 216.95
+texture = ExtResource("card")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Card4"]
+layout_mode = 0
+offset_left = 134.45
+offset_top = 104.9
+offset_right = 194.45
+offset_bottom = 164.9
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/List/Card4"]
+layout_mode = 0
+offset_left = 74.4
+offset_top = 52.35
+offset_right = 255.4
+offset_bottom = 75.2
+text = "名牌名称"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Card4"]
+layout_mode = 0
+offset_left = 64.4
+offset_top = 78.6
+offset_right = 263.4
+offset_bottom = 99.05
+text = "距离结束：XX天XX小时"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Limit" type="Label" parent="Window/List/Card4"]
+layout_mode = 0
+offset_left = 96.65
+offset_top = 150.5
+offset_right = 230.65
+offset_bottom = 170.95
+text = "（限购:0/N）"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/List/Card4"]
+layout_mode = 0
+offset_left = 75.1
+offset_top = 171.7
+offset_right = 164.4
+offset_bottom = 192.15
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/List/Card4"]
+layout_mode = 0
+offset_left = 75.1
+offset_top = 190.95
+offset_right = 163.4
+offset_bottom = 211.4
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Diamond" type="TextureRect" parent="Window/List/Card4"]
+layout_mode = 0
+offset_left = 140.947
+offset_top = 171.819
+offset_right = 159.072
+offset_bottom = 189.841
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="VipDiamond" type="TextureRect" parent="Window/List/Card4"]
+layout_mode = 0
+offset_left = 140.947
+offset_top = 192.319
+offset_right = 159.072
+offset_bottom = 210.341
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Buy" type="TextureButton" parent="Window/List/Card4"]
+layout_mode = 0
+offset_left = 173.476
+offset_top = 172.89
+offset_right = 244.297
+offset_bottom = 209.43
+texture_normal = ExtResource("buy")
+texture_hover = ExtResource("buy_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+dim_when_disabled = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Card4/Buy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Card4/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+texture = ExtResource("buy")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/List/Card4/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 18.372
+offset_top = 9.161
+offset_right = 51.947
+offset_bottom = 27.439
+text = "购买"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+mouse_filter = 2
+
+[node name="Ribbon" type="Control" parent="Window/List/Card4"]
+layout_mode = 0
+offset_left = 65.118
+offset_top = 42.401
+offset_right = 97.788
+offset_bottom = 122.321
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card4/Ribbon"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32.67
+offset_bottom = 79.92
+texture = ExtResource("hotnew")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word1" type="Label" parent="Window/List/Card4/Ribbon"]
+layout_mode = 0
+offset_left = 7.86
+offset_top = 16.4
+offset_right = 32.77
+offset_bottom = 49.53
+text = "推
+荐"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+
+[node name="Word2" type="Label" parent="Window/List/Card4/Ribbon"]
+layout_mode = 0
+offset_left = 8.14
+offset_top = 16.89
+offset_right = 32.76
+offset_bottom = 49.41
+text = "限
+时"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word3" type="Label" parent="Window/List/Card4/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 13.36
+offset_right = 32.4
+offset_bottom = 52.08
+text = "VIP
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word4" type="Label" parent="Window/List/Card4/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+2
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word5" type="Label" parent="Window/List/Card4/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+3
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word6" type="Label" parent="Window/List/Card4/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+4
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word7" type="Label" parent="Window/List/Card4/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+5
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Flag" type="Control" parent="Window/List/Card4"]
+layout_mode = 0
+offset_left = 176.556
+offset_top = 169.451
+offset_right = 241.573
+offset_bottom = 212.711
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card4/Flag"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 65.017
+offset_bottom = 43.26
+texture = ExtResource("card_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word" type="Label" parent="Window/List/Card4/Flag"]
+layout_mode = 0
+offset_left = 6.565
+offset_top = 6.112
+offset_right = 57.958
+offset_bottom = 35.585
+text = "已售完"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(1, 0.2, 0, 1)
+mouse_filter = 2
+
+[node name="Tips" type="Control" parent="Window/List/Card4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 180.35
+offset_bottom = 137.5
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card4/Tips"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 180.35
+offset_bottom = 137.5
+texture = ExtResource("card_tips")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="NameCaption" type="Label" parent="Window/List/Card4/Tips"]
+layout_mode = 0
+offset_left = 3.65
+offset_top = 6.65
+offset_right = 61
+offset_bottom = 25.75
+text = "物品名："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="TimeCaption" type="Label" parent="Window/List/Card4/Tips"]
+layout_mode = 0
+offset_left = 3.05
+offset_top = 26.75
+offset_right = 73.55
+offset_bottom = 45.85
+text = "出售时间："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Card4/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 26.3
+offset_right = 164.6
+offset_bottom = 56.3
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Window/List/Card4/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 6.95
+offset_right = 173.65
+offset_bottom = 23.95
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="DescCaption" type="Label" parent="Window/List/Card4/Tips"]
+layout_mode = 0
+offset_left = 3.05
+offset_top = 59.3
+offset_right = 73.55
+offset_bottom = 78.4
+text = "物品介绍："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="Info" type="Label" parent="Window/List/Card4/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 61.4
+offset_right = 173.65
+offset_bottom = 129.9
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Card5" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 618.8
+offset_top = 259.25
+offset_right = 886.25
+offset_bottom = 476.2
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/List/Card5"]
+layout_mode = 0
+offset_left = 61.4
+offset_top = 46.95
+offset_right = 267.45
+offset_bottom = 216.95
+texture = ExtResource("card")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/List/Card5"]
+layout_mode = 0
+offset_left = 134.45
+offset_top = 104.9
+offset_right = 194.45
+offset_bottom = 164.9
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/List/Card5"]
+layout_mode = 0
+offset_left = 74.4
+offset_top = 52.35
+offset_right = 255.4
+offset_bottom = 75.2
+text = "名牌名称"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Card5"]
+layout_mode = 0
+offset_left = 64.4
+offset_top = 78.6
+offset_right = 263.4
+offset_bottom = 99.05
+text = "距离结束：XX天XX小时"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Limit" type="Label" parent="Window/List/Card5"]
+layout_mode = 0
+offset_left = 96.65
+offset_top = 150.5
+offset_right = 230.65
+offset_bottom = 170.95
+text = "（限购:0/N）"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/List/Card5"]
+layout_mode = 0
+offset_left = 75.1
+offset_top = 171.7
+offset_right = 164.4
+offset_bottom = 192.15
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/List/Card5"]
+layout_mode = 0
+offset_left = 75.1
+offset_top = 190.95
+offset_right = 163.4
+offset_bottom = 211.4
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Diamond" type="TextureRect" parent="Window/List/Card5"]
+layout_mode = 0
+offset_left = 140.947
+offset_top = 171.819
+offset_right = 159.072
+offset_bottom = 189.841
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="VipDiamond" type="TextureRect" parent="Window/List/Card5"]
+layout_mode = 0
+offset_left = 140.947
+offset_top = 192.319
+offset_right = 159.072
+offset_bottom = 210.341
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Buy" type="TextureButton" parent="Window/List/Card5"]
+layout_mode = 0
+offset_left = 173.476
+offset_top = 172.89
+offset_right = 244.297
+offset_bottom = 209.43
+texture_normal = ExtResource("buy")
+texture_hover = ExtResource("buy_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+dim_when_disabled = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Card5/Buy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Card5/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+texture = ExtResource("buy")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/List/Card5/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 18.372
+offset_top = 9.161
+offset_right = 51.947
+offset_bottom = 27.439
+text = "购买"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+mouse_filter = 2
+
+[node name="Ribbon" type="Control" parent="Window/List/Card5"]
+layout_mode = 0
+offset_left = 65.118
+offset_top = 42.401
+offset_right = 97.788
+offset_bottom = 122.321
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card5/Ribbon"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32.67
+offset_bottom = 79.92
+texture = ExtResource("hotnew")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word1" type="Label" parent="Window/List/Card5/Ribbon"]
+layout_mode = 0
+offset_left = 7.86
+offset_top = 16.4
+offset_right = 32.77
+offset_bottom = 49.53
+text = "推
+荐"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+
+[node name="Word2" type="Label" parent="Window/List/Card5/Ribbon"]
+layout_mode = 0
+offset_left = 8.14
+offset_top = 16.89
+offset_right = 32.76
+offset_bottom = 49.41
+text = "限
+时"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word3" type="Label" parent="Window/List/Card5/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 13.36
+offset_right = 32.4
+offset_bottom = 52.08
+text = "VIP
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word4" type="Label" parent="Window/List/Card5/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+2
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word5" type="Label" parent="Window/List/Card5/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+3
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word6" type="Label" parent="Window/List/Card5/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+4
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word7" type="Label" parent="Window/List/Card5/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+5
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Flag" type="Control" parent="Window/List/Card5"]
+layout_mode = 0
+offset_left = 176.556
+offset_top = 169.451
+offset_right = 241.573
+offset_bottom = 212.711
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card5/Flag"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 65.017
+offset_bottom = 43.26
+texture = ExtResource("card_flag")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word" type="Label" parent="Window/List/Card5/Flag"]
+layout_mode = 0
+offset_left = 6.565
+offset_top = 6.112
+offset_right = 57.958
+offset_bottom = 35.585
+text = "已售完"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(1, 0.2, 0, 1)
+mouse_filter = 2
+
+[node name="Tips" type="Control" parent="Window/List/Card5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 180.35
+offset_bottom = 137.5
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Card5/Tips"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 180.35
+offset_bottom = 137.5
+texture = ExtResource("card_tips")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="NameCaption" type="Label" parent="Window/List/Card5/Tips"]
+layout_mode = 0
+offset_left = 3.65
+offset_top = 6.65
+offset_right = 61
+offset_bottom = 25.75
+text = "物品名："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="TimeCaption" type="Label" parent="Window/List/Card5/Tips"]
+layout_mode = 0
+offset_left = 3.05
+offset_top = 26.75
+offset_right = 73.55
+offset_bottom = 45.85
+text = "出售时间："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Card5/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 26.3
+offset_right = 164.6
+offset_bottom = 56.3
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Window/List/Card5/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 6.95
+offset_right = 173.65
+offset_bottom = 23.95
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="DescCaption" type="Label" parent="Window/List/Card5/Tips"]
+layout_mode = 0
+offset_left = 3.05
+offset_top = 59.3
+offset_right = 73.55
+offset_bottom = 78.4
+text = "物品介绍："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="Info" type="Label" parent="Window/List/Card5/Tips"]
+layout_mode = 0
+offset_left = 59.4
+offset_top = 61.4
+offset_right = 173.65
+offset_bottom = 129.9
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Suit0" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 251.879
+offset_top = 130.404
+offset_right = 549.2
+offset_bottom = 476.2
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/List/Suit0"]
+layout_mode = 0
+offset_left = 16.971
+offset_top = 12.696
+offset_right = 297.321
+offset_bottom = 345.796
+texture = ExtResource("suit")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Poster" type="TextureRect" parent="Window/List/Suit0"]
+layout_mode = 0
+offset_left = 26.971
+offset_top = 59.196
+offset_right = 286.971
+offset_bottom = 329.196
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Window/List/Suit0"]
+layout_mode = 0
+offset_left = 48.971
+offset_top = 18.196
+offset_right = 265.971
+offset_bottom = 41.046
+text = "宠物外观名称宠"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Suit0"]
+layout_mode = 0
+offset_left = 34.971
+offset_top = 49.896
+offset_right = 278.971
+offset_bottom = 70.346
+text = "距离结束：XX天XX小时"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/List/Suit0"]
+layout_mode = 0
+offset_left = 54.421
+offset_top = 291.346
+offset_right = 144.971
+offset_bottom = 314.196
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/List/Suit0"]
+layout_mode = 0
+offset_left = 54.421
+offset_top = 311.346
+offset_right = 146.971
+offset_bottom = 334.196
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Diamond" type="TextureRect" parent="Window/List/Suit0"]
+layout_mode = 0
+offset_left = 136.577
+offset_top = 292.026
+offset_right = 155.976
+offset_bottom = 311.292
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="VipDiamond" type="TextureRect" parent="Window/List/Suit0"]
+layout_mode = 0
+offset_left = 136.577
+offset_top = 314.176
+offset_right = 155.976
+offset_bottom = 333.442
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Buy" type="TextureButton" parent="Window/List/Suit0"]
+layout_mode = 0
+offset_left = 169.347
+offset_top = 294.486
+offset_right = 240.168
+offset_bottom = 331.026
+texture_normal = ExtResource("buy")
+texture_hover = ExtResource("buy_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+dim_when_disabled = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Suit0/Buy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Suit0/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+texture = ExtResource("buy")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/List/Suit0/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 18.372
+offset_top = 9.161
+offset_right = 51.947
+offset_bottom = 27.439
+text = "购买"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+mouse_filter = 2
+
+[node name="Ribbon" type="Control" parent="Window/List/Suit0"]
+layout_mode = 0
+offset_left = 22.689
+offset_top = 6.647
+offset_right = 55.359
+offset_bottom = 86.567
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Suit0/Ribbon"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32.67
+offset_bottom = 79.92
+texture = ExtResource("hotnew")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word1" type="Label" parent="Window/List/Suit0/Ribbon"]
+layout_mode = 0
+offset_left = 7.86
+offset_top = 16.4
+offset_right = 32.77
+offset_bottom = 49.53
+text = "推
+荐"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+
+[node name="Word2" type="Label" parent="Window/List/Suit0/Ribbon"]
+layout_mode = 0
+offset_left = 8.14
+offset_top = 16.89
+offset_right = 32.76
+offset_bottom = 49.41
+text = "限
+时"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word3" type="Label" parent="Window/List/Suit0/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 13.36
+offset_right = 32.4
+offset_bottom = 52.08
+text = "VIP
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word4" type="Label" parent="Window/List/Suit0/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+2
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word5" type="Label" parent="Window/List/Suit0/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+3
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word6" type="Label" parent="Window/List/Suit0/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+4
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word7" type="Label" parent="Window/List/Suit0/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+5
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Suit1" type="Control" parent="Window/List"]
+layout_mode = 0
+offset_left = 555.879
+offset_top = 130.404
+offset_right = 853.2
+offset_bottom = 476.2
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/List/Suit1"]
+layout_mode = 0
+offset_left = 16.971
+offset_top = 12.696
+offset_right = 297.321
+offset_bottom = 345.796
+texture = ExtResource("suit")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Poster" type="TextureRect" parent="Window/List/Suit1"]
+layout_mode = 0
+offset_left = 26.971
+offset_top = 59.196
+offset_right = 286.971
+offset_bottom = 329.196
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Window/List/Suit1"]
+layout_mode = 0
+offset_left = 48.971
+offset_top = 18.196
+offset_right = 265.971
+offset_bottom = 41.046
+text = "宠物外观名称宠"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Time" type="Label" parent="Window/List/Suit1"]
+layout_mode = 0
+offset_left = 34.971
+offset_top = 49.896
+offset_right = 278.971
+offset_bottom = 70.346
+text = "距离结束：XX天XX小时"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/List/Suit1"]
+layout_mode = 0
+offset_left = 54.421
+offset_top = 291.346
+offset_right = 144.971
+offset_bottom = 314.196
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/List/Suit1"]
+layout_mode = 0
+offset_left = 54.421
+offset_top = 311.346
+offset_right = 146.971
+offset_bottom = 334.196
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Diamond" type="TextureRect" parent="Window/List/Suit1"]
+layout_mode = 0
+offset_left = 136.577
+offset_top = 292.026
+offset_right = 155.976
+offset_bottom = 311.292
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="VipDiamond" type="TextureRect" parent="Window/List/Suit1"]
+layout_mode = 0
+offset_left = 136.577
+offset_top = 314.176
+offset_right = 155.976
+offset_bottom = 333.442
+texture = ExtResource("coin")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Buy" type="TextureButton" parent="Window/List/Suit1"]
+layout_mode = 0
+offset_left = 169.347
+offset_top = 294.486
+offset_right = 240.168
+offset_bottom = 331.026
+texture_normal = ExtResource("buy")
+texture_hover = ExtResource("buy_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+dim_when_disabled = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Suit1/Buy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Suit1/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.821
+offset_bottom = 36.54
+texture = ExtResource("buy")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/List/Suit1/Buy/ButtonContent"]
+layout_mode = 0
+offset_left = 18.372
+offset_top = 9.161
+offset_right = 51.947
+offset_bottom = 27.439
+text = "购买"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+mouse_filter = 2
+
+[node name="Ribbon" type="Control" parent="Window/List/Suit1"]
+layout_mode = 0
+offset_left = 22.689
+offset_top = 6.647
+offset_right = 55.359
+offset_bottom = 86.567
+mouse_filter = 2
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/List/Suit1/Ribbon"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32.67
+offset_bottom = 79.92
+texture = ExtResource("hotnew")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Word1" type="Label" parent="Window/List/Suit1/Ribbon"]
+layout_mode = 0
+offset_left = 7.86
+offset_top = 16.4
+offset_right = 32.77
+offset_bottom = 49.53
+text = "推
+荐"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+
+[node name="Word2" type="Label" parent="Window/List/Suit1/Ribbon"]
+layout_mode = 0
+offset_left = 8.14
+offset_top = 16.89
+offset_right = 32.76
+offset_bottom = 49.41
+text = "限
+时"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.4, 0.2, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word3" type="Label" parent="Window/List/Suit1/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 13.36
+offset_right = 32.4
+offset_bottom = 52.08
+text = "VIP
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word4" type="Label" parent="Window/List/Suit1/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+2
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word5" type="Label" parent="Window/List/Suit1/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+3
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word6" type="Label" parent="Window/List/Suit1/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+4
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Word7" type="Label" parent="Window/List/Suit1/Ribbon"]
+layout_mode = 0
+offset_left = 5.71
+offset_top = 7.09
+offset_right = 32.4
+offset_bottom = 59.13
+text = "VIP
+5
+专
+属"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+autowrap_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Prev" type="TextureButton" parent="Window/List"]
+layout_mode = 0
+offset_left = 452.04
+offset_top = 483.43
+offset_right = 480.18
+offset_bottom = 518.815
+texture_normal = ExtResource("pager")
+texture_hover = ExtResource("pager_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Prev"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 28.14
+offset_bottom = 35.385
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Prev/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 28.14
+offset_bottom = 35.385
+texture = ExtResource("pager")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Next" type="TextureButton" parent="Window/List"]
+layout_mode = 0
+offset_left = 647.72
+offset_top = 483.43
+offset_right = 675.86
+offset_bottom = 518.815
+texture_normal = ExtResource("pager")
+texture_hover = ExtResource("pager_over")
+ignore_texture_size = true
+stretch_mode = 0
+flip_h = true
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/List/Next"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 28.14
+offset_bottom = 35.385
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/List/Next/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 28.14
+offset_bottom = 35.385
+texture = ExtResource("pager")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PageBackdrop" type="TextureRect" parent="Window/List"]
+layout_mode = 0
+offset_left = 490.45
+offset_top = 489.85
+offset_right = 637.95
+offset_bottom = 515.45
+texture = ExtResource("pager_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Page" type="Label" parent="Window/List"]
+layout_mode = 0
+offset_left = 498
+offset_top = 490.6
+offset_right = 631
+offset_bottom = 513.45
+text = "1/2"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="Empty" type="TextureRect" parent="Window/List"]
+layout_mode = 0
+offset_left = 377.85
+offset_top = 242.4
+offset_right = 756.05
+offset_bottom = 377.25
+texture = ExtResource("empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Dialogs" type="Control" parent="Window"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 960
+offset_bottom = 560
+mouse_filter = 2
+
+[node name="ConfirmBuy" type="Control" parent="Window/Dialogs"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 960
+offset_bottom = 560
+mouse_filter = 0
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/Dialogs/ConfirmBuy"]
+layout_mode = 0
+offset_left = 303.666
+offset_top = 88.666
+offset_right = 662.333
+offset_bottom = 419.333
+texture = ExtResource("confirm_buy")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Name" type="Label" parent="Window/Dialogs/ConfirmBuy"]
+layout_mode = 0
+offset_left = 363.95
+offset_top = 117.25
+offset_right = 586.95
+offset_bottom = 147
+text = "奇妙果"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.305882, 0.694118, 1)
+mouse_filter = 2
+
+[node name="QuantityCaption" type="Label" parent="Window/Dialogs/ConfirmBuy"]
+layout_mode = 0
+offset_left = 516
+offset_top = 153.95
+offset_right = 609.65
+offset_bottom = 170.8
+text = "购买数量："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.0941176, 0.321569, 0.701961, 1)
+mouse_filter = 2
+
+[node name="Count" type="Label" parent="Window/Dialogs/ConfirmBuy"]
+layout_mode = 0
+offset_left = 523.05
+offset_top = 184.75
+offset_right = 574.05
+offset_bottom = 200.75
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.0431373, 0.0196078, 0.584314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/Dialogs/ConfirmBuy"]
+layout_mode = 0
+offset_left = 468.9
+offset_top = 211.9
+offset_right = 615.95
+offset_bottom = 234.75
+text = "售原价："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.0941176, 0.321569, 0.701961, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="NowPrice" type="Label" parent="Window/Dialogs/ConfirmBuy"]
+layout_mode = 0
+offset_left = 468.75
+offset_top = 241.8
+offset_right = 614.95
+offset_bottom = 264.65
+text = "现价："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.0941176, 0.321569, 0.701961, 1)
+clip_text = true
+mouse_filter = 2
+visible = false
+
+[node name="VipPrice" type="Label" parent="Window/Dialogs/ConfirmBuy"]
+layout_mode = 0
+offset_left = 468.75
+offset_top = 269.4
+offset_right = 614.95
+offset_bottom = 292.25
+text = "VIP价："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.0941176, 0.321569, 0.701961, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Window/Dialogs/ConfirmBuy"]
+layout_mode = 0
+offset_left = 364.3
+offset_top = 194.45
+offset_right = 424.3
+offset_bottom = 254.45
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Minus" type="TextureButton" parent="Window/Dialogs/ConfirmBuy"]
+layout_mode = 0
+offset_left = 496.495
+offset_top = 178.945
+offset_right = 521.44
+offset_bottom = 203.89
+texture_normal = ExtResource("minus")
+texture_hover = ExtResource("minus_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmBuy/Minus"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 24.945
+offset_bottom = 24.945
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmBuy/Minus/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 24.945
+offset_bottom = 24.945
+texture = ExtResource("minus")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Add" type="TextureButton" parent="Window/Dialogs/ConfirmBuy"]
+layout_mode = 0
+offset_left = 576.545
+offset_top = 177.895
+offset_right = 601.49
+offset_bottom = 202.84
+texture_normal = ExtResource("add")
+texture_hover = ExtResource("add_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmBuy/Add"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 24.945
+offset_bottom = 24.945
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmBuy/Add/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 24.945
+offset_bottom = 24.945
+texture = ExtResource("add")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Sure" type="TextureButton" parent="Window/Dialogs/ConfirmBuy"]
+layout_mode = 0
+offset_left = 347.172
+offset_top = 322.25
+offset_right = 445.499
+offset_bottom = 367.13
+texture_normal = ExtResource("sure")
+texture_hover = ExtResource("sure_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmBuy/Sure"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 98.327
+offset_bottom = 44.88
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmBuy/Sure/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 98.327
+offset_bottom = 44.88
+texture = ExtResource("sure")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/Dialogs/ConfirmBuy/Sure/ButtonContent"]
+layout_mode = 0
+offset_left = 29.078
+offset_top = 10.75
+offset_right = 64.778
+offset_bottom = 30.05
+text = "购买"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.537255, 0.172549, 0.00392157, 1)
+mouse_filter = 2
+
+[node name="Cancel" type="TextureButton" parent="Window/Dialogs/ConfirmBuy"]
+layout_mode = 0
+offset_left = 517.822
+offset_top = 322.25
+offset_right = 616.149
+offset_bottom = 367.13
+texture_normal = ExtResource("sure")
+texture_hover = ExtResource("sure_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmBuy/Cancel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 98.327
+offset_bottom = 44.88
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmBuy/Cancel/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 98.327
+offset_bottom = 44.88
+texture = ExtResource("sure")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Window/Dialogs/ConfirmBuy/Cancel/ButtonContent"]
+layout_mode = 0
+offset_left = 29.678
+offset_top = 10.8
+offset_right = 66.078
+offset_bottom = 29.9
+text = "取消"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.537255, 0.172549, 0.00392157, 1)
+mouse_filter = 2
+
+[node name="ConfirmSuit" type="Control" parent="Window/Dialogs"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 960
+offset_bottom = 560
+mouse_filter = 0
+visible = false
+
+[node name="Art" type="TextureRect" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 32
+offset_top = 28
+offset_right = 922
+offset_bottom = 511
+texture = ExtResource("confirm_suit")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Preview" type="Label" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 150.8
+offset_top = 140.85
+offset_right = 253.9
+offset_bottom = 163.6
+text = "套装预览"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="TotalCaption" type="Label" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 342.9
+offset_top = 453.35
+offset_right = 425.5
+offset_bottom = 469.4
+text = "当前总计："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+mouse_filter = 2
+
+[node name="Total" type="Label" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 400.75
+offset_top = 451.1
+offset_right = 477.2
+offset_bottom = 471.55
+text = "XXX"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="TotalVip" type="Label" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 509.95
+offset_top = 451.5
+offset_right = 586.4
+offset_bottom = 471.95
+text = "VIP:XXX"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Cell0" type="Control" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 309.65
+offset_top = 126.5
+offset_right = 446.1
+offset_bottom = 276.3
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Tick" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_tick")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell0"]
+layout_mode = 0
+offset_left = 37
+offset_top = 35.95
+offset_right = 97
+offset_bottom = 95.95
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell0"]
+layout_mode = 0
+offset_left = 2
+offset_top = 3.4
+offset_right = 133.95
+offset_bottom = 26.25
+text = "部件部件部"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell0"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 101.7
+offset_right = 101
+offset_bottom = 121
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell0"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 119.45
+offset_right = 102
+offset_bottom = 138.75
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Hit" type="TextureButton" parent="Window/Dialogs/ConfirmSuit/Cell0"]
+layout_mode = 0
+offset_left = 7.35
+offset_top = 10.25
+offset_right = 127.3
+offset_bottom = 139.25
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmSuit/Cell0/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell0/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Cell1" type="Control" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 450.35
+offset_top = 126.5
+offset_right = 586.8
+offset_bottom = 276.3
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Tick" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_tick")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell1"]
+layout_mode = 0
+offset_left = 37
+offset_top = 35.95
+offset_right = 97
+offset_bottom = 95.95
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell1"]
+layout_mode = 0
+offset_left = 2
+offset_top = 3.4
+offset_right = 133.95
+offset_bottom = 26.25
+text = "部件部件部"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell1"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 101.7
+offset_right = 101
+offset_bottom = 121
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell1"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 119.45
+offset_right = 102
+offset_bottom = 138.75
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Hit" type="TextureButton" parent="Window/Dialogs/ConfirmSuit/Cell1"]
+layout_mode = 0
+offset_left = 8.65
+offset_top = 11.75
+offset_right = 128.6
+offset_bottom = 140.75
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmSuit/Cell1/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell1/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Cell2" type="Control" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 592.05
+offset_top = 126.5
+offset_right = 728.5
+offset_bottom = 276.3
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Tick" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_tick")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell2"]
+layout_mode = 0
+offset_left = 37
+offset_top = 35.95
+offset_right = 97
+offset_bottom = 95.95
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell2"]
+layout_mode = 0
+offset_left = 2
+offset_top = 3.4
+offset_right = 133.95
+offset_bottom = 26.25
+text = "部件部件部"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell2"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 101.7
+offset_right = 101
+offset_bottom = 121
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell2"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 119.45
+offset_right = 102
+offset_bottom = 138.75
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Hit" type="TextureButton" parent="Window/Dialogs/ConfirmSuit/Cell2"]
+layout_mode = 0
+offset_left = 8.25
+offset_top = 10.4
+offset_right = 128.2
+offset_bottom = 139.4
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmSuit/Cell2/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell2/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Cell3" type="Control" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 733.8
+offset_top = 126.5
+offset_right = 870.25
+offset_bottom = 276.3
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Tick" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_tick")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell3"]
+layout_mode = 0
+offset_left = 37
+offset_top = 35.95
+offset_right = 97
+offset_bottom = 95.95
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell3"]
+layout_mode = 0
+offset_left = 2
+offset_top = 3.4
+offset_right = 133.95
+offset_bottom = 26.25
+text = "部件部件部"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell3"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 101.7
+offset_right = 101
+offset_bottom = 121
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell3"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 119.45
+offset_right = 102
+offset_bottom = 138.75
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Hit" type="TextureButton" parent="Window/Dialogs/ConfirmSuit/Cell3"]
+layout_mode = 0
+offset_left = 8.25
+offset_top = 10.4
+offset_right = 128.2
+offset_bottom = 139.4
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmSuit/Cell3/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell3/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Cell4" type="Control" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 309.65
+offset_top = 286.85
+offset_right = 446.1
+offset_bottom = 436.65
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Tick" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_tick")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell4"]
+layout_mode = 0
+offset_left = 37
+offset_top = 35.95
+offset_right = 97
+offset_bottom = 95.95
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell4"]
+layout_mode = 0
+offset_left = 2
+offset_top = 3.4
+offset_right = 133.95
+offset_bottom = 26.25
+text = "部件部件部"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell4"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 101.7
+offset_right = 101
+offset_bottom = 121
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell4"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 119.45
+offset_right = 102
+offset_bottom = 138.75
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Hit" type="TextureButton" parent="Window/Dialogs/ConfirmSuit/Cell4"]
+layout_mode = 0
+offset_left = 8.25
+offset_top = 10.4
+offset_right = 128.2
+offset_bottom = 139.4
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmSuit/Cell4/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell4/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Cell5" type="Control" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 450.35
+offset_top = 286.85
+offset_right = 586.8
+offset_bottom = 436.65
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Tick" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_tick")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell5"]
+layout_mode = 0
+offset_left = 37
+offset_top = 35.95
+offset_right = 97
+offset_bottom = 95.95
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell5"]
+layout_mode = 0
+offset_left = 2
+offset_top = 3.4
+offset_right = 133.95
+offset_bottom = 26.25
+text = "部件部件部"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell5"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 101.7
+offset_right = 101
+offset_bottom = 121
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell5"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 119.45
+offset_right = 102
+offset_bottom = 138.75
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Hit" type="TextureButton" parent="Window/Dialogs/ConfirmSuit/Cell5"]
+layout_mode = 0
+offset_left = 8.25
+offset_top = 10.4
+offset_right = 128.2
+offset_bottom = 139.4
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmSuit/Cell5/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell5/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Cell6" type="Control" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 592.05
+offset_top = 286.85
+offset_right = 728.5
+offset_bottom = 436.65
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Tick" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_tick")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell6"]
+layout_mode = 0
+offset_left = 37
+offset_top = 35.95
+offset_right = 97
+offset_bottom = 95.95
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell6"]
+layout_mode = 0
+offset_left = 2
+offset_top = 3.4
+offset_right = 133.95
+offset_bottom = 26.25
+text = "部件部件部"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell6"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 101.7
+offset_right = 101
+offset_bottom = 121
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell6"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 119.45
+offset_right = 102
+offset_bottom = 138.75
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Hit" type="TextureButton" parent="Window/Dialogs/ConfirmSuit/Cell6"]
+layout_mode = 0
+offset_left = 8.25
+offset_top = 10.4
+offset_right = 128.2
+offset_bottom = 139.4
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmSuit/Cell6/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell6/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Cell7" type="Control" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 733.8
+offset_top = 286.85
+offset_right = 870.25
+offset_bottom = 436.65
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell7"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Tick" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell7"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.45
+offset_bottom = 149.8
+texture = ExtResource("suit_tick")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell7"]
+layout_mode = 0
+offset_left = 37
+offset_top = 35.95
+offset_right = 97
+offset_bottom = 95.95
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("remote")
+mouse_filter = 0
+
+[node name="Name" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell7"]
+layout_mode = 0
+offset_left = 2
+offset_top = 3.4
+offset_right = 133.95
+offset_bottom = 26.25
+text = "部件部件部"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Price" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell7"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 101.7
+offset_right = 101
+offset_bottom = 121
+text = "售价:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.145098, 0.376471, 0.745098, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Vip" type="Label" parent="Window/Dialogs/ConfirmSuit/Cell7"]
+layout_mode = 0
+offset_left = 26.6
+offset_top = 119.45
+offset_right = 102
+offset_bottom = 138.75
+text = "VIP:XXX"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.792157, 0.00784314, 0.00784314, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="Hit" type="TextureButton" parent="Window/Dialogs/ConfirmSuit/Cell7"]
+layout_mode = 0
+offset_left = 8.65
+offset_top = 12.55
+offset_right = 128.6
+offset_bottom = 141.55
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmSuit/Cell7/Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Cell7/Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.95
+offset_bottom = 129
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Close" type="TextureButton" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 858.533
+offset_top = 26.333
+offset_right = 916.02
+offset_bottom = 83.82
+texture_normal = ExtResource("close")
+texture_hover = ExtResource("close_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmSuit/Close"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 57.487
+offset_bottom = 57.487
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Close/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 57.487
+offset_bottom = 57.487
+texture = ExtResource("close")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Prev" type="TextureButton" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 277.99
+offset_top = 264.28
+offset_right = 306.13
+offset_bottom = 299.665
+texture_normal = ExtResource("pager")
+texture_hover = ExtResource("pager_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmSuit/Prev"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 28.14
+offset_bottom = 35.385
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Prev/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 28.14
+offset_bottom = 35.385
+texture = ExtResource("pager")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Next" type="TextureButton" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 874.67
+offset_top = 264.28
+offset_right = 902.81
+offset_bottom = 299.665
+texture_normal = ExtResource("pager")
+texture_hover = ExtResource("pager_over")
+ignore_texture_size = true
+stretch_mode = 0
+flip_h = true
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmSuit/Next"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 28.14
+offset_bottom = 35.385
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Next/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 28.14
+offset_bottom = 35.385
+texture = ExtResource("pager")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Sure" type="TextureButton" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 637.915
+offset_top = 443.43
+offset_right = 708.737
+offset_bottom = 479.97
+texture_normal = ExtResource("button")
+texture_hover = ExtResource("button_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmSuit/Sure"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.822
+offset_bottom = 36.54
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/Sure/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.822
+offset_bottom = 36.54
+texture = ExtResource("button")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Window/Dialogs/ConfirmSuit/Sure/ButtonContent"]
+layout_mode = 0
+offset_left = 18.133
+offset_top = 9.171
+offset_right = 51.708
+offset_bottom = 27.449
+text = "购买"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+mouse_filter = 2
+
+[node name="All" type="TextureButton" parent="Window/Dialogs/ConfirmSuit"]
+layout_mode = 0
+offset_left = 732.965
+offset_top = 443.43
+offset_right = 803.787
+offset_bottom = 479.97
+texture_normal = ExtResource("button")
+texture_hover = ExtResource("button_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Dialogs/ConfirmSuit/All"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.822
+offset_bottom = 36.54
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Dialogs/ConfirmSuit/All/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.822
+offset_bottom = 36.54
+texture = ExtResource("button")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Window/Dialogs/ConfirmSuit/All/ButtonContent"]
+layout_mode = 0
+offset_left = 18.182
+offset_top = 8.824
+offset_right = 52.105
+offset_bottom = 27.499
+text = "全选"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+mouse_filter = 2
+
+[node name="Confirm" parent="." instance=ExtResource("common_alert")]
+
+[node name="Feedback" parent="Window/BarBag/Tab0" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/BarBag/Tab1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/BarAvatar/Tab0" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/BarAvatar/Tab1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/TopBar/OpenVip" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/TopBar/Close" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Categories/Category0" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Categories/Category1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Card0/Buy" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Card1/Buy" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Card2/Buy" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Card3/Buy" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Card4/Buy" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Card5/Buy" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Suit0/Buy" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Suit1/Buy" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Prev" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/List/Next" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmBuy/Minus" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmBuy/Add" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmBuy/Sure" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmBuy/Cancel" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmSuit/Cell0/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmSuit/Cell1/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmSuit/Cell2/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmSuit/Cell3/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmSuit/Cell4/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmSuit/Cell5/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmSuit/Cell6/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmSuit/Cell7/Hit" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmSuit/Close" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmSuit/Prev" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmSuit/Next" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmSuit/Sure" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Dialogs/ConfirmSuit/All" instance=ExtResource("button_feedback")]

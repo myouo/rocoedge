@@ -1,0 +1,182 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/QuickActions/desktop_battle_preparation.gd" id="script"]
+[ext_resource type="Theme" path="res://Themes/MobileQuickTools.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://Scenes/MobileQuickChoice.tscn" id="choice"]
+
+[node name="Preparation" type="VBoxContainer"]
+layout_mode = 3
+script = ExtResource("script")
+theme = ExtResource("theme")
+theme_override_constants/separation = 10
+size_flags_horizontal = 3
+
+[node name="Caption" type="Label" parent="."]
+text = "自动执行"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+
+[node name="Mode" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Off" type="Button" parent="Mode"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0,44)
+text = "关闭"
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+toggle_mode = true
+theme_type_variation = &"Nav"
+
+[node name="On" type="Button" parent="Mode"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0,44)
+text = "战后执行"
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+toggle_mode = true
+theme_type_variation = &"Nav"
+
+[node name="Trigger" type="Label" parent="."]
+text = "天梯战后"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+theme_type_variation = &"Hint"
+
+[node name="Choices" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Preset0" parent="Choices" instance=ExtResource("choice")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Preset1" parent="Choices" instance=ExtResource("choice")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Preset2" parent="Choices" instance=ExtResource("choice")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Preset3" parent="Choices" instance=ExtResource("choice")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Empty" type="Label" parent="."]
+unique_name_in_owner = true
+text = "暂无预设"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+theme_type_variation = &"Hint"
+
+[node name="Pager" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Previous" type="Button" parent="Pager"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0,44)
+text = "上一页"
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+
+[node name="Page" type="Label" parent="Pager"]
+unique_name_in_owner = true
+text = "1 / 1"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+vertical_alignment = 1
+custom_minimum_size = Vector2(68,44)
+
+[node name="Next" type="Button" parent="Pager"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0,44)
+text = "下一页"
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+
+[node name="Title" type="Label" parent="."]
+unique_name_in_owner = true
+text = "选择执行预设"
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+theme_type_variation = &"PresetTitle"
+clip_text = true
+
+[node name="SummaryScroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+custom_minimum_size = Vector2(0,96)
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Summary" type="Label" parent="SummaryScroll"]
+unique_name_in_owner = true
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+autowrap_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+
+[node name="Status" type="Label" parent="."]
+unique_name_in_owner = true
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+theme_type_variation = &"Label"
+layout_mode = 2
+visible = false
+autowrap_mode = 2
+theme_type_variation = &"Hint"
+
+[node name="Actions" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Manage" type="Button" parent="Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0,44)
+text = "管理预设"
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+
+[node name="Reload" type="Button" parent="Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0,44)
+text = "重读"
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+
+[node name="Apply" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(0,44)
+text = "应用设置"
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Primary"
+custom_minimum_size = Vector2(0,52)

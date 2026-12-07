@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/QuickActions/desktop_preparation_choice.gd" id="script"]
+
+[node name="DesktopSkillChoice" type="Button"]
+layout_mode = 3
+offset_left = 0
+offset_top = 0
+offset_right = 422
+offset_bottom = 58
+custom_minimum_size = Vector2(422, 58)
+toggle_mode = true
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChoiceCard"
+script = ExtResource("script")
+skill_slot = true
+
+[node name="Content" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 422
+offset_bottom = 58
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 12
+offset_top = 0
+offset_right = 316
+offset_bottom = 58
+mouse_filter = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+theme_type_variation = &"SkillName"
+autowrap_mode = 2
+max_lines_visible = 2
+
+[node name="Detail" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 318
+offset_top = 0
+offset_right = 410
+offset_bottom = 58
+mouse_filter = 2
+vertical_alignment = 1
+horizontal_alignment = 2
+theme_type_variation = &"SkillPp"

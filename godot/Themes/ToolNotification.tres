@@ -1,0 +1,80 @@
+[gd_resource type="Theme" load_steps=9 format=3]
+
+[ext_resource type="FontFile" path="res://Assets/UI/CombatInspector/InspectorSans.otf" id="font"]
+
+[sub_resource type="FontVariation" id="strong"]
+base_font = ExtResource("font")
+variation_embolden = 0.55
+
+[sub_resource type="StyleBoxFlat" id="card"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 5
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.12, 0.42, 0.93, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+shadow_color = Color(0.03, 0.12, 0.28, 0.3)
+shadow_size = 12
+shadow_offset = Vector2(0, 5)
+anti_aliasing = true
+
+[sub_resource type="StyleBoxFlat" id="close"]
+bg_color = Color(0.94, 0.97, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="close_hover"]
+bg_color = Color(0.85, 0.92, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.12, 0.42, 0.93, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="track"]
+bg_color = Color(0.9, 0.94, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+bg_color = Color(0.12, 0.42, 0.93, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 16
+PanelContainer/styles/panel = SubResource("card")
+Label/colors/font_color = Color(0.08, 0.27, 0.62, 1)
+RichTextLabel/colors/default_color = Color(0.07, 0.13, 0.23, 1)
+RichTextLabel/fonts/normal_font = SubResource("strong")
+Button/colors/font_color = Color(0.08, 0.27, 0.62, 1)
+Button/colors/font_hover_color = Color(0.04, 0.2, 0.53, 1)
+Button/colors/font_pressed_color = Color(0.04, 0.2, 0.53, 1)
+Button/styles/normal = SubResource("close")
+Button/styles/hover = SubResource("close_hover")
+Button/styles/pressed = SubResource("close_hover")
+Button/styles/focus = SubResource("focus")
+ProgressBar/styles/background = SubResource("track")
+ProgressBar/styles/fill = SubResource("fill")

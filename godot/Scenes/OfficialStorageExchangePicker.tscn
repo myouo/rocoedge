@@ -1,0 +1,2041 @@
+[gd_scene format=3]
+
+
+
+[ext_resource type="Script" path="res://Scripts/Storage/official_storage_exchange_picker.gd" id="picker"]
+
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0b3560bc0b62365ada1e3590d6a482697537c0d4a3bea93d33b5f26cf35d4f10.tres" id="atlas"]
+
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="Gradient" id="transparent_gradient"]
+
+colors = PackedColorArray(0,0,0,0,0,0,0,0)
+
+[sub_resource type="GradientTexture2D" id="transparent"]
+
+gradient = SubResource("transparent_gradient")
+
+width = 1
+
+height = 1
+
+[sub_resource type="AtlasTexture" id="frame0"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(0, 0, 89, 89)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame1"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(91, 0, 89, 45)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame2"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(182, 0, 415, 303)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame3"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(599, 0, 159, 19)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame4"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(760, 0, 149, 21)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame5"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(0, 305, 119, 49)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame6"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(121, 305, 91, 91)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame7"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(214, 305, 147, 18)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame8"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(363, 305, 90, 90)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame9"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(455, 305, 92, 91)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame10"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(549, 305, 100, 100)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame11"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(651, 305, 103, 103)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame12"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(756, 305, 25, 25)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame13"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(783, 305, 25, 25)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame14"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(810, 305, 25, 25)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame15"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(837, 305, 25, 25)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame16"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(864, 305, 25, 25)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame17"]
+resource_local_to_scene = true
+
+atlas = ExtResource("atlas")
+
+region = Rect2(891, 305, 25, 25)
+
+filter_clip = true
+
+[node name="StorageExchangePicker" type="Control"]
+layout_mode = 3
+
+visible = false
+
+offset_right = 1600.0
+
+offset_bottom = 900.0
+
+z_index = 225
+
+script = ExtResource("picker")
+
+[node name="Blocker" type="ColorRect" parent="."]
+layout_mode = 0
+
+offset_left = -200
+
+offset_top = -150
+
+offset_right = 1800
+
+offset_bottom = 1050
+
+color = Color(0,0,0,0.078431373)
+
+mouse_filter = 0
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+
+offset_left = 426.5
+
+offset_top = 177.3
+
+offset_right = 1173.5
+
+offset_bottom = 722.7
+
+texture = SubResource("frame2")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Heading" type="TextureRect" parent="."]
+layout_mode = 0
+
+offset_left = 498.8
+
+offset_top = 196.8
+
+offset_right = 753.2
+
+offset_bottom = 227.2
+
+texture = SubResource("frame3")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Close" type="TextureButton" parent="."]
+layout_mode = 0
+
+offset_left = 1111.5
+
+offset_top = 147.5
+
+offset_right = 1200.5
+
+offset_bottom = 236.5
+
+texture_normal = SubResource("frame0")
+
+ignore_texture_size = true
+
+stretch_mode = 0
+
+script = ExtResource("button")
+
+z_index = 5
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="Close"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 89
+
+offset_bottom = 89
+
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Close/ButtonContent"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 89
+
+offset_bottom = 89
+
+texture = SubResource("frame0")
+
+expand_mode = 1
+
+stretch_mode = 0
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Confirm" type="TextureButton" parent="."]
+layout_mode = 0
+
+offset_left = 719.9
+
+offset_top = 623.5
+
+offset_right = 880.1
+
+offset_bottom = 704.5
+
+texture_normal = SubResource("frame1")
+
+ignore_texture_size = true
+
+stretch_mode = 0
+
+script = ExtResource("button")
+
+z_index = 5
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="Confirm"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 160.2
+
+offset_bottom = 81
+
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Confirm/ButtonContent"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 160.2
+
+offset_bottom = 81
+
+texture = SubResource("frame1")
+
+expand_mode = 1
+
+stretch_mode = 0
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Card0" type="TextureButton" parent="."]
+layout_mode = 0
+
+offset_left = 513
+
+offset_top = 248
+
+offset_right = 691
+
+offset_bottom = 408
+
+texture_normal = SubResource("transparent")
+
+ignore_texture_size = true
+
+stretch_mode = 0
+
+script = ExtResource("button")
+
+press_scale = 1.0
+
+[node name="ButtonContent" type="Control" parent="Card0"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 178
+
+offset_bottom = 160
+
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Card0/ButtonContent"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 178
+
+offset_bottom = 160
+
+texture = SubResource("transparent")
+
+expand_mode = 1
+
+mouse_filter = 2
+
+[node name="Border" type="TextureRect" parent="Card0/ButtonContent"]
+layout_mode = 0
+
+offset_left = 33.38
+
+offset_top = 12.38
+
+offset_right = 144.62
+
+offset_bottom = 123.62
+
+texture = SubResource("frame9")
+
+expand_mode = 1
+
+mouse_filter = 2
+
+metadata/state_frames = [SubResource("frame9"), SubResource("frame10"), SubResource("frame11")]
+metadata/deferred_ui_properties = PackedStringArray("texture", "metadata/state_frames")
+
+[node name="TextBackground" type="TextureRect" parent="Card0/ButtonContent"]
+layout_mode = 0
+
+offset_left = 29.5
+
+offset_top = 89.5
+
+offset_right = 148.5
+
+offset_bottom = 138.5
+
+texture = SubResource("frame5")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PortraitBackground" type="TextureRect" parent="Card0/ButtonContent"]
+layout_mode = 0
+
+offset_left = 43.5
+
+offset_top = 22.5
+
+offset_right = 134.5
+
+offset_bottom = 113.5
+
+texture = SubResource("frame6")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="HpBackground" type="TextureRect" parent="Card0/ButtonContent"]
+layout_mode = 0
+
+offset_left = 14.5
+
+offset_top = 135.5
+
+offset_right = 163.5
+
+offset_bottom = 156.5
+
+texture = SubResource("frame4")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hp" type="TextureProgressBar" parent="Card0/ButtonContent"]
+layout_mode = 0
+
+offset_left = 16
+
+offset_top = 137
+
+offset_right = 163
+
+offset_bottom = 155
+
+texture_progress = SubResource("frame7")
+
+max_value = 1.0
+
+step = 0.001
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_progress")
+
+[node name="PortraitClip" type="Control" parent="Card0/ButtonContent"]
+layout_mode = 0
+
+offset_left = 49
+
+offset_top = 28
+
+offset_right = 129
+
+offset_bottom = 108
+
+clip_contents = true
+
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="Card0/ButtonContent/PortraitClip"]
+layout_mode = 0
+
+offset_left = 6.56
+
+offset_top = 6.56
+
+offset_right = 73.44
+
+offset_bottom = 73.44
+
+expand_mode = 1
+
+stretch_mode = 5
+
+mouse_filter = 2
+
+script = ExtResource("remote")
+
+[node name="PortraitFrame" type="TextureRect" parent="Card0/ButtonContent"]
+layout_mode = 0
+
+offset_left = 44
+
+offset_top = 23
+
+offset_right = 134
+
+offset_bottom = 113
+
+texture = SubResource("frame8")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Number" type="TextureRect" parent="Card0/ButtonContent"]
+layout_mode = 0
+
+offset_left = 34.5
+
+offset_top = 15.5
+
+offset_right = 59.5
+
+offset_bottom = 40.5
+
+texture = SubResource("frame12")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Name" type="Label" parent="Card0/ButtonContent"]
+layout_mode = 0
+
+offset_left = 19
+
+offset_top = 91
+
+offset_right = 149
+
+offset_bottom = 121
+
+text = ""
+
+mouse_filter = 2
+
+theme_override_fonts/font = ExtResource("font")
+
+theme_override_font_sizes/font_size = 18
+
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+theme_override_colors/font_outline_color = Color(0.494118, 0.0588235, 0, 1)
+
+theme_override_constants/outline_size = 2
+
+horizontal_alignment = 2
+
+vertical_alignment = 1
+
+clip_text = true
+
+[node name="LevelHp" type="Label" parent="Card0/ButtonContent"]
+layout_mode = 0
+
+offset_left = 4
+
+offset_top = 111
+
+offset_right = 149
+
+offset_bottom = 141
+
+text = ""
+
+mouse_filter = 2
+
+theme_override_fonts/font = ExtResource("font")
+
+theme_override_font_sizes/font_size = 17
+
+theme_override_colors/font_color = Color(1, 0.968627, 0.898039, 1)
+
+theme_override_colors/font_outline_color = Color(0.494118, 0.0588235, 0, 1)
+
+theme_override_constants/outline_size = 2
+
+horizontal_alignment = 2
+
+vertical_alignment = 1
+
+clip_text = true
+
+[node name="Card1" type="TextureButton" parent="."]
+layout_mode = 0
+
+offset_left = 715
+
+offset_top = 248
+
+offset_right = 893
+
+offset_bottom = 408
+
+texture_normal = SubResource("transparent")
+
+ignore_texture_size = true
+
+stretch_mode = 0
+
+script = ExtResource("button")
+
+press_scale = 1.0
+
+[node name="ButtonContent" type="Control" parent="Card1"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 178
+
+offset_bottom = 160
+
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Card1/ButtonContent"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 178
+
+offset_bottom = 160
+
+texture = SubResource("transparent")
+
+expand_mode = 1
+
+mouse_filter = 2
+
+[node name="Border" type="TextureRect" parent="Card1/ButtonContent"]
+layout_mode = 0
+
+offset_left = 33.38
+
+offset_top = 12.38
+
+offset_right = 144.62
+
+offset_bottom = 123.62
+
+texture = SubResource("frame9")
+
+expand_mode = 1
+
+mouse_filter = 2
+
+metadata/state_frames = [SubResource("frame9"), SubResource("frame10"), SubResource("frame11")]
+metadata/deferred_ui_properties = PackedStringArray("texture", "metadata/state_frames")
+
+[node name="TextBackground" type="TextureRect" parent="Card1/ButtonContent"]
+layout_mode = 0
+
+offset_left = 29.5
+
+offset_top = 89.5
+
+offset_right = 148.5
+
+offset_bottom = 138.5
+
+texture = SubResource("frame5")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PortraitBackground" type="TextureRect" parent="Card1/ButtonContent"]
+layout_mode = 0
+
+offset_left = 43.5
+
+offset_top = 22.5
+
+offset_right = 134.5
+
+offset_bottom = 113.5
+
+texture = SubResource("frame6")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="HpBackground" type="TextureRect" parent="Card1/ButtonContent"]
+layout_mode = 0
+
+offset_left = 14.5
+
+offset_top = 135.5
+
+offset_right = 163.5
+
+offset_bottom = 156.5
+
+texture = SubResource("frame4")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hp" type="TextureProgressBar" parent="Card1/ButtonContent"]
+layout_mode = 0
+
+offset_left = 16
+
+offset_top = 137
+
+offset_right = 163
+
+offset_bottom = 155
+
+texture_progress = SubResource("frame7")
+
+max_value = 1.0
+
+step = 0.001
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_progress")
+
+[node name="PortraitClip" type="Control" parent="Card1/ButtonContent"]
+layout_mode = 0
+
+offset_left = 49
+
+offset_top = 28
+
+offset_right = 129
+
+offset_bottom = 108
+
+clip_contents = true
+
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="Card1/ButtonContent/PortraitClip"]
+layout_mode = 0
+
+offset_left = 6.56
+
+offset_top = 6.56
+
+offset_right = 73.44
+
+offset_bottom = 73.44
+
+expand_mode = 1
+
+stretch_mode = 5
+
+mouse_filter = 2
+
+script = ExtResource("remote")
+
+[node name="PortraitFrame" type="TextureRect" parent="Card1/ButtonContent"]
+layout_mode = 0
+
+offset_left = 44
+
+offset_top = 23
+
+offset_right = 134
+
+offset_bottom = 113
+
+texture = SubResource("frame8")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Number" type="TextureRect" parent="Card1/ButtonContent"]
+layout_mode = 0
+
+offset_left = 34.5
+
+offset_top = 15.5
+
+offset_right = 59.5
+
+offset_bottom = 40.5
+
+texture = SubResource("frame13")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Name" type="Label" parent="Card1/ButtonContent"]
+layout_mode = 0
+
+offset_left = 19
+
+offset_top = 91
+
+offset_right = 149
+
+offset_bottom = 121
+
+text = ""
+
+mouse_filter = 2
+
+theme_override_fonts/font = ExtResource("font")
+
+theme_override_font_sizes/font_size = 18
+
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+theme_override_colors/font_outline_color = Color(0.494118, 0.0588235, 0, 1)
+
+theme_override_constants/outline_size = 2
+
+horizontal_alignment = 2
+
+vertical_alignment = 1
+
+clip_text = true
+
+[node name="LevelHp" type="Label" parent="Card1/ButtonContent"]
+layout_mode = 0
+
+offset_left = 4
+
+offset_top = 111
+
+offset_right = 149
+
+offset_bottom = 141
+
+text = ""
+
+mouse_filter = 2
+
+theme_override_fonts/font = ExtResource("font")
+
+theme_override_font_sizes/font_size = 17
+
+theme_override_colors/font_color = Color(1, 0.968627, 0.898039, 1)
+
+theme_override_colors/font_outline_color = Color(0.494118, 0.0588235, 0, 1)
+
+theme_override_constants/outline_size = 2
+
+horizontal_alignment = 2
+
+vertical_alignment = 1
+
+clip_text = true
+
+[node name="Card2" type="TextureButton" parent="."]
+layout_mode = 0
+
+offset_left = 917
+
+offset_top = 248
+
+offset_right = 1095
+
+offset_bottom = 408
+
+texture_normal = SubResource("transparent")
+
+ignore_texture_size = true
+
+stretch_mode = 0
+
+script = ExtResource("button")
+
+press_scale = 1.0
+
+[node name="ButtonContent" type="Control" parent="Card2"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 178
+
+offset_bottom = 160
+
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Card2/ButtonContent"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 178
+
+offset_bottom = 160
+
+texture = SubResource("transparent")
+
+expand_mode = 1
+
+mouse_filter = 2
+
+[node name="Border" type="TextureRect" parent="Card2/ButtonContent"]
+layout_mode = 0
+
+offset_left = 33.38
+
+offset_top = 12.38
+
+offset_right = 144.62
+
+offset_bottom = 123.62
+
+texture = SubResource("frame9")
+
+expand_mode = 1
+
+mouse_filter = 2
+
+metadata/state_frames = [SubResource("frame9"), SubResource("frame10"), SubResource("frame11")]
+metadata/deferred_ui_properties = PackedStringArray("texture", "metadata/state_frames")
+
+[node name="TextBackground" type="TextureRect" parent="Card2/ButtonContent"]
+layout_mode = 0
+
+offset_left = 29.5
+
+offset_top = 89.5
+
+offset_right = 148.5
+
+offset_bottom = 138.5
+
+texture = SubResource("frame5")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PortraitBackground" type="TextureRect" parent="Card2/ButtonContent"]
+layout_mode = 0
+
+offset_left = 43.5
+
+offset_top = 22.5
+
+offset_right = 134.5
+
+offset_bottom = 113.5
+
+texture = SubResource("frame6")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="HpBackground" type="TextureRect" parent="Card2/ButtonContent"]
+layout_mode = 0
+
+offset_left = 14.5
+
+offset_top = 135.5
+
+offset_right = 163.5
+
+offset_bottom = 156.5
+
+texture = SubResource("frame4")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hp" type="TextureProgressBar" parent="Card2/ButtonContent"]
+layout_mode = 0
+
+offset_left = 16
+
+offset_top = 137
+
+offset_right = 163
+
+offset_bottom = 155
+
+texture_progress = SubResource("frame7")
+
+max_value = 1.0
+
+step = 0.001
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_progress")
+
+[node name="PortraitClip" type="Control" parent="Card2/ButtonContent"]
+layout_mode = 0
+
+offset_left = 49
+
+offset_top = 28
+
+offset_right = 129
+
+offset_bottom = 108
+
+clip_contents = true
+
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="Card2/ButtonContent/PortraitClip"]
+layout_mode = 0
+
+offset_left = 6.56
+
+offset_top = 6.56
+
+offset_right = 73.44
+
+offset_bottom = 73.44
+
+expand_mode = 1
+
+stretch_mode = 5
+
+mouse_filter = 2
+
+script = ExtResource("remote")
+
+[node name="PortraitFrame" type="TextureRect" parent="Card2/ButtonContent"]
+layout_mode = 0
+
+offset_left = 44
+
+offset_top = 23
+
+offset_right = 134
+
+offset_bottom = 113
+
+texture = SubResource("frame8")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Number" type="TextureRect" parent="Card2/ButtonContent"]
+layout_mode = 0
+
+offset_left = 34.5
+
+offset_top = 15.5
+
+offset_right = 59.5
+
+offset_bottom = 40.5
+
+texture = SubResource("frame14")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Name" type="Label" parent="Card2/ButtonContent"]
+layout_mode = 0
+
+offset_left = 19
+
+offset_top = 91
+
+offset_right = 149
+
+offset_bottom = 121
+
+text = ""
+
+mouse_filter = 2
+
+theme_override_fonts/font = ExtResource("font")
+
+theme_override_font_sizes/font_size = 18
+
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+theme_override_colors/font_outline_color = Color(0.494118, 0.0588235, 0, 1)
+
+theme_override_constants/outline_size = 2
+
+horizontal_alignment = 2
+
+vertical_alignment = 1
+
+clip_text = true
+
+[node name="LevelHp" type="Label" parent="Card2/ButtonContent"]
+layout_mode = 0
+
+offset_left = 4
+
+offset_top = 111
+
+offset_right = 149
+
+offset_bottom = 141
+
+text = ""
+
+mouse_filter = 2
+
+theme_override_fonts/font = ExtResource("font")
+
+theme_override_font_sizes/font_size = 17
+
+theme_override_colors/font_color = Color(1, 0.968627, 0.898039, 1)
+
+theme_override_colors/font_outline_color = Color(0.494118, 0.0588235, 0, 1)
+
+theme_override_constants/outline_size = 2
+
+horizontal_alignment = 2
+
+vertical_alignment = 1
+
+clip_text = true
+
+[node name="Card3" type="TextureButton" parent="."]
+layout_mode = 0
+
+offset_left = 513
+
+offset_top = 448
+
+offset_right = 691
+
+offset_bottom = 608
+
+texture_normal = SubResource("transparent")
+
+ignore_texture_size = true
+
+stretch_mode = 0
+
+script = ExtResource("button")
+
+press_scale = 1.0
+
+[node name="ButtonContent" type="Control" parent="Card3"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 178
+
+offset_bottom = 160
+
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Card3/ButtonContent"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 178
+
+offset_bottom = 160
+
+texture = SubResource("transparent")
+
+expand_mode = 1
+
+mouse_filter = 2
+
+[node name="Border" type="TextureRect" parent="Card3/ButtonContent"]
+layout_mode = 0
+
+offset_left = 33.38
+
+offset_top = 12.38
+
+offset_right = 144.62
+
+offset_bottom = 123.62
+
+texture = SubResource("frame9")
+
+expand_mode = 1
+
+mouse_filter = 2
+
+metadata/state_frames = [SubResource("frame9"), SubResource("frame10"), SubResource("frame11")]
+metadata/deferred_ui_properties = PackedStringArray("texture", "metadata/state_frames")
+
+[node name="TextBackground" type="TextureRect" parent="Card3/ButtonContent"]
+layout_mode = 0
+
+offset_left = 29.5
+
+offset_top = 89.5
+
+offset_right = 148.5
+
+offset_bottom = 138.5
+
+texture = SubResource("frame5")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PortraitBackground" type="TextureRect" parent="Card3/ButtonContent"]
+layout_mode = 0
+
+offset_left = 43.5
+
+offset_top = 22.5
+
+offset_right = 134.5
+
+offset_bottom = 113.5
+
+texture = SubResource("frame6")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="HpBackground" type="TextureRect" parent="Card3/ButtonContent"]
+layout_mode = 0
+
+offset_left = 14.5
+
+offset_top = 135.5
+
+offset_right = 163.5
+
+offset_bottom = 156.5
+
+texture = SubResource("frame4")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hp" type="TextureProgressBar" parent="Card3/ButtonContent"]
+layout_mode = 0
+
+offset_left = 16
+
+offset_top = 137
+
+offset_right = 163
+
+offset_bottom = 155
+
+texture_progress = SubResource("frame7")
+
+max_value = 1.0
+
+step = 0.001
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_progress")
+
+[node name="PortraitClip" type="Control" parent="Card3/ButtonContent"]
+layout_mode = 0
+
+offset_left = 49
+
+offset_top = 28
+
+offset_right = 129
+
+offset_bottom = 108
+
+clip_contents = true
+
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="Card3/ButtonContent/PortraitClip"]
+layout_mode = 0
+
+offset_left = 6.56
+
+offset_top = 6.56
+
+offset_right = 73.44
+
+offset_bottom = 73.44
+
+expand_mode = 1
+
+stretch_mode = 5
+
+mouse_filter = 2
+
+script = ExtResource("remote")
+
+[node name="PortraitFrame" type="TextureRect" parent="Card3/ButtonContent"]
+layout_mode = 0
+
+offset_left = 44
+
+offset_top = 23
+
+offset_right = 134
+
+offset_bottom = 113
+
+texture = SubResource("frame8")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Number" type="TextureRect" parent="Card3/ButtonContent"]
+layout_mode = 0
+
+offset_left = 34.5
+
+offset_top = 15.5
+
+offset_right = 59.5
+
+offset_bottom = 40.5
+
+texture = SubResource("frame15")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Name" type="Label" parent="Card3/ButtonContent"]
+layout_mode = 0
+
+offset_left = 19
+
+offset_top = 91
+
+offset_right = 149
+
+offset_bottom = 121
+
+text = ""
+
+mouse_filter = 2
+
+theme_override_fonts/font = ExtResource("font")
+
+theme_override_font_sizes/font_size = 18
+
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+theme_override_colors/font_outline_color = Color(0.494118, 0.0588235, 0, 1)
+
+theme_override_constants/outline_size = 2
+
+horizontal_alignment = 2
+
+vertical_alignment = 1
+
+clip_text = true
+
+[node name="LevelHp" type="Label" parent="Card3/ButtonContent"]
+layout_mode = 0
+
+offset_left = 4
+
+offset_top = 111
+
+offset_right = 149
+
+offset_bottom = 141
+
+text = ""
+
+mouse_filter = 2
+
+theme_override_fonts/font = ExtResource("font")
+
+theme_override_font_sizes/font_size = 17
+
+theme_override_colors/font_color = Color(1, 0.968627, 0.898039, 1)
+
+theme_override_colors/font_outline_color = Color(0.494118, 0.0588235, 0, 1)
+
+theme_override_constants/outline_size = 2
+
+horizontal_alignment = 2
+
+vertical_alignment = 1
+
+clip_text = true
+
+[node name="Card4" type="TextureButton" parent="."]
+layout_mode = 0
+
+offset_left = 715
+
+offset_top = 448
+
+offset_right = 893
+
+offset_bottom = 608
+
+texture_normal = SubResource("transparent")
+
+ignore_texture_size = true
+
+stretch_mode = 0
+
+script = ExtResource("button")
+
+press_scale = 1.0
+
+[node name="ButtonContent" type="Control" parent="Card4"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 178
+
+offset_bottom = 160
+
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Card4/ButtonContent"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 178
+
+offset_bottom = 160
+
+texture = SubResource("transparent")
+
+expand_mode = 1
+
+mouse_filter = 2
+
+[node name="Border" type="TextureRect" parent="Card4/ButtonContent"]
+layout_mode = 0
+
+offset_left = 33.38
+
+offset_top = 12.38
+
+offset_right = 144.62
+
+offset_bottom = 123.62
+
+texture = SubResource("frame9")
+
+expand_mode = 1
+
+mouse_filter = 2
+
+metadata/state_frames = [SubResource("frame9"), SubResource("frame10"), SubResource("frame11")]
+metadata/deferred_ui_properties = PackedStringArray("texture", "metadata/state_frames")
+
+[node name="TextBackground" type="TextureRect" parent="Card4/ButtonContent"]
+layout_mode = 0
+
+offset_left = 29.5
+
+offset_top = 89.5
+
+offset_right = 148.5
+
+offset_bottom = 138.5
+
+texture = SubResource("frame5")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PortraitBackground" type="TextureRect" parent="Card4/ButtonContent"]
+layout_mode = 0
+
+offset_left = 43.5
+
+offset_top = 22.5
+
+offset_right = 134.5
+
+offset_bottom = 113.5
+
+texture = SubResource("frame6")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="HpBackground" type="TextureRect" parent="Card4/ButtonContent"]
+layout_mode = 0
+
+offset_left = 14.5
+
+offset_top = 135.5
+
+offset_right = 163.5
+
+offset_bottom = 156.5
+
+texture = SubResource("frame4")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hp" type="TextureProgressBar" parent="Card4/ButtonContent"]
+layout_mode = 0
+
+offset_left = 16
+
+offset_top = 137
+
+offset_right = 163
+
+offset_bottom = 155
+
+texture_progress = SubResource("frame7")
+
+max_value = 1.0
+
+step = 0.001
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_progress")
+
+[node name="PortraitClip" type="Control" parent="Card4/ButtonContent"]
+layout_mode = 0
+
+offset_left = 49
+
+offset_top = 28
+
+offset_right = 129
+
+offset_bottom = 108
+
+clip_contents = true
+
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="Card4/ButtonContent/PortraitClip"]
+layout_mode = 0
+
+offset_left = 6.56
+
+offset_top = 6.56
+
+offset_right = 73.44
+
+offset_bottom = 73.44
+
+expand_mode = 1
+
+stretch_mode = 5
+
+mouse_filter = 2
+
+script = ExtResource("remote")
+
+[node name="PortraitFrame" type="TextureRect" parent="Card4/ButtonContent"]
+layout_mode = 0
+
+offset_left = 44
+
+offset_top = 23
+
+offset_right = 134
+
+offset_bottom = 113
+
+texture = SubResource("frame8")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Number" type="TextureRect" parent="Card4/ButtonContent"]
+layout_mode = 0
+
+offset_left = 34.5
+
+offset_top = 15.5
+
+offset_right = 59.5
+
+offset_bottom = 40.5
+
+texture = SubResource("frame16")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Name" type="Label" parent="Card4/ButtonContent"]
+layout_mode = 0
+
+offset_left = 19
+
+offset_top = 91
+
+offset_right = 149
+
+offset_bottom = 121
+
+text = ""
+
+mouse_filter = 2
+
+theme_override_fonts/font = ExtResource("font")
+
+theme_override_font_sizes/font_size = 18
+
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+theme_override_colors/font_outline_color = Color(0.494118, 0.0588235, 0, 1)
+
+theme_override_constants/outline_size = 2
+
+horizontal_alignment = 2
+
+vertical_alignment = 1
+
+clip_text = true
+
+[node name="LevelHp" type="Label" parent="Card4/ButtonContent"]
+layout_mode = 0
+
+offset_left = 4
+
+offset_top = 111
+
+offset_right = 149
+
+offset_bottom = 141
+
+text = ""
+
+mouse_filter = 2
+
+theme_override_fonts/font = ExtResource("font")
+
+theme_override_font_sizes/font_size = 17
+
+theme_override_colors/font_color = Color(1, 0.968627, 0.898039, 1)
+
+theme_override_colors/font_outline_color = Color(0.494118, 0.0588235, 0, 1)
+
+theme_override_constants/outline_size = 2
+
+horizontal_alignment = 2
+
+vertical_alignment = 1
+
+clip_text = true
+
+[node name="Card5" type="TextureButton" parent="."]
+layout_mode = 0
+
+offset_left = 917
+
+offset_top = 448
+
+offset_right = 1095
+
+offset_bottom = 608
+
+texture_normal = SubResource("transparent")
+
+ignore_texture_size = true
+
+stretch_mode = 0
+
+script = ExtResource("button")
+
+press_scale = 1.0
+
+[node name="ButtonContent" type="Control" parent="Card5"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 178
+
+offset_bottom = 160
+
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Card5/ButtonContent"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 178
+
+offset_bottom = 160
+
+texture = SubResource("transparent")
+
+expand_mode = 1
+
+mouse_filter = 2
+
+[node name="Border" type="TextureRect" parent="Card5/ButtonContent"]
+layout_mode = 0
+
+offset_left = 33.38
+
+offset_top = 12.38
+
+offset_right = 144.62
+
+offset_bottom = 123.62
+
+texture = SubResource("frame9")
+
+expand_mode = 1
+
+mouse_filter = 2
+
+metadata/state_frames = [SubResource("frame9"), SubResource("frame10"), SubResource("frame11")]
+metadata/deferred_ui_properties = PackedStringArray("texture", "metadata/state_frames")
+
+[node name="TextBackground" type="TextureRect" parent="Card5/ButtonContent"]
+layout_mode = 0
+
+offset_left = 29.5
+
+offset_top = 89.5
+
+offset_right = 148.5
+
+offset_bottom = 138.5
+
+texture = SubResource("frame5")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PortraitBackground" type="TextureRect" parent="Card5/ButtonContent"]
+layout_mode = 0
+
+offset_left = 43.5
+
+offset_top = 22.5
+
+offset_right = 134.5
+
+offset_bottom = 113.5
+
+texture = SubResource("frame6")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="HpBackground" type="TextureRect" parent="Card5/ButtonContent"]
+layout_mode = 0
+
+offset_left = 14.5
+
+offset_top = 135.5
+
+offset_right = 163.5
+
+offset_bottom = 156.5
+
+texture = SubResource("frame4")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hp" type="TextureProgressBar" parent="Card5/ButtonContent"]
+layout_mode = 0
+
+offset_left = 16
+
+offset_top = 137
+
+offset_right = 163
+
+offset_bottom = 155
+
+texture_progress = SubResource("frame7")
+
+max_value = 1.0
+
+step = 0.001
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_progress")
+
+[node name="PortraitClip" type="Control" parent="Card5/ButtonContent"]
+layout_mode = 0
+
+offset_left = 49
+
+offset_top = 28
+
+offset_right = 129
+
+offset_bottom = 108
+
+clip_contents = true
+
+mouse_filter = 2
+
+[node name="Portrait" type="TextureRect" parent="Card5/ButtonContent/PortraitClip"]
+layout_mode = 0
+
+offset_left = 6.56
+
+offset_top = 6.56
+
+offset_right = 73.44
+
+offset_bottom = 73.44
+
+expand_mode = 1
+
+stretch_mode = 5
+
+mouse_filter = 2
+
+script = ExtResource("remote")
+
+[node name="PortraitFrame" type="TextureRect" parent="Card5/ButtonContent"]
+layout_mode = 0
+
+offset_left = 44
+
+offset_top = 23
+
+offset_right = 134
+
+offset_bottom = 113
+
+texture = SubResource("frame8")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Number" type="TextureRect" parent="Card5/ButtonContent"]
+layout_mode = 0
+
+offset_left = 34.5
+
+offset_top = 15.5
+
+offset_right = 59.5
+
+offset_bottom = 40.5
+
+texture = SubResource("frame17")
+
+expand_mode = 1
+
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Name" type="Label" parent="Card5/ButtonContent"]
+layout_mode = 0
+
+offset_left = 19
+
+offset_top = 91
+
+offset_right = 149
+
+offset_bottom = 121
+
+text = ""
+
+mouse_filter = 2
+
+theme_override_fonts/font = ExtResource("font")
+
+theme_override_font_sizes/font_size = 18
+
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+
+theme_override_colors/font_outline_color = Color(0.494118, 0.0588235, 0, 1)
+
+theme_override_constants/outline_size = 2
+
+horizontal_alignment = 2
+
+vertical_alignment = 1
+
+clip_text = true
+
+[node name="LevelHp" type="Label" parent="Card5/ButtonContent"]
+layout_mode = 0
+
+offset_left = 4
+
+offset_top = 111
+
+offset_right = 149
+
+offset_bottom = 141
+
+text = ""
+
+mouse_filter = 2
+
+theme_override_fonts/font = ExtResource("font")
+
+theme_override_font_sizes/font_size = 17
+
+theme_override_colors/font_color = Color(1, 0.968627, 0.898039, 1)
+
+theme_override_colors/font_outline_color = Color(0.494118, 0.0588235, 0, 1)
+
+theme_override_constants/outline_size = 2
+
+horizontal_alignment = 2
+
+vertical_alignment = 1
+
+clip_text = true
+
+[node name="Feedback" parent="Close" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Confirm" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Card0" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Card1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Card2" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Card3" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Card4" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Card5" instance=ExtResource("button_feedback")]

@@ -1,0 +1,584 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/QuickActions/mobile_surface.gd" id="script"]
+[ext_resource type="Theme" path="res://Themes/MobileQuickTools.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://Scenes/MobileQuickChoice.tscn" id="choice"]
+[ext_resource type="PackedScene" path="res://Scenes/MobileQuickSwitch.tscn" id="switch"]
+[ext_resource type="PackedScene" path="res://Scenes/MobileStatePresets.tscn" id="presets"]
+[ext_resource type="PackedScene" path="res://Scenes/MobileBattlePreparation.tscn" id="preparation"]
+
+[node name="Mobile" type="VBoxContainer"]
+layout_mode = 3
+size_flags_vertical = 3
+theme = ExtResource("theme")
+theme_override_constants/separation = 16
+script = ExtResource("script")
+
+[node name="Modules" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Recovery" type="Button" parent="Modules"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "恢复"
+mouse_filter = 1
+toggle_mode = true
+size_flags_horizontal = 3
+theme_type_variation = &"Nav"
+
+[node name="State" type="Button" parent="Modules"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "压状态"
+mouse_filter = 1
+toggle_mode = true
+size_flags_horizontal = 3
+theme_type_variation = &"Nav"
+
+[node name="Preparation" type="Button" parent="Modules"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "战前准备"
+mouse_filter = 1
+toggle_mode = true
+size_flags_horizontal = 3
+theme_type_variation = &"Nav"
+
+[node name="Map" type="Button" parent="Modules"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "地图"
+mouse_filter = 1
+toggle_mode = true
+size_flags_horizontal = 3
+theme_type_variation = &"Nav"
+
+[node name="More" type="Button" parent="Modules"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "更多"
+mouse_filter = 1
+toggle_mode = true
+size_flags_horizontal = 3
+theme_type_variation = &"Nav"
+
+[node name="StateTabs" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Hp" type="Button" parent="StateTabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "压血"
+mouse_filter = 1
+toggle_mode = true
+size_flags_horizontal = 3
+theme_type_variation = &"Nav"
+
+[node name="Pp" type="Button" parent="StateTabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "压PP"
+mouse_filter = 1
+toggle_mode = true
+size_flags_horizontal = 3
+theme_type_variation = &"Nav"
+
+[node name="Presets" type="Button" parent="StateTabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "预设"
+mouse_filter = 1
+toggle_mode = true
+size_flags_horizontal = 3
+theme_type_variation = &"Nav"
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+follow_focus = true
+scroll_deadzone = 12
+vertical_scroll_mode = 3
+
+[node name="Body" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Status" type="Label" parent="Scroll/Body"]
+layout_mode = 2
+text = ""
+mouse_filter = 2
+visible = false
+autowrap_mode = 3
+theme_type_variation = &"Detail"
+
+[node name="Recovery" type="VBoxContainer" parent="Scroll/Body"]
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 10
+
+[node name="Automatic" parent="Scroll/Body/Recovery" instance=ExtResource("switch")]
+layout_mode = 2
+caption = "战后自动恢复"
+
+[node name="Methods" type="GridContainer" parent="Scroll/Body/Recovery"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="Method0" type="Button" parent="Scroll/Body/Recovery/Methods"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "自动选择"
+mouse_filter = 1
+toggle_mode = true
+size_flags_horizontal = 3
+
+[node name="Method1" type="Button" parent="Scroll/Body/Recovery/Methods"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "VIP 恢复"
+mouse_filter = 1
+toggle_mode = true
+size_flags_horizontal = 3
+
+[node name="Method2" type="Button" parent="Scroll/Body/Recovery/Methods"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "宠物医院"
+mouse_filter = 1
+toggle_mode = true
+size_flags_horizontal = 3
+
+[node name="Method3" type="Button" parent="Scroll/Body/Recovery/Methods"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "洛克贝恢复"
+mouse_filter = 1
+toggle_mode = true
+size_flags_horizontal = 3
+
+[node name="Hint" type="Label" parent="Scroll/Body/Recovery"]
+layout_mode = 2
+text = "一键恢复优先 VIP、其次医院，失败时使用洛克贝；洛克贝恢复会消耗游戏货币。"
+mouse_filter = 2
+autowrap_mode = 3
+theme_type_variation = &"Detail"
+
+[node name="Hp" type="VBoxContainer" parent="Scroll/Body"]
+layout_mode = 2
+visible = true
+theme_override_constants/separation = 10
+
+[node name="Selection" type="HBoxContainer" parent="Scroll/Body/Hp"]
+layout_mode = 2
+
+[node name="Count" type="Label" parent="Scroll/Body/Hp/Selection"]
+layout_mode = 2
+text = "已选 0 只"
+mouse_filter = 2
+size_flags_horizontal = 3
+vertical_alignment = 1
+
+[node name="Clear" type="Button" parent="Scroll/Body/Hp/Selection"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "清空"
+mouse_filter = 1
+custom_minimum_size = Vector2(76,44)
+
+[node name="PetLabel" type="Label" parent="Scroll/Body/Hp"]
+layout_mode = 2
+text = "目标宠物"
+mouse_filter = 2
+theme_type_variation = &"Heading"
+
+[node name="Pets" type="GridContainer" parent="Scroll/Body/Hp"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="Pet0" parent="Scroll/Body/Hp/Pets" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Pet1" parent="Scroll/Body/Hp/Pets" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Pet2" parent="Scroll/Body/Hp/Pets" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Pet3" parent="Scroll/Body/Hp/Pets" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Pet4" parent="Scroll/Body/Hp/Pets" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Pet5" parent="Scroll/Body/Hp/Pets" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UsePotion" parent="Scroll/Body/Hp" instance=ExtResource("switch")]
+layout_mode = 2
+caption = "压血后用药"
+
+[node name="Potions" type="VBoxContainer" parent="Scroll/Body/Hp"]
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 8
+
+[node name="Potion0" parent="Scroll/Body/Hp/Potions" instance=ExtResource("choice")]
+layout_mode = 2
+
+[node name="Potion1" parent="Scroll/Body/Hp/Potions" instance=ExtResource("choice")]
+layout_mode = 2
+
+[node name="Potion2" parent="Scroll/Body/Hp/Potions" instance=ExtResource("choice")]
+layout_mode = 2
+
+[node name="Potion3" parent="Scroll/Body/Hp/Potions" instance=ExtResource("choice")]
+layout_mode = 2
+
+[node name="Potion4" parent="Scroll/Body/Hp/Potions" instance=ExtResource("choice")]
+layout_mode = 2
+
+[node name="Potion5" parent="Scroll/Body/Hp/Potions" instance=ExtResource("choice")]
+layout_mode = 2
+
+[node name="Potion6" parent="Scroll/Body/Hp/Potions" instance=ExtResource("choice")]
+layout_mode = 2
+
+[node name="Potion7" parent="Scroll/Body/Hp/Potions" instance=ExtResource("choice")]
+layout_mode = 2
+
+[node name="Pages" type="HBoxContainer" parent="Scroll/Body/Hp/Potions"]
+layout_mode = 2
+
+[node name="Previous" type="Button" parent="Scroll/Body/Hp/Potions/Pages"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "上一页"
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="Count" type="Label" parent="Scroll/Body/Hp/Potions/Pages"]
+layout_mode = 2
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="Next" type="Button" parent="Scroll/Body/Hp/Potions/Pages"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "下一页"
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="Description" type="Label" parent="Scroll/Body/Hp/Potions"]
+layout_mode = 2
+text = ""
+mouse_filter = 2
+autowrap_mode = 3
+theme_type_variation = &"Detail"
+
+[node name="Pp" type="VBoxContainer" parent="Scroll/Body"]
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 10
+
+[node name="PetLabel" type="Label" parent="Scroll/Body/Pp"]
+layout_mode = 2
+text = "目标宠物"
+mouse_filter = 2
+theme_type_variation = &"Heading"
+
+[node name="Pets" type="GridContainer" parent="Scroll/Body/Pp"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="Pet0" parent="Scroll/Body/Pp/Pets" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Pet1" parent="Scroll/Body/Pp/Pets" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Pet2" parent="Scroll/Body/Pp/Pets" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Pet3" parent="Scroll/Body/Pp/Pets" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Pet4" parent="Scroll/Body/Pp/Pets" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Pet5" parent="Scroll/Body/Pp/Pets" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SkillLabel" type="Label" parent="Scroll/Body/Pp"]
+layout_mode = 2
+text = "目标技能"
+mouse_filter = 2
+
+[node name="Skills" type="GridContainer" parent="Scroll/Body/Pp"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="Skill0" parent="Scroll/Body/Pp/Skills" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Skill1" parent="Scroll/Body/Pp/Skills" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Skill2" parent="Scroll/Body/Pp/Skills" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Skill3" parent="Scroll/Body/Pp/Skills" instance=ExtResource("choice")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Value" type="HBoxContainer" parent="Scroll/Body/Pp"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Scroll/Body/Pp/Value"]
+layout_mode = 2
+text = "保留 PP"
+mouse_filter = 2
+size_flags_horizontal = 3
+vertical_alignment = 1
+
+[node name="Decrease" type="Button" parent="Scroll/Body/Pp/Value"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "−"
+mouse_filter = 1
+custom_minimum_size = Vector2(48, 48)
+
+[node name="Number" type="LineEdit" parent="Scroll/Body/Pp/Value"]
+layout_mode = 2
+custom_minimum_size = Vector2(76, 48)
+text = "0"
+alignment = 1
+virtual_keyboard_type = 2
+select_all_on_focus = true
+
+[node name="Increase" type="Button" parent="Scroll/Body/Pp/Value"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "＋"
+mouse_filter = 1
+custom_minimum_size = Vector2(48, 48)
+
+[node name="Map" type="VBoxContainer" parent="Scroll/Body"]
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 10
+
+[node name="Search" type="LineEdit" parent="Scroll/Body/Map"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "搜索地图名称或编号"
+clear_button_enabled = false
+
+[node name="Current" type="Label" parent="Scroll/Body/Map"]
+layout_mode = 2
+text = ""
+mouse_filter = 2
+autowrap_mode = 3
+theme_type_variation = &"Detail"
+
+[node name="Scene0" parent="Scroll/Body/Map" instance=ExtResource("choice")]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+
+[node name="Scene1" parent="Scroll/Body/Map" instance=ExtResource("choice")]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+
+[node name="Scene2" parent="Scroll/Body/Map" instance=ExtResource("choice")]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+
+[node name="Scene3" parent="Scroll/Body/Map" instance=ExtResource("choice")]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+
+[node name="Scene4" parent="Scroll/Body/Map" instance=ExtResource("choice")]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+
+[node name="Scene5" parent="Scroll/Body/Map" instance=ExtResource("choice")]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+
+[node name="Scene6" parent="Scroll/Body/Map" instance=ExtResource("choice")]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+
+[node name="Scene7" parent="Scroll/Body/Map" instance=ExtResource("choice")]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 52)
+
+[node name="Empty" type="Label" parent="Scroll/Body/Map"]
+layout_mode = 2
+text = "没有匹配的地图"
+mouse_filter = 2
+visible = false
+autowrap_mode = 3
+theme_type_variation = &"Detail"
+
+[node name="Pages" type="HBoxContainer" parent="Scroll/Body/Map"]
+layout_mode = 2
+
+[node name="Previous" type="Button" parent="Scroll/Body/Map/Pages"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "上一页"
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="Count" type="Label" parent="Scroll/Body/Map/Pages"]
+layout_mode = 2
+text = ""
+mouse_filter = 2
+vertical_alignment = 1
+
+[node name="Next" type="Button" parent="Scroll/Body/Map/Pages"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "下一页"
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="Theatre" type="Button" parent="Scroll/Body/Map"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "进入大剧院"
+mouse_filter = 1
+
+[node name="Manual" type="LineEdit" parent="Scroll/Body/Map"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 48)
+placeholder_text = "或输入地图编号"
+virtual_keyboard_type = 2
+
+[node name="More" type="VBoxContainer" parent="Scroll/Body"]
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 10
+
+[node name="Settings" type="Button" parent="Scroll/Body/More"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "设置"
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 48)
+theme_type_variation = &"Primary"
+
+[node name="StoreAll" type="Button" parent="Scroll/Body/More"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "一键入库"
+mouse_filter = 1
+
+[node name="StoreHint" type="Label" parent="Scroll/Body/More"]
+layout_mode = 2
+text = "将当前背包的全部宠物移入仓库"
+mouse_filter = 2
+theme_type_variation = &"Detail"
+autowrap_mode = 3
+
+[node name="QuickRow" type="HBoxContainer" parent="Scroll/Body/More"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Appearance" type="Button" parent="Scroll/Body/More/QuickRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "切为深色"
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="Logs" type="Button" parent="Scroll/Body/More/QuickRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "日志与反馈"
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="SessionRow" type="HBoxContainer" parent="Scroll/Body/More"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SwitchServer" type="Button" parent="Scroll/Body/More/SessionRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "切换服务器"
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="Relogin" type="Button" parent="Scroll/Body/More/SessionRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "返回登录"
+mouse_filter = 1
+size_flags_horizontal = 3
+
+[node name="Presets" parent="Scroll/Body" instance=ExtResource("presets")]
+layout_mode = 2
+visible = false
+size_flags_horizontal = 3
+
+[node name="Preparation" parent="Scroll/Body" instance=ExtResource("preparation")]
+layout_mode = 2
+visible = false
+size_flags_horizontal = 3
+
+[node name="Footer" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Hint" type="Label" parent="Footer"]
+layout_mode = 2
+text = ""
+mouse_filter = 2
+autowrap_mode = 3
+theme_type_variation = &"Detail"
+max_lines_visible = 2
+
+[node name="Execute" type="Button" parent="Footer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "开始压血"
+mouse_filter = 1
+custom_minimum_size = Vector2(0, 52)
+theme_type_variation = &"Primary"
+
+[node name="Cancel" type="Button" parent="Footer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 44)
+text = "停止当前任务"
+mouse_filter = 1
+visible = false

@@ -1,0 +1,229 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/DFPHaiBaoW12.ttf" id="poster"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-filter-atlas.png" id="fields"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Shop/button.png" id="gold_button"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Shop/button-over.png" id="gold_button_over"]
+
+; The official equipment selector's blank row: one flat plate with a thin
+; border. The replay controls tint this plate instead of using the glossy
+; shop/mail buttons, so every tag and action stays a plain 2D shape.
+[sub_resource type="AtlasTexture" id="row_texture"]
+atlas = ExtResource("fields")
+region = Rect2(840, 2, 184, 50)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="row"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.88, 0.94, 1, 1)
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="row_hover"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+modulate_color = Color(1, 1, 1, 1)
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="row_selected"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="row_disabled"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.65, 0.76, 0.9, 1)
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+; The focus ring stays outside the lettering, including on 56px action buttons.
+[sub_resource type="StyleBoxTexture" id="focus"]
+texture = SubResource("row_texture")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+modulate_color = Color(1.35, 1.35, 1.35, 1)
+draw_center = false
+
+; The archived 对局记录 "复制" button: the game's own gold plate at its native
+; proportions, with brown lettering. One skin for every library action, so the
+; replay page speaks the same language as the official history list.
+[sub_resource type="StyleBoxTexture" id="action_normal"]
+texture = ExtResource("gold_button")
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="action_hover"]
+texture = ExtResource("gold_button_over")
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="action_disabled"]
+texture = ExtResource("gold_button")
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
+modulate_color = Color(0.65, 0.65, 0.6, 1)
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxTexture" id="action_focus"]
+texture = ExtResource("gold_button")
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
+modulate_color = Color(1.1, 1.05, 1, 1)
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+
+; The selected category uses the same flat navy plate as the selected row, so
+; selection reads as one language across the strip and the list.
+[sub_resource type="StyleBoxTexture" id="tab_selected"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.28, 0.46, 0.72, 1)
+content_margin_left = 10.0
+content_margin_right = 10.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxTexture" id="dark_hover"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.3, 0.48, 0.7, 1)
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 24
+Label/colors/font_color = Color(0.94, 0.98, 1, 1)
+Label/constants/outline_size = 0
+; Every replay control is a display button: the archived poster face carries
+; the category tags, library actions, row play buttons and transfer dialogs.
+Button/fonts/font = ExtResource("poster")
+Button/colors/font_color = Color(0.055, 0.22, 0.48, 1)
+Button/colors/font_hover_color = Color(0.055, 0.22, 0.48, 1)
+Button/colors/font_pressed_color = Color(0.055, 0.22, 0.48, 1)
+Button/colors/font_hover_pressed_color = Color(0.055, 0.22, 0.48, 1)
+Button/colors/font_focus_color = Color(0.055, 0.22, 0.48, 1)
+Button/colors/font_disabled_color = Color(0.16, 0.28, 0.45, 1)
+Button/styles/normal = SubResource("row")
+Button/styles/hover = SubResource("row_hover")
+Button/styles/pressed = SubResource("row_selected")
+Button/styles/hover_pressed = SubResource("row_selected")
+Button/styles/disabled = SubResource("row_disabled")
+Button/styles/focus = SubResource("focus")
+RecordingCategory/base_type = &"Button"
+RecordingCategory/colors/font_color = Color(0.94, 0.98, 1, 1)
+RecordingCategory/colors/font_hover_color = Color(0.94, 0.98, 1, 1)
+RecordingCategory/colors/font_pressed_color = Color(0.94, 0.98, 1, 1)
+RecordingCategory/colors/font_hover_pressed_color = Color(0.94, 0.98, 1, 1)
+RecordingCategory/colors/font_focus_color = Color(0.94, 0.98, 1, 1)
+RecordingCategory/colors/font_disabled_color = Color(0.72, 0.82, 0.94, 1)
+RecordingCategory/styles/normal = SubResource("empty")
+RecordingCategory/styles/hover = SubResource("dark_hover")
+RecordingCategory/styles/pressed = SubResource("dark_hover")
+RecordingCategory/styles/hover_pressed = SubResource("dark_hover")
+RecordingCategory/styles/focus = SubResource("focus")
+RecordingCategory/styles/disabled = SubResource("empty")
+RecordingCategorySelected/base_type = &"Button"
+RecordingCategorySelected/colors/font_color = Color(1, 0.9, 0.45, 1)
+RecordingCategorySelected/colors/font_hover_color = Color(1, 0.9, 0.45, 1)
+RecordingCategorySelected/colors/font_pressed_color = Color(1, 0.9, 0.45, 1)
+RecordingCategorySelected/colors/font_hover_pressed_color = Color(1, 0.9, 0.45, 1)
+RecordingCategorySelected/colors/font_focus_color = Color(1, 0.9, 0.45, 1)
+RecordingCategorySelected/colors/font_disabled_color = Color(0.62, 0.6, 0.45, 1)
+RecordingCategorySelected/styles/normal = SubResource("tab_selected")
+RecordingCategorySelected/styles/hover = SubResource("tab_selected")
+RecordingCategorySelected/styles/pressed = SubResource("tab_selected")
+RecordingCategorySelected/styles/hover_pressed = SubResource("tab_selected")
+RecordingCategorySelected/styles/focus = SubResource("focus")
+RecordingCategorySelected/styles/disabled = SubResource("tab_selected")
+RecordingAction/base_type = &"Button"
+RecordingAction/colors/font_color = Color(0.42, 0.15, 0.015, 1)
+RecordingAction/colors/font_hover_color = Color(0.36, 0.1, 0.01, 1)
+RecordingAction/colors/font_pressed_color = Color(0.36, 0.1, 0.01, 1)
+RecordingAction/colors/font_hover_pressed_color = Color(0.36, 0.1, 0.01, 1)
+RecordingAction/colors/font_focus_color = Color(0.42, 0.15, 0.015, 1)
+RecordingAction/colors/font_disabled_color = Color(0.43, 0.3, 0.13, 1)
+RecordingAction/styles/normal = SubResource("action_normal")
+RecordingAction/styles/hover = SubResource("action_hover")
+RecordingAction/styles/pressed = SubResource("action_hover")
+RecordingAction/styles/hover_pressed = SubResource("action_hover")
+RecordingAction/styles/disabled = SubResource("action_disabled")
+RecordingAction/styles/focus = SubResource("action_focus")
+RecordingRowChoice/base_type = &"Button"
+RecordingRowChoice/styles/normal = SubResource("empty")
+RecordingRowChoice/styles/hover = SubResource("empty")
+RecordingRowChoice/styles/pressed = SubResource("empty")
+RecordingRowChoice/styles/disabled = SubResource("empty")
+; The local recording switch is one toggle: pale when off, the same archived
+; gold plate as the actions when on.
+RecordingToggle/base_type = &"Button"
+RecordingToggle/colors/font_color = Color(0.055, 0.22, 0.48, 1)
+RecordingToggle/colors/font_hover_color = Color(0.055, 0.22, 0.48, 1)
+RecordingToggle/colors/font_pressed_color = Color(0.42, 0.15, 0.015, 1)
+RecordingToggle/colors/font_hover_pressed_color = Color(0.36, 0.1, 0.01, 1)
+RecordingToggle/colors/font_focus_color = Color(0.055, 0.22, 0.48, 1)
+RecordingToggle/colors/font_disabled_color = Color(0.16, 0.28, 0.45, 1)
+RecordingToggle/styles/normal = SubResource("row")
+RecordingToggle/styles/hover = SubResource("row_hover")
+RecordingToggle/styles/pressed = SubResource("action_normal")
+RecordingToggle/styles/hover_pressed = SubResource("action_hover")
+RecordingToggle/styles/focus = SubResource("focus")
+RecordingToggle/styles/disabled = SubResource("row_disabled")

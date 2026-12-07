@@ -1,0 +1,803 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Bag/bag_intimacy_allocation_panel.gd" id="panel"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a380268bf939676dee6a6aca5db8b1495fedfa7aeaf18fe92a81998619f3af2a.tres" id="atlas"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+resource_local_to_scene = true
+resource_name = "img_bg"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2, 603, 688)
+filter_clip = true
+metadata/source_uuid = "03gdOWzuhAno2ajEJVkud0@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+resource_local_to_scene = true
+resource_name = "img_bg2"
+atlas = ExtResource("atlas")
+region = Rect2(2, 694, 507, 41)
+filter_clip = true
+metadata/source_uuid = "edi/X3kU5DAIqSIa9Owk6H@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+resource_local_to_scene = true
+resource_name = "img_title"
+atlas = ExtResource("atlas")
+region = Rect2(2, 739, 103, 35)
+filter_clip = true
+metadata/source_uuid = "9awomfZKZIIK157zweIO7h@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+resource_local_to_scene = true
+resource_name = "btn_close"
+atlas = ExtResource("atlas")
+region = Rect2(2, 851, 86, 85)
+filter_clip = true
+metadata/source_uuid = "82OIz0EjdP1rTIGjKIZiTl@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+resource_local_to_scene = true
+resource_name = "img_jingli"
+atlas = ExtResource("atlas")
+region = Rect2(2, 940, 33, 28)
+filter_clip = true
+metadata/source_uuid = "bbW6m3QJNFT7hJPi47k670@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+resource_local_to_scene = true
+resource_name = "img_wugong"
+atlas = ExtResource("atlas")
+region = Rect2(2, 778, 31, 31)
+filter_clip = true
+metadata/source_uuid = "6ePWZ+IuNGcLqoTD9ZfE2w@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+resource_local_to_scene = true
+resource_name = "img_wufang"
+atlas = ExtResource("atlas")
+region = Rect2(2, 972, 31, 35)
+filter_clip = true
+metadata/source_uuid = "70pNrTpaBHlqfHOO+xN59B@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+resource_local_to_scene = true
+resource_name = "img_mogong"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1011, 31, 33)
+filter_clip = true
+metadata/source_uuid = "d9E+nh7w1GLaCtBs7e5riN@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+resource_local_to_scene = true
+resource_name = "img_mofang"
+atlas = ExtResource("atlas")
+region = Rect2(2, 813, 31, 34)
+filter_clip = true
+metadata/source_uuid = "66jWXS9ddBCqDR7kpxWYzN@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_9"]
+resource_local_to_scene = true
+resource_name = "img_bg1"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1048, 139, 36)
+filter_clip = true
+metadata/source_uuid = "45DFqHkGVGobg8BHmmNE7M@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_10"]
+resource_local_to_scene = true
+resource_name = "close"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1088, 85, 72)
+filter_clip = true
+metadata/source_uuid = "0eO61WFh5Kvq7AOEQrIASf@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_11"]
+resource_local_to_scene = true
+resource_name = "friendly"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1164, 84, 72)
+filter_clip = true
+metadata/source_uuid = "1cR03qAFpD6bqzcqdt9L+0@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_12"]
+resource_local_to_scene = true
+resource_name = "inseparable"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1240, 85, 72)
+filter_clip = true
+metadata/source_uuid = "cbIvSTdCNKvZoG/eYEeahk@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_13"]
+resource_local_to_scene = true
+resource_name = "neverLeave"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1316, 85, 72)
+filter_clip = true
+metadata/source_uuid = "bbvl9nqnJPB5f6Qodaa5dz@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_14"]
+resource_local_to_scene = true
+resource_name = "progress"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1392, 86, 72)
+filter_clip = true
+metadata/source_uuid = "0aet9B56ZG1ahBABS3cGzp@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_15"]
+resource_local_to_scene = true
+resource_name = "soulmate"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1468, 85, 72)
+filter_clip = true
+metadata/source_uuid = "931E1UEzhBSJ92j1yAz13x@f9941"
+metadata/source_trim = true
+
+[node name="BagIntimacyAllocationPanel" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+visible = false
+z_index = 300
+mouse_filter = 2
+script = ExtResource("panel")
+
+[node name="Blocker" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0, 0, 0, 0.35)
+mouse_filter = 0
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 498.5
+offset_top = 106
+offset_right = 1101.5
+offset_bottom = 794
+texture = SubResource("frame_0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="HeaderBacking" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 546.5
+offset_top = 167.5
+offset_right = 1053.5
+offset_bottom = 208.5
+texture = SubResource("frame_1")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="TitleArtwork" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 748.5
+offset_top = 150.5
+offset_right = 851.5
+offset_bottom = 185.5
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IntimacyBadge" type="Control" parent="."]
+layout_mode = 0
+offset_left = 831
+offset_top = 210
+offset_right = 917
+offset_bottom = 282
+mouse_filter = 2
+
+[node name="IntimacyProgress" type="TextureRect" parent="IntimacyBadge"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 72
+texture = SubResource("frame_14")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IntimacyClose" type="TextureRect" parent="IntimacyBadge"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 72
+texture = SubResource("frame_10")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IntimacyNeverLeave" type="TextureRect" parent="IntimacyBadge"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 72
+texture = SubResource("frame_13")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IntimacyInseparable" type="TextureRect" parent="IntimacyBadge"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 72
+texture = SubResource("frame_12")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IntimacySoulmate" type="TextureRect" parent="IntimacyBadge"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 72
+texture = SubResource("frame_15")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IntimacyFriendly" type="TextureRect" parent="IntimacyBadge"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 72
+texture = SubResource("frame_11")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IntimacyValue" type="Label" parent="IntimacyBadge"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 72
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.55, 0.08, 0.3, 1)
+theme_override_constants/outline_size = 2
+
+[node name="Hint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 550
+offset_top = 282
+offset_right = 1050
+offset_bottom = 318
+text = "单项最小可增加10点亲密值，最大20点"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+
+[node name="Row0Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 587.5
+offset_top = 345
+offset_right = 620.5
+offset_bottom = 373
+texture = SubResource("frame_4")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Row0Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 630
+offset_top = 342
+offset_right = 709
+offset_bottom = 378
+text = "精力："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+
+[node name="Row0Current" type="Label" parent="."]
+layout_mode = 0
+offset_left = 696
+offset_top = 342
+offset_right = 816
+offset_bottom = 378
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+
+[node name="Row0Bonus" type="Label" parent="."]
+layout_mode = 0
+offset_left = 744
+offset_top = 342
+offset_right = 864
+offset_bottom = 378
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.8, 0.2, 1)
+
+[node name="Row0Field" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 858.5
+offset_top = 342
+offset_right = 997.5
+offset_bottom = 378
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Row0Allocation" type="Label" parent="."]
+layout_mode = 0
+offset_left = 885
+offset_top = 343
+offset_right = 971
+offset_bottom = 377
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.0431373, 0.0196078, 0.584314, 1)
+
+[node name="Row1Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 587.5
+offset_top = 404.5
+offset_right = 618.5
+offset_bottom = 435.5
+texture = SubResource("frame_5")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Row1Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 630
+offset_top = 402
+offset_right = 709
+offset_bottom = 438
+text = "物攻："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+
+[node name="Row1Current" type="Label" parent="."]
+layout_mode = 0
+offset_left = 696
+offset_top = 402
+offset_right = 816
+offset_bottom = 438
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+
+[node name="Row1Bonus" type="Label" parent="."]
+layout_mode = 0
+offset_left = 744
+offset_top = 402
+offset_right = 864
+offset_bottom = 438
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.8, 0.2, 1)
+
+[node name="Row1Field" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 858.5
+offset_top = 404
+offset_right = 997.5
+offset_bottom = 440
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Row1Allocation" type="Label" parent="."]
+layout_mode = 0
+offset_left = 885
+offset_top = 405
+offset_right = 971
+offset_bottom = 439
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.0431373, 0.0196078, 0.584314, 1)
+
+[node name="Row2Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 587.5
+offset_top = 464.5
+offset_right = 618.5
+offset_bottom = 499.5
+texture = SubResource("frame_6")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Row2Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 630
+offset_top = 464
+offset_right = 709
+offset_bottom = 500
+text = "物防："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+
+[node name="Row2Current" type="Label" parent="."]
+layout_mode = 0
+offset_left = 696
+offset_top = 464
+offset_right = 816
+offset_bottom = 500
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+
+[node name="Row2Bonus" type="Label" parent="."]
+layout_mode = 0
+offset_left = 744
+offset_top = 464
+offset_right = 864
+offset_bottom = 500
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.8, 0.2, 1)
+
+[node name="Row2Field" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 858.5
+offset_top = 466
+offset_right = 997.5
+offset_bottom = 502
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Row2Allocation" type="Label" parent="."]
+layout_mode = 0
+offset_left = 885
+offset_top = 465
+offset_right = 971
+offset_bottom = 499
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.0431373, 0.0196078, 0.584314, 1)
+
+[node name="Row3Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 588.5
+offset_top = 525.5
+offset_right = 619.5
+offset_bottom = 558.5
+texture = SubResource("frame_7")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Row3Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 630
+offset_top = 524
+offset_right = 709
+offset_bottom = 560
+text = "魔攻："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+
+[node name="Row3Current" type="Label" parent="."]
+layout_mode = 0
+offset_left = 696
+offset_top = 524
+offset_right = 816
+offset_bottom = 560
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+
+[node name="Row3Bonus" type="Label" parent="."]
+layout_mode = 0
+offset_left = 744
+offset_top = 524
+offset_right = 864
+offset_bottom = 560
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.8, 0.2, 1)
+
+[node name="Row3Field" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 858.5
+offset_top = 526
+offset_right = 997.5
+offset_bottom = 562
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Row3Allocation" type="Label" parent="."]
+layout_mode = 0
+offset_left = 885
+offset_top = 527
+offset_right = 971
+offset_bottom = 561
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.0431373, 0.0196078, 0.584314, 1)
+
+[node name="Row4Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 588.5
+offset_top = 587
+offset_right = 619.5
+offset_bottom = 621
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Row4Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 630
+offset_top = 586
+offset_right = 709
+offset_bottom = 622
+text = "魔防："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+
+[node name="Row4Current" type="Label" parent="."]
+layout_mode = 0
+offset_left = 696
+offset_top = 586
+offset_right = 816
+offset_bottom = 622
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+
+[node name="Row4Bonus" type="Label" parent="."]
+layout_mode = 0
+offset_left = 744
+offset_top = 586
+offset_right = 864
+offset_bottom = 622
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.8, 0.2, 1)
+
+[node name="Row4Field" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 858.5
+offset_top = 588
+offset_right = 997.5
+offset_bottom = 624
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Row4Allocation" type="Label" parent="."]
+layout_mode = 0
+offset_left = 885
+offset_top = 587
+offset_right = 971
+offset_bottom = 621
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.0431373, 0.0196078, 0.584314, 1)
+
+[node name="SurplusLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 694
+offset_top = 646
+offset_right = 854
+offset_bottom = 682
+text = "剩余能力值："
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+
+[node name="Surplus" type="Label" parent="."]
+layout_mode = 0
+offset_left = 850
+offset_top = 646
+offset_right = 970
+offset_bottom = 682
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 31
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+
+[node name="Close" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1037
+offset_top = 83.5
+offset_right = 1123
+offset_bottom = 168.5
+texture_normal = SubResource("frame_3")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="Close"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 85
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Close/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 85
+texture = SubResource("frame_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Feedback" parent="Close" instance=ExtResource("button_feedback")]

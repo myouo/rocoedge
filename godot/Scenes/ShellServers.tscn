@@ -1,0 +1,2377 @@
+[gd_scene load_steps=38 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Shell/official_servers_screen.gd" id="screen"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/Widgets/official_prefab_label.gd" id="label"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/5a29364aaf31277e2bd4d6d9c5540146731dbb7fcaeec525e1350a4917b06820.tres" id="atlas"]
+[ext_resource type="Theme" path="res://Themes/OfficialSystemControls.tres" id="namespace_theme"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-filter-atlas.png" id="field_atlas"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+resource_local_to_scene = true
+resource_name = "img_bg0"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2, 1600, 900)
+filter_clip = true
+metadata/source_uuid = "6an7MzDE1J44BTZD8ZHQ7u@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+resource_local_to_scene = true
+resource_name = "img_bg1"
+atlas = ExtResource("atlas")
+region = Rect2(2, 906, 1576, 768)
+filter_clip = true
+metadata/source_uuid = "5fNqJ16ltO95CPGuB9mv3D@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+resource_local_to_scene = true
+resource_name = "btn_one"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1678, 49, 53)
+filter_clip = true
+metadata/source_uuid = "12DR3SV/FCFKDniFFL/bvI@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+resource_local_to_scene = true
+resource_name = "btn_left"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1735, 52, 67)
+filter_clip = true
+metadata/source_uuid = "b1iPZY8sxM/ajfar7sVTFW@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+resource_local_to_scene = true
+resource_name = "btn_right"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1806, 53, 67)
+filter_clip = true
+metadata/source_uuid = "fawFKm1oJNtI5KYeFJIPG+@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+resource_local_to_scene = true
+resource_name = "btn_max"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1877, 48, 53)
+filter_clip = true
+metadata/source_uuid = "62ukUXrrFHxYnSJPROsz0z@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+resource_local_to_scene = true
+resource_name = "btn_refresh"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1934, 48, 41)
+filter_clip = true
+metadata/source_uuid = "babBzF0KxCoLjtqKk6KkHn@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+resource_local_to_scene = true
+resource_name = "img_bg_text"
+atlas = ExtResource("atlas")
+region = Rect2(2, 1979, 410, 66)
+filter_clip = true
+metadata/source_uuid = "72Al7VmPJONLp64yF9Y72v@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+resource_local_to_scene = true
+resource_name = "btn_enter"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2049, 276, 94)
+filter_clip = true
+metadata/source_uuid = "91lEdWLB9LaLsyZu4ZNSoe@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_9"]
+resource_local_to_scene = true
+resource_name = "img_bg_server_item"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2147, 544, 97)
+filter_clip = true
+metadata/source_uuid = "353vFt+vRJLp+Dtx9/fb7W@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_10"]
+resource_local_to_scene = true
+resource_name = "bg_server_item_rec"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2248, 546, 101)
+filter_clip = true
+metadata/source_uuid = "49HQ01931FLaH8AT9W7FHm@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_11"]
+resource_local_to_scene = true
+resource_name = "img_star"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2353, 38, 48)
+filter_clip = true
+metadata/source_uuid = "97+6tbRY5CLLV52dGXSrlL@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_12"]
+resource_local_to_scene = true
+resource_name = "img_star_6"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2405, 196, 38)
+filter_clip = true
+metadata/source_uuid = "b48JQZym5ElozXlg+kjpiW@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_13"]
+resource_local_to_scene = true
+resource_name = "img_recommend_green"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2447, 53, 24)
+filter_clip = true
+metadata/source_uuid = "a1lxUtA0RDJbcwnyRhmxRV@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_14"]
+resource_local_to_scene = true
+resource_name = "default_btn_normal"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2684, 40, 40)
+filter_clip = true
+metadata/source_uuid = "20g1ukYUVPvKWKBRznAKo+@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_15"]
+resource_local_to_scene = true
+resource_name = "img_bg0"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2, 1600, 900)
+filter_clip = true
+metadata/source_uuid = "6an7MzDE1J44BTZD8ZHQ7u@f9941"
+metadata/source_trim = false
+margin = Rect2(0, 0, 0, 0)
+
+[sub_resource type="AtlasTexture" id="frame_16"]
+resource_local_to_scene = true
+resource_name = "btn_close"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2728, 44, 45)
+filter_clip = true
+metadata/source_uuid = "4c+fr9yVVAsbnDDis3WG7k@f9941"
+metadata/source_trim = false
+margin = Rect2(1, 1, 7, 5)
+
+[sub_resource type="AtlasTexture" id="frame_17"]
+resource_local_to_scene = true
+resource_name = "img_star_1"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2475, 39, 37)
+filter_clip = true
+metadata/source_uuid = "51bWsOSp5KT5n75Fm1WxP/@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_18"]
+resource_local_to_scene = true
+resource_name = "img_star_2"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2516, 78, 38)
+filter_clip = true
+metadata/source_uuid = "0f6orsG85G14Vw6gykgf1c@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_19"]
+resource_local_to_scene = true
+resource_name = "img_star_3"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2558, 117, 38)
+filter_clip = true
+metadata/source_uuid = "12viYPz7lJlKTvcEXTGFId@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_20"]
+resource_local_to_scene = true
+resource_name = "img_star_4"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2600, 156, 38)
+filter_clip = true
+metadata/source_uuid = "99jiDZ4fdO7rbw2D+P/Pan@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_21"]
+resource_local_to_scene = true
+resource_name = "img_star_5"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2642, 195, 38)
+filter_clip = true
+metadata/source_uuid = "fdN6mFk/VHVY3EqAMkzfpp@f9941"
+metadata/source_trim = true
+
+[sub_resource type="AtlasTexture" id="frame_22"]
+resource_local_to_scene = true
+resource_name = "btn_search"
+atlas = ExtResource("atlas")
+region = Rect2(2, 2777, 43, 44)
+filter_clip = true
+metadata/source_uuid = "2fxbv8r9RCtJem0ZgtAMsN@f9941"
+metadata/source_trim = true
+
+[sub_resource type="StyleBoxEmpty" id="text_only"]
+
+[sub_resource type="FontVariation" id="font_bold"]
+base_font = ExtResource("font")
+variation_embolden = 0.6
+
+[sub_resource type="SystemFont" id="system_font"]
+font_names = PackedStringArray("Arial")
+
+[sub_resource type="AtlasTexture" id="input_field"]
+atlas = ExtResource("field_atlas")
+region = Rect2(840, 2, 184, 50)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="input_style"]
+texture = SubResource("input_field")
+texture_margin_left = 22.0
+texture_margin_top = 18.0
+texture_margin_right = 22.0
+texture_margin_bottom = 18.0
+content_margin_left = 22.0
+content_margin_top = 8.0
+content_margin_right = 22.0
+content_margin_bottom = 8.0
+
+[node name="ServersScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("screen")
+mouse_filter = 2
+metadata/star_frames = [SubResource("frame_17"), SubResource("frame_18"), SubResource("frame_19"), SubResource("frame_20"), SubResource("frame_21"), SubResource("frame_12")]
+clip_contents = true
+metadata/directory_capacity = 8
+metadata/deferred_ui_properties = PackedStringArray("metadata/star_frames")
+
+[node name="ServerListUI_1600" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+mouse_filter = 2
+metadata/source_node = 1
+
+[node name="bg_login" type="TextureRect" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = -160
+offset_top = -90
+offset_right = 1760
+offset_bottom = 990
+texture = SubResource("frame_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 10
+metadata/source_index = 10
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_bg1" type="TextureRect" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 12
+offset_top = 82
+offset_right = 1588
+offset_bottom = 850
+texture = SubResource("frame_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 47
+metadata/source_index = 47
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="oneBtn" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 404.15
+offset_top = 827.55
+offset_right = 467.85
+offset_bottom = 896.45
+texture_normal = SubResource("frame_2")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 0.8
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("Artwork")
+metadata/source_node = 30
+metadata/shell_binding = "First"
+metadata/source_index = 30
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/oneBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 63.7
+offset_bottom = 68.9
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ServerListUI_1600/oneBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 63.7
+offset_bottom = 68.9
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="leftBtn" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 474
+offset_top = 828.5
+offset_right = 526
+offset_bottom = 895.5
+texture_normal = SubResource("frame_3")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 0.8
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("Artwork")
+metadata/source_node = 31
+metadata/shell_binding = "Previous"
+metadata/source_index = 31
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/leftBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 52
+offset_bottom = 67
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ServerListUI_1600/leftBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 52
+offset_bottom = 67
+texture = SubResource("frame_3")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="rightBtn" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 1087.5
+offset_top = 828.5
+offset_right = 1140.5
+offset_bottom = 895.5
+texture_normal = SubResource("frame_4")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 0.8
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("Artwork")
+metadata/source_node = 32
+metadata/shell_binding = "Next"
+metadata/source_index = 32
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/rightBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 53
+offset_bottom = 67
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ServerListUI_1600/rightBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 53
+offset_bottom = 67
+texture = SubResource("frame_4")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="maxBtn" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 1146.8
+offset_top = 827.55
+offset_right = 1209.2
+offset_bottom = 896.45
+texture_normal = SubResource("frame_5")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 0.8
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("Artwork")
+metadata/source_node = 33
+metadata/shell_binding = "Last"
+metadata/source_index = 33
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/maxBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 62.4
+offset_bottom = 68.9
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ServerListUI_1600/maxBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 62.4
+offset_bottom = 68.9
+texture = SubResource("frame_5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="tfRecommend" type="Label" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 230
+offset_top = 748
+offset_right = 630
+offset_bottom = 788
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+metadata/source_node = 34
+metadata/shell_label = "RecommendedRoom"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 18
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.211765, 0.282353, 0.705882, 1)
+
+[node name="refreshBtn" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 390
+offset_top = 747.5
+offset_right = 438
+offset_bottom = 788.5
+texture_normal = SubResource("frame_6")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 0.8
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("Artwork")
+metadata/source_node = 11
+metadata/shell_binding = "Recommend"
+metadata/source_index = 11
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/refreshBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48
+offset_bottom = 41
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ServerListUI_1600/refreshBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48
+offset_bottom = 41
+texture = SubResource("frame_6")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="label" type="Label" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 50
+offset_top = 748
+offset_right = 250
+offset_bottom = 788
+text = "推荐服务器："
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+metadata/source_node = 35
+metadata/shell_label = "RecommendCaption"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 18
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.211765, 0.282353, 0.705882, 1)
+
+[node name="bg_text" type="TextureRect" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 595
+offset_top = 6
+offset_right = 1005
+offset_bottom = 72
+texture = SubResource("frame_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 36
+metadata/source_index = 36
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_enter" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 662
+offset_top = 733
+offset_right = 938
+offset_bottom = 827
+texture_normal = SubResource("frame_8")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 0.8
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("Artwork")
+metadata/source_node = 37
+metadata/shell_binding = "Enter"
+metadata/source_index = 37
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/btn_enter"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 276
+offset_bottom = 94
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ServerListUI_1600/btn_enter/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 276
+offset_bottom = 94
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btn_page1" type="Button" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 536
+offset_top = 828
+offset_right = 596
+offset_bottom = 888
+metadata/shell_action = "ServerPage0"
+metadata/page_slot = 0
+metadata/source_node = 38
+theme_override_styles/normal = SubResource("text_only")
+theme_override_styles/hover = SubResource("text_only")
+theme_override_styles/pressed = SubResource("text_only")
+theme_override_styles/disabled = SubResource("text_only")
+
+[node name="Label" type="Label" parent="ServerListUI_1600/btn_page1"]
+layout_mode = 0
+offset_left = 5
+offset_top = 5
+offset_right = 55
+offset_bottom = 55
+text = "1"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.945098, 0.858824, 0.858824, 1)
+mouse_filter = 2
+metadata/source_node = 3
+metadata/shell_label = "Page0"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 20
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.211765, 0.282353, 0.705882, 1)
+theme_override_fonts/font = SubResource("font_bold")
+
+[node name="btn_page2" type="Button" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 596
+offset_top = 828
+offset_right = 656
+offset_bottom = 888
+metadata/shell_action = "ServerPage1"
+metadata/page_slot = 1
+metadata/source_node = 39
+theme_override_styles/normal = SubResource("text_only")
+theme_override_styles/hover = SubResource("text_only")
+theme_override_styles/pressed = SubResource("text_only")
+theme_override_styles/disabled = SubResource("text_only")
+
+[node name="Label" type="Label" parent="ServerListUI_1600/btn_page2"]
+layout_mode = 0
+offset_left = 5
+offset_top = 5
+offset_right = 55
+offset_bottom = 55
+text = "2"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.945098, 0.858824, 0.858824, 1)
+mouse_filter = 2
+metadata/source_node = 12
+metadata/shell_label = "Page1"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 20
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.211765, 0.282353, 0.705882, 1)
+theme_override_fonts/font = SubResource("font_bold")
+
+[node name="btn_page3" type="Button" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 656
+offset_top = 828
+offset_right = 716
+offset_bottom = 888
+metadata/shell_action = "ServerPage2"
+metadata/page_slot = 2
+metadata/source_node = 40
+theme_override_styles/normal = SubResource("text_only")
+theme_override_styles/hover = SubResource("text_only")
+theme_override_styles/pressed = SubResource("text_only")
+theme_override_styles/disabled = SubResource("text_only")
+
+[node name="Label" type="Label" parent="ServerListUI_1600/btn_page3"]
+layout_mode = 0
+offset_left = 5
+offset_top = 5
+offset_right = 55
+offset_bottom = 55
+text = "3"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.945098, 0.858824, 0.858824, 1)
+mouse_filter = 2
+metadata/source_node = 13
+metadata/shell_label = "Page2"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 20
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.211765, 0.282353, 0.705882, 1)
+theme_override_fonts/font = SubResource("font_bold")
+
+[node name="btn_page4" type="Button" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 716
+offset_top = 828
+offset_right = 776
+offset_bottom = 888
+metadata/shell_action = "ServerPage3"
+metadata/page_slot = 3
+metadata/source_node = 41
+theme_override_styles/normal = SubResource("text_only")
+theme_override_styles/hover = SubResource("text_only")
+theme_override_styles/pressed = SubResource("text_only")
+theme_override_styles/disabled = SubResource("text_only")
+
+[node name="Label" type="Label" parent="ServerListUI_1600/btn_page4"]
+layout_mode = 0
+offset_left = 5
+offset_top = 5
+offset_right = 55
+offset_bottom = 55
+text = "4"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.945098, 0.858824, 0.858824, 1)
+mouse_filter = 2
+metadata/source_node = 14
+metadata/shell_label = "Page3"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 20
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.211765, 0.282353, 0.705882, 1)
+theme_override_fonts/font = SubResource("font_bold")
+
+[node name="btn_page5" type="Button" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 776
+offset_top = 828
+offset_right = 836
+offset_bottom = 888
+metadata/shell_action = "ServerPage4"
+metadata/page_slot = 4
+metadata/source_node = 42
+theme_override_styles/normal = SubResource("text_only")
+theme_override_styles/hover = SubResource("text_only")
+theme_override_styles/pressed = SubResource("text_only")
+theme_override_styles/disabled = SubResource("text_only")
+
+[node name="Label" type="Label" parent="ServerListUI_1600/btn_page5"]
+layout_mode = 0
+offset_left = 5
+offset_top = 5
+offset_right = 55
+offset_bottom = 55
+text = "5"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.945098, 0.858824, 0.858824, 1)
+mouse_filter = 2
+metadata/source_node = 4
+metadata/shell_label = "Page4"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 20
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.211765, 0.282353, 0.705882, 1)
+theme_override_fonts/font = SubResource("font_bold")
+
+[node name="btn_page6" type="Button" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 836
+offset_top = 828
+offset_right = 896
+offset_bottom = 888
+metadata/shell_action = "ServerPage5"
+metadata/page_slot = 5
+metadata/source_node = 43
+theme_override_styles/normal = SubResource("text_only")
+theme_override_styles/hover = SubResource("text_only")
+theme_override_styles/pressed = SubResource("text_only")
+theme_override_styles/disabled = SubResource("text_only")
+
+[node name="Label" type="Label" parent="ServerListUI_1600/btn_page6"]
+layout_mode = 0
+offset_left = 5
+offset_top = 5
+offset_right = 55
+offset_bottom = 55
+text = "6"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.945098, 0.858824, 0.858824, 1)
+mouse_filter = 2
+metadata/source_node = 5
+metadata/shell_label = "Page5"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 20
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.211765, 0.282353, 0.705882, 1)
+theme_override_fonts/font = SubResource("font_bold")
+
+[node name="btn_page7" type="Button" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 896
+offset_top = 828
+offset_right = 956
+offset_bottom = 888
+metadata/shell_action = "ServerPage6"
+metadata/page_slot = 6
+metadata/source_node = 44
+theme_override_styles/normal = SubResource("text_only")
+theme_override_styles/hover = SubResource("text_only")
+theme_override_styles/pressed = SubResource("text_only")
+theme_override_styles/disabled = SubResource("text_only")
+
+[node name="Label" type="Label" parent="ServerListUI_1600/btn_page7"]
+layout_mode = 0
+offset_left = 5
+offset_top = 5
+offset_right = 55
+offset_bottom = 55
+text = "7"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.945098, 0.858824, 0.858824, 1)
+mouse_filter = 2
+metadata/source_node = 6
+metadata/shell_label = "Page6"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 20
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.211765, 0.282353, 0.705882, 1)
+theme_override_fonts/font = SubResource("font_bold")
+
+[node name="btn_page8" type="Button" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 956
+offset_top = 828
+offset_right = 1016
+offset_bottom = 888
+metadata/shell_action = "ServerPage7"
+metadata/page_slot = 7
+metadata/source_node = 45
+theme_override_styles/normal = SubResource("text_only")
+theme_override_styles/hover = SubResource("text_only")
+theme_override_styles/pressed = SubResource("text_only")
+theme_override_styles/disabled = SubResource("text_only")
+
+[node name="Label" type="Label" parent="ServerListUI_1600/btn_page8"]
+layout_mode = 0
+offset_left = 5
+offset_top = 5
+offset_right = 55
+offset_bottom = 55
+text = "8"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.945098, 0.858824, 0.858824, 1)
+mouse_filter = 2
+metadata/source_node = 7
+metadata/shell_label = "Page7"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 20
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.211765, 0.282353, 0.705882, 1)
+theme_override_fonts/font = SubResource("font_bold")
+
+[node name="btn_page9" type="Button" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 1014.37
+offset_top = 828
+offset_right = 1074.37
+offset_bottom = 888
+metadata/shell_action = "ServerPage8"
+metadata/page_slot = 8
+metadata/source_node = 46
+theme_override_styles/normal = SubResource("text_only")
+theme_override_styles/hover = SubResource("text_only")
+theme_override_styles/pressed = SubResource("text_only")
+theme_override_styles/disabled = SubResource("text_only")
+
+[node name="Label" type="Label" parent="ServerListUI_1600/btn_page9"]
+layout_mode = 0
+offset_left = 5
+offset_top = 5
+offset_right = 55
+offset_bottom = 55
+text = "9"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.945098, 0.858824, 0.858824, 1)
+mouse_filter = 2
+metadata/source_node = 8
+metadata/shell_label = "Page8"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 20
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.211765, 0.282353, 0.705882, 1)
+theme_override_fonts/font = SubResource("font_bold")
+
+[node name="server_item1" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 220
+offset_top = 185.5
+offset_right = 764
+offset_bottom = 282.5
+texture_normal = SubResource("frame_9")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 1.2
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("img_bg_server_item")
+metadata/source_node = 15
+metadata/shell_binding = "Room0"
+metadata/source_index = 15
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/server_item1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+mouse_filter = 2
+
+[node name="img_bg_server_item" type="TextureRect" parent="ServerListUI_1600/server_item1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 5
+metadata/source_index = 5
+metadata/shell_room = 0
+metadata/shell_part = "Decoration"
+metadata/source_instance = 15
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="bgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = -1
+offset_right = 546
+offset_bottom = 100
+texture = SubResource("frame_10")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 6
+metadata/source_index = 6
+metadata/shell_room = 0
+metadata/shell_part = "Selected"
+metadata/source_instance = 15
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_star" type="TextureRect" parent="ServerListUI_1600/server_item1/ButtonContent"]
+layout_mode = 0
+offset_left = 27
+offset_top = 26.5
+offset_right = 65
+offset_bottom = 74.5
+texture = SubResource("frame_11")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 2
+metadata/source_index = 2
+metadata/shell_room = 0
+metadata/shell_part = "Decoration"
+metadata/source_instance = 15
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="mcStar" type="TextureRect" parent="ServerListUI_1600/server_item1/ButtonContent"]
+layout_mode = 0
+offset_left = 320
+offset_top = 28.5
+offset_right = 516
+offset_bottom = 66.5
+texture = SubResource("frame_12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 3
+metadata/source_index = 3
+metadata/shell_room = 0
+metadata/shell_part = "Stars"
+metadata/source_instance = 15
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="tfServerName" type="Label" parent="ServerListUI_1600/server_item1/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 36
+offset_right = 312
+offset_bottom = 61
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.517647, 0.282353, 0.0431373, 1)
+mouse_filter = 2
+metadata/source_node = 4
+metadata/shell_label = "Room0"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 11.5
+
+[node name="imgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item1/ButtonContent"]
+layout_mode = 0
+offset_left = 19.5
+offset_top = -5.5
+offset_right = 72.5
+offset_bottom = 18.5
+texture = SubResource("frame_13")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 7
+metadata/source_index = 7
+metadata/shell_room = 0
+metadata/shell_part = "Recommend"
+metadata/source_instance = 15
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="server_item2" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 850
+offset_top = 185.5
+offset_right = 1394
+offset_bottom = 282.5
+texture_normal = SubResource("frame_9")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 1.2
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("img_bg_server_item")
+metadata/source_node = 17
+metadata/shell_binding = "Room1"
+metadata/source_index = 17
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/server_item2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+mouse_filter = 2
+
+[node name="img_bg_server_item" type="TextureRect" parent="ServerListUI_1600/server_item2/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 5
+metadata/source_index = 5
+metadata/shell_room = 1
+metadata/shell_part = "Decoration"
+metadata/source_instance = 17
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="bgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item2/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = -1
+offset_right = 546
+offset_bottom = 100
+texture = SubResource("frame_10")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 6
+metadata/source_index = 6
+metadata/shell_room = 1
+metadata/shell_part = "Selected"
+metadata/source_instance = 17
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_star" type="TextureRect" parent="ServerListUI_1600/server_item2/ButtonContent"]
+layout_mode = 0
+offset_left = 27
+offset_top = 26.5
+offset_right = 65
+offset_bottom = 74.5
+texture = SubResource("frame_11")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 2
+metadata/source_index = 2
+metadata/shell_room = 1
+metadata/shell_part = "Decoration"
+metadata/source_instance = 17
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="mcStar" type="TextureRect" parent="ServerListUI_1600/server_item2/ButtonContent"]
+layout_mode = 0
+offset_left = 320
+offset_top = 28.5
+offset_right = 516
+offset_bottom = 66.5
+texture = SubResource("frame_12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 3
+metadata/source_index = 3
+metadata/shell_room = 1
+metadata/shell_part = "Stars"
+metadata/source_instance = 17
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="tfServerName" type="Label" parent="ServerListUI_1600/server_item2/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 36
+offset_right = 312
+offset_bottom = 61
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.517647, 0.282353, 0.0431373, 1)
+mouse_filter = 2
+metadata/source_node = 4
+metadata/shell_label = "Room1"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 11.5
+
+[node name="imgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item2/ButtonContent"]
+layout_mode = 0
+offset_left = 19.5
+offset_top = -5.5
+offset_right = 72.5
+offset_bottom = 18.5
+texture = SubResource("frame_13")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 7
+metadata/source_index = 7
+metadata/shell_room = 1
+metadata/shell_part = "Recommend"
+metadata/source_instance = 17
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="server_item3" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 220
+offset_top = 311.5
+offset_right = 764
+offset_bottom = 408.5
+texture_normal = SubResource("frame_9")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 1.2
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("img_bg_server_item")
+metadata/source_node = 19
+metadata/shell_binding = "Room2"
+metadata/source_index = 19
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/server_item3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+mouse_filter = 2
+
+[node name="img_bg_server_item" type="TextureRect" parent="ServerListUI_1600/server_item3/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 5
+metadata/source_index = 5
+metadata/shell_room = 2
+metadata/shell_part = "Decoration"
+metadata/source_instance = 19
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="bgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item3/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = -1
+offset_right = 546
+offset_bottom = 100
+texture = SubResource("frame_10")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 6
+metadata/source_index = 6
+metadata/shell_room = 2
+metadata/shell_part = "Selected"
+metadata/source_instance = 19
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_star" type="TextureRect" parent="ServerListUI_1600/server_item3/ButtonContent"]
+layout_mode = 0
+offset_left = 27
+offset_top = 26.5
+offset_right = 65
+offset_bottom = 74.5
+texture = SubResource("frame_11")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 2
+metadata/source_index = 2
+metadata/shell_room = 2
+metadata/shell_part = "Decoration"
+metadata/source_instance = 19
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="mcStar" type="TextureRect" parent="ServerListUI_1600/server_item3/ButtonContent"]
+layout_mode = 0
+offset_left = 320
+offset_top = 28.5
+offset_right = 516
+offset_bottom = 66.5
+texture = SubResource("frame_12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 3
+metadata/source_index = 3
+metadata/shell_room = 2
+metadata/shell_part = "Stars"
+metadata/source_instance = 19
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="tfServerName" type="Label" parent="ServerListUI_1600/server_item3/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 36
+offset_right = 312
+offset_bottom = 61
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.517647, 0.282353, 0.0431373, 1)
+mouse_filter = 2
+metadata/source_node = 4
+metadata/shell_label = "Room2"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 11.5
+
+[node name="imgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item3/ButtonContent"]
+layout_mode = 0
+offset_left = 19.5
+offset_top = -5.5
+offset_right = 72.5
+offset_bottom = 18.5
+texture = SubResource("frame_13")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 7
+metadata/source_index = 7
+metadata/shell_room = 2
+metadata/shell_part = "Recommend"
+metadata/source_instance = 19
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="server_item4" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 850
+offset_top = 311.5
+offset_right = 1394
+offset_bottom = 408.5
+texture_normal = SubResource("frame_9")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 1.2
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("img_bg_server_item")
+metadata/source_node = 21
+metadata/shell_binding = "Room3"
+metadata/source_index = 21
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/server_item4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+mouse_filter = 2
+
+[node name="img_bg_server_item" type="TextureRect" parent="ServerListUI_1600/server_item4/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 5
+metadata/source_index = 5
+metadata/shell_room = 3
+metadata/shell_part = "Decoration"
+metadata/source_instance = 21
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="bgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item4/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = -1
+offset_right = 546
+offset_bottom = 100
+texture = SubResource("frame_10")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 6
+metadata/source_index = 6
+metadata/shell_room = 3
+metadata/shell_part = "Selected"
+metadata/source_instance = 21
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_star" type="TextureRect" parent="ServerListUI_1600/server_item4/ButtonContent"]
+layout_mode = 0
+offset_left = 27
+offset_top = 26.5
+offset_right = 65
+offset_bottom = 74.5
+texture = SubResource("frame_11")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 2
+metadata/source_index = 2
+metadata/shell_room = 3
+metadata/shell_part = "Decoration"
+metadata/source_instance = 21
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="mcStar" type="TextureRect" parent="ServerListUI_1600/server_item4/ButtonContent"]
+layout_mode = 0
+offset_left = 320
+offset_top = 28.5
+offset_right = 516
+offset_bottom = 66.5
+texture = SubResource("frame_12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 3
+metadata/source_index = 3
+metadata/shell_room = 3
+metadata/shell_part = "Stars"
+metadata/source_instance = 21
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="tfServerName" type="Label" parent="ServerListUI_1600/server_item4/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 36
+offset_right = 312
+offset_bottom = 61
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.517647, 0.282353, 0.0431373, 1)
+mouse_filter = 2
+metadata/source_node = 4
+metadata/shell_label = "Room3"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 11.5
+
+[node name="imgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item4/ButtonContent"]
+layout_mode = 0
+offset_left = 19.5
+offset_top = -5.5
+offset_right = 72.5
+offset_bottom = 18.5
+texture = SubResource("frame_13")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 7
+metadata/source_index = 7
+metadata/shell_room = 3
+metadata/shell_part = "Recommend"
+metadata/source_instance = 21
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="server_item5" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 220
+offset_top = 437.5
+offset_right = 764
+offset_bottom = 534.5
+texture_normal = SubResource("frame_9")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 1.2
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("img_bg_server_item")
+metadata/source_node = 23
+metadata/shell_binding = "Room4"
+metadata/source_index = 23
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/server_item5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+mouse_filter = 2
+
+[node name="img_bg_server_item" type="TextureRect" parent="ServerListUI_1600/server_item5/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 5
+metadata/source_index = 5
+metadata/shell_room = 4
+metadata/shell_part = "Decoration"
+metadata/source_instance = 23
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="bgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item5/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = -1
+offset_right = 546
+offset_bottom = 100
+texture = SubResource("frame_10")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 6
+metadata/source_index = 6
+metadata/shell_room = 4
+metadata/shell_part = "Selected"
+metadata/source_instance = 23
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_star" type="TextureRect" parent="ServerListUI_1600/server_item5/ButtonContent"]
+layout_mode = 0
+offset_left = 27
+offset_top = 26.5
+offset_right = 65
+offset_bottom = 74.5
+texture = SubResource("frame_11")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 2
+metadata/source_index = 2
+metadata/shell_room = 4
+metadata/shell_part = "Decoration"
+metadata/source_instance = 23
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="mcStar" type="TextureRect" parent="ServerListUI_1600/server_item5/ButtonContent"]
+layout_mode = 0
+offset_left = 320
+offset_top = 28.5
+offset_right = 516
+offset_bottom = 66.5
+texture = SubResource("frame_12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 3
+metadata/source_index = 3
+metadata/shell_room = 4
+metadata/shell_part = "Stars"
+metadata/source_instance = 23
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="tfServerName" type="Label" parent="ServerListUI_1600/server_item5/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 36
+offset_right = 312
+offset_bottom = 61
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.517647, 0.282353, 0.0431373, 1)
+mouse_filter = 2
+metadata/source_node = 4
+metadata/shell_label = "Room4"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 11.5
+
+[node name="imgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item5/ButtonContent"]
+layout_mode = 0
+offset_left = 19.5
+offset_top = -5.5
+offset_right = 72.5
+offset_bottom = 18.5
+texture = SubResource("frame_13")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 7
+metadata/source_index = 7
+metadata/shell_room = 4
+metadata/shell_part = "Recommend"
+metadata/source_instance = 23
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="server_item6" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 850
+offset_top = 437.5
+offset_right = 1394
+offset_bottom = 534.5
+texture_normal = SubResource("frame_9")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 1.2
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("img_bg_server_item")
+metadata/source_node = 25
+metadata/shell_binding = "Room5"
+metadata/source_index = 25
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/server_item6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+mouse_filter = 2
+
+[node name="img_bg_server_item" type="TextureRect" parent="ServerListUI_1600/server_item6/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 5
+metadata/source_index = 5
+metadata/shell_room = 5
+metadata/shell_part = "Decoration"
+metadata/source_instance = 25
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="bgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item6/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = -1
+offset_right = 546
+offset_bottom = 100
+texture = SubResource("frame_10")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 6
+metadata/source_index = 6
+metadata/shell_room = 5
+metadata/shell_part = "Selected"
+metadata/source_instance = 25
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_star" type="TextureRect" parent="ServerListUI_1600/server_item6/ButtonContent"]
+layout_mode = 0
+offset_left = 27
+offset_top = 26.5
+offset_right = 65
+offset_bottom = 74.5
+texture = SubResource("frame_11")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 2
+metadata/source_index = 2
+metadata/shell_room = 5
+metadata/shell_part = "Decoration"
+metadata/source_instance = 25
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="mcStar" type="TextureRect" parent="ServerListUI_1600/server_item6/ButtonContent"]
+layout_mode = 0
+offset_left = 320
+offset_top = 28.5
+offset_right = 516
+offset_bottom = 66.5
+texture = SubResource("frame_12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 3
+metadata/source_index = 3
+metadata/shell_room = 5
+metadata/shell_part = "Stars"
+metadata/source_instance = 25
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="tfServerName" type="Label" parent="ServerListUI_1600/server_item6/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 36
+offset_right = 312
+offset_bottom = 61
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.517647, 0.282353, 0.0431373, 1)
+mouse_filter = 2
+metadata/source_node = 4
+metadata/shell_label = "Room5"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 11.5
+
+[node name="imgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item6/ButtonContent"]
+layout_mode = 0
+offset_left = 19.5
+offset_top = -5.5
+offset_right = 72.5
+offset_bottom = 18.5
+texture = SubResource("frame_13")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 7
+metadata/source_index = 7
+metadata/shell_room = 5
+metadata/shell_part = "Recommend"
+metadata/source_instance = 25
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="server_item7" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 220
+offset_top = 563.5
+offset_right = 764
+offset_bottom = 660.5
+texture_normal = SubResource("frame_9")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 1.2
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("img_bg_server_item")
+metadata/source_node = 27
+metadata/shell_binding = "Room6"
+metadata/source_index = 27
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/server_item7"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+mouse_filter = 2
+
+[node name="img_bg_server_item" type="TextureRect" parent="ServerListUI_1600/server_item7/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 5
+metadata/source_index = 5
+metadata/shell_room = 6
+metadata/shell_part = "Decoration"
+metadata/source_instance = 27
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="bgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item7/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = -1
+offset_right = 546
+offset_bottom = 100
+texture = SubResource("frame_10")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 6
+metadata/source_index = 6
+metadata/shell_room = 6
+metadata/shell_part = "Selected"
+metadata/source_instance = 27
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_star" type="TextureRect" parent="ServerListUI_1600/server_item7/ButtonContent"]
+layout_mode = 0
+offset_left = 27
+offset_top = 26.5
+offset_right = 65
+offset_bottom = 74.5
+texture = SubResource("frame_11")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 2
+metadata/source_index = 2
+metadata/shell_room = 6
+metadata/shell_part = "Decoration"
+metadata/source_instance = 27
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="mcStar" type="TextureRect" parent="ServerListUI_1600/server_item7/ButtonContent"]
+layout_mode = 0
+offset_left = 320
+offset_top = 28.5
+offset_right = 516
+offset_bottom = 66.5
+texture = SubResource("frame_12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 3
+metadata/source_index = 3
+metadata/shell_room = 6
+metadata/shell_part = "Stars"
+metadata/source_instance = 27
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="tfServerName" type="Label" parent="ServerListUI_1600/server_item7/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 36
+offset_right = 312
+offset_bottom = 61
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.517647, 0.282353, 0.0431373, 1)
+mouse_filter = 2
+metadata/source_node = 4
+metadata/shell_label = "Room6"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 11.5
+
+[node name="imgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item7/ButtonContent"]
+layout_mode = 0
+offset_left = 19.5
+offset_top = -5.5
+offset_right = 72.5
+offset_bottom = 18.5
+texture = SubResource("frame_13")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 7
+metadata/source_index = 7
+metadata/shell_room = 6
+metadata/shell_part = "Recommend"
+metadata/source_instance = 27
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="server_item8" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 850
+offset_top = 563.5
+offset_right = 1394
+offset_bottom = 660.5
+texture_normal = SubResource("frame_9")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 1.2
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("img_bg_server_item")
+metadata/source_node = 28
+metadata/shell_binding = "Room7"
+metadata/source_index = 28
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/server_item8"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+mouse_filter = 2
+
+[node name="img_bg_server_item" type="TextureRect" parent="ServerListUI_1600/server_item8/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 544
+offset_bottom = 97
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 5
+metadata/source_index = 5
+metadata/shell_room = 7
+metadata/shell_part = "Decoration"
+metadata/source_instance = 28
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="bgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item8/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = -1
+offset_right = 546
+offset_bottom = 100
+texture = SubResource("frame_10")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 6
+metadata/source_index = 6
+metadata/shell_room = 7
+metadata/shell_part = "Selected"
+metadata/source_instance = 28
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_star" type="TextureRect" parent="ServerListUI_1600/server_item8/ButtonContent"]
+layout_mode = 0
+offset_left = 27
+offset_top = 26.5
+offset_right = 65
+offset_bottom = 74.5
+texture = SubResource("frame_11")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 2
+metadata/source_index = 2
+metadata/shell_room = 7
+metadata/shell_part = "Decoration"
+metadata/source_instance = 28
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="mcStar" type="TextureRect" parent="ServerListUI_1600/server_item8/ButtonContent"]
+layout_mode = 0
+offset_left = 320
+offset_top = 28.5
+offset_right = 516
+offset_bottom = 66.5
+texture = SubResource("frame_12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 3
+metadata/source_index = 3
+metadata/shell_room = 7
+metadata/shell_part = "Stars"
+metadata/source_instance = 28
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="tfServerName" type="Label" parent="ServerListUI_1600/server_item8/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 36
+offset_right = 312
+offset_bottom = 61
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.517647, 0.282353, 0.0431373, 1)
+mouse_filter = 2
+metadata/source_node = 4
+metadata/shell_label = "Room7"
+grow_vertical = 2
+script = ExtResource("label")
+source_line_height = 11.5
+
+[node name="imgRecommend" type="TextureRect" parent="ServerListUI_1600/server_item8/ButtonContent"]
+layout_mode = 0
+offset_left = 19.5
+offset_top = -5.5
+offset_right = 72.5
+offset_bottom = 18.5
+texture = SubResource("frame_13")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 7
+metadata/source_index = 7
+metadata/shell_room = 7
+metadata/shell_part = "Recommend"
+metadata/source_instance = 28
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="logBtn" type="TextureButton" parent="ServerListUI_1600"]
+layout_mode = 0
+visible = false
+offset_left = 112
+offset_top = 132
+offset_right = 172
+offset_bottom = 192
+texture_normal = SubResource("frame_14")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 1.2
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("Artwork")
+metadata/source_node = 9
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/logBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 60
+offset_bottom = 60
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ServerListUI_1600/logBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 60
+offset_bottom = 60
+texture = SubResource("frame_14")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LoginLog" type="Control" parent="ServerListUI_1600"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+visible = false
+mouse_filter = 2
+metadata/source_node = 49
+
+[node name="mask" type="ColorRect" parent="ServerListUI_1600/LoginLog"]
+layout_mode = 0
+offset_left = -200
+offset_top = -150
+offset_right = 1800
+offset_bottom = 1050
+color = Color(0, 0, 0, 0.392157)
+mouse_filter = 0
+metadata/source_node = 3
+
+[node name="bg_adverse" type="TextureRect" parent="ServerListUI_1600/LoginLog"]
+layout_mode = 0
+offset_left = 300
+offset_top = 6.5
+offset_right = 1300
+offset_bottom = 893.5
+texture = SubResource("frame_15")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 4
+metadata/source_index = 4
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="scroll" type="ScrollContainer" parent="ServerListUI_1600/LoginLog"]
+layout_mode = 0
+offset_left = 350
+offset_top = 80
+offset_right = 2150
+offset_bottom = 1324
+scale = Vector2(0.5, 0.5)
+horizontal_scroll_mode = 0
+metadata/source_node = 2
+
+[node name="SourcePadding" type="MarginContainer" parent="ServerListUI_1600/LoginLog/scroll"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 1800
+offset_bottom = 65.52
+theme_override_constants/margin_left = 60
+
+[node name="tfContent" type="Label" parent="ServerListUI_1600/LoginLog/scroll/SourcePadding"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 1760
+offset_bottom = 65.52
+text = "----------------------------------------------------------------------------------------------------------------"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+theme_override_fonts/font = SubResource("system_font")
+metadata/source_node = 5
+
+[node name="closeBtn" type="TextureButton" parent="ServerListUI_1600/LoginLog"]
+layout_mode = 0
+offset_left = 1223.75
+offset_top = 8.5
+offset_right = 1300.25
+offset_bottom = 83.5
+texture_normal = SubResource("frame_16")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 1.2
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("Artwork")
+metadata/source_node = 6
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ServerListUI_1600/LoginLog/closeBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 76.5
+offset_bottom = 75
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ServerListUI_1600/LoginLog/closeBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 76.5
+offset_bottom = 75
+texture = SubResource("frame_16")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ClientNamespaces" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+mouse_filter = 2
+metadata/client_extension = "server_namespaces"
+
+[node name="ClassicServers" type="Button" parent="ClientNamespaces"]
+layout_mode = 0
+offset_left = 220
+offset_top = 824
+offset_right = 390
+offset_bottom = 888
+text = "1–250"
+theme = ExtResource("namespace_theme")
+theme_override_font_sizes/font_size = 24
+mouse_default_cursor_shape = 2
+metadata/client_extension = "server_namespaces"
+metadata/shell_action = "ClassicServers"
+
+[node name="H5Servers" type="Button" parent="ClientNamespaces"]
+layout_mode = 0
+offset_left = 1215
+offset_top = 824
+offset_right = 1385
+offset_bottom = 888
+text = "251 起"
+theme = ExtResource("namespace_theme")
+theme_override_font_sizes/font_size = 24
+mouse_default_cursor_shape = 2
+metadata/client_extension = "server_namespaces"
+metadata/shell_action = "H5Servers"
+
+[node name="ServerSearch" type="TextureButton" parent="ClientNamespaces"]
+layout_mode = 0
+offset_left = 1512
+offset_top = 812
+offset_right = 1576
+offset_bottom = 876
+texture_normal = SubResource("frame_22")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 0.8
+duration = 0.1
+dim_when_disabled = false
+hit_uses_full_rect = true
+artwork_path = NodePath("Artwork")
+metadata/client_extension = "server_namespaces"
+metadata/shell_action = "ServerId"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="ClientNamespaces/ServerSearch"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 64
+offset_bottom = 64
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ClientNamespaces/ServerSearch/ButtonContent"]
+layout_mode = 0
+offset_left = 10.5
+offset_top = 10
+offset_right = 53.5
+offset_bottom = 54
+texture = SubResource("frame_22")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ServerIdDialog" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+visible = false
+z_index = 60
+mouse_filter = 2
+theme = ExtResource("namespace_theme")
+
+[node name="Shade" type="ColorRect" parent="ServerIdDialog"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0, 0, 0, 0.35)
+mouse_filter = 0
+
+[node name="Panel" type="Panel" parent="ServerIdDialog"]
+layout_mode = 0
+offset_left = 520
+offset_top = 300
+offset_right = 1080
+offset_bottom = 600
+mouse_filter = 1
+
+[node name="Title" type="Label" parent="ServerIdDialog/Panel"]
+layout_mode = 0
+offset_left = 40
+offset_top = 24
+offset_right = 520
+offset_bottom = 68
+text = "输入服务器编号"
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.0666667, 0.34902, 0.678431, 1)
+mouse_filter = 2
+
+[node name="ServerNumber" type="LineEdit" parent="ServerIdDialog/Panel"]
+layout_mode = 0
+offset_left = 60
+offset_top = 84
+offset_right = 500
+offset_bottom = 140
+placeholder_text = "1-300"
+max_length = 3
+alignment = 1
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.12, 0.27, 0.48, 1)
+theme_override_colors/font_placeholder_color = Color(0.29, 0.43, 0.62, 1)
+theme_override_colors/caret_color = Color(0.12, 0.27, 0.48, 1)
+theme_override_styles/normal = SubResource("input_style")
+theme_override_styles/focus = SubResource("input_style")
+theme_override_styles/read_only = SubResource("input_style")
+
+[node name="Error" type="Label" parent="ServerIdDialog/Panel"]
+layout_mode = 0
+offset_left = 60
+offset_top = 146
+offset_right = 500
+offset_bottom = 176
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.721569, 0.121569, 0.121569, 1)
+mouse_filter = 2
+visible = false
+
+[node name="Cancel" type="Button" parent="ServerIdDialog/Panel"]
+layout_mode = 0
+offset_left = 96
+offset_top = 190
+offset_right = 256
+offset_bottom = 242
+text = "取消"
+theme_override_font_sizes/font_size = 26
+metadata/client_extension = "server_namespaces"
+metadata/shell_action = "ServerIdCancel"
+
+[node name="Confirm" type="Button" parent="ServerIdDialog/Panel"]
+layout_mode = 0
+offset_left = 304
+offset_top = 190
+offset_right = 464
+offset_bottom = 242
+text = "进入"
+theme_override_font_sizes/font_size = 26
+metadata/client_extension = "server_namespaces"
+metadata/shell_action = "ServerIdConfirm"
+
+[node name="ShellStatus" type="Label" parent="."]
+layout_mode = 0
+offset_left = 440
+offset_top = 124
+offset_right = 1140
+offset_bottom = 166
+text = ""
+clip_text = true
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.219608, 0.203922, 0.321569, 1)
+mouse_filter = 2
+autowrap_mode = 3
+clip_text = false
+
+[node name="Feedback" parent="ServerListUI_1600/oneBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/leftBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/rightBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/maxBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/refreshBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/btn_enter" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/server_item1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/server_item2" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/server_item3" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/server_item4" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/server_item5" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/server_item6" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/server_item7" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/server_item8" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/logBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ServerListUI_1600/LoginLog/closeBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ClientNamespaces/ServerSearch" instance=ExtResource("button_feedback")]

@@ -1,0 +1,2044 @@
+[gd_scene load_steps=33 format=3]
+[ext_resource type="Script" path="res://Scripts/Bag/paradise_cultivation_panel.gd" id="panel"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button_script"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-filter-atlas.png" id="filter_atlas"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/DFPHaiBaoW12.ttf" id="display_font"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d8a9fe39d71cf846cac922faca680d795cb575d256c35822567986d94e6501a0.tres" id="primary_button"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6f1c7e1645db6d3245f13885a74f53304cfdc047ebcbbaa8a37b9dc32ac556b0.tres" id="primary_button_over"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCommonAlert.tscn" id="replacement_dialog"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/127d8f592cb82f01c50ea6e23403fda76038c452ed5cab0f077c3523ebafebf6.tres" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="atlas_1"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-filter-atlas.png" id="atlas_2"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(563, 2502, 880, 571)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("atlas_1")
+region = Rect2(998, 416, 86, 85)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("atlas_1")
+region = Rect2(218, 662, 39, 38)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("atlas_1")
+region = Rect2(175, 662, 39, 38)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas_1")
+region = Rect2(95, 704, 127, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1559, 662, 133, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+atlas = ExtResource("atlas_1")
+region = Rect2(288, 428, 80, 80)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1721, 2, 31, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1682, 2, 35, 33)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="field_texture"]
+atlas = ExtResource("filter_atlas")
+region = Rect2(840, 2, 184, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="blue_texture"]
+atlas = ExtResource("atlas_1")
+region = Rect2(864, 662, 261, 31)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="field"]
+texture = SubResource("blue_texture")
+texture_margin_left = 12
+texture_margin_top = 10
+texture_margin_right = 12
+texture_margin_bottom = 10
+content_margin_left = 10
+content_margin_top = 3
+content_margin_right = 10
+content_margin_bottom = 3
+modulate_color = Color(2.6, 1.7, 1.1, 1)
+
+[sub_resource type="StyleBoxTexture" id="field_focus"]
+texture = SubResource("blue_texture")
+texture_margin_left = 12
+texture_margin_top = 10
+texture_margin_right = 12
+texture_margin_bottom = 10
+content_margin_left = 10
+content_margin_top = 3
+content_margin_right = 10
+content_margin_bottom = 3
+modulate_color = Color(2.3, 1.6, 1.1, 1)
+
+[sub_resource type="StyleBoxTexture" id="log"]
+texture = SubResource("field_texture")
+texture_margin_left = 22
+texture_margin_top = 18
+texture_margin_right = 22
+texture_margin_bottom = 18
+content_margin_left = 10
+content_margin_top = 3
+content_margin_right = 10
+content_margin_bottom = 3
+
+[sub_resource type="AtlasTexture" id="frame_9"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1696, 662, 33, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_10"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1403, 662, 31, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_11"]
+atlas = ExtResource("atlas_1")
+region = Rect2(792, 662, 31, 33)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_12"]
+atlas = ExtResource("atlas_1")
+region = Rect2(722, 662, 31, 34)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_13"]
+atlas = ExtResource("atlas_1")
+region = Rect2(338, 662, 31, 35)
+filter_clip = true
+
+[node name="BagParadiseCultivationPanel" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+script = ExtResource("panel")
+visible = false
+z_index = 300
+mouse_filter = 2
+
+[node name="Blocker" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0, 0, 0, 0.35)
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+
+[node name="Background" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 310
+offset_top = 100
+offset_right = 1290
+offset_bottom = 800
+texture = SubResource("frame_0")
+patch_margin_left = 28
+patch_margin_top = 92
+patch_margin_right = 28
+patch_margin_bottom = 78
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 340
+offset_top = 116
+offset_right = 1250
+offset_bottom = 174
+text = "亲密度培养"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("display_font")
+theme_override_colors/font_outline_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Close" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1196
+offset_top = 110
+offset_right = 1260
+offset_bottom = 174
+texture_normal = SubResource("frame_1")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Close"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 64
+offset_bottom = 64
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Close/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 64
+offset_bottom = 64
+texture = SubResource("frame_1")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="PetFrame" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 340
+offset_top = 200
+offset_right = 424
+offset_bottom = 284
+texture = SubResource("frame_6")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="PetIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 340
+offset_top = 200
+offset_right = 424
+offset_bottom = 284
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="PetName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 436
+offset_top = 198
+offset_right = 736
+offset_bottom = 232
+text = ""
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="PetLevel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 436
+offset_top = 236
+offset_right = 492
+offset_bottom = 260
+text = ""
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.85, 0, 0.19, 1)
+
+[node name="PetHealth" type="TextureProgressBar" parent="."]
+layout_mode = 0
+offset_left = 500
+offset_top = 238
+offset_right = 800
+offset_bottom = 260
+texture_under = SubResource("frame_5")
+texture_progress = SubResource("frame_4")
+nine_patch_stretch = true
+stretch_margin_left = 8
+stretch_margin_right = 8
+max_value = 1.0
+step = 0.001
+mouse_filter = 2
+
+[node name="PetHp" type="Label" parent="."]
+layout_mode = 0
+offset_left = 500
+offset_top = 238
+offset_right = 800
+offset_bottom = 260
+text = ""
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="IntimacyBacking" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 950
+offset_top = 202
+offset_right = 1250
+offset_bottom = 242
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="PetMeta" type="Label" parent="."]
+layout_mode = 0
+offset_left = 958
+offset_top = 202
+offset_right = 1242
+offset_bottom = 242
+text = ""
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="TargetLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 340
+offset_top = 296
+offset_right = 440
+offset_bottom = 330
+text = "目标关系"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="TargetClose" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 448
+offset_top = 294
+offset_right = 602
+offset_bottom = 334
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="TargetClose"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="TargetClose/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="TargetClose/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Chosen" type="TextureRect" parent="TargetClose/ButtonContent"]
+layout_mode = 0
+offset_left = 10
+offset_top = 5
+offset_right = 40
+offset_bottom = 35
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Caption" type="Label" parent="TargetClose/ButtonContent"]
+layout_mode = 0
+offset_left = 26
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+text = "亲密"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="TargetNeverLeave" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 610
+offset_top = 294
+offset_right = 764
+offset_bottom = 334
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="TargetNeverLeave"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="TargetNeverLeave/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="TargetNeverLeave/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Chosen" type="TextureRect" parent="TargetNeverLeave/ButtonContent"]
+layout_mode = 0
+offset_left = 10
+offset_top = 5
+offset_right = 40
+offset_bottom = 35
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Caption" type="Label" parent="TargetNeverLeave/ButtonContent"]
+layout_mode = 0
+offset_left = 26
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+text = "不弃"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="TargetInseparable" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 772
+offset_top = 294
+offset_right = 926
+offset_bottom = 334
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="TargetInseparable"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="TargetInseparable/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="TargetInseparable/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Chosen" type="TextureRect" parent="TargetInseparable/ButtonContent"]
+layout_mode = 0
+offset_left = 10
+offset_top = 5
+offset_right = 40
+offset_bottom = 35
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Caption" type="Label" parent="TargetInseparable/ButtonContent"]
+layout_mode = 0
+offset_left = 26
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+text = "形影"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="TargetSoulmate" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 934
+offset_top = 294
+offset_right = 1088
+offset_bottom = 334
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="TargetSoulmate"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="TargetSoulmate/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="TargetSoulmate/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Chosen" type="TextureRect" parent="TargetSoulmate/ButtonContent"]
+layout_mode = 0
+offset_left = 10
+offset_top = 5
+offset_right = 40
+offset_bottom = 35
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Caption" type="Label" parent="TargetSoulmate/ButtonContent"]
+layout_mode = 0
+offset_left = 26
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+text = "灵犀"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="TargetFriendly" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1096
+offset_top = 294
+offset_right = 1250
+offset_bottom = 334
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="TargetFriendly"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="TargetFriendly/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="TargetFriendly/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Chosen" type="TextureRect" parent="TargetFriendly/ButtonContent"]
+layout_mode = 0
+offset_left = 10
+offset_top = 5
+offset_right = 40
+offset_bottom = 35
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Caption" type="Label" parent="TargetFriendly/ButtonContent"]
+layout_mode = 0
+offset_left = 26
+offset_top = 0
+offset_right = 154
+offset_bottom = 40
+text = "友好"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="StatLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 340
+offset_top = 344
+offset_right = 440
+offset_bottom = 374
+text = "五维目标"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="StatTotal" type="Label" parent="."]
+layout_mode = 0
+offset_left = 448
+offset_top = 344
+offset_right = 598
+offset_bottom = 374
+text = "合计 0 / 50"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="StatHint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 618
+offset_top = 346
+offset_right = 938
+offset_bottom = 374
+text = "每项可分配 0、10 或 20"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.2, 0.38, 0.62, 1)
+
+[node name="Adopt" type="CheckBox" parent="."]
+layout_mode = 0
+offset_left = 1080
+offset_top = 342
+offset_right = 1250
+offset_bottom = 374
+text = "采用推荐"
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_hover_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_pressed_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_disabled_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_constants/h_separation = 10
+theme_override_icons/checked = SubResource("frame_7")
+theme_override_icons/unchecked = SubResource("frame_7")
+theme_override_icons/checked_disabled = SubResource("frame_7")
+theme_override_icons/unchecked_disabled = SubResource("frame_7")
+
+[node name="CheckMark" type="TextureRect" parent="Adopt"]
+layout_mode = 0
+offset_left = 2
+offset_top = 0
+offset_right = 37
+offset_bottom = 33
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="StatBacking" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 340
+offset_top = 382
+offset_right = 1250
+offset_bottom = 498
+theme_override_styles/panel = SubResource("log")
+mouse_filter = 2
+
+[node name="StatIcon0" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 391
+offset_top = 398
+offset_right = 419
+offset_bottom = 424
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="StatLabel0" type="Label" parent="."]
+layout_mode = 0
+offset_left = 427
+offset_top = 396
+offset_right = 487
+offset_bottom = 426
+text = "精力"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="StatLess0" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 367
+offset_top = 446
+offset_right = 399
+offset_bottom = 478
+texture_normal = SubResource("frame_2")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+tooltip_text = "减少精力 10"
+
+[node name="ButtonContent" type="Control" parent="StatLess0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StatLess0/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="StatInput0" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 407
+offset_top = 444
+offset_right = 471
+offset_bottom = 480
+text = "0"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="StatMore0" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 479
+offset_top = 446
+offset_right = 511
+offset_bottom = 478
+texture_normal = SubResource("frame_3")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+tooltip_text = "增加精力 10"
+
+[node name="ButtonContent" type="Control" parent="StatMore0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StatMore0/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+texture = SubResource("frame_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="StatIcon1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 569
+offset_top = 398
+offset_right = 597
+offset_bottom = 424
+texture = SubResource("frame_10")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="StatLabel1" type="Label" parent="."]
+layout_mode = 0
+offset_left = 605
+offset_top = 396
+offset_right = 665
+offset_bottom = 426
+text = "物攻"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="StatLess1" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 545
+offset_top = 446
+offset_right = 577
+offset_bottom = 478
+texture_normal = SubResource("frame_2")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+tooltip_text = "减少物攻 10"
+
+[node name="ButtonContent" type="Control" parent="StatLess1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StatLess1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="StatInput1" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 585
+offset_top = 444
+offset_right = 649
+offset_bottom = 480
+text = "0"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="StatMore1" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 657
+offset_top = 446
+offset_right = 689
+offset_bottom = 478
+texture_normal = SubResource("frame_3")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+tooltip_text = "增加物攻 10"
+
+[node name="ButtonContent" type="Control" parent="StatMore1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StatMore1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+texture = SubResource("frame_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="StatIcon2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 747
+offset_top = 398
+offset_right = 775
+offset_bottom = 424
+texture = SubResource("frame_11")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="StatLabel2" type="Label" parent="."]
+layout_mode = 0
+offset_left = 783
+offset_top = 396
+offset_right = 843
+offset_bottom = 426
+text = "魔攻"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="StatLess2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 723
+offset_top = 446
+offset_right = 755
+offset_bottom = 478
+texture_normal = SubResource("frame_2")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+tooltip_text = "减少魔攻 10"
+
+[node name="ButtonContent" type="Control" parent="StatLess2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StatLess2/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="StatInput2" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 763
+offset_top = 444
+offset_right = 827
+offset_bottom = 480
+text = "0"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="StatMore2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 835
+offset_top = 446
+offset_right = 867
+offset_bottom = 478
+texture_normal = SubResource("frame_3")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+tooltip_text = "增加魔攻 10"
+
+[node name="ButtonContent" type="Control" parent="StatMore2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StatMore2/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+texture = SubResource("frame_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="StatIcon3" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 925
+offset_top = 398
+offset_right = 953
+offset_bottom = 424
+texture = SubResource("frame_12")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="StatLabel3" type="Label" parent="."]
+layout_mode = 0
+offset_left = 961
+offset_top = 396
+offset_right = 1021
+offset_bottom = 426
+text = "物防"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="StatLess3" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 901
+offset_top = 446
+offset_right = 933
+offset_bottom = 478
+texture_normal = SubResource("frame_2")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+tooltip_text = "减少物防 10"
+
+[node name="ButtonContent" type="Control" parent="StatLess3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StatLess3/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="StatInput3" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 941
+offset_top = 444
+offset_right = 1005
+offset_bottom = 480
+text = "0"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="StatMore3" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1013
+offset_top = 446
+offset_right = 1045
+offset_bottom = 478
+texture_normal = SubResource("frame_3")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+tooltip_text = "增加物防 10"
+
+[node name="ButtonContent" type="Control" parent="StatMore3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StatMore3/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+texture = SubResource("frame_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="StatIcon4" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1103
+offset_top = 398
+offset_right = 1131
+offset_bottom = 424
+texture = SubResource("frame_13")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="StatLabel4" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1139
+offset_top = 396
+offset_right = 1199
+offset_bottom = 426
+text = "魔防"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="StatLess4" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1079
+offset_top = 446
+offset_right = 1111
+offset_bottom = 478
+texture_normal = SubResource("frame_2")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+tooltip_text = "减少魔防 10"
+
+[node name="ButtonContent" type="Control" parent="StatLess4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StatLess4/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="StatInput4" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 1119
+offset_top = 444
+offset_right = 1183
+offset_bottom = 480
+text = "0"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="StatMore4" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1191
+offset_top = 446
+offset_right = 1223
+offset_bottom = 478
+texture_normal = SubResource("frame_3")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+tooltip_text = "增加魔防 10"
+
+[node name="ButtonContent" type="Control" parent="StatMore4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StatMore4/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32
+offset_bottom = 32
+texture = SubResource("frame_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="ModeLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 340
+offset_top = 506
+offset_right = 440
+offset_bottom = 538
+text = "培养方式"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="ModeStock" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 448
+offset_top = 504
+offset_right = 707
+offset_bottom = 544
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="ModeStock"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 259
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="ModeStock/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 259
+offset_bottom = 40
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ModeStock/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 259
+offset_bottom = 40
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Chosen" type="TextureRect" parent="ModeStock/ButtonContent"]
+layout_mode = 0
+offset_left = 10
+offset_top = 5
+offset_right = 40
+offset_bottom = 35
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Caption" type="Label" parent="ModeStock/ButtonContent"]
+layout_mode = 0
+offset_left = 26
+offset_top = 0
+offset_right = 259
+offset_bottom = 40
+text = "存货优先"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="ModeCrop" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 719
+offset_top = 504
+offset_right = 978
+offset_bottom = 544
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="ModeCrop"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 259
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="ModeCrop/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 259
+offset_bottom = 40
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ModeCrop/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 259
+offset_bottom = 40
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Chosen" type="TextureRect" parent="ModeCrop/ButtonContent"]
+layout_mode = 0
+offset_left = 10
+offset_top = 5
+offset_right = 40
+offset_bottom = 35
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Caption" type="Label" parent="ModeCrop/ButtonContent"]
+layout_mode = 0
+offset_left = 26
+offset_top = 0
+offset_right = 259
+offset_bottom = 40
+text = "农作物优先"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="ModeRecommended" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 990
+offset_top = 504
+offset_right = 1249
+offset_bottom = 544
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="ModeRecommended"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 259
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="ModeRecommended/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 259
+offset_bottom = 40
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ModeRecommended/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 259
+offset_bottom = 40
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Chosen" type="TextureRect" parent="ModeRecommended/ButtonContent"]
+layout_mode = 0
+offset_left = 10
+offset_top = 5
+offset_right = 40
+offset_bottom = 35
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="Caption" type="Label" parent="ModeRecommended/ButtonContent"]
+layout_mode = 0
+offset_left = 26
+offset_top = 0
+offset_right = 259
+offset_bottom = 40
+text = "标准方案"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="OptionsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 340
+offset_top = 552
+offset_right = 440
+offset_bottom = 582
+text = "其他选项"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="PurchaseMissing" type="CheckBox" parent="."]
+layout_mode = 0
+offset_left = 448
+offset_top = 550
+offset_right = 702
+offset_bottom = 582
+text = "购买缺少材料"
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_hover_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_pressed_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_disabled_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_constants/h_separation = 10
+theme_override_icons/checked = SubResource("frame_7")
+theme_override_icons/unchecked = SubResource("frame_7")
+theme_override_icons/checked_disabled = SubResource("frame_7")
+theme_override_icons/unchecked_disabled = SubResource("frame_7")
+
+[node name="CheckMark" type="TextureRect" parent="PurchaseMissing"]
+layout_mode = 0
+offset_left = 2
+offset_top = 0
+offset_right = 37
+offset_bottom = 33
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="ForgetExisting" type="CheckBox" parent="."]
+layout_mode = 0
+offset_left = 722
+offset_top = 550
+offset_right = 976
+offset_bottom = 582
+text = "遗忘已有关系"
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_hover_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_pressed_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_disabled_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_constants/h_separation = 10
+theme_override_icons/checked = SubResource("frame_7")
+theme_override_icons/unchecked = SubResource("frame_7")
+theme_override_icons/checked_disabled = SubResource("frame_7")
+theme_override_icons/unchecked_disabled = SubResource("frame_7")
+
+[node name="CheckMark" type="TextureRect" parent="ForgetExisting"]
+layout_mode = 0
+offset_left = 2
+offset_top = 0
+offset_right = 37
+offset_bottom = 33
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="PartialCultivation" type="CheckBox" parent="."]
+layout_mode = 0
+offset_left = 996
+offset_top = 550
+offset_right = 1250
+offset_bottom = 582
+text = "部分培养"
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_hover_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_pressed_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_disabled_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_constants/h_separation = 10
+theme_override_icons/checked = SubResource("frame_7")
+theme_override_icons/unchecked = SubResource("frame_7")
+theme_override_icons/checked_disabled = SubResource("frame_7")
+theme_override_icons/unchecked_disabled = SubResource("frame_7")
+
+[node name="CheckMark" type="TextureRect" parent="PartialCultivation"]
+layout_mode = 0
+offset_left = 2
+offset_top = 0
+offset_right = 37
+offset_bottom = 33
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+visible = false
+
+[node name="LogPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 340
+offset_top = 592
+offset_right = 1250
+offset_bottom = 704
+theme_override_styles/panel = SubResource("log")
+mouse_filter = 2
+
+[node name="LogTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 356
+offset_top = 594
+offset_right = 456
+offset_bottom = 628
+text = "培养记录"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Log" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 452
+offset_top = 598
+offset_right = 1238
+offset_bottom = 698
+text = "暂无培养记录"
+bbcode_enabled = true
+scroll_active = false
+scroll_following = false
+selection_enabled = false
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 17
+theme_override_colors/default_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Cancel" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 340
+offset_top = 738
+offset_right = 450
+offset_bottom = 782
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Cancel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 110
+offset_bottom = 44
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Cancel/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 110
+offset_bottom = 44
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Cancel/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 110
+offset_bottom = 44
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Cancel/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 110
+offset_bottom = 44
+text = "取消"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 0
+offset_left = 466
+offset_top = 740
+offset_right = 936
+offset_bottom = 788
+text = ""
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Retry" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 946
+offset_top = 742
+offset_right = 1052
+offset_bottom = 780
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+visible = false
+
+[node name="ButtonContent" type="Control" parent="Retry"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 106
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Retry/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 106
+offset_bottom = 38
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Retry/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 106
+offset_bottom = 38
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Retry/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 106
+offset_bottom = 38
+text = "重试读取"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Start" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1060
+offset_top = 736
+offset_right = 1250
+offset_bottom = 782
+texture_normal = ExtResource("primary_button")
+texture_hover = ExtResource("primary_button_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Start"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 190
+offset_bottom = 46
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Start/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 190
+offset_bottom = 46
+texture = ExtResource("primary_button")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Start/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 190
+offset_bottom = 46
+text = "开始培养"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+
+[node name="Stop" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1060
+offset_top = 736
+offset_right = 1250
+offset_bottom = 782
+texture_normal = ExtResource("primary_button")
+texture_hover = ExtResource("primary_button_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Stop"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 190
+offset_bottom = 46
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Stop/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 190
+offset_bottom = 46
+texture = ExtResource("primary_button")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Stop/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 190
+offset_bottom = 46
+text = "停止"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+
+[node name="ReplacementConfirmation" parent="." instance=ExtResource("replacement_dialog")]
+layout_mode = 0
+
+[node name="Okay" parent="ReplacementConfirmation" index="2"]
+focus_mode = 2
+focus_next = NodePath("../Cancel")
+focus_previous = NodePath("../Cancel")
+focus_neighbor_left = NodePath("../Cancel")
+focus_neighbor_right = NodePath("../Cancel")
+focus_neighbor_top = NodePath("../Cancel")
+focus_neighbor_bottom = NodePath("../Cancel")
+
+[node name="Cancel" parent="ReplacementConfirmation" index="3"]
+focus_mode = 2
+focus_next = NodePath("../Okay")
+focus_previous = NodePath("../Okay")
+focus_neighbor_left = NodePath("../Okay")
+focus_neighbor_right = NodePath("../Okay")
+focus_neighbor_top = NodePath("../Okay")
+focus_neighbor_bottom = NodePath("../Okay")
+
+[node name="StatusTimer" type="Timer" parent="."]
+wait_time = 1.0
+one_shot = true
+
+[node name="PrepareTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="Feedback" parent="Close" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="TargetClose" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="TargetNeverLeave" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="TargetInseparable" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="TargetSoulmate" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="TargetFriendly" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StatLess0" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StatMore0" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StatLess1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StatMore1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StatLess2" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StatMore2" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StatLess3" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StatMore3" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StatLess4" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StatMore4" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ModeStock" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ModeCrop" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ModeRecommended" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Cancel" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Retry" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Start" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Stop" instance=ExtResource("button_feedback")]

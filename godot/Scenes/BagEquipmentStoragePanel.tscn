@@ -1,0 +1,1102 @@
+[gd_scene load_steps=27 format=3]
+[ext_resource type="Script" path="res://Scripts/Bag/bag_equipment_storage_panel.gd" id="panel"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="image"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialItemTooltip.tscn" id="equipment_tip"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c260016c4849ec39b1a3f9bd181451fe5f83254013f5d32f2159aa0816d6f237.tres" id="atlas_1"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-storage-menu-atlas.png" id="atlas_2"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(2, 2, 425, 61)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(580, 2, 157, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(431, 2, 42, 42)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(477, 2, 99, 38)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas_0")
+region = Rect2(58, 606, 52, 52)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1591, 526, 61, 61)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1967, 526, 52, 52)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1396, 526, 61, 61)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+atlas = ExtResource("atlas_0")
+region = Rect2(2, 606, 52, 52)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_9"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1526, 526, 61, 61)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_10"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1911, 526, 52, 52)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_11"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1461, 526, 61, 61)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_12"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1290, 662, 109, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_13"]
+atlas = ExtResource("atlas_0")
+region = Rect2(620, 416, 96, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_14"]
+atlas = ExtResource("atlas_2")
+region = Rect2(93, 2, 65, 67)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_15"]
+atlas = ExtResource("atlas_2")
+region = Rect2(47, 2, 42, 24)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_16"]
+atlas = ExtResource("atlas_2")
+region = Rect2(2, 2, 41, 24)
+filter_clip = true
+
+[node name="EquipmentStoragePanel" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+script = ExtResource("panel")
+z_index = 95
+mouse_filter = 2
+visible = false
+
+[node name="EquipmentStorageArtwork30" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1047.5
+offset_top = 101.5
+offset_right = 1472.5
+offset_bottom = 162.5
+texture = SubResource("frame_0")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="EquipmentStorageArtwork47" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1181.5
+offset_top = 710.5
+offset_right = 1338.5
+offset_bottom = 741.5
+texture = SubResource("frame_1")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="EquipmentStorageArtwork20" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1175
+offset_top = 707
+offset_right = 1217
+offset_bottom = 749
+texture = SubResource("frame_2")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="EquipmentStorageArtwork21" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1347
+offset_top = 707
+offset_right = 1389
+offset_bottom = 749
+texture = SubResource("frame_2")
+expand_mode = 1
+mouse_filter = 2
+flip_h = true
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="EquipmentStorageArtwork23" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1360.5
+offset_top = 707
+offset_right = 1459.5
+offset_bottom = 745
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="StorageFilter0" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1060
+offset_top = 174
+offset_right = 1112
+offset_bottom = 226
+texture_normal = SubResource("frame_4")
+texture_disabled = SubResource("frame_4")
+ignore_texture_size = true
+script = ExtResource("button")
+selected_texture = SubResource("frame_5")
+
+[node name="ButtonContent" type="Control" parent="StorageFilter0"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StorageFilter0/ButtonContent"]
+layout_mode = 0
+offset_right = 52
+offset_bottom = 52
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StorageFilter1" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1136
+offset_top = 174
+offset_right = 1188
+offset_bottom = 226
+texture_normal = SubResource("frame_6")
+texture_disabled = SubResource("frame_6")
+ignore_texture_size = true
+script = ExtResource("button")
+selected_texture = SubResource("frame_7")
+
+[node name="ButtonContent" type="Control" parent="StorageFilter1"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StorageFilter1/ButtonContent"]
+layout_mode = 0
+offset_right = 52
+offset_bottom = 52
+texture = SubResource("frame_6")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StorageFilter2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1212
+offset_top = 174
+offset_right = 1264
+offset_bottom = 226
+texture_normal = SubResource("frame_8")
+texture_disabled = SubResource("frame_8")
+ignore_texture_size = true
+script = ExtResource("button")
+selected_texture = SubResource("frame_9")
+
+[node name="ButtonContent" type="Control" parent="StorageFilter2"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StorageFilter2/ButtonContent"]
+layout_mode = 0
+offset_right = 52
+offset_bottom = 52
+texture = SubResource("frame_8")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StorageFilter3" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1288
+offset_top = 174
+offset_right = 1340
+offset_bottom = 226
+texture_normal = SubResource("frame_10")
+texture_disabled = SubResource("frame_10")
+ignore_texture_size = true
+script = ExtResource("button")
+selected_texture = SubResource("frame_11")
+
+[node name="ButtonContent" type="Control" parent="StorageFilter3"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StorageFilter3/ButtonContent"]
+layout_mode = 0
+offset_right = 52
+offset_bottom = 52
+texture = SubResource("frame_10")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StorageFilter4" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1357.5
+offset_top = 184.5
+offset_right = 1466.5
+offset_bottom = 215.5
+texture_normal = SubResource("frame_12")
+texture_disabled = SubResource("frame_12")
+ignore_texture_size = true
+script = ExtResource("button")
+
+[node name="ButtonContent" type="Control" parent="StorageFilter4"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StorageFilter4/ButtonContent"]
+layout_mode = 0
+offset_right = 109
+offset_bottom = 31
+texture = SubResource("frame_12")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="StorageFilter4/ButtonContent"]
+layout_mode = 0
+offset_left = 4
+offset_top = 0
+offset_right = 105
+offset_bottom = 31
+text = "全部"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.22, 0.15, 0.32, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+mouse_filter = 2
+
+[node name="StoredEquipmentCell0" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1052
+offset_top = 262
+offset_right = 1148
+offset_bottom = 358
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell0"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell0/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell0/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell1" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1158
+offset_top = 262
+offset_right = 1254
+offset_bottom = 358
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell1"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell1/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell1/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1264
+offset_top = 262
+offset_right = 1360
+offset_bottom = 358
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell2"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell2/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell2/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell3" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1370
+offset_top = 262
+offset_right = 1466
+offset_bottom = 358
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell3"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell3/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell3/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell4" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1052
+offset_top = 376
+offset_right = 1148
+offset_bottom = 472
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell4"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell4/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell4/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell5" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1158
+offset_top = 376
+offset_right = 1254
+offset_bottom = 472
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell5"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell5/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell5/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell6" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1264
+offset_top = 376
+offset_right = 1360
+offset_bottom = 472
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell6"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell6/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell6/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell7" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1370
+offset_top = 376
+offset_right = 1466
+offset_bottom = 472
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell7"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell7/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell7/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell8" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1052
+offset_top = 490
+offset_right = 1148
+offset_bottom = 586
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell8"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell8/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell8/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell9" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1158
+offset_top = 490
+offset_right = 1254
+offset_bottom = 586
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell9"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell9/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell9/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell10" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1264
+offset_top = 490
+offset_right = 1360
+offset_bottom = 586
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell10"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell10/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell10/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell11" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1370
+offset_top = 490
+offset_right = 1466
+offset_bottom = 586
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell11"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell11/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell11/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell12" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1052
+offset_top = 604
+offset_right = 1148
+offset_bottom = 700
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell12"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell12/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell12/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell13" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1158
+offset_top = 604
+offset_right = 1254
+offset_bottom = 700
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell13"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell13/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell13/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell14" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1264
+offset_top = 604
+offset_right = 1360
+offset_bottom = 700
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell14"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell14/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell14/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="StoredEquipmentCell15" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1370
+offset_top = 604
+offset_right = 1466
+offset_bottom = 700
+texture_normal = SubResource("frame_13")
+texture_disabled = SubResource("frame_13")
+ignore_texture_size = true
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="StoredEquipmentCell15"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StoredEquipmentCell15/ButtonContent"]
+layout_mode = 0
+offset_right = 96
+offset_bottom = 96
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentIcon" type="TextureRect" parent="StoredEquipmentCell15/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 8
+offset_right = 88
+offset_bottom = 88
+texture = null
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="EquipmentStorageTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1054
+offset_top = 681
+offset_right = 1304
+offset_bottom = 711
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.22, 0.15, 0.32, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+
+[node name="EquipmentStorageStatus" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1052
+offset_top = 756
+offset_right = 1467
+offset_bottom = 786
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.22, 0.15, 0.32, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+
+[node name="EquipmentStorageDetail" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1320
+offset_top = 754
+offset_right = 1475
+offset_bottom = 829
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_colors/font_color = Color(0.22, 0.15, 0.32, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+
+[node name="EquipmentStoragePage" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1210
+offset_top = 711
+offset_right = 1310
+offset_bottom = 741
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.22, 0.15, 0.32, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+
+[node name="EquipmentStoragePrevious" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1175
+offset_top = 707
+offset_right = 1217
+offset_bottom = 749
+flat = true
+
+[node name="EquipmentStorageNext" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1305
+offset_top = 707
+offset_right = 1347
+offset_bottom = 749
+flat = true
+
+[node name="EquipmentStorageClose" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1360.5
+offset_top = 707
+offset_right = 1459.5
+offset_bottom = 745
+flat = true
+
+[node name="EquipmentStorageRefresh" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1054
+offset_top = 707
+offset_right = 1153
+offset_bottom = 745
+flat = true
+text = "刷新"
+
+[node name="EquipmentStorageSafeCodeLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1054
+offset_top = 752
+offset_right = 1134
+offset_bottom = 784
+text = "安全码"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.22, 0.15, 0.32, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 15
+
+[node name="EquipmentStorageSafeCode" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 1134
+offset_top = 752
+offset_right = 1278
+offset_bottom = 786
+max_length = 6
+secret = true
+placeholder_text = "6 位数字"
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+
+[node name="StoredEquipmentMenu" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 66
+offset_bottom = 66
+z_index = 20
+mouse_filter = 0
+visible = false
+
+[node name="img_bg" type="TextureRect" parent="StoredEquipmentMenu"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 66
+offset_bottom = 66
+texture = SubResource("frame_14")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="img_bg2" type="TextureRect" parent="StoredEquipmentMenu"]
+layout_mode = 0
+offset_left = 12
+offset_top = 5
+offset_right = 54
+offset_bottom = 29
+texture = SubResource("frame_15")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="img_bg3" type="TextureRect" parent="StoredEquipmentMenu"]
+layout_mode = 0
+offset_left = 12.5
+offset_top = 37
+offset_right = 53.5
+offset_bottom = 61
+texture = SubResource("frame_16")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StoredEquipmentMenuSell" type="Button" parent="StoredEquipmentMenu"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 66
+offset_bottom = 32
+flat = true
+
+[node name="StoredEquipmentMenuTake" type="Button" parent="StoredEquipmentMenu"]
+layout_mode = 0
+offset_left = 0
+offset_top = 32
+offset_right = 66
+offset_bottom = 64
+flat = true
+
+[node name="StorageQualityMenu" type="PopupMenu" parent="."]
+item_count = 5
+item_0/text = "全部"
+item_0/id = 0
+item_1/text = "史诗"
+item_1/id = 5
+item_2/text = "精良"
+item_2/id = 4
+item_3/text = "稀有"
+item_3/id = 3
+item_4/text = "普通"
+item_4/id = 2
+
+[node name="EquipmentTooltip" parent="." instance=ExtResource("equipment_tip")]
+layout_mode = 1
+maximum_height = 260.0
+maximum_width = 320.0
+anchor_to_cell = true
+
+[node name="Feedback" parent="StorageFilter0" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StorageFilter1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StorageFilter2" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StorageFilter3" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StorageFilter4" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell0" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell2" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell3" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell4" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell5" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell6" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell7" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell8" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell9" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell10" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell11" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell12" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell13" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell14" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StoredEquipmentCell15" instance=ExtResource("button_feedback")]

@@ -1,0 +1,773 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Auth/official_auth_dialog.gd" id="auth"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ed00198b9c7845d2a213fb51e5dad9edcba02664c08bf51dc03b62bea0358a88.tres" id="login_atlas"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-filter-atlas.png" id="field_atlas"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="bag_atlas"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7519e016ff1152d2dbb6d0b1c52faa7a1ee0efa72e76140ae910af50d4a255e7.tres" id="close_art"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+[ext_resource type="PackedScene" path="res://Scenes/TextContextMenu.tscn" id="text_context_menu"]
+
+[sub_resource type="AtlasTexture" id="panel"]
+resource_local_to_scene = true
+atlas = ExtResource("login_atlas")
+region = Rect2(2, 906, 1228, 761)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="button_normal"]
+atlas = ExtResource("bag_atlas")
+region = Rect2(864, 662, 261, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="button_selected"]
+atlas = ExtResource("field_atlas")
+region = Rect2(840, 2, 184, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="content_frame"]
+atlas = ExtResource("bag_atlas")
+region = Rect2(628, 2, 621, 253)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="divider"]
+atlas = ExtResource("field_atlas")
+region = Rect2(1028, 2, 507, 41)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="field_style"]
+texture = SubResource("button_selected")
+texture_margin_left = 24.0
+content_margin_left = 22.0
+texture_margin_top = 18.0
+content_margin_top = 8.0
+texture_margin_right = 24.0
+content_margin_right = 22.0
+texture_margin_bottom = 18.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="popup_style"]
+texture = SubResource("content_frame")
+texture_margin_left = 24.0
+content_margin_left = 16.0
+texture_margin_top = 24.0
+content_margin_top = 12.0
+texture_margin_right = 24.0
+content_margin_right = 16.0
+texture_margin_bottom = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="hover_style"]
+texture = SubResource("button_normal")
+texture_margin_left = 16.0
+content_margin_left = 22.0
+texture_margin_top = 12.0
+content_margin_top = 8.0
+texture_margin_right = 16.0
+content_margin_right = 22.0
+texture_margin_bottom = 12.0
+content_margin_bottom = 8.0
+
+[sub_resource type="Theme" id="auth_theme"]
+default_font = ExtResource("font")
+default_font_size = 24
+Label/colors/font_color = Color(0.87, 0.96, 1, 1)
+OptionButton/colors/font_color = Color(0.12, 0.27, 0.48, 1)
+OptionButton/colors/font_hover_color = Color(1, 0.94, 0.68, 1)
+OptionButton/colors/font_pressed_color = Color(1, 0.94, 0.68, 1)
+OptionButton/colors/font_disabled_color = Color(0.3, 0.42, 0.55, 1)
+OptionButton/styles/normal = SubResource("field_style")
+OptionButton/styles/hover = SubResource("hover_style")
+OptionButton/styles/pressed = SubResource("hover_style")
+OptionButton/styles/disabled = SubResource("field_style")
+OptionButton/styles/focus = SubResource("hover_style")
+PopupMenu/colors/font_color = Color(0.12, 0.27, 0.48, 1)
+PopupMenu/colors/font_hover_color = Color(1, 0.94, 0.68, 1)
+PopupMenu/constants/v_separation = 12
+PopupMenu/styles/panel = SubResource("popup_style")
+PopupMenu/styles/hover = SubResource("hover_style")
+LineEdit/colors/font_color = Color(0.12, 0.27, 0.48, 1)
+LineEdit/colors/font_placeholder_color = Color(0.29, 0.43, 0.62, 1)
+LineEdit/colors/caret_color = Color(0.12, 0.27, 0.48, 1)
+LineEdit/styles/normal = SubResource("field_style")
+LineEdit/styles/read_only = SubResource("field_style")
+LineEdit/styles/focus = SubResource("popup_style")
+
+[node name="OfficialAuthDialog" type="Control"]
+layout_mode = 3
+visible = false
+offset_right = 1600.0
+offset_bottom = 900.0
+z_index = 500
+mouse_filter = 0
+theme = SubResource("auth_theme")
+script = ExtResource("auth")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0.02, 0.08, 0.13, 0.72)
+mouse_filter = 0
+
+[node name="Panel" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 186
+offset_top = 69.5
+offset_right = 1414
+offset_bottom = 830.5
+texture = SubResource("panel")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 470
+offset_top = 151
+offset_right = 1130
+offset_bottom = 211
+text = "登录洛克王国"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 40
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.68, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.22, 0.4, 1)
+theme_override_constants/outline_size = 3
+
+[node name="Subtitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 400
+offset_top = 212
+offset_right = 1200
+offset_bottom = 248
+text = "选择登录方式，认证后即可选择服务器"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="Close" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1285
+offset_top = 131
+offset_right = 1349
+offset_bottom = 195
+texture_normal = ExtResource("close_art")
+ignore_texture_size = true
+stretch_mode = 0
+focus_mode = 2
+tooltip_text = "关闭登录面板"
+script = ExtResource("button")
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="Close"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 64
+offset_bottom = 64
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Close/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 64
+offset_bottom = 64
+texture = ExtResource("close_art")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Tabs" type="Control" parent="."]
+layout_mode = 0
+offset_left = 422
+offset_top = 265
+offset_right = 1178
+offset_bottom = 329
+mouse_filter = 2
+
+[node name="QrTab" type="TextureButton" parent="Tabs"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 236
+offset_bottom = 64
+texture_normal = SubResource("button_normal")
+texture_pressed = SubResource("button_selected")
+ignore_texture_size = true
+stretch_mode = 0
+focus_mode = 2
+script = ExtResource("button")
+tooltip_text = "QQ 扫码"
+
+[node name="ButtonContent" type="Control" parent="Tabs/QrTab"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 236
+offset_bottom = 64
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Tabs/QrTab/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 236
+offset_bottom = 64
+texture = SubResource("button_normal")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Tabs/QrTab/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 0
+offset_right = 228
+offset_bottom = 64
+text = "QQ 扫码"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+mouse_filter = 2
+
+[node name="LocalTab" type="TextureButton" parent="Tabs"]
+layout_mode = 0
+offset_left = 260
+offset_top = 0
+offset_right = 496
+offset_bottom = 64
+texture_normal = SubResource("button_normal")
+texture_pressed = SubResource("button_selected")
+ignore_texture_size = true
+stretch_mode = 0
+focus_mode = 2
+script = ExtResource("button")
+tooltip_text = "本机 QQ"
+
+[node name="ButtonContent" type="Control" parent="Tabs/LocalTab"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 236
+offset_bottom = 64
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Tabs/LocalTab/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 236
+offset_bottom = 64
+texture = SubResource("button_normal")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Tabs/LocalTab/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 0
+offset_right = 228
+offset_bottom = 64
+text = "本机 QQ"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+mouse_filter = 2
+
+[node name="PasswordlessTab" type="TextureButton" parent="Tabs"]
+layout_mode = 0
+offset_left = 520
+offset_top = 0
+offset_right = 756
+offset_bottom = 64
+texture_normal = SubResource("button_normal")
+texture_pressed = SubResource("button_selected")
+ignore_texture_size = true
+stretch_mode = 0
+focus_mode = 2
+script = ExtResource("button")
+tooltip_text = "免密登录"
+
+[node name="ButtonContent" type="Control" parent="Tabs/PasswordlessTab"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 236
+offset_bottom = 64
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Tabs/PasswordlessTab/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 236
+offset_bottom = 64
+texture = SubResource("button_normal")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Tabs/PasswordlessTab/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 0
+offset_right = 228
+offset_bottom = 64
+text = "免密登录"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+mouse_filter = 2
+
+[node name="HeaderDivider" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 486
+offset_top = 330
+offset_right = 1114
+offset_bottom = 360
+texture = SubResource("divider")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Pages" type="Control" parent="."]
+layout_mode = 0
+offset_left = 362
+offset_top = 365
+offset_right = 1238
+offset_bottom = 647
+mouse_filter = 2
+
+[node name="QrPage" type="Control" parent="Pages"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 876
+offset_bottom = 282
+mouse_filter = 2
+
+[node name="QrFrame" type="NinePatchRect" parent="Pages/QrPage"]
+layout_mode = 0
+offset_left = 50
+offset_top = 0
+offset_right = 332
+offset_bottom = 282
+texture = SubResource("content_frame")
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+mouse_filter = 2
+
+[node name="QrImage" type="TextureRect" parent="Pages/QrPage/QrFrame"]
+layout_mode = 0
+offset_left = 17
+offset_top = 17
+offset_right = 265
+offset_bottom = 265
+texture = null
+expand_mode = 1
+mouse_filter = 2
+texture_filter = 1
+stretch_mode = 5
+script = ExtResource("remote")
+
+[node name="QrPlaceholder" type="Label" parent="Pages/QrPage/QrFrame"]
+layout_mode = 0
+offset_left = 24
+offset_top = 24
+offset_right = 258
+offset_bottom = 258
+text = "登录二维码\n\n点击右侧按钮获取"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.18, 0.36, 0.61, 1)
+
+[node name="Heading" type="Label" parent="Pages/QrPage"]
+layout_mode = 0
+offset_left = 374
+offset_top = 4
+offset_right = 826
+offset_bottom = 54
+text = "使用手机 QQ 扫码"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.68, 1)
+
+[node name="Guide" type="Label" parent="Pages/QrPage"]
+layout_mode = 0
+offset_left = 374
+offset_top = 66
+offset_right = 826
+offset_bottom = 148
+text = "打开手机 QQ 的「扫一扫」\n扫描左侧二维码，并在手机上确认"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+autowrap_mode = 3
+
+[node name="QrButton" type="TextureButton" parent="Pages/QrPage"]
+layout_mode = 0
+offset_left = 484
+offset_top = 169
+offset_right = 716
+offset_bottom = 231
+texture_normal = SubResource("button_selected")
+texture_pressed = SubResource("button_selected")
+ignore_texture_size = true
+stretch_mode = 0
+focus_mode = 2
+script = ExtResource("button")
+tooltip_text = "获取二维码"
+
+[node name="ButtonContent" type="Control" parent="Pages/QrPage/QrButton"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 232
+offset_bottom = 62
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Pages/QrPage/QrButton/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 232
+offset_bottom = 62
+texture = SubResource("button_selected")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Pages/QrPage/QrButton/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 0
+offset_right = 224
+offset_bottom = 62
+text = "获取二维码"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.12, 0.27, 0.48, 1)
+
+[node name="QrStatus" type="Label" parent="Pages/QrPage"]
+layout_mode = 0
+offset_left = 374
+offset_top = 239
+offset_right = 826
+offset_bottom = 281
+text = "二维码仅用于本次登录"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+mouse_filter = 2
+autowrap_mode = 3
+
+[node name="LocalPage" type="Control" parent="Pages"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 876
+offset_bottom = 282
+visible = false
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Pages/LocalPage"]
+layout_mode = 0
+offset_left = 0
+offset_top = 4
+offset_right = 876
+offset_bottom = 54
+text = "使用已登录的本机 QQ"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.68, 1)
+
+[node name="LocalStatus" type="Label" parent="Pages/LocalPage"]
+layout_mode = 0
+offset_left = 24
+offset_top = 63
+offset_right = 852
+offset_bottom = 113
+text = "请先打开并登录本机 QQ，再读取账号。"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+autowrap_mode = 3
+
+[node name="LocalAccounts" type="OptionButton" parent="Pages/LocalPage"]
+layout_mode = 0
+offset_left = 156
+offset_top = 129
+offset_right = 720
+offset_bottom = 187
+text = "请先读取本机 QQ"
+disabled = true
+clip_text = true
+tooltip_text = "选择已登录的 QQ 账号"
+
+[node name="ProbeButton" type="TextureButton" parent="Pages/LocalPage"]
+layout_mode = 0
+offset_left = 146
+offset_top = 213
+offset_right = 418
+offset_bottom = 275
+texture_normal = SubResource("button_selected")
+texture_pressed = SubResource("button_selected")
+ignore_texture_size = true
+stretch_mode = 0
+focus_mode = 2
+script = ExtResource("button")
+tooltip_text = "读取本机 QQ"
+
+[node name="ButtonContent" type="Control" parent="Pages/LocalPage/ProbeButton"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 272
+offset_bottom = 62
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Pages/LocalPage/ProbeButton/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 272
+offset_bottom = 62
+texture = SubResource("button_selected")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Pages/LocalPage/ProbeButton/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 0
+offset_right = 264
+offset_bottom = 62
+text = "读取本机 QQ"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.12, 0.27, 0.48, 1)
+
+[node name="LocalLoginButton" type="TextureButton" parent="Pages/LocalPage"]
+layout_mode = 0
+offset_left = 458
+offset_top = 213
+offset_right = 730
+offset_bottom = 275
+texture_normal = SubResource("button_selected")
+texture_pressed = SubResource("button_selected")
+ignore_texture_size = true
+stretch_mode = 0
+focus_mode = 2
+script = ExtResource("button")
+tooltip_text = "使用所选 QQ 登录"
+
+[node name="ButtonContent" type="Control" parent="Pages/LocalPage/LocalLoginButton"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 272
+offset_bottom = 62
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Pages/LocalPage/LocalLoginButton/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 272
+offset_bottom = 62
+texture = SubResource("button_selected")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Pages/LocalPage/LocalLoginButton/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 0
+offset_right = 264
+offset_bottom = 62
+text = "使用所选 QQ 登录"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.12, 0.27, 0.48, 1)
+
+[node name="PasswordlessPage" type="Control" parent="Pages"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 876
+offset_bottom = 282
+visible = false
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Pages/PasswordlessPage"]
+layout_mode = 0
+offset_left = 0
+offset_top = 4
+offset_right = 876
+offset_bottom = 54
+text = "导入免密口令"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.68, 1)
+
+[node name="Guide" type="Label" parent="Pages/PasswordlessPage"]
+layout_mode = 0
+offset_left = 0
+offset_top = 60
+offset_right = 876
+offset_bottom = 108
+text = "支持明曦、童心及洛弈口令"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="Passwordless" type="LineEdit" parent="Pages/PasswordlessPage"]
+layout_mode = 0
+offset_left = 108
+offset_top = 127
+offset_right = 768
+offset_bottom = 187
+placeholder_text = "在此粘贴完整免密口令"
+secret = true
+tooltip_text = "粘贴口令后按回车，或点击下方按钮登录"
+theme_override_font_sizes/font_size = 24
+
+[node name="ImportKeyButton" type="TextureButton" parent="Pages/PasswordlessPage"]
+layout_mode = 0
+offset_left = 286
+offset_top = 213
+offset_right = 590
+offset_bottom = 275
+texture_normal = SubResource("button_selected")
+texture_pressed = SubResource("button_selected")
+ignore_texture_size = true
+stretch_mode = 0
+focus_mode = 2
+script = ExtResource("button")
+tooltip_text = "导入口令并登录"
+
+[node name="ButtonContent" type="Control" parent="Pages/PasswordlessPage/ImportKeyButton"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 304
+offset_bottom = 62
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Pages/PasswordlessPage/ImportKeyButton/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 304
+offset_bottom = 62
+texture = SubResource("button_selected")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="Pages/PasswordlessPage/ImportKeyButton/ButtonContent"]
+layout_mode = 0
+offset_left = 8
+offset_top = 0
+offset_right = 296
+offset_bottom = 62
+text = "导入口令并登录"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.12, 0.27, 0.48, 1)
+
+[node name="RouteLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 532
+offset_top = 655
+offset_right = 684
+offset_bottom = 709
+text = "登录入口"
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+mouse_filter = 2
+
+[node name="Route" type="OptionButton" parent="."]
+layout_mode = 0
+offset_left = 698
+offset_top = 655
+offset_right = 1068
+offset_bottom = 709
+selected = 0
+item_count = 4
+popup/item_0/text = "自动（QQ 游戏）"
+popup/item_0/id = 0
+popup/item_1/text = "QQ 游戏大厅"
+popup/item_1/id = 1
+popup/item_2/text = "官网 Flash"
+popup/item_2/id = 2
+popup/item_3/text = "H5"
+popup/item_3/id = 3
+theme_override_font_sizes/font_size = 22
+
+[node name="PasswordlessStatus" type="Label" parent="Pages/PasswordlessPage"]
+layout_mode = 0
+offset_left = 60
+offset_top = 290
+offset_right = 816
+offset_bottom = 340
+vertical_alignment = 1
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+mouse_filter = 2
+autowrap_mode = 3
+theme_override_colors/font_color = Color(1, 0.94, 0.68, 1)
+
+[node name="Feedback" parent="Close" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Tabs/QrTab" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Tabs/LocalTab" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Tabs/PasswordlessTab" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Pages/QrPage/QrButton" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Pages/LocalPage/ProbeButton" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Pages/LocalPage/LocalLoginButton" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Pages/PasswordlessPage/ImportKeyButton" instance=ExtResource("button_feedback")]
+
+[node name="TextContextMenu" parent="." instance=ExtResource("text_context_menu")]

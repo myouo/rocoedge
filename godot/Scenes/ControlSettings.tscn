@@ -1,0 +1,197 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Settings/control_settings_panel.gd" id="script"]
+[ext_resource type="Theme" path="res://Themes/GamePanels.tres" id="theme"]
+
+[node name="ControlSettings" type="Control"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 600.0
+offset_top = 243.0
+offset_right = 1260.0
+offset_bottom = 651.0
+visible = false
+z_index = 0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 660.0
+offset_bottom = 408.0
+mouse_filter = 2
+
+theme_type_variation = &"GamePanelFlat"
+
+[node name="Title" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 0.0
+offset_right = 644.0
+offset_bottom = 52.0
+text = "快捷键设置"
+theme_override_font_sizes/font_size = 30
+vertical_alignment = 1
+mouse_filter = 2
+
+theme_override_colors/font_color = Color(0.06, 0.3, 0.61, 1)
+theme_override_constants/outline_size = 0
+
+[node name="KeyBackground" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 644.0
+offset_bottom = 148.0
+theme_type_variation = &"GamePanelFlat"
+mouse_filter = 2
+
+
+[node name="Key" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 64.0
+offset_right = 263.0
+offset_bottom = 148.0
+text = "底栏切换：Tab"
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 26
+vertical_alignment = 1
+mouse_filter = 2
+
+theme_override_colors/font_color = Color(0.06, 0.3, 0.61, 1)
+theme_override_constants/outline_size = 0
+
+[node name="Change" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 64.0
+offset_right = 482.0
+offset_bottom = 148.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "修改按键"
+
+
+[node name="Default" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 496.0
+offset_top = 64.0
+offset_right = 644.0
+offset_bottom = 148.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "默认"
+tooltip_text = "恢复透视默认按键 Tab"
+
+
+[node name="QuickKeyBackground" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 154.0
+offset_right = 644.0
+offset_bottom = 238.0
+theme_type_variation = &"GamePanelFlat"
+mouse_filter = 2
+
+
+[node name="QuickKey" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 154.0
+offset_right = 263.0
+offset_bottom = 238.0
+text = "快捷菜单：F2"
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 26
+vertical_alignment = 1
+mouse_filter = 2
+
+theme_override_colors/font_color = Color(0.06, 0.3, 0.61, 1)
+theme_override_constants/outline_size = 0
+
+[node name="QuickChange" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 154.0
+offset_right = 482.0
+offset_bottom = 238.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "修改按键"
+
+
+[node name="QuickDefault" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 496.0
+offset_top = 154.0
+offset_right = 644.0
+offset_bottom = 238.0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "默认"
+tooltip_text = "恢复快捷菜单默认按键 F2"
+
+
+[node name="Status" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 340.0
+offset_right = 644.0
+offset_bottom = 404.0
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
+mouse_filter = 2
+
+theme_override_colors/font_color = Color(0.06, 0.3, 0.61, 1)
+theme_override_constants/outline_size = 0
+
+[node name="ToggleBackground" type="Panel" parent="Panel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 244.0
+offset_right = 644.0
+offset_bottom = 328.0
+theme_type_variation = &"GamePanelFlat"
+mouse_filter = 2
+
+
+[node name="ToggleKey" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 244.0
+offset_right = 263.0
+offset_bottom = 328.0
+text = "透视开关：F3"
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 26
+vertical_alignment = 1
+mouse_filter = 2
+
+theme_override_colors/font_color = Color(0.06, 0.3, 0.61, 1)
+theme_override_constants/outline_size = 0
+
+[node name="ToggleChange" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 244.0
+offset_right = 482.0
+offset_bottom = 328.0
+text = "修改按键"
+theme_override_font_sizes/font_size = 24
+
+mouse_default_cursor_shape = 2
+
+[node name="ToggleDefault" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 496.0
+offset_top = 244.0
+offset_right = 644.0
+offset_bottom = 328.0
+text = "默认"
+theme_override_font_sizes/font_size = 24
+mouse_default_cursor_shape = 2

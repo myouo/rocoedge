@@ -1,0 +1,66 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="bag"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Ladder/ladder-panels-0.png" id="ladder"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/16daa1a1a.png" id="battle"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-storage-menu-atlas.png" id="storage"]
+
+[sub_resource type="AtlasTexture" id="rail_texture"]
+atlas = ExtResource("bag")
+region = Rect2(864, 662, 261, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="knob"]
+atlas = ExtResource("ladder")
+region = Rect2(1780, 2242, 32, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="scroll_texture"]
+atlas = ExtResource("battle")
+region = Rect2(2029, 346, 6, 351)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="thumb_texture"]
+atlas = ExtResource("storage")
+region = Rect2(92, 2, 66, 66)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="rail"]
+texture = SubResource("rail_texture")
+texture_margin_left = 16.0
+texture_margin_right = 16.0
+texture_margin_top = 4.0
+texture_margin_bottom = 4.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="scroll"]
+texture = SubResource("scroll_texture")
+texture_margin_top = 3.0
+texture_margin_bottom = 3.0
+content_margin_left = 4.0
+content_margin_right = 4.0
+
+[sub_resource type="StyleBoxTexture" id="thumb"]
+texture = SubResource("thumb_texture")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[resource]
+HSlider/styles/slider = SubResource("rail")
+HSlider/styles/grabber_area = SubResource("rail")
+HSlider/styles/grabber_area_highlight = SubResource("rail")
+HSlider/icons/grabber = SubResource("knob")
+HSlider/icons/grabber_highlight = SubResource("knob")
+HSlider/icons/grabber_disabled = SubResource("knob")
+VScrollBar/styles/scroll = SubResource("scroll")
+VScrollBar/styles/scroll_focus = SubResource("scroll")
+VScrollBar/styles/grabber = SubResource("thumb")
+VScrollBar/styles/grabber_highlight = SubResource("thumb")
+VScrollBar/styles/grabber_pressed = SubResource("thumb")

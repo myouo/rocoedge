@@ -1,0 +1,78 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/DiagnosticPanel.tscn" id="content"]
+[ext_resource type="Script" path="res://Scripts/Diagnostics/diagnostic_dialog.gd" id="script"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Theme" path="res://Themes/GamePanels.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="feedback"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="atlas_1"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+atlas = ExtResource("atlas_1")
+region = Rect2(998, 416, 86, 85)
+filter_clip = true
+
+[node name="ProblemFeedback" type="Control"]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+visible = false
+z_index = 600
+mouse_filter = 0
+script = ExtResource("script")
+theme = ExtResource("theme")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+color = Color(0, 0, 0, 0.35)
+mouse_filter = 0
+
+[node name="Diagnostics" parent="." instance=ExtResource("content")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -369.0
+offset_right = 520.0
+offset_bottom = 369.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Close" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1250.0
+offset_top = 63.0
+offset_right = 1336.0
+offset_bottom = 148.0
+texture_normal = SubResource("frame_0")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+tooltip_text = "关闭问题反馈（Esc）"
+focus_next = NodePath("../Diagnostics/Panel/Description")
+focus_previous = NodePath("../Diagnostics/Panel/Copy")
+
+[node name="ButtonContent" type="Control" parent="Close"]
+layout_mode = 0
+offset_right = 86.0
+offset_bottom = 85.0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Close/ButtonContent"]
+layout_mode = 0
+offset_right = 86.0
+offset_bottom = 85.0
+texture = SubResource("frame_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Feedback" parent="Close" instance=ExtResource("feedback")]

@@ -1,0 +1,115 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_mark_composition.gd" id="script"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatMarks/yuxie-empress.firepower-unit.svg" id="part0"]
+
+[node name="Composition" type="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("script")
+mark_id = "yuxie-empress.firepower"
+kind = 0
+
+[node name="Unit0" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.0583333333333
+anchor_top = 0.6375
+anchor_right = 0.191666666667
+anchor_bottom = 0.770833333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part0")
+
+[node name="Unit1" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.308333333333
+anchor_top = 0.6375
+anchor_right = 0.441666666667
+anchor_bottom = 0.770833333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part0")
+
+[node name="Unit2" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.558333333333
+anchor_top = 0.6375
+anchor_right = 0.691666666667
+anchor_bottom = 0.770833333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part0")
+
+[node name="Unit3" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.808333333333
+anchor_top = 0.6375
+anchor_right = 0.941666666667
+anchor_bottom = 0.770833333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part0")
+
+[node name="Unit4" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.183333333333
+anchor_top = 0.845833333333
+anchor_right = 0.316666666667
+anchor_bottom = 0.979166666667
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part0")
+
+[node name="Unit5" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.433333333333
+anchor_top = 0.845833333333
+anchor_right = 0.566666666667
+anchor_bottom = 0.979166666667
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part0")
+
+[node name="Unit6" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.683333333333
+anchor_top = 0.845833333333
+anchor_right = 0.816666666667
+anchor_bottom = 0.979166666667
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part0")

@@ -1,0 +1,1075 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_inspector_cell.gd" id="script"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="image"]
+[ext_resource type="PackedScene" path="res://Scenes/CombatMarkStrip.tscn" id="marks"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktop.tres" id="theme"]
+[ext_resource type="Shader" path="res://Assets/Shaders/combat_inspector_cell_state.gdshader" id="state_shader"]
+[ext_resource type="Shader" path="res://Assets/Shaders/combat_inspector_pp_bar.gdshader" id="pp_bar_shader"]
+
+[sub_resource type="ShaderMaterial" id="cell_state"]
+resource_local_to_scene = true
+shader = ExtResource("state_shader")
+
+[sub_resource type="ShaderMaterial" id="bloodline_state"]
+resource_local_to_scene = true
+shader = ExtResource("state_shader")
+shader_parameter/corner_radius = 0.31
+
+[sub_resource type="ShaderMaterial" id="pp_bar_material_0"]
+resource_local_to_scene = true
+shader = ExtResource("pp_bar_shader")
+
+[sub_resource type="ShaderMaterial" id="pp_bar_material_1"]
+resource_local_to_scene = true
+shader = ExtResource("pp_bar_shader")
+
+[sub_resource type="ShaderMaterial" id="pp_bar_material_2"]
+resource_local_to_scene = true
+shader = ExtResource("pp_bar_shader")
+
+[sub_resource type="ShaderMaterial" id="pp_bar_material_3"]
+resource_local_to_scene = true
+shader = ExtResource("pp_bar_shader")
+
+[sub_resource type="ShaderMaterial" id="ability_state_0"]
+resource_local_to_scene = true
+shader = ExtResource("state_shader")
+
+[sub_resource type="ShaderMaterial" id="ability_state_1"]
+resource_local_to_scene = true
+shader = ExtResource("state_shader")
+
+[sub_resource type="ShaderMaterial" id="ability_state_2"]
+resource_local_to_scene = true
+shader = ExtResource("state_shader")
+
+[sub_resource type="ShaderMaterial" id="ability_state_3"]
+resource_local_to_scene = true
+shader = ExtResource("state_shader")
+
+[sub_resource type="ShaderMaterial" id="ability_state_4"]
+resource_local_to_scene = true
+shader = ExtResource("state_shader")
+
+[sub_resource type="ShaderMaterial" id="ability_state_5"]
+resource_local_to_scene = true
+shader = ExtResource("state_shader")
+
+[sub_resource type="ShaderMaterial" id="ability_state_6"]
+resource_local_to_scene = true
+shader = ExtResource("state_shader")
+
+[sub_resource type="ShaderMaterial" id="ability_state_7"]
+resource_local_to_scene = true
+shader = ExtResource("state_shader")
+
+[node name="CombatInspectorCell" type="Panel"]
+layout_mode = 3
+custom_minimum_size = Vector2(284, 240)
+offset_right = 284
+offset_bottom = 240
+mouse_filter = 1
+focus_mode = 0
+theme = ExtResource("theme")
+theme_type_variation = &"InspectorCell"
+metadata/position = 1
+material = SubResource("cell_state")
+oversampling_with_scale = 1
+script = ExtResource("script")
+
+[node name="Content" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 515
+offset_bottom = 435
+mouse_filter = 2
+scale = Vector2(0.551456310680, 0.551456310680)
+
+[node name="Portrait" type="Panel" parent="Content"]
+layout_mode = 0
+offset_left = 19
+offset_top = 14
+offset_right = 125
+offset_bottom = 109
+mouse_filter = 2
+mouse_filter = 1
+theme_type_variation = &"InspectorEquipment"
+
+[node name="Icon" type="TextureRect" parent="Content/Portrait"]
+layout_mode = 0
+offset_left = 2
+offset_top = 2
+offset_right = 104
+offset_bottom = 93
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="Name" type="RichTextLabel" parent="Content"]
+layout_mode = 0
+offset_left = 131
+offset_top = 15
+offset_right = 495
+offset_bottom = 61
+mouse_filter = 2
+mouse_filter = 1
+theme_type_variation = &"InspectorCellName"
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+fit_content = false
+theme_override_font_sizes/normal_font_size = 30
+text = "未获取"
+
+[node name="Bloodline" type="Panel" parent="Content/Portrait"]
+layout_mode = 0
+offset_left = 59
+offset_top = 48
+offset_right = 104
+offset_bottom = 93
+mouse_filter = 2
+visible = false
+mouse_filter = 0
+theme_type_variation = &"InspectorEquipment"
+metadata/maximum_area_ratio = 0.222222222222
+
+[node name="Icon" type="TextureRect" parent="Content/Portrait/Bloodline"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 45
+offset_bottom = 45
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("image")
+material = SubResource("bloodline_state")
+
+[node name="BloodlineHover" type="Control" parent="Content/Portrait"]
+layout_mode = 0
+offset_left = 56
+offset_top = 45
+offset_right = 104
+offset_bottom = 93
+mouse_filter = 2
+visible = false
+mouse_filter = 0
+
+[node name="Equipment0" type="Panel" parent="Content"]
+layout_mode = 0
+offset_left = 131
+offset_top = 62
+offset_right = 178
+offset_bottom = 109
+mouse_filter = 2
+mouse_filter = 1
+theme_type_variation = &"InspectorEquipment"
+
+[node name="Icon" type="TextureRect" parent="Content/Equipment0"]
+layout_mode = 0
+offset_left = 2
+offset_top = 2
+offset_right = 45
+offset_bottom = 45
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="Equipment1" type="Panel" parent="Content"]
+layout_mode = 0
+offset_left = 182
+offset_top = 62
+offset_right = 229
+offset_bottom = 109
+mouse_filter = 2
+mouse_filter = 1
+theme_type_variation = &"InspectorEquipment"
+
+[node name="Icon" type="TextureRect" parent="Content/Equipment1"]
+layout_mode = 0
+offset_left = 2
+offset_top = 2
+offset_right = 45
+offset_bottom = 45
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="Equipment2" type="Panel" parent="Content"]
+layout_mode = 0
+offset_left = 233
+offset_top = 62
+offset_right = 280
+offset_bottom = 109
+mouse_filter = 2
+mouse_filter = 1
+theme_type_variation = &"InspectorEquipment"
+
+[node name="Icon" type="TextureRect" parent="Content/Equipment2"]
+layout_mode = 0
+offset_left = 2
+offset_top = 2
+offset_right = 45
+offset_bottom = 45
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("image")
+
+[node name="Hp" type="ProgressBar" parent="Content"]
+layout_mode = 0
+offset_left = 18
+offset_top = 119
+offset_right = 392
+offset_bottom = 151
+mouse_filter = 2
+show_percentage = false
+
+[node name="HpText" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 18
+offset_top = 119
+offset_right = 392
+offset_bottom = 151
+mouse_filter = 2
+text = "—/—"
+vertical_alignment = 1
+text_overrun_behavior = 3
+horizontal_alignment = 1
+theme_type_variation = &"InspectorHpValue"
+theme_override_font_sizes/font_size = 27
+
+[node name="Pp" type="Panel" parent="Content"]
+layout_mode = 0
+offset_left = 403
+offset_top = 119
+offset_right = 495
+offset_bottom = 151
+mouse_filter = 2
+theme_type_variation = &"InspectorPp"
+tooltip_text = "四个技能的剩余 PP 总比例"
+
+[node name="Value" type="Label" parent="Content/Pp"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 92
+offset_bottom = 32
+mouse_filter = 2
+text = "—"
+vertical_alignment = 1
+text_overrun_behavior = 3
+horizontal_alignment = 1
+theme_type_variation = &"InspectorPpValue"
+theme_override_font_sizes/font_size = 28
+
+[node name="SkillsBlock" type="Panel" parent="Content"]
+layout_mode = 0
+offset_left = 18
+offset_top = 163
+offset_right = 313
+offset_bottom = 424
+mouse_filter = 2
+visible = false
+theme_type_variation = &"InspectorCellBlock"
+
+[node name="MarksBlock" type="Panel" parent="Content"]
+layout_mode = 0
+offset_left = 322
+offset_top = 163
+offset_right = 495
+offset_bottom = 290
+mouse_filter = 2
+visible = false
+theme_type_variation = &"InspectorCellBlock"
+
+[node name="BuffsBlock" type="Panel" parent="Content"]
+layout_mode = 0
+offset_left = 322
+offset_top = 297
+offset_right = 495
+offset_bottom = 424
+mouse_filter = 2
+visible = false
+theme_type_variation = &"InspectorCellBlock"
+
+[node name="Skills" type="GridContainer" parent="Content"]
+layout_mode = 0
+offset_left = 18
+offset_top = 163
+offset_right = 495
+offset_bottom = 290
+mouse_filter = 2
+columns = 2
+oversampling_with_scale = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 7
+
+[node name="Skill0" type="Panel" parent="Content/Skills"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(234, 60)
+mouse_filter = 1
+theme_type_variation = &"InspectorCellSkill"
+
+[node name="PpBar" type="ColorRect" parent="Content/Skills/Skill0"]
+layout_mode = 0
+offset_left = 8
+offset_top = 6
+offset_right = 226
+offset_bottom = 54
+mouse_filter = 2
+visible = false
+color = Color(1, 1, 1, 1)
+material = SubResource("pp_bar_material_0")
+
+[node name="Name" type="Label" parent="Content/Skills/Skill0"]
+layout_mode = 0
+offset_left = 18
+offset_top = 0
+offset_right = 150
+offset_bottom = 60
+mouse_filter = 2
+text = "未获取"
+vertical_alignment = 2
+horizontal_alignment = 0
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorSkillName"
+
+[node name="Pp" type="Label" parent="Content/Skills/Skill0"]
+layout_mode = 0
+offset_left = 152
+offset_top = 0
+offset_right = 222
+offset_bottom = 60
+mouse_filter = 2
+text = "—/—"
+vertical_alignment = 2
+horizontal_alignment = 2
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorSkillPp"
+
+[node name="Skill1" type="Panel" parent="Content/Skills"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(234, 60)
+mouse_filter = 1
+theme_type_variation = &"InspectorCellSkill"
+
+[node name="PpBar" type="ColorRect" parent="Content/Skills/Skill1"]
+layout_mode = 0
+offset_left = 8
+offset_top = 6
+offset_right = 226
+offset_bottom = 54
+mouse_filter = 2
+visible = false
+color = Color(1, 1, 1, 1)
+material = SubResource("pp_bar_material_1")
+
+[node name="Name" type="Label" parent="Content/Skills/Skill1"]
+layout_mode = 0
+offset_left = 18
+offset_top = 0
+offset_right = 150
+offset_bottom = 60
+mouse_filter = 2
+text = "未获取"
+vertical_alignment = 2
+horizontal_alignment = 0
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorSkillName"
+
+[node name="Pp" type="Label" parent="Content/Skills/Skill1"]
+layout_mode = 0
+offset_left = 152
+offset_top = 0
+offset_right = 222
+offset_bottom = 60
+mouse_filter = 2
+text = "—/—"
+vertical_alignment = 2
+horizontal_alignment = 2
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorSkillPp"
+
+[node name="Skill2" type="Panel" parent="Content/Skills"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(234, 60)
+mouse_filter = 1
+theme_type_variation = &"InspectorCellSkill"
+
+[node name="PpBar" type="ColorRect" parent="Content/Skills/Skill2"]
+layout_mode = 0
+offset_left = 8
+offset_top = 6
+offset_right = 226
+offset_bottom = 54
+mouse_filter = 2
+visible = false
+color = Color(1, 1, 1, 1)
+material = SubResource("pp_bar_material_2")
+
+[node name="Name" type="Label" parent="Content/Skills/Skill2"]
+layout_mode = 0
+offset_left = 18
+offset_top = 0
+offset_right = 150
+offset_bottom = 60
+mouse_filter = 2
+text = "未获取"
+vertical_alignment = 2
+horizontal_alignment = 0
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorSkillName"
+
+[node name="Pp" type="Label" parent="Content/Skills/Skill2"]
+layout_mode = 0
+offset_left = 152
+offset_top = 0
+offset_right = 222
+offset_bottom = 60
+mouse_filter = 2
+text = "—/—"
+vertical_alignment = 2
+horizontal_alignment = 2
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorSkillPp"
+
+[node name="Skill3" type="Panel" parent="Content/Skills"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(234, 60)
+mouse_filter = 1
+theme_type_variation = &"InspectorCellSkill"
+
+[node name="PpBar" type="ColorRect" parent="Content/Skills/Skill3"]
+layout_mode = 0
+offset_left = 8
+offset_top = 6
+offset_right = 226
+offset_bottom = 54
+mouse_filter = 2
+visible = false
+color = Color(1, 1, 1, 1)
+material = SubResource("pp_bar_material_3")
+
+[node name="Name" type="Label" parent="Content/Skills/Skill3"]
+layout_mode = 0
+offset_left = 18
+offset_top = 0
+offset_right = 150
+offset_bottom = 60
+mouse_filter = 2
+text = "未获取"
+vertical_alignment = 2
+horizontal_alignment = 0
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorSkillName"
+
+[node name="Pp" type="Label" parent="Content/Skills/Skill3"]
+layout_mode = 0
+offset_left = 152
+offset_top = 0
+offset_right = 222
+offset_bottom = 60
+mouse_filter = 2
+text = "—/—"
+vertical_alignment = 2
+horizontal_alignment = 2
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorSkillPp"
+
+[node name="BuffDivider" type="HSeparator" parent="Content"]
+layout_mode = 0
+offset_left = 18
+offset_top = 293
+offset_right = 495
+offset_bottom = 295
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Buffs" type="HBoxContainer" parent="Content"]
+layout_mode = 0
+offset_left = 18
+offset_top = 297
+offset_right = 495
+offset_bottom = 379
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="State" type="HBoxContainer" parent="Content"]
+layout_mode = 0
+offset_left = 287
+offset_top = 66
+offset_right = 495
+offset_bottom = 106
+mouse_filter = 2
+visible = false
+mouse_filter = 1
+size_flags_vertical = 0
+alignment = 2
+theme_override_constants/separation = 3
+
+[node name="More" type="Label" parent="Content/State"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+custom_minimum_size = Vector2(36, 40)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Icon3" type="TextureRect" parent="Content/State"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(40, 40)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon2" type="TextureRect" parent="Content/State"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(40, 40)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon1" type="TextureRect" parent="Content/State"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(40, 40)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Icon0" type="TextureRect" parent="Content/State"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(40, 40)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ability" type="HFlowContainer" parent="Content/Buffs"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_type_variation = &"InspectorAbility"
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 2
+
+[node name="Pa" type="Panel" parent="Content/Buffs/Ability"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(76, 40)
+mouse_filter = 1
+theme_type_variation = &"InspectorBuff"
+metadata/title = "物攻"
+
+[node name="Icon" type="TextureRect" parent="Content/Buffs/Ability/Pa"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("ability_state_0")
+
+[node name="Value" type="Label" parent="Content/Buffs/Ability/Pa"]
+layout_mode = 0
+offset_left = 40
+offset_top = 0
+offset_right = 76
+offset_bottom = 40
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorBuffValue"
+theme_override_font_sizes/font_size = 27
+horizontal_alignment = 1
+
+[node name="Pd" type="Panel" parent="Content/Buffs/Ability"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(76, 40)
+mouse_filter = 1
+theme_type_variation = &"InspectorBuff"
+metadata/title = "物防"
+
+[node name="Icon" type="TextureRect" parent="Content/Buffs/Ability/Pd"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("ability_state_1")
+
+[node name="Value" type="Label" parent="Content/Buffs/Ability/Pd"]
+layout_mode = 0
+offset_left = 40
+offset_top = 0
+offset_right = 76
+offset_bottom = 40
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorBuffValue"
+theme_override_font_sizes/font_size = 27
+horizontal_alignment = 1
+
+[node name="Ma" type="Panel" parent="Content/Buffs/Ability"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(76, 40)
+mouse_filter = 1
+theme_type_variation = &"InspectorBuff"
+metadata/title = "魔攻"
+
+[node name="Icon" type="TextureRect" parent="Content/Buffs/Ability/Ma"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("ability_state_2")
+
+[node name="Value" type="Label" parent="Content/Buffs/Ability/Ma"]
+layout_mode = 0
+offset_left = 40
+offset_top = 0
+offset_right = 76
+offset_bottom = 40
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorBuffValue"
+theme_override_font_sizes/font_size = 27
+horizontal_alignment = 1
+
+[node name="Md" type="Panel" parent="Content/Buffs/Ability"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(76, 40)
+mouse_filter = 1
+theme_type_variation = &"InspectorBuff"
+metadata/title = "魔防"
+
+[node name="Icon" type="TextureRect" parent="Content/Buffs/Ability/Md"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("ability_state_3")
+
+[node name="Value" type="Label" parent="Content/Buffs/Ability/Md"]
+layout_mode = 0
+offset_left = 40
+offset_top = 0
+offset_right = 76
+offset_bottom = 40
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorBuffValue"
+theme_override_font_sizes/font_size = 27
+horizontal_alignment = 1
+
+[node name="Ve" type="Panel" parent="Content/Buffs/Ability"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(76, 40)
+mouse_filter = 1
+theme_type_variation = &"InspectorBuff"
+metadata/title = "速度"
+
+[node name="Icon" type="TextureRect" parent="Content/Buffs/Ability/Ve"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("ability_state_4")
+
+[node name="Value" type="Label" parent="Content/Buffs/Ability/Ve"]
+layout_mode = 0
+offset_left = 40
+offset_top = 0
+offset_right = 76
+offset_bottom = 40
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorBuffValue"
+theme_override_font_sizes/font_size = 27
+horizontal_alignment = 1
+
+[node name="Sp" type="Panel" parent="Content/Buffs/Ability"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(76, 40)
+mouse_filter = 1
+theme_type_variation = &"InspectorBuff"
+metadata/title = "命中"
+
+[node name="Icon" type="TextureRect" parent="Content/Buffs/Ability/Sp"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("ability_state_5")
+
+[node name="Value" type="Label" parent="Content/Buffs/Ability/Sp"]
+layout_mode = 0
+offset_left = 40
+offset_top = 0
+offset_right = 76
+offset_bottom = 40
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorBuffValue"
+theme_override_font_sizes/font_size = 27
+horizontal_alignment = 1
+
+[node name="Dp" type="Panel" parent="Content/Buffs/Ability"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(76, 40)
+mouse_filter = 1
+theme_type_variation = &"InspectorBuff"
+metadata/title = "闪避"
+
+[node name="Icon" type="TextureRect" parent="Content/Buffs/Ability/Dp"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("ability_state_6")
+
+[node name="Value" type="Label" parent="Content/Buffs/Ability/Dp"]
+layout_mode = 0
+offset_left = 40
+offset_top = 0
+offset_right = 76
+offset_bottom = 40
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorBuffValue"
+theme_override_font_sizes/font_size = 27
+horizontal_alignment = 1
+
+[node name="Crit" type="Panel" parent="Content/Buffs/Ability"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(76, 40)
+mouse_filter = 1
+theme_type_variation = &"InspectorBuff"
+metadata/title = "暴击"
+
+[node name="Icon" type="TextureRect" parent="Content/Buffs/Ability/Crit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 40
+offset_bottom = 40
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("ability_state_7")
+
+[node name="Value" type="Label" parent="Content/Buffs/Ability/Crit"]
+layout_mode = 0
+offset_left = 40
+offset_top = 0
+offset_right = 76
+offset_bottom = 40
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorBuffValue"
+theme_override_font_sizes/font_size = 27
+horizontal_alignment = 1
+
+[node name="MarkDivider" type="HSeparator" parent="Content"]
+layout_mode = 0
+offset_left = 18
+offset_top = 381
+offset_right = 495
+offset_bottom = 383
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Marks" parent="Content" instance=ExtResource("marks")]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 383.0
+offset_right = 495.0
+offset_bottom = 435.0
+icon_size = 52.0
+visible = false
+
+[node name="Mark0" parent="Content/Marks" index="0"]
+mouse_filter = 1
+
+[node name="Mark1" parent="Content/Marks" index="1"]
+mouse_filter = 1
+
+[node name="Mark2" parent="Content/Marks" index="2"]
+mouse_filter = 1
+
+[node name="Mark3" parent="Content/Marks" index="3"]
+mouse_filter = 1
+
+[node name="Mark4" parent="Content/Marks" index="4"]
+mouse_filter = 1
+
+[node name="Mark5" parent="Content/Marks" index="5"]
+mouse_filter = 1
+
+[node name="Mark6" parent="Content/Marks" index="6"]
+mouse_filter = 1
+
+[node name="Mark7" parent="Content/Marks" index="7"]
+mouse_filter = 1
+
+[editable path="Content/Marks"]
+
+[node name="CellLayouts" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="TwoColumn" type="Control" parent="CellLayouts"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Skills" type="Control" parent="CellLayouts/TwoColumn"]
+layout_mode = 0
+offset_left = 18
+offset_top = 163
+offset_right = 495
+offset_bottom = 290
+mouse_filter = 2
+metadata/columns = 2
+metadata/v_separation = 7
+metadata/tile_size = Vector2(234, 60)
+metadata/name_rect = Rect2(18, 0, 132, 60)
+metadata/pp_rect = Rect2(152, 0, 70, 60)
+metadata/pp_bar_rect = Rect2(8, 6, 218, 48)
+
+[node name="Buffs" type="Control" parent="CellLayouts/TwoColumn"]
+layout_mode = 0
+offset_left = 18
+offset_top = 297
+offset_right = 495
+offset_bottom = 379
+mouse_filter = 2
+metadata/reverse_fill = false
+metadata/h_separation = 8
+metadata/v_separation = 2
+metadata/item_size = Vector2(76, 40)
+metadata/icon_size = 40
+metadata/value_font_size = 27
+
+[node name="Marks" type="Control" parent="CellLayouts/TwoColumn"]
+layout_mode = 0
+offset_left = 18
+offset_top = 383
+offset_right = 495
+offset_bottom = 435
+mouse_filter = 2
+metadata/h_separation = 4
+metadata/v_separation = 2
+metadata/icon_size = 52.0
+
+[node name="SingleColumn" type="Control" parent="CellLayouts"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Skills" type="Control" parent="CellLayouts/SingleColumn"]
+layout_mode = 0
+offset_left = 26
+offset_top = 170
+offset_right = 305
+offset_bottom = 417
+mouse_filter = 2
+metadata/columns = 1
+metadata/v_separation = 5
+metadata/tile_size = Vector2(279, 58)
+metadata/name_rect = Rect2(10, 0, 185, 58)
+metadata/pp_rect = Rect2(199, 0, 70, 58)
+metadata/pp_bar_rect = Rect2(8, 5, 263, 48)
+
+[node name="Buffs" type="Control" parent="CellLayouts/SingleColumn"]
+layout_mode = 0
+offset_left = 327
+offset_top = 302
+offset_right = 490
+offset_bottom = 419
+mouse_filter = 2
+metadata/reverse_fill = true
+metadata/h_separation = 5
+metadata/v_separation = 5
+metadata/item_size = Vector2(50, 34)
+metadata/icon_size = 32
+metadata/value_font_size = 24
+
+[node name="Marks" type="Control" parent="CellLayouts/SingleColumn"]
+layout_mode = 0
+offset_left = 327
+offset_top = 169
+offset_right = 490
+offset_bottom = 284
+mouse_filter = 2
+metadata/h_separation = 3
+metadata/v_separation = 6
+metadata/icon_size = 52.0
+metadata/dense_icon_size = 38.0
+metadata/dense_at = 7
+
+[node name="TwoColumnMobile" type="Control" parent="CellLayouts"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Skills" type="Control" parent="CellLayouts/TwoColumnMobile"]
+layout_mode = 0
+offset_left = 12
+offset_top = 161
+offset_right = 503
+offset_bottom = 295
+mouse_filter = 2
+metadata/columns = 2
+metadata/v_separation = 4
+metadata/tile_size = Vector2(243, 65)
+metadata/name_rect = Rect2(6, 0, 154, 65)
+metadata/pp_rect = Rect2(162, 0, 77, 65)
+metadata/pp_bar_rect = Rect2(2, 3, 239, 59)
+metadata/name_font_size = 38
+metadata/name_min_font_size = 24
+metadata/pp_font_size = 34
+metadata/pp_min_font_size = 22
+
+[node name="Buffs" type="Control" parent="CellLayouts/TwoColumnMobile"]
+layout_mode = 0
+offset_left = 18
+offset_top = 299
+offset_right = 495
+offset_bottom = 379
+mouse_filter = 2
+metadata/reverse_fill = false
+metadata/h_separation = 8
+metadata/v_separation = 2
+metadata/item_size = Vector2(76, 40)
+metadata/icon_size = 40
+metadata/value_font_size = 27
+
+[node name="Marks" type="Control" parent="CellLayouts/TwoColumnMobile"]
+layout_mode = 0
+offset_left = 18
+offset_top = 383
+offset_right = 495
+offset_bottom = 435
+mouse_filter = 2
+metadata/h_separation = 4
+metadata/v_separation = 2
+metadata/icon_size = 52.0
+
+[node name="SingleColumnMobile" type="Control" parent="CellLayouts"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Skills" type="Control" parent="CellLayouts/SingleColumnMobile"]
+layout_mode = 0
+offset_left = 19
+offset_top = 164
+offset_right = 312
+offset_bottom = 423
+mouse_filter = 2
+metadata/columns = 1
+metadata/v_separation = 3
+metadata/tile_size = Vector2(293, 62)
+metadata/name_rect = Rect2(4, 0, 195, 62)
+metadata/pp_rect = Rect2(201, 0, 88, 62)
+metadata/pp_bar_rect = Rect2(2, 3, 289, 56)
+metadata/name_font_size = 42
+metadata/name_min_font_size = 26
+metadata/pp_font_size = 38
+metadata/pp_min_font_size = 24
+
+[node name="Buffs" type="Control" parent="CellLayouts/SingleColumnMobile"]
+layout_mode = 0
+offset_left = 327
+offset_top = 302
+offset_right = 490
+offset_bottom = 419
+mouse_filter = 2
+metadata/reverse_fill = true
+metadata/h_separation = 5
+metadata/v_separation = 5
+metadata/item_size = Vector2(50, 34)
+metadata/icon_size = 32
+metadata/value_font_size = 24
+
+[node name="Marks" type="Control" parent="CellLayouts/SingleColumnMobile"]
+layout_mode = 0
+offset_left = 327
+offset_top = 169
+offset_right = 490
+offset_bottom = 284
+mouse_filter = 2
+metadata/h_separation = 3
+metadata/v_separation = 6
+metadata/icon_size = 52.0
+metadata/dense_icon_size = 38.0
+metadata/dense_at = 7

@@ -1,0 +1,549 @@
+[gd_scene load_steps=37 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_stage.gd" id="1_stage"]
+[ext_resource type="Script" path="res://Scripts/combat_input_receiver.gd" id="input_receiver"]
+[ext_resource type="Script" path="res://Scripts/combat_action_error_panel.gd" id="action_error_script"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCommonAlert.tscn" id="action_error_scene"]
+[ext_resource type="PackedScene" path="res://Scenes/CombatGafPresenter.tscn" id="2_presenter"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattleSpiritChoices.tscn" id="3_pet_panel"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/8923e044b15feae636469c5ecb3c35abedb41860b8dd539a38c60aaf08a9e60e.tres" id="5_atlas"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="6_font"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattleLoading.tscn" id="loading_scene"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattleHudDetails.tscn" id="hud_details"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattleItemChoices.tscn" id="item_panel"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattleSkillDetails.tscn" id="skill_details"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattleSkillTooltip.tscn" id="skill_tooltip"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialItemTooltip.tscn" id="control_tooltip"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattleEscapeDialog.tscn" id="escape_dialog"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattleResult.tscn" id="result_panel"]
+[ext_resource type="Script" path="res://Scripts/Core/view_slot.gd" id="view_slot"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialVersusBackdrop.tscn" id="versus_background"]
+[ext_resource type="PackedScene" path="res://Scenes/BackgroundSurface.tscn" id="background_image"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCombatControls/Skills.tscn" id="control_Skills"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCombatControls/Items.tscn" id="control_Items"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCombatControls/Pets.tscn" id="control_Pets"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCombatControls/Capture.tscn" id="control_Capture"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCombatControls/Escape.tscn" id="control_Escape"]
+
+[sub_resource type="AtlasTexture" id="sprite_0"]
+resource_local_to_scene = true
+atlas = ExtResource("5_atlas")
+region = Rect2(2, 2, 1600, 287)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_1"]
+resource_local_to_scene = true
+atlas = ExtResource("5_atlas")
+region = Rect2(1363, 293, 363, 143)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_2"]
+resource_local_to_scene = true
+atlas = ExtResource("5_atlas")
+region = Rect2(996, 293, 363, 143)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_3"]
+resource_local_to_scene = true
+atlas = ExtResource("5_atlas")
+region = Rect2(520, 453, 738, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_4"]
+resource_local_to_scene = true
+atlas = ExtResource("5_atlas")
+region = Rect2(520, 453, 738, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_5"]
+resource_local_to_scene = true
+atlas = ExtResource("5_atlas")
+region = Rect2(1606, 2, 211, 218)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_6"]
+resource_local_to_scene = true
+atlas = ExtResource("5_atlas")
+region = Rect2(114, 453, 107, 108)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_7"]
+resource_local_to_scene = true
+atlas = ExtResource("5_atlas")
+region = Rect2(225, 453, 96, 101)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_8"]
+resource_local_to_scene = true
+atlas = ExtResource("5_atlas")
+region = Rect2(422, 453, 94, 80)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_9"]
+resource_local_to_scene = true
+atlas = ExtResource("5_atlas")
+region = Rect2(2, 453, 108, 108)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_10"]
+resource_local_to_scene = true
+atlas = ExtResource("5_atlas")
+region = Rect2(325, 453, 93, 88)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_11"]
+resource_local_to_scene = true
+atlas = ExtResource("5_atlas")
+region = Rect2(2, 293, 990, 156)
+filter_clip = true
+
+[node name="OfficialBattleView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_stage")
+
+[node name="CombatMusic" type="AudioStreamPlayer" parent="."]
+process_mode = 3
+autoplay = false
+bus = &"Master"
+
+[node name="DesktopSurface" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+z_index = -41
+mouse_filter = 2
+color = Color(0.98, 0.985, 0.995, 1)
+
+[node name="VersusBackground" parent="." instance=ExtResource("versus_background")]
+z_index = -40
+mouse_filter = 2
+
+[node name="CustomBackground" parent="." instance=ExtResource("background_image")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1600.0
+offset_bottom = 900.0
+z_index = -39
+mouse_filter = 2
+
+[node name="ReplayLayout" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+visible = false
+mouse_filter = 2
+
+[node name="StageBounds" type="Control" parent="ReplayLayout"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+mouse_filter = 2
+
+[node name="OfficialBattleCanvas" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+
+[node name="Background" type="Control" parent="OfficialBattleCanvas"]
+layout_mode = 0
+mouse_filter = 2
+z_index = -30
+
+[node name="OfficialMask" type="ColorRect" parent="OfficialBattleCanvas/Background"]
+layout_mode = 0
+offset_left = -200
+offset_top = -150
+offset_right = 1800
+offset_bottom = 1050
+color = Color(0, 0, 0, 0.784314)
+mouse_filter = 0
+metadata/mask_source_node = 1
+
+[node name="InactiveSource2" type="ColorRect" parent="OfficialBattleCanvas/Background/OfficialMask"]
+layout_mode = 0
+visible = false
+offset_right = 2000.0
+offset_bottom = 1200.0
+color = Color(0, 0, 0, 1)
+mouse_filter = 2
+metadata/mask_source_node = 2
+
+[node name="PetActors" type="Node2D" parent="OfficialBattleCanvas"]
+z_index = -20
+
+[node name="OwnPetAnchor" type="Node2D" parent="OfficialBattleCanvas/PetActors"]
+position = Vector2(1560, 0)
+scale = Vector2(-1, 1)
+
+[node name="RivalPetAnchor" type="Node2D" parent="OfficialBattleCanvas/PetActors"]
+position = Vector2(40, 0)
+
+[node name="SkillEffects" type="Node2D" parent="OfficialBattleCanvas"]
+z_index = -10
+
+[node name="OwnEffectAnchor" type="Node2D" parent="OfficialBattleCanvas/SkillEffects"]
+position = Vector2(1590, 0)
+scale = Vector2(-1, 1)
+
+[node name="RivalEffectAnchor" type="Node2D" parent="OfficialBattleCanvas/SkillEffects"]
+position = Vector2(10, 0)
+
+[node name="Hud" type="Control" parent="OfficialBattleCanvas"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="OfficialControlContent" type="Control" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_top = 300.0
+offset_right = 1600.0
+offset_bottom = 600.0
+mouse_filter = 2
+metadata/control_content_source_node = 1
+
+[node name="InactiveControlSource2" type="ColorRect" parent="OfficialBattleCanvas/Hud/OfficialControlContent"]
+layout_mode = 0
+visible = false
+offset_right = 1600.0
+offset_bottom = 300.0
+color = Color(0.427451, 0.223529, 0.223529, 1)
+mouse_filter = 2
+metadata/control_content_source_node = 2
+
+[node name="controls_7_img_bg" type="TextureRect" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 0
+offset_top = 621
+offset_right = 1600
+offset_bottom = 908
+texture = SubResource("sprite_0")
+expand_mode = 1
+stretch_mode = 5
+metadata/source_index = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="hud_38_img_bg_head" type="TextureRect" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 363
+offset_bottom = 143
+visible = false
+texture = SubResource("sprite_1")
+expand_mode = 1
+stretch_mode = 5
+metadata/source_index = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="hud_50_img_bg_head" type="TextureRect" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 1237
+offset_top = 0
+offset_right = 1600
+offset_bottom = 143
+visible = false
+texture = SubResource("sprite_2")
+expand_mode = 1
+stretch_mode = 5
+metadata/source_index = 2
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="hud_93_img_hp_bg" type="TextureRect" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 0
+offset_top = 40
+offset_right = 738
+offset_bottom = 80
+visible = false
+texture = SubResource("sprite_3")
+expand_mode = 1
+stretch_mode = 5
+metadata/source_index = 3
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="hud_100_img_hp_bg" type="TextureRect" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 862
+offset_top = 40
+offset_right = 1600
+offset_bottom = 80
+visible = false
+texture = SubResource("sprite_4")
+expand_mode = 1
+stretch_mode = 5
+metadata/source_index = 4
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="hud_107_img_bg_stage" type="TextureRect" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 694.5
+offset_top = 0
+offset_right = 905.5
+offset_bottom = 218
+texture = SubResource("sprite_5")
+expand_mode = 1
+stretch_mode = 5
+metadata/source_index = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="controls_2_attackButton" parent="OfficialBattleCanvas/Hud" instance=ExtResource("control_Skills")]
+layout_mode = 1
+offset_left = 1324.5
+offset_top = 628
+offset_right = 1431.5
+offset_bottom = 736
+disabled = true
+metadata/source_index = 6
+metadata/battle_control = "Skills"
+
+[node name="controls_3_itemButton" parent="OfficialBattleCanvas/Hud" instance=ExtResource("control_Items")]
+layout_mode = 1
+offset_left = 1498
+offset_top = 653.5
+offset_right = 1594
+offset_bottom = 754.5
+disabled = true
+metadata/source_index = 7
+metadata/battle_control = "Items"
+
+[node name="controls_4_escapeButton" parent="OfficialBattleCanvas/Hud" instance=ExtResource("control_Escape")]
+layout_mode = 1
+offset_left = 1487
+offset_top = 802
+offset_right = 1581
+offset_bottom = 882
+disabled = true
+metadata/source_index = 8
+metadata/battle_control = "Escape"
+
+[node name="controls_5_spiritButton" parent="OfficialBattleCanvas/Hud" instance=ExtResource("control_Pets")]
+layout_mode = 1
+offset_left = 1330
+offset_top = 794
+offset_right = 1438
+offset_bottom = 902
+disabled = true
+metadata/source_index = 9
+metadata/battle_control = "Pets"
+
+[node name="controls_6_catchButton" parent="OfficialBattleCanvas/Hud" instance=ExtResource("control_Capture")]
+layout_mode = 1
+offset_left = 1421.5
+offset_top = 722
+offset_right = 1514.5
+offset_bottom = 810
+disabled = true
+metadata/source_index = 10
+metadata/battle_control = "Capture"
+
+[node name="skills_6_imb_bg" type="TextureRect" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 332
+offset_top = 732
+offset_right = 1322
+offset_bottom = 888
+texture = SubResource("sprite_11")
+expand_mode = 1
+stretch_mode = 5
+metadata/source_index = 11
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="OriginalHudDetails" parent="OfficialBattleCanvas/Hud" instance=ExtResource("hud_details")]
+input_owner_path = NodePath("../../..")
+[node name="SkillDetails" parent="OfficialBattleCanvas/Hud" instance=ExtResource("skill_details")]
+[node name="SkillTooltip" parent="OfficialBattleCanvas/Hud" instance=ExtResource("skill_tooltip")]
+[node name="ControlTooltip" parent="OfficialBattleCanvas/Hud" instance=ExtResource("control_tooltip")]
+
+[node name="DemoHp" type="Label" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 146
+offset_top = 45
+offset_right = 706
+offset_bottom = 75
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 20
+mouse_filter = 1
+metadata/hud_binding = "DemoHp"
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.439216, 0.196078, 0.133333, 1)
+
+[node name="RivalDemoHp" type="Label" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 894
+offset_top = 45
+offset_right = 1454
+offset_bottom = 75
+visible = false
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 20
+mouse_filter = 1
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.439216, 0.196078, 0.133333, 1)
+
+[node name="DemoLevel" type="Label" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 172
+offset_top = 5
+offset_right = 244
+offset_bottom = 47
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_colors/font_color = Color(1, 0.847059, 0.0470588, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 30
+mouse_filter = 2
+metadata/hud_binding = "DemoLevel"
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.0980392, 0.164706, 0.423529, 1)
+
+[node name="RivalDemoLevel" type="Label" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 1356
+offset_top = 5
+offset_right = 1428
+offset_bottom = 47
+visible = false
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+theme_override_colors/font_color = Color(1, 0.847059, 0.0470588, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 30
+mouse_filter = 2
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.0980392, 0.164706, 0.423529, 1)
+
+[node name="DemoName" type="Label" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 218.5
+offset_top = 10
+offset_right = 353.5
+offset_bottom = 46
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 20
+mouse_filter = 1
+metadata/hud_binding = "DemoName"
+
+[node name="RivalDemoName" type="Label" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 1246.5
+offset_top = 10
+offset_right = 1381.5
+offset_bottom = 46
+visible = false
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 20
+mouse_filter = 1
+
+[node name="DemoPetIcon" type="TextureRect" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+visible = false
+offset_left = 6
+offset_top = 4
+offset_right = 138
+offset_bottom = 136
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+mouse_filter = 2
+
+[node name="BattleStatus" type="Label" parent="OfficialBattleCanvas/Hud"]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 660.0
+offset_right = 1290.0
+offset_bottom = 724.0
+vertical_alignment = 1
+clip_text = true
+autowrap_mode = 3
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.24, 0.19, 0.31, 1)
+
+[node name="CombatGafPresenter" parent="OfficialBattleCanvas" instance=ExtResource("2_presenter")]
+
+[node name="BattlePetChoices" parent="OfficialBattleCanvas" instance=ExtResource("3_pet_panel")]
+input_owner_path = NodePath("../..")
+
+[node name="BattleItemChoices" parent="OfficialBattleCanvas" instance=ExtResource("item_panel")]
+input_owner_path = NodePath("../..")
+
+[node name="BattleEscapeDialog" parent="OfficialBattleCanvas" instance=ExtResource("escape_dialog")]
+
+[node name="BattleLoading" parent="OfficialBattleCanvas" instance=ExtResource("loading_scene")]
+visible = false
+
+[node name="VersusBackground" parent="OfficialBattleCanvas/BattleLoading" index="0"]
+visible = false
+
+[node name="BattleResult" parent="OfficialBattleCanvas" instance=ExtResource("result_panel")]
+input_owner_path = NodePath("../..")
+
+[node name="BattleActionError" parent="OfficialBattleCanvas" instance=ExtResource("action_error_scene")]
+script = ExtResource("action_error_script")
+input_owner_path = NodePath("../..")
+
+[node name="InspectorOverlay" type="CanvasLayer" parent="."]
+layer = 80
+
+[node name="DesktopCombatInspectorSlot" type="Control" parent="InspectorOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/DesktopCombatInspector.tscn"
+mounted_name = "DesktopCombatInspector"
+
+[node name="InspectorInput" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("input_receiver")
+
+[node name="CountdownRefresh" type="Timer" parent="."]
+wait_time = 0.1
+
+[node name="ReplaySkillClickTimer" type="Timer" parent="."]
+one_shot = true

@@ -1,0 +1,287 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_gaf_presenter.gd" id="script"]
+[ext_resource type="PackedScene" path="res://Scenes/GafPlayer.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://Scenes/GafCompositingPlayer.tscn" id="compositing_player"]
+[ext_resource type="Script" path="res://Scripts/combat_gaf_resources.gd" id="resources"]
+[ext_resource type="Script" path="res://Scripts/source_number_font_owner.gd" id="number_font_owner"]
+[ext_resource type="PackedScene" path="res://Scenes/CombatNumberWarmup.tscn" id="number_warmup"]
+[ext_resource type="PackedScene" path="res://Scenes/GafShaderWarmup.tscn" id="shader_warmup"]
+
+[node name="CombatGafPresenter" type="Node2D"]
+script = ExtResource("script")
+
+[node name="SourceNumberFontOwner" type="Node" parent="."]
+script = ExtResource("number_font_owner")
+
+[node name="CombatNumberWarmup" parent="SourceNumberFontOwner" instance=ExtResource("number_warmup")]
+
+[node name="GafShaderWarmup" parent="." instance=ExtResource("shader_warmup")]
+
+[node name="ActorsMy" type="Node2D" parent="."]
+position = Vector2(210, 150)
+scale = Vector2(0.62, 0.62)
+z_index = 0
+z_as_relative = true
+
+[node name="Slot0" parent="ActorsMy" instance=ExtResource("player")]
+visible = false
+z_as_relative = true
+
+[node name="Slot1" parent="ActorsMy" instance=ExtResource("player")]
+visible = false
+z_as_relative = true
+
+[node name="EffectsMy" type="Node2D" parent="."]
+position = Vector2(210, 130)
+scale = Vector2(0.62, 0.62)
+z_index = 2
+
+[node name="Slot0" parent="EffectsMy" instance=ExtResource("compositing_player")]
+visible = false
+
+[node name="Slot1" parent="EffectsMy" instance=ExtResource("compositing_player")]
+visible = false
+
+[node name="ActorsRival" type="Node2D" parent="."]
+position = Vector2(790, 150)
+scale = Vector2(-0.62, 0.62)
+z_index = 0
+z_as_relative = true
+
+[node name="Slot0" parent="ActorsRival" instance=ExtResource("player")]
+visible = false
+z_as_relative = true
+
+[node name="Slot1" parent="ActorsRival" instance=ExtResource("player")]
+visible = false
+z_as_relative = true
+
+[node name="EffectsRival" type="Node2D" parent="."]
+position = Vector2(790, 130)
+scale = Vector2(-0.62, 0.62)
+z_index = 2
+
+[node name="Slot0" parent="EffectsRival" instance=ExtResource("compositing_player")]
+visible = false
+
+[node name="Slot1" parent="EffectsRival" instance=ExtResource("compositing_player")]
+visible = false
+
+[node name="FeedbackSlots" type="Control" parent="."]
+layout_mode = 3
+offset_left = -200
+offset_top = -150
+offset_right = 1800
+offset_bottom = 1050
+clip_contents = true
+mouse_filter = 2
+
+[node name="Origin" type="Node2D" parent="FeedbackSlots"]
+position = Vector2(200, 150)
+
+[node name="OwnFeedbackAnchor" type="Node2D" parent="."]
+position = Vector2(500, 400)
+
+[node name="RivalFeedbackAnchor" type="Node2D" parent="."]
+position = Vector2(1140, 400)
+
+[node name="OwnSourceFeedbackAnchor" type="Node2D" parent="."]
+position = Vector2(500, 321.428571)
+
+[node name="RivalSourceFeedbackAnchor" type="Node2D" parent="."]
+position = Vector2(1100, 321.428571)
+
+[node name="Resources" type="Node" parent="."]
+script = ExtResource("resources")
+
+[node name="SourceContractDeadline" type="Timer" parent="Resources"]
+process_mode = 3
+ignore_time_scale = true
+one_shot = true
+wait_time = 35
+
+[node name="RequestTimers" type="Node" parent="Resources"]
+
+[node name="Request0" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request1" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request2" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request3" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request4" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request5" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request6" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request7" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request8" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request9" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request10" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request11" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request12" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request13" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request14" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Request15" type="Timer" parent="Resources/RequestTimers"]
+one_shot = true
+wait_time = 30.0
+
+[node name="TextureTimers" type="Node" parent="Resources"]
+
+[node name="Upload0" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload1" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload2" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload3" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload4" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload5" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload6" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload7" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload8" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload9" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload10" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload11" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload12" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload13" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload14" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="Upload15" type="Timer" parent="Resources/TextureTimers"]
+one_shot = true
+wait_time = 60.0
+
+[node name="FeedbackAdmission" type="Timer" parent="."]
+one_shot = true
+process_callback = 0
+wait_time = 0.041666667
+
+[node name="SourceHold" type="Timer" parent="."]
+one_shot = true
+wait_time = 0.3
+
+[node name="RecoveryDrawDeadline" type="Timer" parent="."]
+process_mode = 3
+ignore_time_scale = true
+one_shot = true
+wait_time = 5.0
+
+[node name="PlaybackSignals" type="Timer" parent="."]
+one_shot = true
+wait_time = 0.001
+
+[node name="CueDeadlines" type="Node" parent="."]
+
+[node name="Cue0" type="Timer" parent="CueDeadlines"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Cue1" type="Timer" parent="CueDeadlines"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Cue2" type="Timer" parent="CueDeadlines"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Cue3" type="Timer" parent="CueDeadlines"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Cue4" type="Timer" parent="CueDeadlines"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Cue5" type="Timer" parent="CueDeadlines"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Cue6" type="Timer" parent="CueDeadlines"]
+one_shot = true
+wait_time = 30.0
+
+[node name="Cue7" type="Timer" parent="CueDeadlines"]
+one_shot = true
+wait_time = 30.0

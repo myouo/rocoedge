@@ -1,0 +1,5930 @@
+[gd_scene load_steps=45 format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button_script"]
+[ext_resource type="Script" path="res://Scripts/GuardianPet/official_guardian_pet.gd" id="presenter"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote_image"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialItemTooltip.tscn" id="item_tooltip"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCommonAlert.tscn" id="common_alert"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/447607d44db89168a25c8033993f22d3c98cff6a9449b3582c7a8c6bdfec8928.tres" id="gp-c1"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0d61048a7cf6cc66e175cd902e47e228c58af78afd3100781a616260bdc6dcf8.tres" id="gp-c100"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/28dead53ab7221e0ef5ac591dbfd7e68663f9ce863e29209e10d18e080f93f9d.tres" id="gp-c101"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6c51d42aff4e7f0c64fce84ad4524ca0a50ce0197b8d9407f340e18142dd4425.tres" id="gp-c103"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/366db733a9b96a4b31dda38f77c8d2de16197f5d00b50d04de0a6f75e98d2a25.tres" id="gp-c106"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c9b935cce6848acee826201d8d8b9402b1ac5c70a4284e2db822e977eab6fc57.tres" id="gp-c108"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/84ebf506491195c3c6c69fe3be14db1f1531de41cafd7d3334a17db20c28d2f3.tres" id="gp-c110"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d60cb19e70a394713ef716a8345b094e50625cfc7c259e4e4bf4bad63826f177.tres" id="gp-c111"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/49b68175d9ec8a2b85e09aef6cfca3e7747f536e5eca831a3fca8436f71c4061.tres" id="gp-c112"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a68e6acddd212ebe5ada853d28905b7d21b14b1ceba9cc3dbcfe734cc6d09c2f.tres" id="gp-c114"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6352d468f1e548f37a6670d441eab87afe87f985266f0d9335ae20fd84e3418c.tres" id="gp-c116"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e8e9d5d46027262d9204a812f824de29e9d72e21d24f026df24c4127a64f4a59.tres" id="gp-c119"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d191bdd117f13f4f26a972947bea054e1881e832259d7caa21fd21e3665107b8.tres" id="gp-c12"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/dfa14061ffae842faad59d9e2a5c12f8e3762e3235e1e421191185de67dbf9b6.tres" id="gp-c122"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b315e7d8090c21933ae595e3bf2ed18acbe9ada59fcd7d2bcc24a99dfa48f2bd.tres" id="gp-c125"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ee1f26f7cb63feea62c9547ba36eaa376db22c85152a8410461cb466eb34d657.tres" id="gp-c127"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9ef0108c4de7f1f0fb6a1f7a536d16cfcf8f49ca649a2fe6a8b68383e6438d69.tres" id="gp-c130"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/fac0cd6fed5882af6d444b6da26c4620257043ef0c612e7431074006e514d402.tres" id="gp-c131"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/03be98b738b5359c25513e808f973943b9149f0f1535a6e3c19df87c7073516b.tres" id="gp-c134"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/8d4b16f4548507ccd3d334da8929c663e9b1563bcb89c39a58e33e0aa6e46c40.tres" id="gp-c135"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/388262fcf04b19d461ab556ea70f65e014264b1f6e3964deeceecdce7e82d365.tres" id="gp-c138"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ded0609da932badd0f564b78f39b9700f060cfedbb3f637845af9b2494cf5e1c.tres" id="gp-c141"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2dda8c3844ca9c476a2789a66c6905d412ce0c850c08387850c92acd1073f119.tres" id="gp-c146"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b273317378038a35487df52408ce65d29039283438c6bb2201276cfd4703d035.tres" id="gp-c148"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/bf6e009212f317bebbdb2d9310bb157a8685aa337a252d3caab550f81d3d7e03.tres" id="gp-c162"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/47d4625b852288779c6c5856ebcd08e9cbab00885bba4debdf19f1cd89ce0d72.tres" id="gp-c165"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/753e31967a5aec7b1a56255daacbc89b29199d2f20ee95a16b6aea8285c44852.tres" id="gp-c173"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/20cc96a92dfa5a995bc2e96feba4f4c602226a6dde3f088662e088a3fb9b86d5.tres" id="gp-c175"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0e5a052a74e30833d9c8a288df005279de6d967f2d9a22b11b0ae498b7ad9cd8.tres" id="gp-c176"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/3864208a6c602051a55abdf82e3265b21f55d4cec7a496381128d91a35af6590.tres" id="gp-c180"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b57d6eacc28c1d3c5c8c07378b0af7dea27f38eb65f09134edfe72f8788d1d56.tres" id="gp-c184"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/917716903d2ce5eec962db888302e003f931776bdfb26e0d5c923e96a29ea138.tres" id="gp-c185"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d0888f050deb1cdce4c3076f32303bc77c0aad1d7728103f5ee4a98985da27f8.tres" id="gp-c186"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/28dead53ab7221e0ef5ac591dbfd7e68663f9ce863e29209e10d18e080f93f9d.tres" id="gp-c188"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a22b0c4fb5e54c0b7cb4e257ba7cfbf6815735dc028df92d9818f32457ce5883.tres" id="gp-c191"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1abb636ad633d70edf3c093e59390911178cb059f95bd0f15e480226bf867847.tres" id="gp-c97"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a17feab153dcfe5a2c5536ca520c776e225cbd7a44abe85f5123ff0d4e9ef4f2.tres" id="gp-c98"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[node name="OfficialGuardianPet" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+visible = false
+z_index = 445
+mouse_filter = 0
+script = ExtResource("presenter")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0, 0, 0, 0.6)
+mouse_filter = 2
+
+[node name="Window" type="Control" parent="."]
+layout_mode = 0
+offset_left = 80
+offset_top = 30
+offset_right = 1520
+offset_bottom = 870
+mouse_filter = 2
+clip_contents = true
+
+[node name="ResMainUI" type="Control" parent="Window"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1440
+offset_bottom = 840
+mouse_filter = 2
+
+[node name="bg" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 219.024
+offset_top = 123.743
+offset_right = 1112.95
+offset_bottom = 753.665
+mouse_filter = 2
+
+[node name="c1" type="TextureRect" parent="Window/ResMainUI/bg"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 893.927
+offset_bottom = 629.922
+texture = ExtResource("gp-c1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c97" type="TextureRect" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 189.75
+offset_top = 118.5
+offset_right = 1250.1
+offset_bottom = 719.85
+texture = ExtResource("gp-c97")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c99" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 196.5
+offset_top = 125.25
+offset_right = 720.975
+offset_bottom = 713.1
+mouse_filter = 2
+
+[node name="c98" type="TextureRect" parent="Window/ResMainUI/c99"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 524.475
+offset_bottom = 587.85
+texture = ExtResource("gp-c98")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c99_2" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 718.875
+offset_top = 125.25
+offset_right = 1243.35
+offset_bottom = 713.1
+mouse_filter = 2
+
+[node name="c98" type="TextureRect" parent="Window/ResMainUI/c99_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 524.475
+offset_bottom = 587.85
+texture = ExtResource("gp-c98")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c102" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 809.495
+offset_top = 197.919
+offset_right = 1166.31
+offset_bottom = 573.965
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.8711)
+
+[node name="c100" type="TextureRect" parent="Window/ResMainUI/c102"]
+layout_mode = 0
+offset_left = 0
+offset_top = 23.5545
+offset_right = 344.495
+offset_bottom = 376.046
+texture = ExtResource("gp-c100")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+clip_children = 1
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c101" type="TextureRect" parent="Window/ResMainUI/c102/c100"]
+layout_mode = 0
+offset_left = 74.991
+offset_top = -23.5545
+offset_right = 356.818
+offset_bottom = 270.381
+texture = ExtResource("gp-c101")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btnClose" type="TextureButton" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 1113.42
+offset_top = 175.475
+offset_right = 1199.66
+offset_bottom = 261.705
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/ResMainUI/btnClose"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86.2305
+offset_bottom = 86.2305
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/ResMainUI/btnClose/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86.2305
+offset_bottom = 86.2305
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c104" type="Control" parent="Window/ResMainUI/btnClose"]
+layout_mode = 0
+offset_left = 2.0505
+offset_top = 2.0505
+offset_right = 84.1755
+offset_bottom = 84.1755
+mouse_filter = 2
+
+[node name="c103" type="TextureRect" parent="Window/ResMainUI/btnClose/c104"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.125
+offset_bottom = 82.125
+texture = ExtResource("gp-c103")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hover" type="Control" parent="Window/ResMainUI/btnClose"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86.2305
+offset_bottom = 86.2305
+mouse_filter = 2
+visible = false
+
+[node name="c104_2" type="Control" parent="Window/ResMainUI/btnClose/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86.2305
+offset_bottom = 86.2305
+mouse_filter = 2
+
+[node name="c103" type="TextureRect" parent="Window/ResMainUI/btnClose/Hover/c104_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86.2305
+offset_bottom = 86.2305
+texture = ExtResource("gp-c103")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Pressed" type="Control" parent="Window/ResMainUI/btnClose"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86.2305
+offset_bottom = 86.2305
+mouse_filter = 2
+visible = false
+
+[node name="c104_3" type="Control" parent="Window/ResMainUI/btnClose/Pressed"]
+layout_mode = 0
+offset_left = 2.0505
+offset_top = 2.0505
+offset_right = 84.1755
+offset_bottom = 84.1755
+mouse_filter = 2
+
+[node name="c103" type="TextureRect" parent="Window/ResMainUI/btnClose/Pressed/c104_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 82.125
+offset_bottom = 82.125
+texture = ExtResource("gp-c103")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c13" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 360.825
+offset_top = 238.425
+offset_right = 609.752
+offset_bottom = 290.678
+mouse_filter = 2
+
+[node name="c12" type="TextureRect" parent="Window/ResMainUI/c13"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 248.926
+offset_bottom = 52.2525
+texture = ExtResource("gp-c12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c107" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 329.4
+offset_top = 277.425
+offset_right = 641.1
+offset_bottom = 671.85
+mouse_filter = 2
+
+[node name="c106" type="TextureRect" parent="Window/ResMainUI/c107"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 311.7
+offset_bottom = 394.425
+texture = ExtResource("gp-c106")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c109" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 318.225
+offset_top = 239.25
+offset_right = 369.75
+offset_bottom = 316.275
+mouse_filter = 2
+
+[node name="c108" type="TextureRect" parent="Window/ResMainUI/c109"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51.525
+offset_bottom = 77.025
+texture = ExtResource("gp-c108")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c109_2" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 600.75
+offset_top = 239.25
+offset_right = 652.275
+offset_bottom = 316.275
+mouse_filter = 2
+
+[node name="c108" type="TextureRect" parent="Window/ResMainUI/c109_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51.525
+offset_bottom = 77.025
+texture = ExtResource("gp-c108")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c110" type="TextureRect" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 338.475
+offset_top = 300.6
+offset_right = 998.625
+offset_bottom = 664.95
+texture = ExtResource("gp-c110")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c115" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 655.8
+offset_top = 346.05
+offset_right = 894.3
+offset_bottom = 672.3
+mouse_filter = 2
+
+[node name="c111" type="TextureRect" parent="Window/ResMainUI/c115"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 238.5
+offset_bottom = 326.25
+texture = ExtResource("gp-c111")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c113" type="Control" parent="Window/ResMainUI/c115"]
+layout_mode = 0
+offset_left = 4.125
+offset_top = 4.125
+offset_right = 234.375
+offset_bottom = 322.125
+mouse_filter = 2
+
+[node name="c112" type="TextureRect" parent="Window/ResMainUI/c115/c113"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 230.25
+offset_bottom = 318
+texture = ExtResource("gp-c112")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c114" type="TextureRect" parent="Window/ResMainUI/c115"]
+layout_mode = 0
+offset_left = 2.625
+offset_top = 2.625
+offset_right = 235.875
+offset_bottom = 323.625
+texture = ExtResource("gp-c114")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c120" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 904.575
+offset_top = 346.05
+offset_right = 1122.82
+offset_bottom = 672.3
+mouse_filter = 2
+
+[node name="c116" type="TextureRect" parent="Window/ResMainUI/c120"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 218.25
+offset_bottom = 326.25
+texture = ExtResource("gp-c116")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c118" type="Control" parent="Window/ResMainUI/c120"]
+layout_mode = 0
+offset_left = 4.125
+offset_top = 4.125
+offset_right = 214.125
+offset_bottom = 322.125
+mouse_filter = 2
+
+[node name="c117" type="TextureRect" parent="Window/ResMainUI/c120/c118"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 210
+offset_bottom = 318
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="c119" type="TextureRect" parent="Window/ResMainUI/c120"]
+layout_mode = 0
+offset_left = 2.625
+offset_top = 2.625
+offset_right = 215.625
+offset_bottom = 323.625
+texture = ExtResource("gp-c119")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="txtName" type="Label" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 391.425
+offset_top = 239.925
+offset_right = 577.425
+offset_bottom = 274.2
+text = "守护兽名字"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0, 0.478431, 0.905882, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+clip_text = true
+mouse_filter = 2
+
+[node name="mcChkFollow" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 549.525
+offset_top = 285.525
+offset_right = 630.525
+offset_bottom = 320.025
+mouse_filter = 0
+
+[node name="Frame1" type="Control" parent="Window/ResMainUI/mcChkFollow"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 81
+offset_bottom = 34.5
+mouse_filter = 2
+
+[node name="c122" type="TextureRect" parent="Window/ResMainUI/mcChkFollow/Frame1"]
+layout_mode = 0
+offset_left = 4.125
+offset_top = 7.5
+offset_right = 31.125
+offset_bottom = 34.5
+texture = ExtResource("gp-c122")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c124" type="Label" parent="Window/ResMainUI/mcChkFollow/Frame1"]
+layout_mode = 0
+offset_left = 37.575
+offset_top = 6.45
+offset_right = 81
+offset_bottom = 30.975
+text = "跟随"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.00784314, 0.517647, 0.945098, 1)
+mouse_filter = 2
+
+[node name="Frame2" type="Control" parent="Window/ResMainUI/mcChkFollow"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 81
+offset_bottom = 34.5
+mouse_filter = 2
+visible = false
+
+[node name="c122" type="TextureRect" parent="Window/ResMainUI/mcChkFollow/Frame2"]
+layout_mode = 0
+offset_left = 4.125
+offset_top = 7.5
+offset_right = 31.125
+offset_bottom = 34.5
+texture = ExtResource("gp-c122")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c124" type="Label" parent="Window/ResMainUI/mcChkFollow/Frame2"]
+layout_mode = 0
+offset_left = 37.575
+offset_top = 6.45
+offset_right = 81
+offset_bottom = 30.975
+text = "跟随"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.00784314, 0.517647, 0.945098, 1)
+mouse_filter = 2
+
+[node name="c125" type="TextureRect" parent="Window/ResMainUI/mcChkFollow/Frame2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 37.2
+offset_bottom = 31.95
+texture = ExtResource("gp-c125")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="mcLvTree" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 347.475
+offset_top = 283.125
+offset_right = 394.35
+offset_bottom = 332.925
+mouse_filter = 0
+
+[node name="c127" type="TextureRect" parent="Window/ResMainUI/mcLvTree"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 46.875
+offset_bottom = 49.8
+texture = ExtResource("gp-c127")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c133" type="TextureButton" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 876.3
+offset_top = 377.175
+offset_right = 1203.22
+offset_bottom = 534.825
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/ResMainUI/c133"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 326.925
+offset_bottom = 157.65
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/ResMainUI/c133/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 326.925
+offset_bottom = 157.65
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c130" type="TextureRect" parent="Window/ResMainUI/c133"]
+layout_mode = 0
+offset_left = 83.4
+offset_top = 48.15
+offset_right = 194.4
+offset_bottom = 157.65
+texture = ExtResource("gp-c130")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hover" type="Control" parent="Window/ResMainUI/c133"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 326.925
+offset_bottom = 157.65
+mouse_filter = 2
+visible = false
+
+[node name="c131" type="TextureRect" parent="Window/ResMainUI/c133/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 323.325
+offset_bottom = 157.65
+texture = ExtResource("gp-c131")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c132" type="Label" parent="Window/ResMainUI/c133/Hover"]
+layout_mode = 0
+offset_left = 15
+offset_top = 13.875
+offset_right = 308.025
+offset_bottom = 34.875
+text = "非VIP玩家每天可领取3个灵兽丹"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.0117647, 0.580392, 0.952941, 1)
+mouse_filter = 2
+
+[node name="c132_line2" type="Label" parent="Window/ResMainUI/c133/Hover"]
+layout_mode = 0
+offset_left = 15
+offset_top = 39.375
+offset_right = 287.025
+offset_bottom = 60.375
+text = "VIP玩家每天可领取6个灵兽丹"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.0117647, 0.580392, 0.952941, 1)
+mouse_filter = 2
+
+[node name="Pressed" type="Control" parent="Window/ResMainUI/c133"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 326.925
+offset_bottom = 157.65
+mouse_filter = 2
+visible = false
+
+[node name="c130_2" type="TextureRect" parent="Window/ResMainUI/c133/Pressed"]
+layout_mode = 0
+offset_left = 83.4
+offset_top = 48.15
+offset_right = 194.4
+offset_bottom = 157.65
+texture = ExtResource("gp-c130")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="mcProgressBar" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 693.9
+offset_top = 294.225
+offset_right = 1007.63
+offset_bottom = 341.775
+mouse_filter = 2
+
+[node name="mcBar" type="Control" parent="Window/ResMainUI/mcProgressBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="Frame1" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame1"]
+layout_mode = 0
+offset_left = 0.936
+offset_top = 11.325
+offset_right = 14.664
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame1"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 18.228
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame1/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 15.003
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame1/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 15.003
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame1"]
+layout_mode = 0
+offset_left = 9.075
+offset_top = 17.625
+offset_right = 25.8645
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame1/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 16.7895
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame1"]
+layout_mode = 0
+offset_left = 0.525
+offset_top = 0
+offset_right = 39.675
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame1/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame2" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame2"]
+layout_mode = 0
+offset_left = 0.9195
+offset_top = 11.325
+offset_right = 24.5805
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame2"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 26.907
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame2/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 23.682
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame2/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 23.682
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame2"]
+layout_mode = 0
+offset_left = 9.15
+offset_top = 17.625
+offset_right = 34.899
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame2/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 25.749
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame2"]
+layout_mode = 0
+offset_left = 9.975
+offset_top = 0
+offset_right = 49.125
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame2/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame3" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame3"]
+layout_mode = 0
+offset_left = 0.903
+offset_top = 11.325
+offset_right = 34.497
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame3"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 35.5875
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame3/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32.3625
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame3/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32.3625
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame3"]
+layout_mode = 0
+offset_left = 9.15
+offset_top = 17.625
+offset_right = 43.8585
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame3/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 34.7085
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame3"]
+layout_mode = 0
+offset_left = 19.425
+offset_top = 0
+offset_right = 58.575
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame3/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame4" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame4"]
+layout_mode = 0
+offset_left = 0.8085
+offset_top = 11.325
+offset_right = 44.3415
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame4"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 44.2665
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame4/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 41.0415
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame4/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 41.0415
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame4"]
+layout_mode = 0
+offset_left = 9.375
+offset_top = 17.625
+offset_right = 53.0445
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame4/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 43.6695
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame4"]
+layout_mode = 0
+offset_left = 28.875
+offset_top = 0
+offset_right = 68.025
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame4/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame5" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame5"]
+layout_mode = 0
+offset_left = 0.795
+offset_top = 11.325
+offset_right = 54.255
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame5"]
+layout_mode = 0
+offset_left = 3.15
+offset_top = 16.275
+offset_right = 52.8675
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame5/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 49.7175
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame5/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 49.7175
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame5"]
+layout_mode = 0
+offset_left = 9.375
+offset_top = 17.625
+offset_right = 61.998
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame5/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 52.623
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame5"]
+layout_mode = 0
+offset_left = 38.325
+offset_top = 0
+offset_right = 77.475
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame5/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame6" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame6"]
+layout_mode = 0
+offset_left = 0.7785
+offset_top = 11.325
+offset_right = 64.1715
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame6"]
+layout_mode = 0
+offset_left = 3.15
+offset_top = 16.275
+offset_right = 61.5465
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame6/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58.3965
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame6/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58.3965
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame6"]
+layout_mode = 0
+offset_left = 9.45
+offset_top = 17.625
+offset_right = 71.0325
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame6/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 61.5825
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame6"]
+layout_mode = 0
+offset_left = 47.775
+offset_top = 0
+offset_right = 86.925
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame6/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame7" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame7"]
+layout_mode = 0
+offset_left = 0.762
+offset_top = 11.325
+offset_right = 74.088
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame7"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 70.302
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame7/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 67.077
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame7/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 67.077
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame7"]
+layout_mode = 0
+offset_left = 9.45
+offset_top = 17.625
+offset_right = 79.9935
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame7/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 70.5435
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame7"]
+layout_mode = 0
+offset_left = 57.225
+offset_top = 0
+offset_right = 96.375
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame7/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame8" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame8"]
+layout_mode = 0
+offset_left = 0.7455
+offset_top = 11.325
+offset_right = 84.0045
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame8"]
+layout_mode = 0
+offset_left = 3.3
+offset_top = 16.275
+offset_right = 79.056
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame8/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 75.756
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame8/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 75.756
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame8"]
+layout_mode = 0
+offset_left = 9.6
+offset_top = 17.625
+offset_right = 89.1015
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame8/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 79.5015
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame8"]
+layout_mode = 0
+offset_left = 66.675
+offset_top = 0
+offset_right = 105.825
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame8/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame9" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame9"]
+layout_mode = 0
+offset_left = 0.726
+offset_top = 11.325
+offset_right = 93.924
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame9"]
+layout_mode = 0
+offset_left = 3.3
+offset_top = 16.275
+offset_right = 87.738
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame9/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 84.438
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame9/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 84.438
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame9"]
+layout_mode = 0
+offset_left = 9.6
+offset_top = 17.625
+offset_right = 98.061
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame9/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88.461
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame9"]
+layout_mode = 0
+offset_left = 76.125
+offset_top = 0
+offset_right = 115.275
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame9/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame10" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame10"]
+layout_mode = 0
+offset_left = 0.6345
+offset_top = 11.325
+offset_right = 103.766
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame10"]
+layout_mode = 0
+offset_left = 3.3
+offset_top = 16.275
+offset_right = 96.4155
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame10/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 93.1155
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame10/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 93.1155
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame10"]
+layout_mode = 0
+offset_left = 9.75
+offset_top = 17.625
+offset_right = 107.171
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame10/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 97.4205
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame10"]
+layout_mode = 0
+offset_left = 85.575
+offset_top = 0
+offset_right = 124.725
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame10/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame11" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame11"]
+layout_mode = 0
+offset_left = 0.618
+offset_top = 11.325
+offset_right = 113.682
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame11"]
+layout_mode = 0
+offset_left = 3.3
+offset_top = 16.275
+offset_right = 105.094
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame11/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 101.794
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame11/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 101.794
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame11"]
+layout_mode = 0
+offset_left = 9.75
+offset_top = 17.625
+offset_right = 116.129
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame11/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 106.379
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame11"]
+layout_mode = 0
+offset_left = 95.025
+offset_top = 0
+offset_right = 134.175
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame11/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame12" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame12"]
+layout_mode = 0
+offset_left = 0.603
+offset_top = 11.325
+offset_right = 123.597
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame12"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 113.696
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame12/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 110.471
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame12/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 110.471
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame12"]
+layout_mode = 0
+offset_left = 9.825
+offset_top = 17.625
+offset_right = 125.16
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame12/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 115.335
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame12"]
+layout_mode = 0
+offset_left = 104.475
+offset_top = 0
+offset_right = 143.625
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame12/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame13" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame13"]
+layout_mode = 0
+offset_left = 0.5865
+offset_top = 11.325
+offset_right = 133.513
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame13"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 122.375
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame13/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.15
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame13/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 119.15
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame13"]
+layout_mode = 0
+offset_left = 9.9
+offset_top = 17.625
+offset_right = 134.195
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame13/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124.294
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame13"]
+layout_mode = 0
+offset_left = 113.925
+offset_top = 0
+offset_right = 153.075
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame13/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame14" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame14"]
+layout_mode = 0
+offset_left = 0.5685
+offset_top = 11.325
+offset_right = 143.431
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame14"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 131.056
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame14/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 127.832
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame14/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 127.832
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame14"]
+layout_mode = 0
+offset_left = 9.975
+offset_top = 17.625
+offset_right = 143.227
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame14/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 133.252
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame14"]
+layout_mode = 0
+offset_left = 123.375
+offset_top = 0
+offset_right = 162.525
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame14/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame15" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame15"]
+layout_mode = 0
+offset_left = 0.552
+offset_top = 11.325
+offset_right = 153.348
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame15"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 139.734
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame15/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.509
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame15/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 136.509
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame15"]
+layout_mode = 0
+offset_left = 9.975
+offset_top = 17.625
+offset_right = 152.187
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame15/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 142.212
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame15"]
+layout_mode = 0
+offset_left = 132.825
+offset_top = 0
+offset_right = 171.975
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame15/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame16" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame16"]
+layout_mode = 0
+offset_left = 0.4605
+offset_top = 11.325
+offset_right = 163.19
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame16"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 148.416
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame16/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 145.191
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame16/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 145.191
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame16"]
+layout_mode = 0
+offset_left = 10.125
+offset_top = 17.625
+offset_right = 161.298
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame16/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 151.173
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame16"]
+layout_mode = 0
+offset_left = 142.275
+offset_top = 0
+offset_right = 181.425
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame16/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame17" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame17"]
+layout_mode = 0
+offset_left = 0.4425
+offset_top = 11.325
+offset_right = 173.107
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame17"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 157.093
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame17/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 153.868
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame17/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 153.868
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame17"]
+layout_mode = 0
+offset_left = 10.275
+offset_top = 17.625
+offset_right = 170.407
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame17/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 160.132
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame17"]
+layout_mode = 0
+offset_left = 151.725
+offset_top = 0
+offset_right = 190.875
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame17/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame18" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame18"]
+layout_mode = 0
+offset_left = 0.4245
+offset_top = 11.325
+offset_right = 183.025
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame18"]
+layout_mode = 0
+offset_left = 3.3
+offset_top = 16.275
+offset_right = 165.851
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame18/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162.55
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame18/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162.55
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame18"]
+layout_mode = 0
+offset_left = 10.275
+offset_top = 17.625
+offset_right = 179.366
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame18/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 169.091
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame18"]
+layout_mode = 0
+offset_left = 161.175
+offset_top = 0
+offset_right = 200.325
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame18/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame19" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame19"]
+layout_mode = 0
+offset_left = 0.408
+offset_top = 11.325
+offset_right = 192.942
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame19"]
+layout_mode = 0
+offset_left = 3.3
+offset_top = 16.275
+offset_right = 174.53
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame19/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 171.23
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame19/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 171.23
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame19"]
+layout_mode = 0
+offset_left = 10.35
+offset_top = 17.625
+offset_right = 188.4
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame19/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 178.05
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame19"]
+layout_mode = 0
+offset_left = 170.625
+offset_top = 0
+offset_right = 209.775
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame19/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame20" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame20"]
+layout_mode = 0
+offset_left = 0.393
+offset_top = 11.325
+offset_right = 202.857
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame20"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 183.13
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame20/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 179.905
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame20/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 179.905
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame20"]
+layout_mode = 0
+offset_left = 10.35
+offset_top = 17.625
+offset_right = 197.357
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame20/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.007
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame20"]
+layout_mode = 0
+offset_left = 180.075
+offset_top = 0
+offset_right = 219.225
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame20/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame21" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame21"]
+layout_mode = 0
+offset_left = 0.3765
+offset_top = 11.325
+offset_right = 212.774
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame21"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 191.809
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame21/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 188.584
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame21/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 188.584
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame21"]
+layout_mode = 0
+offset_left = 10.5
+offset_top = 17.625
+offset_right = 206.464
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame21/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 195.964
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame21"]
+layout_mode = 0
+offset_left = 189.525
+offset_top = 0
+offset_right = 228.675
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame21/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame22" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame22"]
+layout_mode = 0
+offset_left = 0.285
+offset_top = 11.325
+offset_right = 222.615
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame22"]
+layout_mode = 0
+offset_left = 3.3
+offset_top = 16.275
+offset_right = 200.562
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame22/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 197.262
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame22/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 197.262
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame22"]
+layout_mode = 0
+offset_left = 10.575
+offset_top = 17.625
+offset_right = 215.499
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame22/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 204.924
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame22"]
+layout_mode = 0
+offset_left = 198.975
+offset_top = 0
+offset_right = 238.125
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame22/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame23" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame23"]
+layout_mode = 0
+offset_left = 0.2655
+offset_top = 11.325
+offset_right = 232.535
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame23"]
+layout_mode = 0
+offset_left = 3.3
+offset_top = 16.275
+offset_right = 209.244
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame23/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 205.944
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame23/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 205.944
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame23"]
+layout_mode = 0
+offset_left = 10.65
+offset_top = 17.625
+offset_right = 224.532
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame23/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 213.882
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame23"]
+layout_mode = 0
+offset_left = 208.425
+offset_top = 0
+offset_right = 247.575
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame23/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame24" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame24"]
+layout_mode = 0
+offset_left = 0.249
+offset_top = 11.325
+offset_right = 242.451
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame24"]
+layout_mode = 0
+offset_left = 3.3
+offset_top = 16.275
+offset_right = 217.923
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame24/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 214.623
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame24/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 214.623
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame24"]
+layout_mode = 0
+offset_left = 10.65
+offset_top = 17.625
+offset_right = 233.492
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame24/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 222.841
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame24"]
+layout_mode = 0
+offset_left = 217.875
+offset_top = 0
+offset_right = 257.025
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame24/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame25" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame25"]
+layout_mode = 0
+offset_left = 0.2325
+offset_top = 11.325
+offset_right = 252.367
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame25"]
+layout_mode = 0
+offset_left = 3.3
+offset_top = 16.275
+offset_right = 226.603
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame25/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 223.303
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame25/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 223.303
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame25"]
+layout_mode = 0
+offset_left = 10.725
+offset_top = 17.625
+offset_right = 242.528
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame25/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 231.803
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame25"]
+layout_mode = 0
+offset_left = 227.325
+offset_top = 0
+offset_right = 266.475
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame25/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame26" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame26"]
+layout_mode = 0
+offset_left = 0.216
+offset_top = 11.325
+offset_right = 262.284
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame26"]
+layout_mode = 0
+offset_left = 3.3
+offset_top = 16.275
+offset_right = 235.283
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame26/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 231.983
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame26/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 231.983
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame26"]
+layout_mode = 0
+offset_left = 10.8
+offset_top = 17.625
+offset_right = 251.562
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame26/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 240.762
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame26"]
+layout_mode = 0
+offset_left = 236.775
+offset_top = 0
+offset_right = 275.925
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame26/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame27" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame27"]
+layout_mode = 0
+offset_left = 0.2025
+offset_top = 11.325
+offset_right = 272.197
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame27"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 243.883
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame27/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 240.659
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame27/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 240.659
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame27"]
+layout_mode = 0
+offset_left = 10.875
+offset_top = 17.625
+offset_right = 260.591
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame27/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 249.716
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame27"]
+layout_mode = 0
+offset_left = 246.225
+offset_top = 0
+offset_right = 285.375
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame27/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame28" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame28"]
+layout_mode = 0
+offset_left = 0.183
+offset_top = 11.325
+offset_right = 282.117
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame28"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 252.562
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame28/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 249.337
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame28/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 249.337
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame28"]
+layout_mode = 0
+offset_left = 10.95
+offset_top = 17.625
+offset_right = 269.626
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame28/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 258.676
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame28"]
+layout_mode = 0
+offset_left = 255.675
+offset_top = 0
+offset_right = 294.825
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame28/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame29" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame29"]
+layout_mode = 0
+offset_left = 0.1665
+offset_top = 11.325
+offset_right = 292.034
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame29"]
+layout_mode = 0
+offset_left = 3.3
+offset_top = 16.275
+offset_right = 261.318
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame29/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 258.018
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame29/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 258.018
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame29"]
+layout_mode = 0
+offset_left = 11.025
+offset_top = 17.625
+offset_right = 278.661
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame29/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 267.636
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame29"]
+layout_mode = 0
+offset_left = 265.125
+offset_top = 0
+offset_right = 304.275
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame29/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame30" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+visible = false
+
+[node name="c134" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame30"]
+layout_mode = 0
+offset_left = 0
+offset_top = 11.325
+offset_right = 301.8
+offset_bottom = 35.85
+texture = ExtResource("gp-c134")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c137" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame30"]
+layout_mode = 0
+offset_left = 3.225
+offset_top = 16.275
+offset_right = 269.922
+offset_bottom = 29.475
+mouse_filter = 2
+
+[node name="c136" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame30/c137"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 266.697
+offset_bottom = 13.2
+mouse_filter = 2
+
+[node name="c135" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame30/c137/c136"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 266.697
+offset_bottom = 13.2
+texture = ExtResource("gp-c135")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c139" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame30"]
+layout_mode = 0
+offset_left = 9.975
+offset_top = 17.625
+offset_right = 286.571
+offset_bottom = 23.7
+mouse_filter = 2
+
+[node name="c138" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame30/c139"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 276.596
+offset_bottom = 6.075
+texture = ExtResource("gp-c138")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c142" type="Control" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame30"]
+layout_mode = 0
+offset_left = 274.575
+offset_top = 0
+offset_right = 313.725
+offset_bottom = 47.55
+mouse_filter = 2
+
+[node name="c141" type="TextureRect" parent="Window/ResMainUI/mcProgressBar/mcBar/Frame30/c142"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39.15
+offset_bottom = 47.55
+texture = ExtResource("gp-c141")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="txtValue" type="Label" parent="Window/ResMainUI/mcProgressBar"]
+layout_mode = 0
+offset_left = 105.75
+offset_top = 10.575
+offset_right = 216.675
+offset_bottom = 39.525
+text = "0/20"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19.5
+theme_override_colors/font_color = Color(0.4, 0, 0.4, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+clip_text = true
+mouse_filter = 2
+
+[node name="c146" type="TextureRect" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 660.225
+offset_top = 300.675
+offset_right = 738.375
+offset_bottom = 337.425
+texture = ExtResource("gp-c146")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="txtLv" type="Label" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 660.9
+offset_top = 300.9
+offset_right = 736.425
+offset_bottom = 335.175
+text = "Lv100"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.972549, 0.839216, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="mcStatus" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 1005.6
+offset_top = 293.775
+offset_right = 1121.92
+offset_bottom = 337.717
+mouse_filter = 2
+
+[node name="btnOneKey" type="TextureButton" parent="Window/ResMainUI/mcStatus"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 116.311
+offset_bottom = 43.9425
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/ResMainUI/mcStatus/btnOneKey"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 116.311
+offset_bottom = 43.9425
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/ResMainUI/mcStatus/btnOneKey/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 116.311
+offset_bottom = 43.9425
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c150" type="Control" parent="Window/ResMainUI/mcStatus/btnOneKey"]
+layout_mode = 0
+offset_left = 2.7705
+offset_top = 1.05
+offset_right = 113.545
+offset_bottom = 42.9
+mouse_filter = 2
+
+[node name="c148" type="TextureRect" parent="Window/ResMainUI/mcStatus/btnOneKey/c150"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 110.775
+offset_bottom = 41.85
+texture = ExtResource("gp-c148")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c149" type="Label" parent="Window/ResMainUI/mcStatus/btnOneKey/c150"]
+layout_mode = 0
+offset_left = 31.7865
+offset_top = 10.5975
+offset_right = 79.2195
+offset_bottom = 32.169
+text = "喂 养"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21.1599
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Hover" type="Control" parent="Window/ResMainUI/mcStatus/btnOneKey"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 116.311
+offset_bottom = 43.9425
+mouse_filter = 2
+visible = false
+
+[node name="c150_2" type="Control" parent="Window/ResMainUI/mcStatus/btnOneKey/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 116.311
+offset_bottom = 43.9425
+mouse_filter = 2
+
+[node name="c148" type="TextureRect" parent="Window/ResMainUI/mcStatus/btnOneKey/Hover/c150_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 116.311
+offset_bottom = 43.9425
+texture = ExtResource("gp-c148")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c149" type="Label" parent="Window/ResMainUI/mcStatus/btnOneKey/Hover/c150_2"]
+layout_mode = 0
+offset_left = 33.375
+offset_top = 11.127
+offset_right = 83.1795
+offset_bottom = 33.777
+text = "喂 养"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22.2183
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Pressed" type="Control" parent="Window/ResMainUI/mcStatus/btnOneKey"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 116.311
+offset_bottom = 43.9425
+mouse_filter = 2
+visible = false
+
+[node name="c150_3" type="Control" parent="Window/ResMainUI/mcStatus/btnOneKey/Pressed"]
+layout_mode = 0
+offset_left = 2.7705
+offset_top = 1.05
+offset_right = 113.545
+offset_bottom = 42.9
+mouse_filter = 2
+
+[node name="c148" type="TextureRect" parent="Window/ResMainUI/mcStatus/btnOneKey/Pressed/c150_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 110.775
+offset_bottom = 41.85
+texture = ExtResource("gp-c148")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c149" type="Label" parent="Window/ResMainUI/mcStatus/btnOneKey/Pressed/c150_3"]
+layout_mode = 0
+offset_left = 31.7865
+offset_top = 10.5975
+offset_right = 79.2195
+offset_bottom = 32.169
+text = "喂 养"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21.1599
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c161" type="Label" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 707.85
+offset_top = 359.325
+offset_right = 861.9
+offset_bottom = 383.325
+text = "宠物能力加成"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22.5
+theme_override_colors/font_color = Color(0.0117647, 0.580392, 0.952941, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="mcPropTips" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 850.125
+offset_top = 355.875
+offset_right = 882.45
+offset_bottom = 385.65
+mouse_filter = 2
+
+[node name="c162" type="TextureRect" parent="Window/ResMainUI/mcPropTips"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 32.325
+offset_bottom = 29.775
+texture = ExtResource("gp-c162")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c163" type="Label" parent="Window/ResMainUI/mcPropTips"]
+layout_mode = 0
+offset_left = 7.125
+offset_top = 2.475
+offset_right = 25.575
+offset_bottom = 28.425
+text = "?"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34.5
+theme_override_colors/font_color = Color(0.933333, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.0235294, 0.580392, 0.803922, 1)
+theme_override_constants/outline_size = 3
+mouse_filter = 2
+
+[node name="c166" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 660.825
+offset_top = 405.225
+offset_right = 890.21
+offset_bottom = 443.775
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.6094)
+
+[node name="c165" type="TextureRect" parent="Window/ResMainUI/c166"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 229.385
+offset_bottom = 38.55
+texture = ExtResource("gp-c165")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c166_2" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 660.825
+offset_top = 504.225
+offset_right = 890.21
+offset_bottom = 542.775
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.6094)
+
+[node name="c165" type="TextureRect" parent="Window/ResMainUI/c166_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 229.385
+offset_bottom = 38.55
+texture = ExtResource("gp-c165")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c166_3" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 660.825
+offset_top = 604.425
+offset_right = 890.21
+offset_bottom = 642.975
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.6094)
+
+[node name="c165" type="TextureRect" parent="Window/ResMainUI/c166_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 229.385
+offset_bottom = 38.55
+texture = ExtResource("gp-c165")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c167" type="Label" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 751.05
+offset_top = 413.55
+offset_right = 812.025
+offset_bottom = 436.2
+text = "精力:"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.278431, 0.556863, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c168" type="Label" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 751.05
+offset_top = 463.275
+offset_right = 812.025
+offset_bottom = 485.85
+text = "物攻:"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.278431, 0.556863, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c169" type="Label" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 751.05
+offset_top = 512.925
+offset_right = 812.025
+offset_bottom = 535.575
+text = "物防:"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.278431, 0.556863, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c170" type="Label" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 750.6
+offset_top = 612.075
+offset_right = 812.025
+offset_bottom = 634.95
+text = "魔防:"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.278431, 0.556863, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="txtEnergyBonus" type="Label" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 802.35
+offset_top = 409.425
+offset_right = 848.85
+offset_bottom = 440.1
+text = "+15"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.278431, 0.556863, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+clip_text = true
+mouse_filter = 2
+
+[node name="c172" type="Label" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 750.6
+offset_top = 562.35
+offset_right = 812.025
+offset_bottom = 585.15
+text = "魔攻:"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.278431, 0.556863, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="txtAttackBonus" type="Label" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 802.35
+offset_top = 459.075
+offset_right = 848.85
+offset_bottom = 489.75
+text = "+15"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.278431, 0.556863, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+clip_text = true
+mouse_filter = 2
+
+[node name="txtDefendBonus" type="Label" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 802.35
+offset_top = 508.725
+offset_right = 848.85
+offset_bottom = 539.4
+text = "+15"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.278431, 0.556863, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+clip_text = true
+mouse_filter = 2
+
+[node name="txtMagicAttack" type="Label" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 802.35
+offset_top = 558.375
+offset_right = 848.85
+offset_bottom = 589.05
+text = "+15"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.278431, 0.556863, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+clip_text = true
+mouse_filter = 2
+
+[node name="txtMagicDefend" type="Label" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 802.35
+offset_top = 608.1
+offset_right = 848.85
+offset_bottom = 638.775
+text = "+15"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0, 0.278431, 0.556863, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+clip_text = true
+mouse_filter = 2
+
+[node name="c174" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 603.75
+offset_top = 135.45
+offset_right = 836.175
+offset_bottom = 224.1
+mouse_filter = 2
+
+[node name="c173" type="TextureRect" parent="Window/ResMainUI/c174"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 232.425
+offset_bottom = 88.65
+texture = ExtResource("gp-c173")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c175" type="TextureRect" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 704.25
+offset_top = 411
+offset_right = 739.5
+offset_bottom = 639.225
+texture = ExtResource("gp-c175")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="getState" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 950.33
+offset_top = 509.362
+offset_right = 1084.12
+offset_bottom = 592.365
+mouse_filter = 2
+
+[node name="Frame1" type="Control" parent="Window/ResMainUI/getState"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 133.794
+offset_bottom = 83.0025
+mouse_filter = 2
+
+[node name="btnOpenGetGift" type="TextureButton" parent="Window/ResMainUI/getState/Frame1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 15.5625
+offset_right = 133.794
+offset_bottom = 65.805
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 133.794
+offset_bottom = 50.2425
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 133.794
+offset_bottom = 50.2425
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c178" type="Control" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift"]
+layout_mode = 0
+offset_left = 3.1455
+offset_top = 1.2
+offset_right = 130.571
+offset_bottom = 49.05
+mouse_filter = 2
+
+[node name="c176" type="TextureRect" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift/c178"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 127.425
+offset_bottom = 47.85
+texture = ExtResource("gp-c176")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c177" type="Label" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift/c178"]
+layout_mode = 0
+offset_left = 36.153
+offset_top = 12.561
+offset_right = 90.9795
+offset_bottom = 37.3965
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24.4269
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Hover" type="Control" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 133.794
+offset_bottom = 50.2425
+mouse_filter = 2
+visible = false
+
+[node name="c178_2" type="Control" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 133.794
+offset_bottom = 50.2425
+mouse_filter = 2
+
+[node name="c176" type="TextureRect" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift/Hover/c178_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 133.794
+offset_bottom = 50.2425
+texture = ExtResource("gp-c176")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c177" type="Label" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift/Hover/c178_2"]
+layout_mode = 0
+offset_left = 37.959
+offset_top = 13.188
+offset_right = 95.5275
+offset_bottom = 39.2655
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25.65
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Pressed" type="Control" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 133.794
+offset_bottom = 50.2425
+mouse_filter = 2
+visible = false
+
+[node name="c178_3" type="Control" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift/Pressed"]
+layout_mode = 0
+offset_left = 3.1455
+offset_top = 1.2
+offset_right = 130.571
+offset_bottom = 49.05
+mouse_filter = 2
+
+[node name="c176" type="TextureRect" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift/Pressed/c178_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 127.425
+offset_bottom = 47.85
+texture = ExtResource("gp-c176")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c177" type="Label" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift/Pressed/c178_3"]
+layout_mode = 0
+offset_left = 36.153
+offset_top = 12.561
+offset_right = 90.9795
+offset_bottom = 37.3965
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24.4269
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Frame2" type="Control" parent="Window/ResMainUI/getState"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 133.794
+offset_bottom = 83.0025
+mouse_filter = 2
+visible = false
+
+[node name="c178" type="Control" parent="Window/ResMainUI/getState/Frame2"]
+layout_mode = 0
+offset_left = 3.1455
+offset_top = 16.7625
+offset_right = 130.571
+offset_bottom = 64.6125
+mouse_filter = 2
+
+[node name="c176" type="TextureRect" parent="Window/ResMainUI/getState/Frame2/c178"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 127.425
+offset_bottom = 47.85
+texture = ExtResource("gp-c176")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c177" type="Label" parent="Window/ResMainUI/getState/Frame2/c178"]
+layout_mode = 0
+offset_left = 36.153
+offset_top = 12.561
+offset_right = 90.9795
+offset_bottom = 37.3965
+text = "领 取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24.4269
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="c182" type="Control" parent="Window/ResMainUI/getState/Frame2"]
+layout_mode = 0
+offset_left = 13.4625
+offset_top = 0
+offset_right = 118.695
+offset_bottom = 83.0025
+mouse_filter = 2
+
+[node name="c180" type="TextureRect" parent="Window/ResMainUI/getState/Frame2/c182"]
+layout_mode = 0
+offset_left = 0
+offset_top = 41.8489
+offset_right = 94.7093
+offset_bottom = 87.7239
+texture = ExtResource("gp-c180")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -0.457679
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c181" type="Label" parent="Window/ResMainUI/getState/Frame2/c182"]
+layout_mode = 0
+offset_left = 11.3715
+offset_top = 45.1383
+offset_right = 88.401
+offset_bottom = 72.7443
+text = "已领取"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26.6222
+theme_override_colors/font_color = Color(1, 0.2, 0, 1)
+mouse_filter = 2
+rotation = -0.457679
+
+[node name="onekey" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1440.07
+offset_bottom = 840.075
+mouse_filter = 0
+visible = false
+
+[node name="c184" type="TextureRect" parent="Window/ResMainUI/onekey"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1440.07
+offset_bottom = 840.075
+texture = ExtResource("gp-c184")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c190" type="Control" parent="Window/ResMainUI/onekey"]
+layout_mode = 0
+offset_left = 312.212
+offset_top = 182.244
+offset_right = 1127.64
+offset_bottom = 657.612
+mouse_filter = 2
+
+[node name="c185" type="TextureRect" parent="Window/ResMainUI/onekey/c190"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 815.424
+offset_bottom = 475.368
+texture = ExtResource("gp-c185")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c187" type="Control" parent="Window/ResMainUI/onekey/c190"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 5.9415
+offset_right = 408.636
+offset_bottom = 469.428
+mouse_filter = 2
+
+[node name="c186" type="TextureRect" parent="Window/ResMainUI/onekey/c190/c187"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 402.696
+offset_bottom = 463.486
+texture = ExtResource("gp-c186")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c187_2" type="Control" parent="Window/ResMainUI/onekey/c190"]
+layout_mode = 0
+offset_left = 406.788
+offset_top = 5.9415
+offset_right = 809.484
+offset_bottom = 469.428
+mouse_filter = 2
+
+[node name="c186" type="TextureRect" parent="Window/ResMainUI/onekey/c190/c187_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 402.696
+offset_bottom = 463.486
+texture = ExtResource("gp-c186")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c189" type="Control" parent="Window/ResMainUI/onekey/c190"]
+layout_mode = 0
+offset_left = 250.565
+offset_top = 73.7655
+offset_right = 564.841
+offset_bottom = 401.543
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.8711)
+
+[node name="c188" type="TextureRect" parent="Window/ResMainUI/onekey/c190/c189"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 314.277
+offset_bottom = 327.777
+texture = ExtResource("gp-c188")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btnConfirm" type="TextureButton" parent="Window/ResMainUI/onekey"]
+layout_mode = 0
+offset_left = 456.079
+offset_top = 513.3
+offset_right = 643.344
+offset_bottom = 582.756
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/ResMainUI/onekey/btnConfirm"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/ResMainUI/onekey/btnConfirm/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c193" type="Control" parent="Window/ResMainUI/onekey/btnConfirm"]
+layout_mode = 0
+offset_left = 4.4205
+offset_top = 1.65
+offset_right = 182.771
+offset_bottom = 67.8
+mouse_filter = 2
+
+[node name="c191" type="TextureRect" parent="Window/ResMainUI/onekey/btnConfirm/c193"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 178.35
+offset_bottom = 66.15
+texture = ExtResource("gp-c191")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c192" type="Label" parent="Window/ResMainUI/onekey/btnConfirm/c193"]
+layout_mode = 0
+offset_left = 50.3895
+offset_top = 17.454
+offset_right = 127.185
+offset_bottom = 52.3605
+text = "确 认"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34.4277
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Hover" type="Control" parent="Window/ResMainUI/onekey/btnConfirm"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+visible = false
+
+[node name="c193_2" type="Control" parent="Window/ResMainUI/onekey/btnConfirm/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+
+[node name="c191" type="TextureRect" parent="Window/ResMainUI/onekey/btnConfirm/Hover/c193_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+texture = ExtResource("gp-c191")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c192" type="Label" parent="Window/ResMainUI/onekey/btnConfirm/Hover/c193_2"]
+layout_mode = 0
+offset_left = 52.908
+offset_top = 18.327
+offset_right = 133.542
+offset_bottom = 54.978
+text = "确 认"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 36.1503
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Pressed" type="Control" parent="Window/ResMainUI/onekey/btnConfirm"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+visible = false
+
+[node name="c193_3" type="Control" parent="Window/ResMainUI/onekey/btnConfirm/Pressed"]
+layout_mode = 0
+offset_left = 4.4205
+offset_top = 1.65
+offset_right = 182.771
+offset_bottom = 67.8
+mouse_filter = 2
+
+[node name="c191" type="TextureRect" parent="Window/ResMainUI/onekey/btnConfirm/Pressed/c193_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 178.35
+offset_bottom = 66.15
+texture = ExtResource("gp-c191")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c192" type="Label" parent="Window/ResMainUI/onekey/btnConfirm/Pressed/c193_3"]
+layout_mode = 0
+offset_left = 50.3895
+offset_top = 17.454
+offset_right = 127.185
+offset_bottom = 52.3605
+text = "确 认"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34.4277
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="btnClosePop" type="TextureButton" parent="Window/ResMainUI/onekey"]
+layout_mode = 0
+offset_left = 796.58
+offset_top = 513.3
+offset_right = 983.844
+offset_bottom = 582.756
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/ResMainUI/onekey/btnClosePop"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/ResMainUI/onekey/btnClosePop/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c196" type="Control" parent="Window/ResMainUI/onekey/btnClosePop"]
+layout_mode = 0
+offset_left = 4.4205
+offset_top = 1.65
+offset_right = 182.771
+offset_bottom = 67.8
+mouse_filter = 2
+
+[node name="c191" type="TextureRect" parent="Window/ResMainUI/onekey/btnClosePop/c196"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 178.35
+offset_bottom = 66.15
+texture = ExtResource("gp-c191")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c195" type="Label" parent="Window/ResMainUI/onekey/btnClosePop/c196"]
+layout_mode = 0
+offset_left = 50.676
+offset_top = 17.358
+offset_right = 128.044
+offset_bottom = 52.074
+text = "取 消"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34.4277
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Hover" type="Control" parent="Window/ResMainUI/onekey/btnClosePop"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+visible = false
+
+[node name="c196_2" type="Control" parent="Window/ResMainUI/onekey/btnClosePop/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+
+[node name="c191" type="TextureRect" parent="Window/ResMainUI/onekey/btnClosePop/Hover/c196_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+texture = ExtResource("gp-c191")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c195" type="Label" parent="Window/ResMainUI/onekey/btnClosePop/Hover/c196_2"]
+layout_mode = 0
+offset_left = 53.2095
+offset_top = 18.2265
+offset_right = 134.445
+offset_bottom = 54.678
+text = "取 消"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 36.1503
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Pressed" type="Control" parent="Window/ResMainUI/onekey/btnClosePop"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+visible = false
+
+[node name="c196_3" type="Control" parent="Window/ResMainUI/onekey/btnClosePop/Pressed"]
+layout_mode = 0
+offset_left = 4.4205
+offset_top = 1.65
+offset_right = 182.771
+offset_bottom = 67.8
+mouse_filter = 2
+
+[node name="c191" type="TextureRect" parent="Window/ResMainUI/onekey/btnClosePop/Pressed/c196_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 178.35
+offset_bottom = 66.15
+texture = ExtResource("gp-c191")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c195" type="Label" parent="Window/ResMainUI/onekey/btnClosePop/Pressed/c196_3"]
+layout_mode = 0
+offset_left = 50.676
+offset_top = 17.358
+offset_right = 128.044
+offset_bottom = 52.074
+text = "取 消"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34.4277
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="txtCount" type="Label" parent="Window/ResMainUI/onekey"]
+layout_mode = 0
+offset_left = 466.355
+offset_top = 444.971
+offset_right = 973.503
+offset_bottom = 487.55
+text = "（当前拥有灵兽丹：99）"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30.4128
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.00392157, 0.501961, 0.909804, 1)
+theme_override_constants/outline_size = 4
+clip_text = true
+mouse_filter = 2
+
+[node name="c13" type="Control" parent="Window/ResMainUI/onekey"]
+layout_mode = 0
+offset_left = 597.975
+offset_top = 352.35
+offset_right = 841.933
+offset_bottom = 401.499
+mouse_filter = 2
+
+[node name="c12" type="TextureRect" parent="Window/ResMainUI/onekey/c13"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 243.959
+offset_bottom = 49.149
+texture = ExtResource("gp-c12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c199" type="Label" parent="Window/ResMainUI/onekey"]
+layout_mode = 0
+offset_left = 454.722
+offset_top = 361.231
+offset_right = 603.073
+offset_bottom = 392.997
+text = "选择使用"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30.4128
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.00392157, 0.501961, 0.909804, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="inputCount" type="LineEdit" parent="Window/ResMainUI/onekey"]
+layout_mode = 0
+offset_left = 682.425
+offset_top = 357.75
+offset_right = 757.425
+offset_bottom = 399.075
+text = "1"
+alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/caret_color = Color(1, 0, 0, 1)
+theme_override_colors/selection_color = Color(1, 0, 0, 1)
+flat = true
+mouse_filter = 0
+
+[node name="c202" type="Label" parent="Window/ResMainUI/onekey"]
+layout_mode = 0
+offset_left = 865.433
+offset_top = 361.316
+offset_right = 1013.02
+offset_bottom = 392.997
+text = "个灵兽丹"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30.4128
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.00392157, 0.501961, 0.909804, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="levelupConfirm" type="Control" parent="Window/ResMainUI"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1440.07
+offset_bottom = 840.075
+mouse_filter = 0
+visible = false
+
+[node name="c184" type="TextureRect" parent="Window/ResMainUI/levelupConfirm"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1440.07
+offset_bottom = 840.075
+texture = ExtResource("gp-c184")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c190" type="Control" parent="Window/ResMainUI/levelupConfirm"]
+layout_mode = 0
+offset_left = 312.286
+offset_top = 182.244
+offset_right = 1127.71
+offset_bottom = 657.612
+mouse_filter = 2
+
+[node name="c185" type="TextureRect" parent="Window/ResMainUI/levelupConfirm/c190"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 815.424
+offset_bottom = 475.368
+texture = ExtResource("gp-c185")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c187" type="Control" parent="Window/ResMainUI/levelupConfirm/c190"]
+layout_mode = 0
+offset_left = 5.94
+offset_top = 5.9415
+offset_right = 408.636
+offset_bottom = 469.428
+mouse_filter = 2
+
+[node name="c186" type="TextureRect" parent="Window/ResMainUI/levelupConfirm/c190/c187"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 402.696
+offset_bottom = 463.486
+texture = ExtResource("gp-c186")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c187_2" type="Control" parent="Window/ResMainUI/levelupConfirm/c190"]
+layout_mode = 0
+offset_left = 406.788
+offset_top = 5.9415
+offset_right = 809.484
+offset_bottom = 469.428
+mouse_filter = 2
+
+[node name="c186" type="TextureRect" parent="Window/ResMainUI/levelupConfirm/c190/c187_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 402.696
+offset_bottom = 463.486
+texture = ExtResource("gp-c186")
+expand_mode = 1
+stretch_mode = 0
+flip_h = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c189" type="Control" parent="Window/ResMainUI/levelupConfirm/c190"]
+layout_mode = 0
+offset_left = 250.565
+offset_top = 73.7655
+offset_right = 564.841
+offset_bottom = 401.543
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.8711)
+
+[node name="c188" type="TextureRect" parent="Window/ResMainUI/levelupConfirm/c190/c189"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 314.277
+offset_bottom = 327.777
+texture = ExtResource("gp-c188")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="btnConfirmLevelup" type="TextureButton" parent="Window/ResMainUI/levelupConfirm"]
+layout_mode = 0
+offset_left = 456.154
+offset_top = 513.3
+offset_right = 643.419
+offset_bottom = 582.756
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c193" type="Control" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup"]
+layout_mode = 0
+offset_left = 4.4205
+offset_top = 1.65
+offset_right = 182.771
+offset_bottom = 67.8
+mouse_filter = 2
+
+[node name="c191" type="TextureRect" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup/c193"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 178.35
+offset_bottom = 66.15
+texture = ExtResource("gp-c191")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c192" type="Label" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup/c193"]
+layout_mode = 0
+offset_left = 50.3895
+offset_top = 17.454
+offset_right = 127.185
+offset_bottom = 52.3605
+text = "确 认"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34.4277
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Hover" type="Control" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+visible = false
+
+[node name="c193_2" type="Control" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+
+[node name="c191" type="TextureRect" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup/Hover/c193_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+texture = ExtResource("gp-c191")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c192" type="Label" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup/Hover/c193_2"]
+layout_mode = 0
+offset_left = 52.908
+offset_top = 18.327
+offset_right = 133.542
+offset_bottom = 54.978
+text = "确 认"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 36.1503
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Pressed" type="Control" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+visible = false
+
+[node name="c193_3" type="Control" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup/Pressed"]
+layout_mode = 0
+offset_left = 4.4205
+offset_top = 1.65
+offset_right = 182.771
+offset_bottom = 67.8
+mouse_filter = 2
+
+[node name="c191" type="TextureRect" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup/Pressed/c193_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 178.35
+offset_bottom = 66.15
+texture = ExtResource("gp-c191")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c192" type="Label" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup/Pressed/c193_3"]
+layout_mode = 0
+offset_left = 50.3895
+offset_top = 17.454
+offset_right = 127.185
+offset_bottom = 52.3605
+text = "确 认"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34.4277
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="btnCloseConfirm" type="TextureButton" parent="Window/ResMainUI/levelupConfirm"]
+layout_mode = 0
+offset_left = 796.654
+offset_top = 513.3
+offset_right = 983.919
+offset_bottom = 582.756
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="c196" type="Control" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm"]
+layout_mode = 0
+offset_left = 4.4205
+offset_top = 1.65
+offset_right = 182.771
+offset_bottom = 67.8
+mouse_filter = 2
+
+[node name="c191" type="TextureRect" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm/c196"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 178.35
+offset_bottom = 66.15
+texture = ExtResource("gp-c191")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c195" type="Label" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm/c196"]
+layout_mode = 0
+offset_left = 50.676
+offset_top = 17.358
+offset_right = 128.044
+offset_bottom = 52.074
+text = "取 消"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34.4277
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Hover" type="Control" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+visible = false
+
+[node name="c196_2" type="Control" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm/Hover"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+
+[node name="c191" type="TextureRect" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm/Hover/c196_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+texture = ExtResource("gp-c191")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c195" type="Label" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm/Hover/c196_2"]
+layout_mode = 0
+offset_left = 53.2095
+offset_top = 18.2265
+offset_right = 134.445
+offset_bottom = 54.678
+text = "取 消"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 36.1503
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="Pressed" type="Control" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 187.264
+offset_bottom = 69.456
+mouse_filter = 2
+visible = false
+
+[node name="c196_3" type="Control" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm/Pressed"]
+layout_mode = 0
+offset_left = 4.4205
+offset_top = 1.65
+offset_right = 182.771
+offset_bottom = 67.8
+mouse_filter = 2
+
+[node name="c191" type="TextureRect" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm/Pressed/c196_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 178.35
+offset_bottom = 66.15
+texture = ExtResource("gp-c191")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="c195" type="Label" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm/Pressed/c196_3"]
+layout_mode = 0
+offset_left = 50.676
+offset_top = 17.358
+offset_right = 128.044
+offset_bottom = 52.074
+text = "取 消"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34.4277
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.976471, 0.6, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="txtCost" type="Label" parent="Window/ResMainUI/levelupConfirm"]
+layout_mode = 0
+offset_left = 375
+offset_top = 362.85
+offset_right = 1063.5
+offset_bottom = 420
+text = "升级需要XXXX洛克贝"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 43.5
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.00392157, 0.501961, 0.909804, 1)
+theme_override_constants/outline_size = 4
+clip_text = true
+mouse_filter = 2
+
+[node name="Tooltip" parent="." instance=ExtResource("item_tooltip")]
+
+[node name="Alert" parent="." instance=ExtResource("common_alert")]
+
+[node name="Appearance" type="Control" parent="Window"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1440
+offset_bottom = 840
+mouse_filter = 0
+visible = false
+
+[node name="Shade" type="ColorRect" parent="Window/Appearance"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1440
+offset_bottom = 840
+color = Color(0, 0, 0, 0.7)
+mouse_filter = 2
+
+[node name="Panel" type="Control" parent="Window/Appearance"]
+layout_mode = 0
+offset_left = 170
+offset_top = 100
+offset_right = 1270
+offset_bottom = 740
+mouse_filter = 0
+
+[node name="Plate" type="ColorRect" parent="Window/Appearance/Panel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1100
+offset_bottom = 640
+color = Color(0.05, 0.08, 0.14, 0.97)
+mouse_filter = 2
+
+[node name="Rule" type="ColorRect" parent="Window/Appearance/Panel"]
+layout_mode = 0
+offset_left = 1
+offset_top = 1
+offset_right = 1099
+offset_bottom = 3
+color = Color(0.78, 0.63, 0.33, 1)
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Window/Appearance/Panel"]
+layout_mode = 0
+offset_left = 28
+offset_top = 16
+offset_right = 348
+offset_bottom = 64
+text = "守护兽外观"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.941176, 0.819608, 0.541176, 1)
+mouse_filter = 2
+
+[node name="Hint" type="Label" parent="Window/Appearance/Panel"]
+layout_mode = 0
+offset_left = 360
+offset_top = 24
+offset_right = 920
+offset_bottom = 58
+text = "点击卡片使用或卸下外观"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.623529, 0.690196, 0.784314, 1)
+mouse_filter = 2
+
+[node name="Close" type="Button" parent="Window/Appearance/Panel"]
+layout_mode = 0
+offset_left = 960
+offset_top = 16
+offset_right = 1072
+offset_bottom = 60
+text = "关闭"
+flat = true
+focus_mode = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.85, 0.88, 0.94, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+mouse_filter = 0
+
+[node name="Skin0" type="Control" parent="Window/Appearance/Panel"]
+layout_mode = 0
+offset_left = 20
+offset_top = 80
+offset_right = 270
+offset_bottom = 310
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="Window/Appearance/Panel/Skin0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+color = Color(0.09, 0.13, 0.21, 0.96)
+mouse_filter = 2
+
+[node name="Preview" type="TextureRect" parent="Window/Appearance/Panel/Skin0"]
+layout_mode = 0
+offset_left = 5
+offset_top = 6
+offset_right = 245
+offset_bottom = 156
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Name" type="Label" parent="Window/Appearance/Panel/Skin0"]
+layout_mode = 0
+offset_left = 10
+offset_top = 160
+offset_right = 240
+offset_bottom = 190
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.933333, 0.952941, 0.980392, 1)
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Window/Appearance/Panel/Skin0"]
+layout_mode = 0
+offset_left = 10
+offset_top = 192
+offset_right = 240
+offset_bottom = 218
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.72549, 0.768627, 0.839216, 1)
+mouse_filter = 2
+
+[node name="Action" type="TextureButton" parent="Window/Appearance/Panel/Skin0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Appearance/Panel/Skin0/Action"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Appearance/Panel/Skin0/Action/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Skin1" type="Control" parent="Window/Appearance/Panel"]
+layout_mode = 0
+offset_left = 290
+offset_top = 80
+offset_right = 540
+offset_bottom = 310
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="Window/Appearance/Panel/Skin1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+color = Color(0.09, 0.13, 0.21, 0.96)
+mouse_filter = 2
+
+[node name="Preview" type="TextureRect" parent="Window/Appearance/Panel/Skin1"]
+layout_mode = 0
+offset_left = 5
+offset_top = 6
+offset_right = 245
+offset_bottom = 156
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Name" type="Label" parent="Window/Appearance/Panel/Skin1"]
+layout_mode = 0
+offset_left = 10
+offset_top = 160
+offset_right = 240
+offset_bottom = 190
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.933333, 0.952941, 0.980392, 1)
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Window/Appearance/Panel/Skin1"]
+layout_mode = 0
+offset_left = 10
+offset_top = 192
+offset_right = 240
+offset_bottom = 218
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.72549, 0.768627, 0.839216, 1)
+mouse_filter = 2
+
+[node name="Action" type="TextureButton" parent="Window/Appearance/Panel/Skin1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Appearance/Panel/Skin1/Action"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Appearance/Panel/Skin1/Action/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Skin2" type="Control" parent="Window/Appearance/Panel"]
+layout_mode = 0
+offset_left = 560
+offset_top = 80
+offset_right = 810
+offset_bottom = 310
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="Window/Appearance/Panel/Skin2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+color = Color(0.09, 0.13, 0.21, 0.96)
+mouse_filter = 2
+
+[node name="Preview" type="TextureRect" parent="Window/Appearance/Panel/Skin2"]
+layout_mode = 0
+offset_left = 5
+offset_top = 6
+offset_right = 245
+offset_bottom = 156
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Name" type="Label" parent="Window/Appearance/Panel/Skin2"]
+layout_mode = 0
+offset_left = 10
+offset_top = 160
+offset_right = 240
+offset_bottom = 190
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.933333, 0.952941, 0.980392, 1)
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Window/Appearance/Panel/Skin2"]
+layout_mode = 0
+offset_left = 10
+offset_top = 192
+offset_right = 240
+offset_bottom = 218
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.72549, 0.768627, 0.839216, 1)
+mouse_filter = 2
+
+[node name="Action" type="TextureButton" parent="Window/Appearance/Panel/Skin2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Appearance/Panel/Skin2/Action"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Appearance/Panel/Skin2/Action/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Skin3" type="Control" parent="Window/Appearance/Panel"]
+layout_mode = 0
+offset_left = 830
+offset_top = 80
+offset_right = 1080
+offset_bottom = 310
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="Window/Appearance/Panel/Skin3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+color = Color(0.09, 0.13, 0.21, 0.96)
+mouse_filter = 2
+
+[node name="Preview" type="TextureRect" parent="Window/Appearance/Panel/Skin3"]
+layout_mode = 0
+offset_left = 5
+offset_top = 6
+offset_right = 245
+offset_bottom = 156
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Name" type="Label" parent="Window/Appearance/Panel/Skin3"]
+layout_mode = 0
+offset_left = 10
+offset_top = 160
+offset_right = 240
+offset_bottom = 190
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.933333, 0.952941, 0.980392, 1)
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Window/Appearance/Panel/Skin3"]
+layout_mode = 0
+offset_left = 10
+offset_top = 192
+offset_right = 240
+offset_bottom = 218
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.72549, 0.768627, 0.839216, 1)
+mouse_filter = 2
+
+[node name="Action" type="TextureButton" parent="Window/Appearance/Panel/Skin3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Appearance/Panel/Skin3/Action"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Appearance/Panel/Skin3/Action/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Skin4" type="Control" parent="Window/Appearance/Panel"]
+layout_mode = 0
+offset_left = 20
+offset_top = 330
+offset_right = 270
+offset_bottom = 560
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="Window/Appearance/Panel/Skin4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+color = Color(0.09, 0.13, 0.21, 0.96)
+mouse_filter = 2
+
+[node name="Preview" type="TextureRect" parent="Window/Appearance/Panel/Skin4"]
+layout_mode = 0
+offset_left = 5
+offset_top = 6
+offset_right = 245
+offset_bottom = 156
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Name" type="Label" parent="Window/Appearance/Panel/Skin4"]
+layout_mode = 0
+offset_left = 10
+offset_top = 160
+offset_right = 240
+offset_bottom = 190
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.933333, 0.952941, 0.980392, 1)
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Window/Appearance/Panel/Skin4"]
+layout_mode = 0
+offset_left = 10
+offset_top = 192
+offset_right = 240
+offset_bottom = 218
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.72549, 0.768627, 0.839216, 1)
+mouse_filter = 2
+
+[node name="Action" type="TextureButton" parent="Window/Appearance/Panel/Skin4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Appearance/Panel/Skin4/Action"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Appearance/Panel/Skin4/Action/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Skin5" type="Control" parent="Window/Appearance/Panel"]
+layout_mode = 0
+offset_left = 290
+offset_top = 330
+offset_right = 540
+offset_bottom = 560
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="Window/Appearance/Panel/Skin5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+color = Color(0.09, 0.13, 0.21, 0.96)
+mouse_filter = 2
+
+[node name="Preview" type="TextureRect" parent="Window/Appearance/Panel/Skin5"]
+layout_mode = 0
+offset_left = 5
+offset_top = 6
+offset_right = 245
+offset_bottom = 156
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Name" type="Label" parent="Window/Appearance/Panel/Skin5"]
+layout_mode = 0
+offset_left = 10
+offset_top = 160
+offset_right = 240
+offset_bottom = 190
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.933333, 0.952941, 0.980392, 1)
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Window/Appearance/Panel/Skin5"]
+layout_mode = 0
+offset_left = 10
+offset_top = 192
+offset_right = 240
+offset_bottom = 218
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.72549, 0.768627, 0.839216, 1)
+mouse_filter = 2
+
+[node name="Action" type="TextureButton" parent="Window/Appearance/Panel/Skin5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Appearance/Panel/Skin5/Action"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Appearance/Panel/Skin5/Action/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Skin6" type="Control" parent="Window/Appearance/Panel"]
+layout_mode = 0
+offset_left = 560
+offset_top = 330
+offset_right = 810
+offset_bottom = 560
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="Window/Appearance/Panel/Skin6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+color = Color(0.09, 0.13, 0.21, 0.96)
+mouse_filter = 2
+
+[node name="Preview" type="TextureRect" parent="Window/Appearance/Panel/Skin6"]
+layout_mode = 0
+offset_left = 5
+offset_top = 6
+offset_right = 245
+offset_bottom = 156
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Name" type="Label" parent="Window/Appearance/Panel/Skin6"]
+layout_mode = 0
+offset_left = 10
+offset_top = 160
+offset_right = 240
+offset_bottom = 190
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.933333, 0.952941, 0.980392, 1)
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Window/Appearance/Panel/Skin6"]
+layout_mode = 0
+offset_left = 10
+offset_top = 192
+offset_right = 240
+offset_bottom = 218
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.72549, 0.768627, 0.839216, 1)
+mouse_filter = 2
+
+[node name="Action" type="TextureButton" parent="Window/Appearance/Panel/Skin6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Appearance/Panel/Skin6/Action"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Appearance/Panel/Skin6/Action/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Skin7" type="Control" parent="Window/Appearance/Panel"]
+layout_mode = 0
+offset_left = 830
+offset_top = 330
+offset_right = 1080
+offset_bottom = 560
+mouse_filter = 2
+
+[node name="Back" type="ColorRect" parent="Window/Appearance/Panel/Skin7"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+color = Color(0.09, 0.13, 0.21, 0.96)
+mouse_filter = 2
+
+[node name="Preview" type="TextureRect" parent="Window/Appearance/Panel/Skin7"]
+layout_mode = 0
+offset_left = 5
+offset_top = 6
+offset_right = 245
+offset_bottom = 156
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Name" type="Label" parent="Window/Appearance/Panel/Skin7"]
+layout_mode = 0
+offset_left = 10
+offset_top = 160
+offset_right = 240
+offset_bottom = 190
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.933333, 0.952941, 0.980392, 1)
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Window/Appearance/Panel/Skin7"]
+layout_mode = 0
+offset_left = 10
+offset_top = 192
+offset_right = 240
+offset_bottom = 218
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.72549, 0.768627, 0.839216, 1)
+mouse_filter = 2
+
+[node name="Action" type="TextureButton" parent="Window/Appearance/Panel/Skin7"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hover_scale = 1.0
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="Window/Appearance/Panel/Skin7/Action"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Appearance/Panel/Skin7/Action/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 250
+offset_bottom = 230
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Feedback" parent="Window/ResMainUI/btnClose" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/ResMainUI/c133" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/ResMainUI/mcStatus/btnOneKey" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/ResMainUI/getState/Frame1/btnOpenGetGift" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/ResMainUI/onekey/btnConfirm" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/ResMainUI/onekey/btnClosePop" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/ResMainUI/levelupConfirm/btnConfirmLevelup" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/ResMainUI/levelupConfirm/btnCloseConfirm" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Appearance/Panel/Skin0/Action" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Appearance/Panel/Skin1/Action" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Appearance/Panel/Skin2/Action" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Appearance/Panel/Skin3/Action" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Appearance/Panel/Skin4/Action" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Appearance/Panel/Skin5/Action" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Appearance/Panel/Skin6/Action" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Window/Appearance/Panel/Skin7/Action" instance=ExtResource("button_feedback")]

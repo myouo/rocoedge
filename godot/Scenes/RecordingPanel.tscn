@@ -1,0 +1,3473 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/recording_panel.gd" id="script"]
+[ext_resource type="Theme" path="res://Themes/RecordingPlayback.tres" id="playback_theme"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-filter-atlas.png" id="filters"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/8923e044b15feae636469c5ecb3c35abedb41860b8dd539a38c60aaf08a9e60e.tres" id="battle"]
+[ext_resource type="Theme" path="res://Themes/GamePanels.tres" id="game_theme"]
+[ext_resource type="Theme" path="res://Themes/RecordingControls.tres" id="controls_theme"]
+[ext_resource type="Theme" path="res://Themes/RecordingFileDialog.tres" id="dialog_theme"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Ladder/ladder-panels-0.png" id="ladder"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/00897a319233442c900f1a43783fb017011aa431cb35df6c1dce0c6ef8a7fbd8.tres" id="replay_title"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/DFPHaiBaoW12.ttf" id="poster"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="replay_title"]
+resource_local_to_scene = true
+atlas = ExtResource("replay_title")
+region = Rect2(106, 149, 1812, 473)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="check"]
+atlas = ExtResource("filters")
+region = Rect2(1682, 2, 35, 33)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="unchecked"]
+atlas = ExtResource("filters")
+region = Rect2(1721, 2, 31, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="library_panel"]
+atlas = ExtResource("ladder")
+region = Rect2(2, 900, 1228, 761)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="ladder_panel"]
+atlas = ExtResource("ladder")
+region = Rect2(2, 2, 1565, 894)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sidebar"]
+atlas = ExtResource("ladder")
+region = Rect2(1246, 900, 198, 450)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="arrow"]
+atlas = ExtResource("ladder")
+region = Rect2(1751, 2805, 47, 60)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="close"]
+atlas = ExtResource("ladder")
+region = Rect2(2, 2443, 77, 78)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="page_rail"]
+atlas = ExtResource("ladder")
+region = Rect2(1495, 2933, 236, 41)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="divider"]
+atlas = ExtResource("ladder")
+region = Rect2(2, 2242, 1406, 102)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="avatar_frame"]
+atlas = ExtResource("ladder")
+region = Rect2(1395, 2348, 88, 88)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="replay_rail"]
+resource_local_to_scene = true
+atlas = ExtResource("battle")
+region = Rect2(520, 453, 738, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="row_plate"]
+atlas = ExtResource("filters")
+region = Rect2(840, 2, 184, 50)
+filter_clip = true
+
+[sub_resource type="StyleBoxEmpty" id="replay_empty"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxTexture" id="replay_hover"]
+resource_local_to_scene = true
+texture = SubResource("replay_rail")
+texture_margin_left = 10.0
+texture_margin_right = 10.0
+texture_margin_top = 6.0
+texture_margin_bottom = 6.0
+modulate_color = Color(1.1, 1.15, 1.2, 1)
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxTexture" id="replay_toggle_pressed"]
+resource_local_to_scene = true
+texture = SubResource("replay_rail")
+texture_margin_left = 10.0
+texture_margin_right = 10.0
+texture_margin_top = 6.0
+texture_margin_bottom = 6.0
+modulate_color = Color(1.25, 1.12, 0.78, 1)
+content_margin_left = 4.0
+content_margin_right = 4.0
+content_margin_top = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxTexture" id="row_hover_soft"]
+texture = SubResource("row_plate")
+texture_margin_left = 24.0
+texture_margin_right = 24.0
+texture_margin_top = 20.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.85, 0.95, 1, 0.3)
+content_margin_left = 0.0
+content_margin_right = 0.0
+content_margin_top = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="Theme" id="reader_theme"]
+resource_local_to_scene = true
+default_font = ExtResource("font")
+default_font_size = 19
+Label/colors/font_color = Color(0.86,0.94,1,1)
+Button/fonts/font = ExtResource("poster")
+Button/colors/font_color = Color(0.9,0.96,1,1)
+Button/colors/font_hover_color = Color(1,0.91,0.55,1)
+Button/colors/font_pressed_color = Color(1,0.91,0.55,1)
+Button/colors/font_focus_color = Color(0.9,0.96,1,1)
+Button/colors/font_hover_pressed_color = Color(1,0.91,0.55,1)
+Button/colors/font_disabled_color = Color(0.43,0.56,0.71,1)
+Button/styles/normal = SubResource("replay_empty")
+Button/styles/hover = SubResource("replay_hover")
+Button/styles/pressed = SubResource("replay_hover")
+Button/styles/focus = SubResource("replay_hover")
+Button/styles/disabled = SubResource("replay_empty")
+
+[sub_resource type="ButtonGroup" id="export_formats"]
+
+[sub_resource type="ButtonGroup" id="category_filters"]
+
+[node name="RecordingPanel" type="Control"]
+layout_mode = 3
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+visible = false
+z_index = 0
+mouse_filter = 2
+theme = ExtResource("game_theme")
+script = ExtResource("script")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0.01,0.04,0.08,0.35)
+
+[node name="Window" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+mouse_filter = 0
+
+[node name="Background" type="TextureRect" parent="Window"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+texture = SubResource("ladder_panel")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Title" type="TextureRect" parent="Window"]
+layout_mode = 0
+offset_left = 544
+offset_top = 28
+offset_right = 1056
+offset_bottom = 208
+texture = SubResource("replay_title")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Account" type="Label" parent="Window"]
+layout_mode = 0
+offset_left = 375
+offset_top = 210
+offset_right = 1055
+offset_bottom = 240
+text = ""
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+visible = false
+
+[node name="Close" type="TextureButton" parent="Window"]
+layout_mode = 0
+offset_left = 1456
+offset_top = 134
+offset_right = 1533
+offset_bottom = 212
+texture_normal = SubResource("close")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+press_scale = 0.9
+hover_scale = 1.04
+
+[node name="ButtonContent" type="Control" parent="Window/Close"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 77
+offset_bottom = 78
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Close/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 77
+offset_bottom = 78
+texture = SubResource("close")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Feedback" parent="Window/Close" instance=ExtResource("button_feedback")]
+
+[node name="Library" type="Control" parent="Window"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+mouse_filter = 2
+theme = ExtResource("controls_theme")
+
+[node name="LocalAccountLabel" type="Label" parent="Window/Library"]
+layout_mode = 0
+offset_left = 150
+offset_top = 742
+offset_right = 250
+offset_bottom = 774
+text = "本机账号"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="LocalAccount" type="OptionButton" parent="Window/Library"]
+layout_mode = 0
+offset_left = 252
+offset_top = 736
+offset_right = 500
+offset_bottom = 778
+visible = false
+mouse_filter = 0
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 18
+
+[node name="TabBand" type="TextureRect" parent="Window/Library"]
+layout_mode = 0
+offset_left = 150
+offset_top = 222
+offset_right = 1092
+offset_bottom = 288
+texture = SubResource("divider")
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 0
+modulate = Color(0.82,0.88,0.96,1)
+
+[node name="Filter0" type="Button" parent="Window/Library"]
+layout_mode = 0
+offset_left = 150
+offset_top = 228
+offset_right = 300
+offset_bottom = 282
+text = "全部"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("category_filters")
+theme_type_variation = &"RecordingCategory"
+theme_override_font_sizes/font_size = 22
+
+[node name="ButtonContent" type="Control" parent="Window/Library/Filter0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 54
+mouse_filter = 2
+
+[node name="Filter1" type="Button" parent="Window/Library"]
+layout_mode = 0
+offset_left = 308
+offset_top = 228
+offset_right = 458
+offset_bottom = 282
+text = "自由"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("category_filters")
+theme_type_variation = &"RecordingCategory"
+theme_override_font_sizes/font_size = 22
+
+[node name="ButtonContent" type="Control" parent="Window/Library/Filter1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 54
+mouse_filter = 2
+
+[node name="Filter2" type="Button" parent="Window/Library"]
+layout_mode = 0
+offset_left = 466
+offset_top = 228
+offset_right = 616
+offset_bottom = 282
+text = "擂台"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("category_filters")
+theme_type_variation = &"RecordingCategory"
+theme_override_font_sizes/font_size = 22
+
+[node name="ButtonContent" type="Control" parent="Window/Library/Filter2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 54
+mouse_filter = 2
+
+[node name="Filter3" type="Button" parent="Window/Library"]
+layout_mode = 0
+offset_left = 624
+offset_top = 228
+offset_right = 774
+offset_bottom = 282
+text = "天梯"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("category_filters")
+theme_type_variation = &"RecordingCategory"
+theme_override_font_sizes/font_size = 22
+
+[node name="ButtonContent" type="Control" parent="Window/Library/Filter3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 54
+mouse_filter = 2
+
+[node name="Filter4" type="Button" parent="Window/Library"]
+layout_mode = 0
+offset_left = 782
+offset_top = 228
+offset_right = 932
+offset_bottom = 282
+text = "系别"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("category_filters")
+theme_type_variation = &"RecordingCategory"
+theme_override_font_sizes/font_size = 22
+
+[node name="ButtonContent" type="Control" parent="Window/Library/Filter4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 54
+mouse_filter = 2
+
+[node name="Filter5" type="Button" parent="Window/Library"]
+layout_mode = 0
+offset_left = 940
+offset_top = 228
+offset_right = 1090
+offset_bottom = 282
+text = "其他"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("category_filters")
+theme_type_variation = &"RecordingCategory"
+theme_override_font_sizes/font_size = 22
+
+[node name="ButtonContent" type="Control" parent="Window/Library/Filter5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 54
+mouse_filter = 2
+
+[node name="Count" type="Label" parent="Window/Library"]
+layout_mode = 0
+offset_left = 150
+offset_top = 292
+offset_right = 750
+offset_bottom = 324
+text = "共 0 场回放"
+theme_override_font_sizes/font_size = 19
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="Import" type="Button" parent="Window/Library"]
+layout_mode = 0
+offset_left = 1238
+offset_top = 224
+offset_right = 1376
+offset_bottom = 278
+text = "导入回放"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingAction"
+
+[node name="Refresh" type="Button" parent="Window/Library"]
+layout_mode = 0
+offset_left = 1380
+offset_top = 224
+offset_right = 1490
+offset_bottom = 278
+text = "刷新"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingAction"
+
+[node name="Row0" type="Control" parent="Window/Library"]
+layout_mode = 0
+offset_left = 150
+offset_top = 326
+offset_right = 1490
+offset_bottom = 402
+visible = false
+mouse_filter = 2
+
+[node name="Band" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1340
+offset_bottom = 76
+texture = SubResource("divider")
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 0
+modulate = Color(0.78,0.86,0.98,0.62)
+
+[node name="Select" type="Button" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1180
+offset_bottom = 76
+text = ""
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingRowChoice"
+theme_override_styles/hover = SubResource("row_hover_soft")
+
+[node name="SelectedFrame" type="NinePatchRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1340
+offset_bottom = 76
+texture = SubResource("row_plate")
+patch_margin_left = 24
+patch_margin_right = 24
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+visible = false
+modulate = Color(1.55,0.85,0.2,1)
+
+[node name="SelectedSurface" type="NinePatchRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 3
+offset_top = 3
+offset_right = 1337
+offset_bottom = 73
+texture = SubResource("row_plate")
+patch_margin_left = 24
+patch_margin_right = 24
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+visible = false
+modulate = Color(0.26,0.44,0.74,0.98)
+
+[node name="Selected" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 8
+offset_top = 15
+offset_right = 44
+offset_bottom = 61
+texture = SubResource("arrow")
+expand_mode = 1
+mouse_filter = 2
+visible = true
+
+[node name="Players" type="Label" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 52
+offset_top = 2
+offset_right = 470
+offset_bottom = 40
+text = ""
+theme_override_font_sizes/font_size = 28
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+
+[node name="Date" type="Label" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 52
+offset_top = 40
+offset_right = 192
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="Kind" type="Label" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 196
+offset_top = 40
+offset_right = 296
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(1,0.9,0.42,1)
+
+[node name="Account" type="Label" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 304
+offset_top = 40
+offset_right = 470
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="OwnFrame0" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 478
+offset_top = 15
+offset_right = 524
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon0" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 482
+offset_top = 19
+offset_right = 520
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame1" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 526
+offset_top = 15
+offset_right = 572
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon1" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 530
+offset_top = 19
+offset_right = 568
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame2" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 574
+offset_top = 15
+offset_right = 620
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon2" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 578
+offset_top = 19
+offset_right = 616
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame3" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 622
+offset_top = 15
+offset_right = 668
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon3" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 626
+offset_top = 19
+offset_right = 664
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame4" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 670
+offset_top = 15
+offset_right = 716
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon4" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 674
+offset_top = 19
+offset_right = 712
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame5" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 718
+offset_top = 15
+offset_right = 764
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon5" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 722
+offset_top = 19
+offset_right = 760
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnLineupUnknown" type="Label" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 478
+offset_top = 26
+offset_right = 764
+offset_bottom = 50
+text = "阵容未记录"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="RivalFrame0" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 888
+offset_top = 15
+offset_right = 934
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon0" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 892
+offset_top = 19
+offset_right = 930
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame1" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 936
+offset_top = 15
+offset_right = 982
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon1" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 940
+offset_top = 19
+offset_right = 978
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame2" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 984
+offset_top = 15
+offset_right = 1030
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon2" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 988
+offset_top = 19
+offset_right = 1026
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame3" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 1032
+offset_top = 15
+offset_right = 1078
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon3" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 1036
+offset_top = 19
+offset_right = 1074
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame4" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 1080
+offset_top = 15
+offset_right = 1126
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon4" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 1084
+offset_top = 19
+offset_right = 1122
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame5" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 1128
+offset_top = 15
+offset_right = 1174
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon5" type="TextureRect" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 1132
+offset_top = 19
+offset_right = 1170
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalLineupUnknown" type="Label" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 888
+offset_top = 26
+offset_right = 1174
+offset_bottom = 50
+text = "阵容未记录"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="Rounds" type="Label" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 772
+offset_top = 17
+offset_right = 880
+offset_bottom = 59
+text = ""
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1,0.92,0.45,1)
+
+[node name="Replay" type="Button" parent="Window/Library/Row0"]
+layout_mode = 0
+offset_left = 1186
+offset_top = 11
+offset_right = 1324
+offset_bottom = 65
+text = "播放"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingAction"
+theme_override_font_sizes/font_size = 24
+
+[node name="Row1" type="Control" parent="Window/Library"]
+layout_mode = 0
+offset_left = 150
+offset_top = 406
+offset_right = 1490
+offset_bottom = 482
+visible = false
+mouse_filter = 2
+
+[node name="Band" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1340
+offset_bottom = 76
+texture = SubResource("divider")
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 0
+modulate = Color(0.78,0.86,0.98,0.62)
+
+[node name="Select" type="Button" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1180
+offset_bottom = 76
+text = ""
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingRowChoice"
+theme_override_styles/hover = SubResource("row_hover_soft")
+
+[node name="SelectedFrame" type="NinePatchRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1340
+offset_bottom = 76
+texture = SubResource("row_plate")
+patch_margin_left = 24
+patch_margin_right = 24
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+visible = false
+modulate = Color(1.55,0.85,0.2,1)
+
+[node name="SelectedSurface" type="NinePatchRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 3
+offset_top = 3
+offset_right = 1337
+offset_bottom = 73
+texture = SubResource("row_plate")
+patch_margin_left = 24
+patch_margin_right = 24
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+visible = false
+modulate = Color(0.26,0.44,0.74,0.98)
+
+[node name="Selected" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 8
+offset_top = 15
+offset_right = 44
+offset_bottom = 61
+texture = SubResource("arrow")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Players" type="Label" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 52
+offset_top = 2
+offset_right = 470
+offset_bottom = 40
+text = ""
+theme_override_font_sizes/font_size = 28
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+
+[node name="Date" type="Label" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 52
+offset_top = 40
+offset_right = 192
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="Kind" type="Label" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 196
+offset_top = 40
+offset_right = 296
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(1,0.9,0.42,1)
+
+[node name="Account" type="Label" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 304
+offset_top = 40
+offset_right = 470
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="OwnFrame0" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 478
+offset_top = 15
+offset_right = 524
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon0" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 482
+offset_top = 19
+offset_right = 520
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame1" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 526
+offset_top = 15
+offset_right = 572
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon1" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 530
+offset_top = 19
+offset_right = 568
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame2" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 574
+offset_top = 15
+offset_right = 620
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon2" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 578
+offset_top = 19
+offset_right = 616
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame3" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 622
+offset_top = 15
+offset_right = 668
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon3" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 626
+offset_top = 19
+offset_right = 664
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame4" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 670
+offset_top = 15
+offset_right = 716
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon4" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 674
+offset_top = 19
+offset_right = 712
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame5" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 718
+offset_top = 15
+offset_right = 764
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon5" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 722
+offset_top = 19
+offset_right = 760
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnLineupUnknown" type="Label" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 478
+offset_top = 26
+offset_right = 764
+offset_bottom = 50
+text = "阵容未记录"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="RivalFrame0" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 888
+offset_top = 15
+offset_right = 934
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon0" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 892
+offset_top = 19
+offset_right = 930
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame1" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 936
+offset_top = 15
+offset_right = 982
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon1" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 940
+offset_top = 19
+offset_right = 978
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame2" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 984
+offset_top = 15
+offset_right = 1030
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon2" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 988
+offset_top = 19
+offset_right = 1026
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame3" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 1032
+offset_top = 15
+offset_right = 1078
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon3" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 1036
+offset_top = 19
+offset_right = 1074
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame4" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 1080
+offset_top = 15
+offset_right = 1126
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon4" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 1084
+offset_top = 19
+offset_right = 1122
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame5" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 1128
+offset_top = 15
+offset_right = 1174
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon5" type="TextureRect" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 1132
+offset_top = 19
+offset_right = 1170
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalLineupUnknown" type="Label" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 888
+offset_top = 26
+offset_right = 1174
+offset_bottom = 50
+text = "阵容未记录"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="Rounds" type="Label" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 772
+offset_top = 17
+offset_right = 880
+offset_bottom = 59
+text = ""
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1,0.92,0.45,1)
+
+[node name="Replay" type="Button" parent="Window/Library/Row1"]
+layout_mode = 0
+offset_left = 1186
+offset_top = 11
+offset_right = 1324
+offset_bottom = 65
+text = "播放"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingAction"
+theme_override_font_sizes/font_size = 24
+
+[node name="Row2" type="Control" parent="Window/Library"]
+layout_mode = 0
+offset_left = 150
+offset_top = 486
+offset_right = 1490
+offset_bottom = 562
+visible = false
+mouse_filter = 2
+
+[node name="Band" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1340
+offset_bottom = 76
+texture = SubResource("divider")
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 0
+modulate = Color(0.78,0.86,0.98,0.62)
+
+[node name="Select" type="Button" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1180
+offset_bottom = 76
+text = ""
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingRowChoice"
+theme_override_styles/hover = SubResource("row_hover_soft")
+
+[node name="SelectedFrame" type="NinePatchRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1340
+offset_bottom = 76
+texture = SubResource("row_plate")
+patch_margin_left = 24
+patch_margin_right = 24
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+visible = false
+modulate = Color(1.55,0.85,0.2,1)
+
+[node name="SelectedSurface" type="NinePatchRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 3
+offset_top = 3
+offset_right = 1337
+offset_bottom = 73
+texture = SubResource("row_plate")
+patch_margin_left = 24
+patch_margin_right = 24
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+visible = false
+modulate = Color(0.26,0.44,0.74,0.98)
+
+[node name="Selected" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 8
+offset_top = 15
+offset_right = 44
+offset_bottom = 61
+texture = SubResource("arrow")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Players" type="Label" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 52
+offset_top = 2
+offset_right = 470
+offset_bottom = 40
+text = ""
+theme_override_font_sizes/font_size = 28
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+
+[node name="Date" type="Label" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 52
+offset_top = 40
+offset_right = 192
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="Kind" type="Label" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 196
+offset_top = 40
+offset_right = 296
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(1,0.9,0.42,1)
+
+[node name="Account" type="Label" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 304
+offset_top = 40
+offset_right = 470
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="OwnFrame0" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 478
+offset_top = 15
+offset_right = 524
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon0" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 482
+offset_top = 19
+offset_right = 520
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame1" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 526
+offset_top = 15
+offset_right = 572
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon1" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 530
+offset_top = 19
+offset_right = 568
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame2" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 574
+offset_top = 15
+offset_right = 620
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon2" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 578
+offset_top = 19
+offset_right = 616
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame3" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 622
+offset_top = 15
+offset_right = 668
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon3" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 626
+offset_top = 19
+offset_right = 664
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame4" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 670
+offset_top = 15
+offset_right = 716
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon4" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 674
+offset_top = 19
+offset_right = 712
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame5" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 718
+offset_top = 15
+offset_right = 764
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon5" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 722
+offset_top = 19
+offset_right = 760
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnLineupUnknown" type="Label" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 478
+offset_top = 26
+offset_right = 764
+offset_bottom = 50
+text = "阵容未记录"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="RivalFrame0" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 888
+offset_top = 15
+offset_right = 934
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon0" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 892
+offset_top = 19
+offset_right = 930
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame1" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 936
+offset_top = 15
+offset_right = 982
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon1" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 940
+offset_top = 19
+offset_right = 978
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame2" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 984
+offset_top = 15
+offset_right = 1030
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon2" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 988
+offset_top = 19
+offset_right = 1026
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame3" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 1032
+offset_top = 15
+offset_right = 1078
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon3" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 1036
+offset_top = 19
+offset_right = 1074
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame4" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 1080
+offset_top = 15
+offset_right = 1126
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon4" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 1084
+offset_top = 19
+offset_right = 1122
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame5" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 1128
+offset_top = 15
+offset_right = 1174
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon5" type="TextureRect" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 1132
+offset_top = 19
+offset_right = 1170
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalLineupUnknown" type="Label" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 888
+offset_top = 26
+offset_right = 1174
+offset_bottom = 50
+text = "阵容未记录"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="Rounds" type="Label" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 772
+offset_top = 17
+offset_right = 880
+offset_bottom = 59
+text = ""
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1,0.92,0.45,1)
+
+[node name="Replay" type="Button" parent="Window/Library/Row2"]
+layout_mode = 0
+offset_left = 1186
+offset_top = 11
+offset_right = 1324
+offset_bottom = 65
+text = "播放"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingAction"
+theme_override_font_sizes/font_size = 24
+
+[node name="Row3" type="Control" parent="Window/Library"]
+layout_mode = 0
+offset_left = 150
+offset_top = 566
+offset_right = 1490
+offset_bottom = 642
+visible = false
+mouse_filter = 2
+
+[node name="Band" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1340
+offset_bottom = 76
+texture = SubResource("divider")
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 0
+modulate = Color(0.78,0.86,0.98,0.62)
+
+[node name="Select" type="Button" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1180
+offset_bottom = 76
+text = ""
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingRowChoice"
+theme_override_styles/hover = SubResource("row_hover_soft")
+
+[node name="SelectedFrame" type="NinePatchRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1340
+offset_bottom = 76
+texture = SubResource("row_plate")
+patch_margin_left = 24
+patch_margin_right = 24
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+visible = false
+modulate = Color(1.55,0.85,0.2,1)
+
+[node name="SelectedSurface" type="NinePatchRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 3
+offset_top = 3
+offset_right = 1337
+offset_bottom = 73
+texture = SubResource("row_plate")
+patch_margin_left = 24
+patch_margin_right = 24
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+visible = false
+modulate = Color(0.26,0.44,0.74,0.98)
+
+[node name="Selected" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 8
+offset_top = 15
+offset_right = 44
+offset_bottom = 61
+texture = SubResource("arrow")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Players" type="Label" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 52
+offset_top = 2
+offset_right = 470
+offset_bottom = 40
+text = ""
+theme_override_font_sizes/font_size = 28
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+
+[node name="Date" type="Label" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 52
+offset_top = 40
+offset_right = 192
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="Kind" type="Label" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 196
+offset_top = 40
+offset_right = 296
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(1,0.9,0.42,1)
+
+[node name="Account" type="Label" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 304
+offset_top = 40
+offset_right = 470
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="OwnFrame0" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 478
+offset_top = 15
+offset_right = 524
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon0" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 482
+offset_top = 19
+offset_right = 520
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame1" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 526
+offset_top = 15
+offset_right = 572
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon1" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 530
+offset_top = 19
+offset_right = 568
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame2" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 574
+offset_top = 15
+offset_right = 620
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon2" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 578
+offset_top = 19
+offset_right = 616
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame3" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 622
+offset_top = 15
+offset_right = 668
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon3" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 626
+offset_top = 19
+offset_right = 664
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame4" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 670
+offset_top = 15
+offset_right = 716
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon4" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 674
+offset_top = 19
+offset_right = 712
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame5" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 718
+offset_top = 15
+offset_right = 764
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon5" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 722
+offset_top = 19
+offset_right = 760
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnLineupUnknown" type="Label" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 478
+offset_top = 26
+offset_right = 764
+offset_bottom = 50
+text = "阵容未记录"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="RivalFrame0" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 888
+offset_top = 15
+offset_right = 934
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon0" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 892
+offset_top = 19
+offset_right = 930
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame1" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 936
+offset_top = 15
+offset_right = 982
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon1" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 940
+offset_top = 19
+offset_right = 978
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame2" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 984
+offset_top = 15
+offset_right = 1030
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon2" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 988
+offset_top = 19
+offset_right = 1026
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame3" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 1032
+offset_top = 15
+offset_right = 1078
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon3" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 1036
+offset_top = 19
+offset_right = 1074
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame4" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 1080
+offset_top = 15
+offset_right = 1126
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon4" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 1084
+offset_top = 19
+offset_right = 1122
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame5" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 1128
+offset_top = 15
+offset_right = 1174
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon5" type="TextureRect" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 1132
+offset_top = 19
+offset_right = 1170
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalLineupUnknown" type="Label" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 888
+offset_top = 26
+offset_right = 1174
+offset_bottom = 50
+text = "阵容未记录"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="Rounds" type="Label" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 772
+offset_top = 17
+offset_right = 880
+offset_bottom = 59
+text = ""
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1,0.92,0.45,1)
+
+[node name="Replay" type="Button" parent="Window/Library/Row3"]
+layout_mode = 0
+offset_left = 1186
+offset_top = 11
+offset_right = 1324
+offset_bottom = 65
+text = "播放"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingAction"
+theme_override_font_sizes/font_size = 24
+
+[node name="Row4" type="Control" parent="Window/Library"]
+layout_mode = 0
+offset_left = 150
+offset_top = 646
+offset_right = 1490
+offset_bottom = 722
+visible = false
+mouse_filter = 2
+
+[node name="Band" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1340
+offset_bottom = 76
+texture = SubResource("divider")
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 0
+modulate = Color(0.78,0.86,0.98,0.62)
+
+[node name="Select" type="Button" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1180
+offset_bottom = 76
+text = ""
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingRowChoice"
+theme_override_styles/hover = SubResource("row_hover_soft")
+
+[node name="SelectedFrame" type="NinePatchRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1340
+offset_bottom = 76
+texture = SubResource("row_plate")
+patch_margin_left = 24
+patch_margin_right = 24
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+visible = false
+modulate = Color(1.55,0.85,0.2,1)
+
+[node name="SelectedSurface" type="NinePatchRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 3
+offset_top = 3
+offset_right = 1337
+offset_bottom = 73
+texture = SubResource("row_plate")
+patch_margin_left = 24
+patch_margin_right = 24
+patch_margin_top = 20
+patch_margin_bottom = 20
+mouse_filter = 2
+visible = false
+modulate = Color(0.26,0.44,0.74,0.98)
+
+[node name="Selected" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 8
+offset_top = 15
+offset_right = 44
+offset_bottom = 61
+texture = SubResource("arrow")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Players" type="Label" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 52
+offset_top = 2
+offset_right = 470
+offset_bottom = 40
+text = ""
+theme_override_font_sizes/font_size = 28
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+
+[node name="Date" type="Label" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 52
+offset_top = 40
+offset_right = 192
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="Kind" type="Label" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 196
+offset_top = 40
+offset_right = 296
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(1,0.9,0.42,1)
+
+[node name="Account" type="Label" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 304
+offset_top = 40
+offset_right = 470
+offset_bottom = 70
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="OwnFrame0" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 478
+offset_top = 15
+offset_right = 524
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon0" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 482
+offset_top = 19
+offset_right = 520
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame1" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 526
+offset_top = 15
+offset_right = 572
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon1" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 530
+offset_top = 19
+offset_right = 568
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame2" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 574
+offset_top = 15
+offset_right = 620
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon2" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 578
+offset_top = 19
+offset_right = 616
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame3" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 622
+offset_top = 15
+offset_right = 668
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon3" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 626
+offset_top = 19
+offset_right = 664
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame4" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 670
+offset_top = 15
+offset_right = 716
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon4" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 674
+offset_top = 19
+offset_right = 712
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnFrame5" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 718
+offset_top = 15
+offset_right = 764
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="OwnIcon5" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 722
+offset_top = 19
+offset_right = 760
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="OwnLineupUnknown" type="Label" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 478
+offset_top = 26
+offset_right = 764
+offset_bottom = 50
+text = "阵容未记录"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="RivalFrame0" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 888
+offset_top = 15
+offset_right = 934
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon0" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 892
+offset_top = 19
+offset_right = 930
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame1" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 936
+offset_top = 15
+offset_right = 982
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon1" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 940
+offset_top = 19
+offset_right = 978
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame2" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 984
+offset_top = 15
+offset_right = 1030
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon2" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 988
+offset_top = 19
+offset_right = 1026
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame3" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 1032
+offset_top = 15
+offset_right = 1078
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon3" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 1036
+offset_top = 19
+offset_right = 1074
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame4" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 1080
+offset_top = 15
+offset_right = 1126
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon4" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 1084
+offset_top = 19
+offset_right = 1122
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalFrame5" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 1128
+offset_top = 15
+offset_right = 1174
+offset_bottom = 61
+texture = SubResource("avatar_frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="RivalIcon5" type="TextureRect" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 1132
+offset_top = 19
+offset_right = 1170
+offset_bottom = 57
+script = ExtResource("remote")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="RivalLineupUnknown" type="Label" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 888
+offset_top = 26
+offset_right = 1174
+offset_bottom = 50
+text = "阵容未记录"
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+visible = false
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="Rounds" type="Label" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 772
+offset_top = 17
+offset_right = 880
+offset_bottom = 59
+text = ""
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1,0.92,0.45,1)
+
+[node name="Replay" type="Button" parent="Window/Library/Row4"]
+layout_mode = 0
+offset_left = 1186
+offset_top = 11
+offset_right = 1324
+offset_bottom = 65
+text = "播放"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingAction"
+theme_override_font_sizes/font_size = 24
+
+[node name="Empty" type="Control" parent="Window/Library"]
+layout_mode = 0
+offset_left = 150
+offset_top = 326
+offset_right = 1490
+offset_bottom = 716
+mouse_filter = 2
+visible = false
+
+[node name="Artwork" type="Label" parent="Window/Library/Empty"]
+layout_mode = 0
+offset_left = 300
+offset_top = 120
+offset_right = 1340
+offset_bottom = 199
+text = "还没有回放"
+theme_override_font_sizes/font_size = 36
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+
+[node name="Previous" type="TextureButton" parent="Window/Library"]
+layout_mode = 0
+offset_left = 664
+offset_top = 738
+offset_right = 701
+offset_bottom = 784
+texture_normal = SubResource("arrow")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+press_scale = 0.9
+hover_scale = 1.04
+flip_h = true
+
+[node name="ButtonContent" type="Control" parent="Window/Library/Previous"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 37
+offset_bottom = 46
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Library/Previous/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 37
+offset_bottom = 46
+texture = SubResource("arrow")
+expand_mode = 1
+mouse_filter = 2
+flip_h = true
+
+[node name="Feedback" parent="Window/Library/Previous" instance=ExtResource("button_feedback")]
+
+[node name="PageBackground" type="TextureRect" parent="Window/Library"]
+layout_mode = 0
+offset_left = 713
+offset_top = 742
+offset_right = 928
+offset_bottom = 780
+texture = SubResource("page_rail")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Page" type="Label" parent="Window/Library"]
+layout_mode = 0
+offset_left = 713
+offset_top = 738
+offset_right = 928
+offset_bottom = 784
+text = "1 / 1"
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+
+[node name="Next" type="TextureButton" parent="Window/Library"]
+layout_mode = 0
+offset_left = 940
+offset_top = 738
+offset_right = 977
+offset_bottom = 784
+texture_normal = SubResource("arrow")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+press_scale = 0.9
+hover_scale = 1.04
+
+[node name="ButtonContent" type="Control" parent="Window/Library/Next"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 37
+offset_bottom = 46
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Window/Library/Next/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 37
+offset_bottom = 46
+texture = SubResource("arrow")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Feedback" parent="Window/Library/Next" instance=ExtResource("button_feedback")]
+
+[node name="SelectionBand" type="TextureRect" parent="Window/Library"]
+layout_mode = 0
+offset_left = 150
+offset_top = 790
+offset_right = 1490
+offset_bottom = 854
+texture = SubResource("divider")
+expand_mode = 1
+mouse_filter = 2
+stretch_mode = 0
+modulate = Color(0.92,0.96,1,1)
+
+[node name="SelectionLabel" type="Label" parent="Window/Library"]
+layout_mode = 0
+offset_left = 174
+offset_top = 798
+offset_right = 284
+offset_bottom = 846
+text = "已选对局"
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="Selection" type="Label" parent="Window/Library"]
+layout_mode = 0
+offset_left = 300
+offset_top = 798
+offset_right = 1110
+offset_bottom = 846
+text = "请选择一场回放"
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+
+[node name="Export" type="Button" parent="Window/Library"]
+layout_mode = 0
+offset_left = 1150
+offset_top = 794
+offset_right = 1330
+offset_bottom = 848
+text = "导出回放"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingAction"
+
+[node name="Upload" type="Button" parent="Window/Library"]
+layout_mode = 0
+offset_left = 1340
+offset_top = 794
+offset_right = 1490
+offset_bottom = 848
+text = "诊断上传"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingAction"
+
+[node name="Enabled" type="Button" parent="Window/Library"]
+layout_mode = 0
+offset_left = 150
+offset_top = 739
+offset_right = 360
+offset_bottom = 783
+text = "本地录制：开启"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = true
+theme_type_variation = &"RecordingToggle"
+theme_override_font_sizes/font_size = 20
+
+[node name="Status" type="Label" parent="Window"]
+layout_mode = 0
+offset_left = 390
+offset_top = 866
+offset_right = 1440
+offset_bottom = 896
+text = ""
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+
+[node name="Reader" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+mouse_filter = 2
+visible = false
+theme = ExtResource("playback_theme")
+
+[node name="Toolbar" type="NinePatchRect" parent="Reader"]
+layout_mode = 0
+offset_left = 310
+offset_top = 184
+offset_right = 1290
+offset_bottom = 232
+texture = SubResource("replay_rail")
+patch_margin_left = 12
+patch_margin_top = 8
+patch_margin_right = 12
+patch_margin_bottom = 8
+mouse_filter = 0
+theme = SubResource("reader_theme")
+metadata/deferred_ui_properties = PackedStringArray("texture", "theme")
+
+[node name="Position" type="HSlider" parent="Reader/Toolbar"]
+layout_mode = 0
+offset_left = 368
+offset_top = 8
+offset_right = 784.0
+offset_bottom = 59.2
+scale = Vector2(0.625, 0.625)
+step = 1.0
+min_value = 0.0
+max_value = 1.0
+theme = ExtResource("playback_theme")
+
+[node name="PreviousRound" type="Button" parent="Reader/Toolbar"]
+layout_mode = 0
+offset_left = 12
+offset_top = 8
+offset_right = 112
+offset_bottom = 40
+text = "上一回合"
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Play" type="Button" parent="Reader/Toolbar"]
+layout_mode = 0
+offset_left = 120
+offset_top = 8
+offset_right = 176
+offset_bottom = 40
+text = "暂停"
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="NextRound" type="Button" parent="Reader/Toolbar"]
+layout_mode = 0
+offset_left = 184
+offset_top = 8
+offset_right = 284
+offset_bottom = 40
+text = "下一回合"
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Previous" type="Button" parent="Reader/Toolbar"]
+layout_mode = 0
+offset_left = 292
+offset_top = 8
+offset_right = 324
+offset_bottom = 40
+text = "‹"
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Next" type="Button" parent="Reader/Toolbar"]
+layout_mode = 0
+offset_left = 328
+offset_top = 8
+offset_right = 360
+offset_bottom = 40
+text = "›"
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Hide" type="Button" parent="Reader/Toolbar"]
+layout_mode = 0
+offset_left = 838
+offset_top = 8
+offset_right = 894
+offset_bottom = 40
+text = "收起"
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Close" type="Button" parent="Reader/Toolbar"]
+layout_mode = 0
+offset_left = 900
+offset_top = 8
+offset_right = 968
+offset_bottom = 40
+text = "退出"
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Mirror" type="Button" parent="Reader/Toolbar"]
+layout_mode = 0
+offset_left = 776
+offset_top = 8
+offset_right = 832
+offset_bottom = 40
+text = "镜像"
+mouse_default_cursor_shape = 2
+toggle_mode = true
+tooltip_text = "镜像模式：互换双方与透视视角"
+theme_override_styles/pressed = SubResource("replay_toggle_pressed")
+theme_override_styles/hover_pressed = SubResource("replay_toggle_pressed")
+metadata/deferred_ui_properties = PackedStringArray("theme_override_styles/pressed", "theme_override_styles/hover_pressed")
+
+[node name="Frame" type="Label" parent="Reader/Toolbar"]
+layout_mode = 0
+offset_left = 638
+offset_top = 8
+offset_right = 770
+offset_bottom = 40
+text = ""
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 1
+text_overrun_behavior = 3
+
+[node name="StatusPanel" type="NinePatchRect" parent="Reader/Toolbar"]
+layout_mode = 0
+offset_left = 130
+offset_top = 52
+offset_right = 850
+offset_bottom = 86
+visible = false
+texture = SubResource("replay_rail")
+patch_margin_left = 12
+patch_margin_top = 8
+patch_margin_right = 12
+patch_margin_bottom = 8
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Status" type="Label" parent="Reader/Toolbar/StatusPanel"]
+layout_mode = 0
+offset_left = 12
+offset_top = 0
+offset_right = 708
+offset_bottom = 34
+text = ""
+theme_override_font_sizes/font_size = 18
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+
+[node name="ShowControls" type="TextureButton" parent="Reader"]
+layout_mode = 0
+offset_left = 1180
+offset_top = 184
+offset_right = 1290
+offset_bottom = 218
+texture_normal = SubResource("replay_rail")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+press_scale = 0.9
+hover_scale = 1.04
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="Reader/ShowControls"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 110
+offset_bottom = 34
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Reader/ShowControls/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 110
+offset_bottom = 34
+texture = SubResource("replay_rail")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Caption" type="Label" parent="Reader/ShowControls/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 110
+offset_bottom = 34
+text = "回放控制"
+theme_override_font_sizes/font_size = 20
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("poster")
+theme_override_colors/font_color = Color(1,1,1,1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0,0,0,1)
+
+[node name="Feedback" parent="Reader/ShowControls" instance=ExtResource("button_feedback")]
+
+[node name="ExportOptions" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+visible = false
+mouse_filter = 0
+
+[node name="Shade" type="ColorRect" parent="ExportOptions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0.01,0.04,0.08,0.62)
+
+[node name="Panel" type="NinePatchRect" parent="ExportOptions"]
+layout_mode = 0
+offset_left = 360
+offset_top = 90.0
+offset_right = 1240
+offset_bottom = 810.0
+texture = SubResource("library_panel")
+patch_margin_left = 110
+patch_margin_right = 110
+patch_margin_top = 110
+patch_margin_bottom = 130
+mouse_filter = 0
+theme = ExtResource("controls_theme")
+
+[node name="Title" type="Label" parent="ExportOptions/Panel"]
+layout_mode = 0
+offset_left = 120
+offset_top = 88
+offset_right = 680
+offset_bottom = 136
+text = "导出回放"
+theme_override_font_sizes/font_size = 32
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+
+[node name="Close" type="TextureButton" parent="ExportOptions/Panel"]
+layout_mode = 0
+offset_left = 716
+offset_top = 88
+offset_right = 764
+offset_bottom = 136
+texture_normal = SubResource("close")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+press_scale = 0.9
+hover_scale = 1.04
+focus_next = NodePath("../Format0")
+focus_previous = NodePath("../Cancel")
+
+[node name="ButtonContent" type="Control" parent="ExportOptions/Panel/Close"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48
+offset_bottom = 48
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ExportOptions/Panel/Close/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48
+offset_bottom = 48
+texture = SubResource("close")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Feedback" parent="ExportOptions/Panel/Close" instance=ExtResource("button_feedback")]
+
+[node name="UploadResult" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+visible = false
+mouse_filter = 0
+
+[node name="Shade" type="ColorRect" parent="UploadResult"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0.01,0.04,0.08,0.62)
+
+[node name="Panel" type="NinePatchRect" parent="UploadResult"]
+layout_mode = 0
+offset_left = 360
+offset_top = 200.0
+offset_right = 1240
+offset_bottom = 700.0
+texture = SubResource("library_panel")
+patch_margin_left = 110
+patch_margin_right = 110
+patch_margin_top = 110
+patch_margin_bottom = 130
+mouse_filter = 0
+theme = ExtResource("controls_theme")
+
+[node name="Title" type="Label" parent="UploadResult/Panel"]
+layout_mode = 0
+offset_left = 120
+offset_top = 88
+offset_right = 680
+offset_bottom = 136
+text = "诊断上传"
+theme_override_font_sizes/font_size = 32
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+
+[node name="Close" type="TextureButton" parent="UploadResult/Panel"]
+layout_mode = 0
+offset_left = 716
+offset_top = 88
+offset_right = 764
+offset_bottom = 136
+texture_normal = SubResource("close")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+press_scale = 0.9
+hover_scale = 1.04
+
+[node name="ButtonContent" type="Control" parent="UploadResult/Panel/Close"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48
+offset_bottom = 48
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="UploadResult/Panel/Close/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 48
+offset_bottom = 48
+texture = SubResource("close")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Feedback" parent="UploadResult/Panel/Close" instance=ExtResource("button_feedback")]
+
+[node name="Recording" type="Label" parent="ExportOptions/Panel"]
+layout_mode = 0
+offset_left = 120
+offset_top = 144
+offset_right = 760
+offset_bottom = 182
+text = ""
+theme_override_font_sizes/font_size = 23
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.72,0.94,1,1)
+
+[node name="Hint" type="RichTextLabel" parent="ExportOptions/Panel"]
+layout_mode = 0
+offset_left = 120
+offset_top = 192
+offset_right = 760
+offset_bottom = 252
+scroll_active = true
+selection_enabled = true
+autowrap_mode = 3
+mouse_filter = 0
+focus_mode = 0
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 22
+theme_override_colors/default_color = Color(0.055,0.22,0.48,1)
+
+[node name="Format0" type="Button" parent="ExportOptions/Panel"]
+layout_mode = 0
+offset_left = 120
+offset_top = 252
+offset_right = 760
+offset_bottom = 330
+text = ""
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("export_formats")
+button_pressed = true
+focus_next = NodePath("../Format1")
+focus_previous = NodePath("../Close")
+
+[node name="Checked" type="TextureRect" parent="ExportOptions/Panel/Format0"]
+layout_mode = 0
+offset_left = 24
+offset_top = 24
+offset_right = 56
+offset_bottom = 54
+texture = SubResource("check")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Unchecked" type="TextureRect" parent="ExportOptions/Panel/Format0"]
+layout_mode = 0
+offset_left = 24
+offset_top = 24
+offset_right = 54
+offset_bottom = 54
+texture = SubResource("unchecked")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="ExportOptions/Panel/Format0"]
+layout_mode = 0
+offset_left = 78
+offset_top = 10
+offset_right = 230
+offset_bottom = 68
+text = "ROE"
+theme_override_font_sizes/font_size = 27
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.055,0.22,0.48,1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("poster")
+
+[node name="Description" type="Label" parent="ExportOptions/Panel/Format0"]
+layout_mode = 0
+offset_left = 246
+offset_top = 10
+offset_right = 616
+offset_bottom = 68
+text = "完整保留回放 · 推荐\n适合日常保存与分享"
+theme_override_font_sizes/font_size = 21
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.055,0.22,0.48,1)
+theme_override_constants/outline_size = 0
+
+[node name="Format1" type="Button" parent="ExportOptions/Panel"]
+layout_mode = 0
+offset_left = 120
+offset_top = 338
+offset_right = 760
+offset_bottom = 416
+text = ""
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("export_formats")
+button_pressed = false
+focus_next = NodePath("../Format2")
+focus_previous = NodePath("../Format0")
+
+[node name="Checked" type="TextureRect" parent="ExportOptions/Panel/Format1"]
+layout_mode = 0
+offset_left = 24
+offset_top = 24
+offset_right = 56
+offset_bottom = 54
+texture = SubResource("check")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Unchecked" type="TextureRect" parent="ExportOptions/Panel/Format1"]
+layout_mode = 0
+offset_left = 24
+offset_top = 24
+offset_right = 54
+offset_bottom = 54
+texture = SubResource("unchecked")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="ExportOptions/Panel/Format1"]
+layout_mode = 0
+offset_left = 78
+offset_top = 10
+offset_right = 230
+offset_bottom = 68
+text = "JSON.gz"
+theme_override_font_sizes/font_size = 27
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.055,0.22,0.48,1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("poster")
+
+[node name="Description" type="Label" parent="ExportOptions/Panel/Format1"]
+layout_mode = 0
+offset_left = 246
+offset_top = 10
+offset_right = 616
+offset_bottom = 68
+text = "压缩的 JSON 数据\n适合诊断与数据分析"
+theme_override_font_sizes/font_size = 21
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.055,0.22,0.48,1)
+theme_override_constants/outline_size = 0
+
+[node name="Format2" type="Button" parent="ExportOptions/Panel"]
+layout_mode = 0
+offset_left = 120
+offset_top = 424
+offset_right = 760
+offset_bottom = 502
+text = ""
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_group = SubResource("export_formats")
+button_pressed = false
+focus_next = NodePath("../Confirm")
+focus_previous = NodePath("../Format1")
+
+[node name="Checked" type="TextureRect" parent="ExportOptions/Panel/Format2"]
+layout_mode = 0
+offset_left = 24
+offset_top = 24
+offset_right = 56
+offset_bottom = 54
+texture = SubResource("check")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="Unchecked" type="TextureRect" parent="ExportOptions/Panel/Format2"]
+layout_mode = 0
+offset_left = 24
+offset_top = 24
+offset_right = 54
+offset_bottom = 54
+texture = SubResource("unchecked")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="ExportOptions/Panel/Format2"]
+layout_mode = 0
+offset_left = 78
+offset_top = 10
+offset_right = 230
+offset_bottom = 68
+text = "MCD"
+theme_override_font_sizes/font_size = 27
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.055,0.22,0.48,1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("poster")
+
+[node name="Description" type="Label" parent="ExportOptions/Panel/Format2"]
+layout_mode = 0
+offset_left = 246
+offset_top = 10
+offset_right = 616
+offset_bottom = 68
+text = "明曦回放格式\n需要回放中的原始对战数据"
+theme_override_font_sizes/font_size = 21
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.055,0.22,0.48,1)
+theme_override_constants/outline_size = 0
+
+[node name="Cancel" type="Button" parent="ExportOptions/Panel"]
+layout_mode = 0
+offset_left = 120
+offset_top = 552
+offset_right = 260
+offset_bottom = 608
+text = "取消"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingAction"
+focus_next = NodePath("../Close")
+focus_previous = NodePath("../Confirm")
+
+[node name="Confirm" type="Button" parent="ExportOptions/Panel"]
+layout_mode = 0
+offset_left = 530
+offset_top = 552
+offset_right = 760
+offset_bottom = 608
+text = "选择保存位置"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingAction"
+focus_next = NodePath("../Cancel")
+focus_previous = NodePath("../Format2")
+
+[node name="Message" type="Label" parent="UploadResult/Panel"]
+layout_mode = 0
+offset_left = 120
+offset_top = 150
+offset_right = 760
+offset_bottom = 222
+text = ""
+theme_override_font_sizes/font_size = 22
+vertical_alignment = 1
+mouse_filter = 2
+text_overrun_behavior = 3
+autowrap_mode = 3
+
+[node name="Feedback" type="LineEdit" parent="UploadResult/Panel"]
+layout_mode = 0
+offset_left = 120
+offset_top = 238
+offset_right = 760
+offset_bottom = 292
+editable = false
+alignment = 1
+theme_override_font_sizes/font_size = 24
+
+[node name="Copy" type="Button" parent="UploadResult/Panel"]
+layout_mode = 0
+offset_left = 320
+offset_top = 320
+offset_right = 560
+offset_bottom = 376
+text = "复制反馈编号"
+mouse_default_cursor_shape = 2
+theme_type_variation = &"RecordingAction"
+
+[node name="ImportDialog" type="FileDialog" parent="."]
+title = "导入回放"
+size = Vector2i(900,560)
+file_mode = 0
+access = 2
+display_mode = 1
+theme = ExtResource("dialog_theme")
+filters = PackedStringArray("*.roe ; RocoEdge 回放", "*.mcd ; 明曦回放", "*.json ; 对局录制", "*.json.gz ; 压缩对局录制")
+use_native_dialog = true
+
+[node name="ExportDialog" type="FileDialog" parent="."]
+title = "导出回放"
+size = Vector2i(900,560)
+file_mode = 4
+access = 2
+display_mode = 1
+theme = ExtResource("dialog_theme")
+filters = PackedStringArray("*.roe ; RocoEdge 回放", "*.json.gz ; 压缩 JSON", "*.mcd ; 明曦回放")
+use_native_dialog = true

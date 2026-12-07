@@ -1,0 +1,4881 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_pet_panel.gd" id="panel_script"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote_image"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Material" path="res://Assets/Shaders/combat_spirit_icon.tres" id="portrait_material"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/137b5ddf3.png" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/072f330f8bff7bdf25c90f7e4247e03f77d29758618b8ce90ee3d8ee11c01db9.tres" id="atlas_1"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/16daa1a1a.png" id="atlas_2"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1960, 1671, 83, 101)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("atlas_0")
+region = Rect2(810, 1810, 135, 135)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("atlas_0")
+region = Rect2(951, 1802, 135, 135)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("atlas_0")
+region = Rect2(516, 1802, 168, 169)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas_0")
+region = Rect2(423, 2000, 44, 44)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas_0")
+region = Rect2(109, 1692, 170, 77)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(47, 230, 9, 81)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1959, 1971, 73, 73)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+atlas = ExtResource("atlas_0")
+region = Rect2(3, 791, 369, 154)
+filter_clip = true
+
+[node name="BattlePetChoices" type="Control"]
+layout_mode = 3
+visible = false
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+script = ExtResource("panel_script")
+
+[node name="SpiritCell0" type="Button" parent="."]
+layout_mode = 0
+offset_left = 333
+offset_top = 713
+offset_right = 503
+offset_bottom = 883
+flat = true
+focus_mode = 2
+metadata/position = 1
+
+[node name="Source12" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 4
+offset_top = 4
+offset_right = 166
+offset_bottom = 166
+visible = true
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 12
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell0/Source12"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 162
+texture = SubResource("frame_2")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source13" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 1
+offset_right = 169.5
+offset_bottom = 169
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 13
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell0/Source13"]
+layout_mode = 0
+offset_left = 0
+offset_top = 168
+offset_right = 168
+offset_bottom = 337
+texture = SubResource("frame_3")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source11" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 4
+offset_top = 4
+offset_right = 166
+offset_bottom = 166
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 11
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell0/Source11"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 162
+texture = SubResource("frame_1")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source8" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 23
+offset_top = 23
+offset_right = 143
+offset_bottom = 143
+visible = false
+clip_contents = true
+mouse_filter = 2
+metadata/source_node = 8
+
+[node name="Icon" type="TextureRect" parent="SpiritCell0/Source8"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 120
+material = ExtResource("portrait_material")
+metadata/mask_segments = 100
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Source16" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 8
+offset_top = 112.5
+offset_right = 178
+offset_bottom = 189.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 16
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell0/Source16"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 170
+offset_bottom = 77
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source18" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = -9.5
+offset_top = 112.5
+offset_right = 63.5
+offset_bottom = 185.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 18
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell0/Source18"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 73
+offset_bottom = 73
+texture = SubResource("frame_7")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source7" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 47
+offset_top = 130
+offset_right = 159
+offset_bottom = 142
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 7
+
+[node name="Source17" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 47
+offset_top = 129.25
+offset_right = 158.78
+offset_bottom = 142.75
+visible = false
+clip_contents = true
+mouse_filter = 2
+metadata/source_node = 17
+
+[node name="Artwork" type="TextureProgressBar" parent="SpiritCell0/Source17"]
+layout_mode = 0
+offset_left = -7.10543e-15
+offset_top = 13.5
+offset_right = 13.5
+offset_bottom = 125.28
+texture_progress = SubResource("frame_6")
+rotation = -1.5708
+fill_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.0
+nine_patch_stretch = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_progress")
+
+[node name="Source14" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 121
+offset_top = 15
+offset_right = 165
+offset_bottom = 59
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 14
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell0/Source14"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source15" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 121
+offset_top = 59
+offset_right = 165
+offset_bottom = 103
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 15
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell0/Source15"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source9" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = -0.5
+offset_top = -21.5
+offset_right = 100.5
+offset_bottom = 61.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 9
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell0/Source9"]
+layout_mode = 0
+offset_left = 0
+offset_top = 83
+offset_right = 83
+offset_bottom = 184
+texture = SubResource("frame_0")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source10" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 71
+offset_top = 125
+offset_right = 131
+offset_bottom = 145
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 10
+
+[node name="Text" type="Label" parent="SpiritCell0/Source10"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 20
+text = "457/457"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+clip_text = true
+mouse_filter = 2
+
+[node name="Source19" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 2
+offset_top = 130
+offset_right = 52
+offset_bottom = 166
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 19
+
+[node name="Text" type="Label" parent="SpiritCell0/Source19"]
+layout_mode = 0
+offset_right = 50
+offset_bottom = 36
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+clip_text = true
+mouse_filter = 2
+
+[node name="Source20" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 41
+offset_top = 147
+offset_right = 161
+offset_bottom = 173
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 20
+
+[node name="Text" type="Label" parent="SpiritCell0/Source20"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "穷溟敖潜"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source2" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 51
+offset_top = -155
+offset_right = 420
+offset_bottom = -1
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 2
+
+[node name="Source3" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 61
+offset_top = -141
+offset_right = 417
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 3
+
+[node name="Source4" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 61
+offset_top = -109
+offset_right = 417
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 4
+
+[node name="Source5" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 61
+offset_top = -77
+offset_right = 417
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 5
+
+[node name="Source6" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 61
+offset_top = -45
+offset_right = 417
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 6
+
+[node name="Source21" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 51
+offset_top = -155
+offset_right = 420
+offset_bottom = -1
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 21
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell0/Source21"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 369
+offset_bottom = 154
+texture = SubResource("frame_8")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source22" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 63
+offset_top = -141
+offset_right = 183
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 22
+
+[node name="Text" type="Label" parent="SpiritCell0/Source22"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source23" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 171
+offset_top = -141
+offset_right = 231
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 23
+
+[node name="Text" type="Label" parent="SpiritCell0/Source23"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source24" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 221
+offset_top = -141
+offset_right = 321
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 24
+
+[node name="Text" type="Label" parent="SpiritCell0/Source24"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source25" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 309
+offset_top = -141
+offset_right = 429
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 25
+
+[node name="Text" type="Label" parent="SpiritCell0/Source25"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source26" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 63
+offset_top = -109
+offset_right = 183
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 26
+
+[node name="Text" type="Label" parent="SpiritCell0/Source26"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source27" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 171
+offset_top = -109
+offset_right = 231
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 27
+
+[node name="Text" type="Label" parent="SpiritCell0/Source27"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source28" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 221
+offset_top = -109
+offset_right = 321
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 28
+
+[node name="Text" type="Label" parent="SpiritCell0/Source28"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source29" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 309
+offset_top = -109
+offset_right = 429
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 29
+
+[node name="Text" type="Label" parent="SpiritCell0/Source29"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source30" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 63
+offset_top = -77
+offset_right = 183
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 30
+
+[node name="Text" type="Label" parent="SpiritCell0/Source30"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source31" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 171
+offset_top = -77
+offset_right = 231
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 31
+
+[node name="Text" type="Label" parent="SpiritCell0/Source31"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source32" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 221
+offset_top = -77
+offset_right = 321
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 32
+
+[node name="Text" type="Label" parent="SpiritCell0/Source32"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source33" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 309
+offset_top = -77
+offset_right = 429
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 33
+
+[node name="Text" type="Label" parent="SpiritCell0/Source33"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source34" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 63
+offset_top = -45
+offset_right = 183
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 34
+
+[node name="Text" type="Label" parent="SpiritCell0/Source34"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source35" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 171
+offset_top = -45
+offset_right = 231
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 35
+
+[node name="Text" type="Label" parent="SpiritCell0/Source35"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source36" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 221
+offset_top = -45
+offset_right = 321
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 36
+
+[node name="Text" type="Label" parent="SpiritCell0/Source36"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source37" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 309
+offset_top = -45
+offset_right = 429
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 37
+
+[node name="Text" type="Label" parent="SpiritCell0/Source37"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source38" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = -15
+offset_top = -95
+offset_right = 185
+offset_bottom = 5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 38
+
+[node name="Text" type="Label" parent="SpiritCell0/Source38"]
+layout_mode = 0
+offset_right = 200
+offset_bottom = 100
+text = "enabled\n-enabled-\nenabled-"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source40" type="Control" parent="SpiritCell0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 4
+offset_right = 170
+offset_bottom = 174
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 40
+
+[node name="SpiritCell1" type="Button" parent="."]
+layout_mode = 0
+offset_left = 495
+offset_top = 713
+offset_right = 665
+offset_bottom = 883
+flat = true
+focus_mode = 2
+metadata/position = 2
+
+[node name="Source12" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 4
+offset_top = 4
+offset_right = 166
+offset_bottom = 166
+visible = true
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 12
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell1/Source12"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 162
+texture = SubResource("frame_2")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source13" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 1
+offset_right = 169.5
+offset_bottom = 169
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 13
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell1/Source13"]
+layout_mode = 0
+offset_left = 0
+offset_top = 168
+offset_right = 168
+offset_bottom = 337
+texture = SubResource("frame_3")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source11" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 4
+offset_top = 4
+offset_right = 166
+offset_bottom = 166
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 11
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell1/Source11"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 162
+texture = SubResource("frame_1")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source8" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 23
+offset_top = 23
+offset_right = 143
+offset_bottom = 143
+visible = false
+clip_contents = true
+mouse_filter = 2
+metadata/source_node = 8
+
+[node name="Icon" type="TextureRect" parent="SpiritCell1/Source8"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 120
+material = ExtResource("portrait_material")
+metadata/mask_segments = 100
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Source16" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 8
+offset_top = 112.5
+offset_right = 178
+offset_bottom = 189.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 16
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell1/Source16"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 170
+offset_bottom = 77
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source18" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = -9.5
+offset_top = 112.5
+offset_right = 63.5
+offset_bottom = 185.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 18
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell1/Source18"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 73
+offset_bottom = 73
+texture = SubResource("frame_7")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source7" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 47
+offset_top = 130
+offset_right = 159
+offset_bottom = 142
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 7
+
+[node name="Source17" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 47
+offset_top = 129.25
+offset_right = 158.78
+offset_bottom = 142.75
+visible = false
+clip_contents = true
+mouse_filter = 2
+metadata/source_node = 17
+
+[node name="Artwork" type="TextureProgressBar" parent="SpiritCell1/Source17"]
+layout_mode = 0
+offset_left = -7.10543e-15
+offset_top = 13.5
+offset_right = 13.5
+offset_bottom = 125.28
+texture_progress = SubResource("frame_6")
+rotation = -1.5708
+fill_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.0
+nine_patch_stretch = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_progress")
+
+[node name="Source14" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 121
+offset_top = 15
+offset_right = 165
+offset_bottom = 59
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 14
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell1/Source14"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source15" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 121
+offset_top = 59
+offset_right = 165
+offset_bottom = 103
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 15
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell1/Source15"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source9" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = -0.5
+offset_top = -21.5
+offset_right = 100.5
+offset_bottom = 61.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 9
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell1/Source9"]
+layout_mode = 0
+offset_left = 0
+offset_top = 83
+offset_right = 83
+offset_bottom = 184
+texture = SubResource("frame_0")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source10" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 71
+offset_top = 125
+offset_right = 131
+offset_bottom = 145
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 10
+
+[node name="Text" type="Label" parent="SpiritCell1/Source10"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 20
+text = "457/457"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+clip_text = true
+mouse_filter = 2
+
+[node name="Source19" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 2
+offset_top = 130
+offset_right = 52
+offset_bottom = 166
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 19
+
+[node name="Text" type="Label" parent="SpiritCell1/Source19"]
+layout_mode = 0
+offset_right = 50
+offset_bottom = 36
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+clip_text = true
+mouse_filter = 2
+
+[node name="Source20" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 41
+offset_top = 147
+offset_right = 161
+offset_bottom = 173
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 20
+
+[node name="Text" type="Label" parent="SpiritCell1/Source20"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "穷溟敖潜"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source2" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 51
+offset_top = -155
+offset_right = 420
+offset_bottom = -1
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 2
+
+[node name="Source3" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 61
+offset_top = -141
+offset_right = 417
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 3
+
+[node name="Source4" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 61
+offset_top = -109
+offset_right = 417
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 4
+
+[node name="Source5" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 61
+offset_top = -77
+offset_right = 417
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 5
+
+[node name="Source6" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 61
+offset_top = -45
+offset_right = 417
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 6
+
+[node name="Source21" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 51
+offset_top = -155
+offset_right = 420
+offset_bottom = -1
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 21
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell1/Source21"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 369
+offset_bottom = 154
+texture = SubResource("frame_8")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source22" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 63
+offset_top = -141
+offset_right = 183
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 22
+
+[node name="Text" type="Label" parent="SpiritCell1/Source22"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source23" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 171
+offset_top = -141
+offset_right = 231
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 23
+
+[node name="Text" type="Label" parent="SpiritCell1/Source23"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source24" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 221
+offset_top = -141
+offset_right = 321
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 24
+
+[node name="Text" type="Label" parent="SpiritCell1/Source24"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source25" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 309
+offset_top = -141
+offset_right = 429
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 25
+
+[node name="Text" type="Label" parent="SpiritCell1/Source25"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source26" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 63
+offset_top = -109
+offset_right = 183
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 26
+
+[node name="Text" type="Label" parent="SpiritCell1/Source26"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source27" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 171
+offset_top = -109
+offset_right = 231
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 27
+
+[node name="Text" type="Label" parent="SpiritCell1/Source27"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source28" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 221
+offset_top = -109
+offset_right = 321
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 28
+
+[node name="Text" type="Label" parent="SpiritCell1/Source28"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source29" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 309
+offset_top = -109
+offset_right = 429
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 29
+
+[node name="Text" type="Label" parent="SpiritCell1/Source29"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source30" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 63
+offset_top = -77
+offset_right = 183
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 30
+
+[node name="Text" type="Label" parent="SpiritCell1/Source30"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source31" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 171
+offset_top = -77
+offset_right = 231
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 31
+
+[node name="Text" type="Label" parent="SpiritCell1/Source31"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source32" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 221
+offset_top = -77
+offset_right = 321
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 32
+
+[node name="Text" type="Label" parent="SpiritCell1/Source32"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source33" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 309
+offset_top = -77
+offset_right = 429
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 33
+
+[node name="Text" type="Label" parent="SpiritCell1/Source33"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source34" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 63
+offset_top = -45
+offset_right = 183
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 34
+
+[node name="Text" type="Label" parent="SpiritCell1/Source34"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source35" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 171
+offset_top = -45
+offset_right = 231
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 35
+
+[node name="Text" type="Label" parent="SpiritCell1/Source35"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source36" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 221
+offset_top = -45
+offset_right = 321
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 36
+
+[node name="Text" type="Label" parent="SpiritCell1/Source36"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source37" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 309
+offset_top = -45
+offset_right = 429
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 37
+
+[node name="Text" type="Label" parent="SpiritCell1/Source37"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source38" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = -15
+offset_top = -95
+offset_right = 185
+offset_bottom = 5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 38
+
+[node name="Text" type="Label" parent="SpiritCell1/Source38"]
+layout_mode = 0
+offset_right = 200
+offset_bottom = 100
+text = "enabled\n-enabled-\nenabled-"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source40" type="Control" parent="SpiritCell1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 4
+offset_right = 170
+offset_bottom = 174
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 40
+
+[node name="SpiritCell2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 657
+offset_top = 713
+offset_right = 827
+offset_bottom = 883
+flat = true
+focus_mode = 2
+metadata/position = 3
+
+[node name="Source12" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 4
+offset_top = 4
+offset_right = 166
+offset_bottom = 166
+visible = true
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 12
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell2/Source12"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 162
+texture = SubResource("frame_2")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source13" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 1
+offset_right = 169.5
+offset_bottom = 169
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 13
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell2/Source13"]
+layout_mode = 0
+offset_left = 0
+offset_top = 168
+offset_right = 168
+offset_bottom = 337
+texture = SubResource("frame_3")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source11" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 4
+offset_top = 4
+offset_right = 166
+offset_bottom = 166
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 11
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell2/Source11"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 162
+texture = SubResource("frame_1")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source8" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 23
+offset_top = 23
+offset_right = 143
+offset_bottom = 143
+visible = false
+clip_contents = true
+mouse_filter = 2
+metadata/source_node = 8
+
+[node name="Icon" type="TextureRect" parent="SpiritCell2/Source8"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 120
+material = ExtResource("portrait_material")
+metadata/mask_segments = 100
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Source16" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 8
+offset_top = 112.5
+offset_right = 178
+offset_bottom = 189.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 16
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell2/Source16"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 170
+offset_bottom = 77
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source18" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = -9.5
+offset_top = 112.5
+offset_right = 63.5
+offset_bottom = 185.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 18
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell2/Source18"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 73
+offset_bottom = 73
+texture = SubResource("frame_7")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source7" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 47
+offset_top = 130
+offset_right = 159
+offset_bottom = 142
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 7
+
+[node name="Source17" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 47
+offset_top = 129.25
+offset_right = 158.78
+offset_bottom = 142.75
+visible = false
+clip_contents = true
+mouse_filter = 2
+metadata/source_node = 17
+
+[node name="Artwork" type="TextureProgressBar" parent="SpiritCell2/Source17"]
+layout_mode = 0
+offset_left = -7.10543e-15
+offset_top = 13.5
+offset_right = 13.5
+offset_bottom = 125.28
+texture_progress = SubResource("frame_6")
+rotation = -1.5708
+fill_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.0
+nine_patch_stretch = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_progress")
+
+[node name="Source14" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 121
+offset_top = 15
+offset_right = 165
+offset_bottom = 59
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 14
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell2/Source14"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source15" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 121
+offset_top = 59
+offset_right = 165
+offset_bottom = 103
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 15
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell2/Source15"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source9" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = -0.5
+offset_top = -21.5
+offset_right = 100.5
+offset_bottom = 61.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 9
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell2/Source9"]
+layout_mode = 0
+offset_left = 0
+offset_top = 83
+offset_right = 83
+offset_bottom = 184
+texture = SubResource("frame_0")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source10" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 71
+offset_top = 125
+offset_right = 131
+offset_bottom = 145
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 10
+
+[node name="Text" type="Label" parent="SpiritCell2/Source10"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 20
+text = "457/457"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+clip_text = true
+mouse_filter = 2
+
+[node name="Source19" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 2
+offset_top = 130
+offset_right = 52
+offset_bottom = 166
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 19
+
+[node name="Text" type="Label" parent="SpiritCell2/Source19"]
+layout_mode = 0
+offset_right = 50
+offset_bottom = 36
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+clip_text = true
+mouse_filter = 2
+
+[node name="Source20" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 41
+offset_top = 147
+offset_right = 161
+offset_bottom = 173
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 20
+
+[node name="Text" type="Label" parent="SpiritCell2/Source20"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "穷溟敖潜"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source2" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 51
+offset_top = -155
+offset_right = 420
+offset_bottom = -1
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 2
+
+[node name="Source3" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 61
+offset_top = -141
+offset_right = 417
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 3
+
+[node name="Source4" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 61
+offset_top = -109
+offset_right = 417
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 4
+
+[node name="Source5" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 61
+offset_top = -77
+offset_right = 417
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 5
+
+[node name="Source6" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 61
+offset_top = -45
+offset_right = 417
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 6
+
+[node name="Source21" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 51
+offset_top = -155
+offset_right = 420
+offset_bottom = -1
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 21
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell2/Source21"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 369
+offset_bottom = 154
+texture = SubResource("frame_8")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source22" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 63
+offset_top = -141
+offset_right = 183
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 22
+
+[node name="Text" type="Label" parent="SpiritCell2/Source22"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source23" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 171
+offset_top = -141
+offset_right = 231
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 23
+
+[node name="Text" type="Label" parent="SpiritCell2/Source23"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source24" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 221
+offset_top = -141
+offset_right = 321
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 24
+
+[node name="Text" type="Label" parent="SpiritCell2/Source24"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source25" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 309
+offset_top = -141
+offset_right = 429
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 25
+
+[node name="Text" type="Label" parent="SpiritCell2/Source25"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source26" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 63
+offset_top = -109
+offset_right = 183
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 26
+
+[node name="Text" type="Label" parent="SpiritCell2/Source26"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source27" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 171
+offset_top = -109
+offset_right = 231
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 27
+
+[node name="Text" type="Label" parent="SpiritCell2/Source27"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source28" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 221
+offset_top = -109
+offset_right = 321
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 28
+
+[node name="Text" type="Label" parent="SpiritCell2/Source28"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source29" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 309
+offset_top = -109
+offset_right = 429
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 29
+
+[node name="Text" type="Label" parent="SpiritCell2/Source29"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source30" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 63
+offset_top = -77
+offset_right = 183
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 30
+
+[node name="Text" type="Label" parent="SpiritCell2/Source30"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source31" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 171
+offset_top = -77
+offset_right = 231
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 31
+
+[node name="Text" type="Label" parent="SpiritCell2/Source31"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source32" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 221
+offset_top = -77
+offset_right = 321
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 32
+
+[node name="Text" type="Label" parent="SpiritCell2/Source32"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source33" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 309
+offset_top = -77
+offset_right = 429
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 33
+
+[node name="Text" type="Label" parent="SpiritCell2/Source33"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source34" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 63
+offset_top = -45
+offset_right = 183
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 34
+
+[node name="Text" type="Label" parent="SpiritCell2/Source34"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source35" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 171
+offset_top = -45
+offset_right = 231
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 35
+
+[node name="Text" type="Label" parent="SpiritCell2/Source35"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source36" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 221
+offset_top = -45
+offset_right = 321
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 36
+
+[node name="Text" type="Label" parent="SpiritCell2/Source36"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source37" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 309
+offset_top = -45
+offset_right = 429
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 37
+
+[node name="Text" type="Label" parent="SpiritCell2/Source37"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source38" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = -15
+offset_top = -95
+offset_right = 185
+offset_bottom = 5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 38
+
+[node name="Text" type="Label" parent="SpiritCell2/Source38"]
+layout_mode = 0
+offset_right = 200
+offset_bottom = 100
+text = "enabled\n-enabled-\nenabled-"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source40" type="Control" parent="SpiritCell2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 4
+offset_right = 170
+offset_bottom = 174
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 40
+
+[node name="SpiritCell3" type="Button" parent="."]
+layout_mode = 0
+offset_left = 819
+offset_top = 713
+offset_right = 989
+offset_bottom = 883
+flat = true
+focus_mode = 2
+metadata/position = 4
+
+[node name="Source12" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 4
+offset_top = 4
+offset_right = 166
+offset_bottom = 166
+visible = true
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 12
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell3/Source12"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 162
+texture = SubResource("frame_2")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source13" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 1
+offset_right = 169.5
+offset_bottom = 169
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 13
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell3/Source13"]
+layout_mode = 0
+offset_left = 0
+offset_top = 168
+offset_right = 168
+offset_bottom = 337
+texture = SubResource("frame_3")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source11" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 4
+offset_top = 4
+offset_right = 166
+offset_bottom = 166
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 11
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell3/Source11"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 162
+texture = SubResource("frame_1")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source8" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 23
+offset_top = 23
+offset_right = 143
+offset_bottom = 143
+visible = false
+clip_contents = true
+mouse_filter = 2
+metadata/source_node = 8
+
+[node name="Icon" type="TextureRect" parent="SpiritCell3/Source8"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 120
+material = ExtResource("portrait_material")
+metadata/mask_segments = 100
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Source16" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 8
+offset_top = 112.5
+offset_right = 178
+offset_bottom = 189.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 16
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell3/Source16"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 170
+offset_bottom = 77
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source18" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = -9.5
+offset_top = 112.5
+offset_right = 63.5
+offset_bottom = 185.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 18
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell3/Source18"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 73
+offset_bottom = 73
+texture = SubResource("frame_7")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source7" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 47
+offset_top = 130
+offset_right = 159
+offset_bottom = 142
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 7
+
+[node name="Source17" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 47
+offset_top = 129.25
+offset_right = 158.78
+offset_bottom = 142.75
+visible = false
+clip_contents = true
+mouse_filter = 2
+metadata/source_node = 17
+
+[node name="Artwork" type="TextureProgressBar" parent="SpiritCell3/Source17"]
+layout_mode = 0
+offset_left = -7.10543e-15
+offset_top = 13.5
+offset_right = 13.5
+offset_bottom = 125.28
+texture_progress = SubResource("frame_6")
+rotation = -1.5708
+fill_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.0
+nine_patch_stretch = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_progress")
+
+[node name="Source14" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 121
+offset_top = 15
+offset_right = 165
+offset_bottom = 59
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 14
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell3/Source14"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source15" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 121
+offset_top = 59
+offset_right = 165
+offset_bottom = 103
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 15
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell3/Source15"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source9" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = -0.5
+offset_top = -21.5
+offset_right = 100.5
+offset_bottom = 61.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 9
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell3/Source9"]
+layout_mode = 0
+offset_left = 0
+offset_top = 83
+offset_right = 83
+offset_bottom = 184
+texture = SubResource("frame_0")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source10" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 71
+offset_top = 125
+offset_right = 131
+offset_bottom = 145
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 10
+
+[node name="Text" type="Label" parent="SpiritCell3/Source10"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 20
+text = "457/457"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+clip_text = true
+mouse_filter = 2
+
+[node name="Source19" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 2
+offset_top = 130
+offset_right = 52
+offset_bottom = 166
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 19
+
+[node name="Text" type="Label" parent="SpiritCell3/Source19"]
+layout_mode = 0
+offset_right = 50
+offset_bottom = 36
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+clip_text = true
+mouse_filter = 2
+
+[node name="Source20" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 41
+offset_top = 147
+offset_right = 161
+offset_bottom = 173
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 20
+
+[node name="Text" type="Label" parent="SpiritCell3/Source20"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "穷溟敖潜"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source2" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 51
+offset_top = -155
+offset_right = 420
+offset_bottom = -1
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 2
+
+[node name="Source3" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 61
+offset_top = -141
+offset_right = 417
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 3
+
+[node name="Source4" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 61
+offset_top = -109
+offset_right = 417
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 4
+
+[node name="Source5" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 61
+offset_top = -77
+offset_right = 417
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 5
+
+[node name="Source6" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 61
+offset_top = -45
+offset_right = 417
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 6
+
+[node name="Source21" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 51
+offset_top = -155
+offset_right = 420
+offset_bottom = -1
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 21
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell3/Source21"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 369
+offset_bottom = 154
+texture = SubResource("frame_8")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source22" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 63
+offset_top = -141
+offset_right = 183
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 22
+
+[node name="Text" type="Label" parent="SpiritCell3/Source22"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source23" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 171
+offset_top = -141
+offset_right = 231
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 23
+
+[node name="Text" type="Label" parent="SpiritCell3/Source23"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source24" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 221
+offset_top = -141
+offset_right = 321
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 24
+
+[node name="Text" type="Label" parent="SpiritCell3/Source24"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source25" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 309
+offset_top = -141
+offset_right = 429
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 25
+
+[node name="Text" type="Label" parent="SpiritCell3/Source25"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source26" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 63
+offset_top = -109
+offset_right = 183
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 26
+
+[node name="Text" type="Label" parent="SpiritCell3/Source26"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source27" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 171
+offset_top = -109
+offset_right = 231
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 27
+
+[node name="Text" type="Label" parent="SpiritCell3/Source27"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source28" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 221
+offset_top = -109
+offset_right = 321
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 28
+
+[node name="Text" type="Label" parent="SpiritCell3/Source28"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source29" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 309
+offset_top = -109
+offset_right = 429
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 29
+
+[node name="Text" type="Label" parent="SpiritCell3/Source29"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source30" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 63
+offset_top = -77
+offset_right = 183
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 30
+
+[node name="Text" type="Label" parent="SpiritCell3/Source30"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source31" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 171
+offset_top = -77
+offset_right = 231
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 31
+
+[node name="Text" type="Label" parent="SpiritCell3/Source31"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source32" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 221
+offset_top = -77
+offset_right = 321
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 32
+
+[node name="Text" type="Label" parent="SpiritCell3/Source32"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source33" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 309
+offset_top = -77
+offset_right = 429
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 33
+
+[node name="Text" type="Label" parent="SpiritCell3/Source33"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source34" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 63
+offset_top = -45
+offset_right = 183
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 34
+
+[node name="Text" type="Label" parent="SpiritCell3/Source34"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source35" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 171
+offset_top = -45
+offset_right = 231
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 35
+
+[node name="Text" type="Label" parent="SpiritCell3/Source35"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source36" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 221
+offset_top = -45
+offset_right = 321
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 36
+
+[node name="Text" type="Label" parent="SpiritCell3/Source36"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source37" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 309
+offset_top = -45
+offset_right = 429
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 37
+
+[node name="Text" type="Label" parent="SpiritCell3/Source37"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source38" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = -15
+offset_top = -95
+offset_right = 185
+offset_bottom = 5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 38
+
+[node name="Text" type="Label" parent="SpiritCell3/Source38"]
+layout_mode = 0
+offset_right = 200
+offset_bottom = 100
+text = "enabled\n-enabled-\nenabled-"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source40" type="Control" parent="SpiritCell3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 4
+offset_right = 170
+offset_bottom = 174
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 40
+
+[node name="SpiritCell4" type="Button" parent="."]
+layout_mode = 0
+offset_left = 981
+offset_top = 713
+offset_right = 1151
+offset_bottom = 883
+flat = true
+focus_mode = 2
+metadata/position = 5
+
+[node name="Source12" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 4
+offset_top = 4
+offset_right = 166
+offset_bottom = 166
+visible = true
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 12
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell4/Source12"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 162
+texture = SubResource("frame_2")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source13" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 1
+offset_right = 169.5
+offset_bottom = 169
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 13
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell4/Source13"]
+layout_mode = 0
+offset_left = 0
+offset_top = 168
+offset_right = 168
+offset_bottom = 337
+texture = SubResource("frame_3")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source11" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 4
+offset_top = 4
+offset_right = 166
+offset_bottom = 166
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 11
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell4/Source11"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 162
+texture = SubResource("frame_1")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source8" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 23
+offset_top = 23
+offset_right = 143
+offset_bottom = 143
+visible = false
+clip_contents = true
+mouse_filter = 2
+metadata/source_node = 8
+
+[node name="Icon" type="TextureRect" parent="SpiritCell4/Source8"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 120
+material = ExtResource("portrait_material")
+metadata/mask_segments = 100
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Source16" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 8
+offset_top = 112.5
+offset_right = 178
+offset_bottom = 189.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 16
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell4/Source16"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 170
+offset_bottom = 77
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source18" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = -9.5
+offset_top = 112.5
+offset_right = 63.5
+offset_bottom = 185.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 18
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell4/Source18"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 73
+offset_bottom = 73
+texture = SubResource("frame_7")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source7" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 47
+offset_top = 130
+offset_right = 159
+offset_bottom = 142
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 7
+
+[node name="Source17" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 47
+offset_top = 129.25
+offset_right = 158.78
+offset_bottom = 142.75
+visible = false
+clip_contents = true
+mouse_filter = 2
+metadata/source_node = 17
+
+[node name="Artwork" type="TextureProgressBar" parent="SpiritCell4/Source17"]
+layout_mode = 0
+offset_left = -7.10543e-15
+offset_top = 13.5
+offset_right = 13.5
+offset_bottom = 125.28
+texture_progress = SubResource("frame_6")
+rotation = -1.5708
+fill_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.0
+nine_patch_stretch = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_progress")
+
+[node name="Source14" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 121
+offset_top = 15
+offset_right = 165
+offset_bottom = 59
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 14
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell4/Source14"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source15" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 121
+offset_top = 59
+offset_right = 165
+offset_bottom = 103
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 15
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell4/Source15"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source9" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = -0.5
+offset_top = -21.5
+offset_right = 100.5
+offset_bottom = 61.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 9
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell4/Source9"]
+layout_mode = 0
+offset_left = 0
+offset_top = 83
+offset_right = 83
+offset_bottom = 184
+texture = SubResource("frame_0")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source10" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 71
+offset_top = 125
+offset_right = 131
+offset_bottom = 145
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 10
+
+[node name="Text" type="Label" parent="SpiritCell4/Source10"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 20
+text = "457/457"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+clip_text = true
+mouse_filter = 2
+
+[node name="Source19" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 2
+offset_top = 130
+offset_right = 52
+offset_bottom = 166
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 19
+
+[node name="Text" type="Label" parent="SpiritCell4/Source19"]
+layout_mode = 0
+offset_right = 50
+offset_bottom = 36
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+clip_text = true
+mouse_filter = 2
+
+[node name="Source20" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 41
+offset_top = 147
+offset_right = 161
+offset_bottom = 173
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 20
+
+[node name="Text" type="Label" parent="SpiritCell4/Source20"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "穷溟敖潜"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source2" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 51
+offset_top = -155
+offset_right = 420
+offset_bottom = -1
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 2
+
+[node name="Source3" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 61
+offset_top = -141
+offset_right = 417
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 3
+
+[node name="Source4" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 61
+offset_top = -109
+offset_right = 417
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 4
+
+[node name="Source5" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 61
+offset_top = -77
+offset_right = 417
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 5
+
+[node name="Source6" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 61
+offset_top = -45
+offset_right = 417
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 6
+
+[node name="Source21" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 51
+offset_top = -155
+offset_right = 420
+offset_bottom = -1
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 21
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell4/Source21"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 369
+offset_bottom = 154
+texture = SubResource("frame_8")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source22" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 63
+offset_top = -141
+offset_right = 183
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 22
+
+[node name="Text" type="Label" parent="SpiritCell4/Source22"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source23" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 171
+offset_top = -141
+offset_right = 231
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 23
+
+[node name="Text" type="Label" parent="SpiritCell4/Source23"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source24" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 221
+offset_top = -141
+offset_right = 321
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 24
+
+[node name="Text" type="Label" parent="SpiritCell4/Source24"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source25" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 309
+offset_top = -141
+offset_right = 429
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 25
+
+[node name="Text" type="Label" parent="SpiritCell4/Source25"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source26" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 63
+offset_top = -109
+offset_right = 183
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 26
+
+[node name="Text" type="Label" parent="SpiritCell4/Source26"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source27" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 171
+offset_top = -109
+offset_right = 231
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 27
+
+[node name="Text" type="Label" parent="SpiritCell4/Source27"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source28" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 221
+offset_top = -109
+offset_right = 321
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 28
+
+[node name="Text" type="Label" parent="SpiritCell4/Source28"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source29" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 309
+offset_top = -109
+offset_right = 429
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 29
+
+[node name="Text" type="Label" parent="SpiritCell4/Source29"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source30" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 63
+offset_top = -77
+offset_right = 183
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 30
+
+[node name="Text" type="Label" parent="SpiritCell4/Source30"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source31" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 171
+offset_top = -77
+offset_right = 231
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 31
+
+[node name="Text" type="Label" parent="SpiritCell4/Source31"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source32" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 221
+offset_top = -77
+offset_right = 321
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 32
+
+[node name="Text" type="Label" parent="SpiritCell4/Source32"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source33" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 309
+offset_top = -77
+offset_right = 429
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 33
+
+[node name="Text" type="Label" parent="SpiritCell4/Source33"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source34" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 63
+offset_top = -45
+offset_right = 183
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 34
+
+[node name="Text" type="Label" parent="SpiritCell4/Source34"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source35" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 171
+offset_top = -45
+offset_right = 231
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 35
+
+[node name="Text" type="Label" parent="SpiritCell4/Source35"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source36" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 221
+offset_top = -45
+offset_right = 321
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 36
+
+[node name="Text" type="Label" parent="SpiritCell4/Source36"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source37" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 309
+offset_top = -45
+offset_right = 429
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 37
+
+[node name="Text" type="Label" parent="SpiritCell4/Source37"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source38" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = -15
+offset_top = -95
+offset_right = 185
+offset_bottom = 5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 38
+
+[node name="Text" type="Label" parent="SpiritCell4/Source38"]
+layout_mode = 0
+offset_right = 200
+offset_bottom = 100
+text = "enabled\n-enabled-\nenabled-"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source40" type="Control" parent="SpiritCell4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 4
+offset_right = 170
+offset_bottom = 174
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 40
+
+[node name="SpiritCell5" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1143
+offset_top = 713
+offset_right = 1313
+offset_bottom = 883
+flat = true
+focus_mode = 2
+metadata/position = 6
+
+[node name="Source12" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 4
+offset_top = 4
+offset_right = 166
+offset_bottom = 166
+visible = true
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 12
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell5/Source12"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 162
+texture = SubResource("frame_2")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source13" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 0.5
+offset_top = 1
+offset_right = 169.5
+offset_bottom = 169
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 13
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell5/Source13"]
+layout_mode = 0
+offset_left = 0
+offset_top = 168
+offset_right = 168
+offset_bottom = 337
+texture = SubResource("frame_3")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source11" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 4
+offset_top = 4
+offset_right = 166
+offset_bottom = 166
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 11
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell5/Source11"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 162
+offset_bottom = 162
+texture = SubResource("frame_1")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source8" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 23
+offset_top = 23
+offset_right = 143
+offset_bottom = 143
+visible = false
+clip_contents = true
+mouse_filter = 2
+metadata/source_node = 8
+
+[node name="Icon" type="TextureRect" parent="SpiritCell5/Source8"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 120
+material = ExtResource("portrait_material")
+metadata/mask_segments = 100
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+script = ExtResource("remote_image")
+
+[node name="Source16" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 8
+offset_top = 112.5
+offset_right = 178
+offset_bottom = 189.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 16
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell5/Source16"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 170
+offset_bottom = 77
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source18" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = -9.5
+offset_top = 112.5
+offset_right = 63.5
+offset_bottom = 185.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 18
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell5/Source18"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 73
+offset_bottom = 73
+texture = SubResource("frame_7")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source7" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 47
+offset_top = 130
+offset_right = 159
+offset_bottom = 142
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 7
+
+[node name="Source17" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 47
+offset_top = 129.25
+offset_right = 158.78
+offset_bottom = 142.75
+visible = false
+clip_contents = true
+mouse_filter = 2
+metadata/source_node = 17
+
+[node name="Artwork" type="TextureProgressBar" parent="SpiritCell5/Source17"]
+layout_mode = 0
+offset_left = -7.10543e-15
+offset_top = 13.5
+offset_right = 13.5
+offset_bottom = 125.28
+texture_progress = SubResource("frame_6")
+rotation = -1.5708
+fill_mode = 2
+max_value = 1.0
+step = 0.0
+value = 0.0
+nine_patch_stretch = true
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_progress")
+
+[node name="Source14" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 121
+offset_top = 15
+offset_right = 165
+offset_bottom = 59
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 14
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell5/Source14"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source15" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 121
+offset_top = 59
+offset_right = 165
+offset_bottom = 103
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 15
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell5/Source15"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source9" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = -0.5
+offset_top = -21.5
+offset_right = 100.5
+offset_bottom = 61.5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 9
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell5/Source9"]
+layout_mode = 0
+offset_left = 0
+offset_top = 83
+offset_right = 83
+offset_bottom = 184
+texture = SubResource("frame_0")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source10" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 71
+offset_top = 125
+offset_right = 131
+offset_bottom = 145
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 10
+
+[node name="Text" type="Label" parent="SpiritCell5/Source10"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 20
+text = "457/457"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+clip_text = true
+mouse_filter = 2
+
+[node name="Source19" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 2
+offset_top = 130
+offset_right = 52
+offset_bottom = 166
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 19
+
+[node name="Text" type="Label" parent="SpiritCell5/Source19"]
+layout_mode = 0
+offset_right = 50
+offset_bottom = 36
+text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+clip_text = true
+mouse_filter = 2
+
+[node name="Source20" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 41
+offset_top = 147
+offset_right = 161
+offset_bottom = 173
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 20
+
+[node name="Text" type="Label" parent="SpiritCell5/Source20"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "穷溟敖潜"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source2" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 51
+offset_top = -155
+offset_right = 420
+offset_bottom = -1
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 2
+
+[node name="Source3" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 61
+offset_top = -141
+offset_right = 417
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 3
+
+[node name="Source4" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 61
+offset_top = -109
+offset_right = 417
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 4
+
+[node name="Source5" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 61
+offset_top = -77
+offset_right = 417
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 5
+
+[node name="Source6" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 61
+offset_top = -45
+offset_right = 417
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 6
+
+[node name="Source21" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 51
+offset_top = -155
+offset_right = 420
+offset_bottom = -1
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 21
+
+[node name="Artwork" type="TextureRect" parent="SpiritCell5/Source21"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 369
+offset_bottom = 154
+texture = SubResource("frame_8")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Source22" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 63
+offset_top = -141
+offset_right = 183
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 22
+
+[node name="Text" type="Label" parent="SpiritCell5/Source22"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source23" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 171
+offset_top = -141
+offset_right = 231
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 23
+
+[node name="Text" type="Label" parent="SpiritCell5/Source23"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source24" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 221
+offset_top = -141
+offset_right = 321
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 24
+
+[node name="Text" type="Label" parent="SpiritCell5/Source24"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source25" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 309
+offset_top = -141
+offset_right = 429
+offset_bottom = -115
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 25
+
+[node name="Text" type="Label" parent="SpiritCell5/Source25"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source26" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 63
+offset_top = -109
+offset_right = 183
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 26
+
+[node name="Text" type="Label" parent="SpiritCell5/Source26"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source27" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 171
+offset_top = -109
+offset_right = 231
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 27
+
+[node name="Text" type="Label" parent="SpiritCell5/Source27"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source28" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 221
+offset_top = -109
+offset_right = 321
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 28
+
+[node name="Text" type="Label" parent="SpiritCell5/Source28"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source29" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 309
+offset_top = -109
+offset_right = 429
+offset_bottom = -83
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 29
+
+[node name="Text" type="Label" parent="SpiritCell5/Source29"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source30" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 63
+offset_top = -77
+offset_right = 183
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 30
+
+[node name="Text" type="Label" parent="SpiritCell5/Source30"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source31" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 171
+offset_top = -77
+offset_right = 231
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 31
+
+[node name="Text" type="Label" parent="SpiritCell5/Source31"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source32" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 221
+offset_top = -77
+offset_right = 321
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 32
+
+[node name="Text" type="Label" parent="SpiritCell5/Source32"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source33" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 309
+offset_top = -77
+offset_right = 429
+offset_bottom = -51
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 33
+
+[node name="Text" type="Label" parent="SpiritCell5/Source33"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source34" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 63
+offset_top = -45
+offset_right = 183
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 34
+
+[node name="Text" type="Label" parent="SpiritCell5/Source34"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "黑翼虎跃撒"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source35" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 171
+offset_top = -45
+offset_right = 231
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 35
+
+[node name="Text" type="Label" parent="SpiritCell5/Source35"]
+layout_mode = 0
+offset_right = 60
+offset_bottom = 26
+text = "恶魔"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source36" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 221
+offset_top = -45
+offset_right = 321
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 36
+
+[node name="Text" type="Label" parent="SpiritCell5/Source36"]
+layout_mode = 0
+offset_right = 100
+offset_bottom = 26
+text = "PP:30/30"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source37" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 309
+offset_top = -45
+offset_right = 429
+offset_bottom = -19
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 37
+
+[node name="Text" type="Label" parent="SpiritCell5/Source37"]
+layout_mode = 0
+offset_right = 120
+offset_bottom = 26
+text = "威力值:100"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source38" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = -15
+offset_top = -95
+offset_right = 185
+offset_bottom = 5
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 38
+
+[node name="Text" type="Label" parent="SpiritCell5/Source38"]
+layout_mode = 0
+offset_right = 200
+offset_bottom = 100
+text = "enabled\n-enabled-\nenabled-"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+clip_text = true
+mouse_filter = 2
+
+[node name="Source40" type="Control" parent="SpiritCell5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 4
+offset_right = 170
+offset_bottom = 174
+visible = false
+clip_contents = false
+mouse_filter = 2
+metadata/source_node = 40

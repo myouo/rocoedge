@@ -1,0 +1,198 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/DFPHaiBaoW12.ttf" id="poster"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-filter-atlas.png" id="fields"]
+
+; The system file chooser falls back to Godot's embedded FileDialog when the
+; desktop portal is unavailable. This theme keeps that fallback on the same
+; flat official plates as the replay window instead of Godot's default dark
+; chrome with blue buttons.
+[sub_resource type="AtlasTexture" id="row_texture"]
+atlas = ExtResource("fields")
+region = Rect2(840, 2, 184, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="checked"]
+atlas = ExtResource("fields")
+region = Rect2(1682, 2, 35, 33)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="unchecked"]
+atlas = ExtResource("fields")
+region = Rect2(1721, 2, 31, 31)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="panel"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.14, 0.27, 0.43, 1)
+content_margin_left = 14.0
+content_margin_right = 14.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="window_plate"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.11, 0.23, 0.38, 1)
+
+[sub_resource type="StyleBoxTexture" id="window_plate_dim"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.16, 0.28, 0.42, 1)
+
+[sub_resource type="StyleBoxTexture" id="field"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.09, 0.19, 0.31, 1)
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="field_focus"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.16, 0.32, 0.5, 1)
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="button"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.88, 0.94, 1, 1)
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="button_hover"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="button_pressed"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+modulate_color = Color(1, 0.92, 0.62, 1)
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="list_selected"]
+texture = SubResource("row_texture")
+texture_margin_left = 12.0
+texture_margin_top = 8.0
+texture_margin_right = 12.0
+texture_margin_bottom = 8.0
+modulate_color = Color(1.55, 0.95, 0.3, 1)
+
+[sub_resource type="StyleBoxTexture" id="option_plate"]
+texture = SubResource("row_texture")
+texture_margin_left = 24.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 20.0
+modulate_color = Color(0.2, 0.36, 0.55, 1)
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="focus"]
+texture = SubResource("row_texture")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+modulate_color = Color(1.35, 1.35, 1.35, 1)
+draw_center = false
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 22
+Window/colors/title_color = Color(1, 0.92, 0.62, 1)
+Window/constants/title_height = 34
+Window/styles/embedded_border = SubResource("window_plate")
+Window/styles/embedded_unfocused_border = SubResource("window_plate_dim")
+AcceptDialog/styles/panel = SubResource("panel")
+Label/colors/font_color = Color(0.92, 0.96, 1, 1)
+; The embedded chooser is a replay surface too; its buttons keep the poster face.
+Button/fonts/font = ExtResource("poster")
+Button/colors/font_color = Color(0.055, 0.22, 0.48, 1)
+Button/colors/font_hover_color = Color(0.055, 0.22, 0.48, 1)
+Button/colors/font_pressed_color = Color(0.055, 0.22, 0.48, 1)
+Button/colors/font_hover_pressed_color = Color(0.055, 0.22, 0.48, 1)
+Button/colors/font_focus_color = Color(0.055, 0.22, 0.48, 1)
+Button/colors/font_disabled_color = Color(0.16, 0.28, 0.45, 1)
+Button/styles/normal = SubResource("button")
+Button/styles/hover = SubResource("button_hover")
+Button/styles/pressed = SubResource("button_pressed")
+Button/styles/hover_pressed = SubResource("button_pressed")
+Button/styles/focus = SubResource("focus")
+CheckBox/icons/checked = SubResource("checked")
+CheckBox/icons/unchecked = SubResource("unchecked")
+CheckBox/colors/font_color = Color(0.92, 0.96, 1, 1)
+CheckBox/colors/font_hover_color = Color(1, 0.92, 0.62, 1)
+CheckBox/colors/font_pressed_color = Color(0.92, 0.96, 1, 1)
+CheckBox/colors/font_hover_pressed_color = Color(1, 0.92, 0.62, 1)
+CheckBox/colors/font_focus_color = Color(0.92, 0.96, 1, 1)
+CheckBox/colors/font_disabled_color = Color(0.55, 0.64, 0.76, 1)
+OptionButton/colors/font_color = Color(0.92, 0.96, 1, 1)
+OptionButton/colors/font_hover_color = Color(1, 0.92, 0.62, 1)
+OptionButton/colors/font_pressed_color = Color(0.92, 0.96, 1, 1)
+OptionButton/colors/font_hover_pressed_color = Color(1, 0.92, 0.62, 1)
+OptionButton/colors/font_focus_color = Color(0.92, 0.96, 1, 1)
+OptionButton/styles/normal = SubResource("option_plate")
+OptionButton/styles/hover = SubResource("button_hover")
+OptionButton/styles/pressed = SubResource("button_pressed")
+OptionButton/styles/hover_pressed = SubResource("button_pressed")
+OptionButton/styles/focus = SubResource("focus")
+LineEdit/styles/normal = SubResource("field")
+LineEdit/styles/focus = SubResource("field_focus")
+LineEdit/styles/read_only = SubResource("field")
+LineEdit/colors/font_color = Color(0.92, 0.96, 1, 1)
+LineEdit/colors/font_uneditable_color = Color(0.55, 0.64, 0.76, 1)
+LineEdit/colors/font_placeholder_color = Color(0.55, 0.66, 0.8, 1)
+LineEdit/colors/caret_color = Color(1, 0.92, 0.62, 1)
+LineEdit/colors/selection_color = Color(0.3, 0.5, 0.8, 0.6)
+ItemList/styles/panel = SubResource("empty")
+ItemList/styles/focus = SubResource("empty")
+ItemList/styles/selected = SubResource("list_selected")
+ItemList/colors/font_color = Color(0.92, 0.96, 1, 1)
+ItemList/colors/font_selected_color = Color(0.2, 0.08, 0.01, 1)
+ItemList/colors/font_hovered_color = Color(1, 0.94, 0.7, 1)
+ItemList/colors/guide_color = Color(0.55, 0.66, 0.8, 0.6)

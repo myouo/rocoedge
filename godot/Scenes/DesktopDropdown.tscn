@@ -1,0 +1,394 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Widgets/desktop_dropdown.gd" id="script"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatInspector/Desktop/chevron-down.svg" id="arrow"]
+
+[node name="DesktopDropdown" type="Control"]
+layout_mode = 3
+custom_minimum_size = Vector2(244, 40)
+size_flags_vertical = 4
+mouse_filter = 0
+script = ExtResource("script")
+
+[node name="Trigger" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+text = ""
+theme_type_variation = &"InspectorDropdownTrigger"
+
+[node name="Padding" type="MarginContainer" parent="Trigger"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 10
+
+[node name="Row" type="HBoxContainer" parent="Trigger/Padding"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Value" type="Label" parent="Trigger/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+size_flags_horizontal = 3
+clip_text = true
+theme_override_font_sizes/font_size = 15
+
+[node name="Chevron" type="TextureRect" parent="Trigger/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(14, 14)
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+texture = ExtResource("arrow")
+
+[node name="Menu" type="PanelContainer" parent="."]
+layout_mode = 0
+mouse_filter = 2
+top_level = true
+visible = false
+z_index = 60
+mouse_filter = 0
+theme_type_variation = &"InspectorDropdownMenu"
+
+[node name="List" type="VBoxContainer" parent="Menu"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 3
+
+[node name="Item0" type="Button" parent="Menu/List"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(0, 36)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+text = ""
+theme_type_variation = &"InspectorDropdownItem"
+
+[node name="Padding" type="MarginContainer" parent="Menu/List/Item0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Row" type="HBoxContainer" parent="Menu/List/Item0/Padding"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="Label" parent="Menu/List/Item0/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+size_flags_horizontal = 3
+clip_text = true
+theme_override_font_sizes/font_size = 15
+
+[node name="Check" type="Label" parent="Menu/List/Item0/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = "✓"
+vertical_alignment = 1
+text_overrun_behavior = 0
+visible = false
+theme_type_variation = &"InspectorDropdownCheck"
+theme_override_font_sizes/font_size = 14
+
+[node name="Item1" type="Button" parent="Menu/List"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(0, 36)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+text = ""
+theme_type_variation = &"InspectorDropdownItem"
+
+[node name="Padding" type="MarginContainer" parent="Menu/List/Item1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Row" type="HBoxContainer" parent="Menu/List/Item1/Padding"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="Label" parent="Menu/List/Item1/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+size_flags_horizontal = 3
+clip_text = true
+theme_override_font_sizes/font_size = 15
+
+[node name="Check" type="Label" parent="Menu/List/Item1/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = "✓"
+vertical_alignment = 1
+text_overrun_behavior = 0
+visible = false
+theme_type_variation = &"InspectorDropdownCheck"
+theme_override_font_sizes/font_size = 14
+
+[node name="Item2" type="Button" parent="Menu/List"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(0, 36)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+text = ""
+theme_type_variation = &"InspectorDropdownItem"
+
+[node name="Padding" type="MarginContainer" parent="Menu/List/Item2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Row" type="HBoxContainer" parent="Menu/List/Item2/Padding"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="Label" parent="Menu/List/Item2/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+size_flags_horizontal = 3
+clip_text = true
+theme_override_font_sizes/font_size = 15
+
+[node name="Check" type="Label" parent="Menu/List/Item2/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = "✓"
+vertical_alignment = 1
+text_overrun_behavior = 0
+visible = false
+theme_type_variation = &"InspectorDropdownCheck"
+theme_override_font_sizes/font_size = 14
+
+[node name="Item3" type="Button" parent="Menu/List"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(0, 36)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+text = ""
+theme_type_variation = &"InspectorDropdownItem"
+
+[node name="Padding" type="MarginContainer" parent="Menu/List/Item3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Row" type="HBoxContainer" parent="Menu/List/Item3/Padding"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="Label" parent="Menu/List/Item3/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+size_flags_horizontal = 3
+clip_text = true
+theme_override_font_sizes/font_size = 15
+
+[node name="Check" type="Label" parent="Menu/List/Item3/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = "✓"
+vertical_alignment = 1
+text_overrun_behavior = 0
+visible = false
+theme_type_variation = &"InspectorDropdownCheck"
+theme_override_font_sizes/font_size = 14
+
+[node name="Item4" type="Button" parent="Menu/List"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(0, 36)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+text = ""
+theme_type_variation = &"InspectorDropdownItem"
+
+[node name="Padding" type="MarginContainer" parent="Menu/List/Item4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Row" type="HBoxContainer" parent="Menu/List/Item4/Padding"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="Label" parent="Menu/List/Item4/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+size_flags_horizontal = 3
+clip_text = true
+theme_override_font_sizes/font_size = 15
+
+[node name="Check" type="Label" parent="Menu/List/Item4/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = "✓"
+vertical_alignment = 1
+text_overrun_behavior = 0
+visible = false
+theme_type_variation = &"InspectorDropdownCheck"
+theme_override_font_sizes/font_size = 14
+
+[node name="Item5" type="Button" parent="Menu/List"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+custom_minimum_size = Vector2(0, 36)
+size_flags_horizontal = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+text = ""
+theme_type_variation = &"InspectorDropdownItem"
+
+[node name="Padding" type="MarginContainer" parent="Menu/List/Item5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Row" type="HBoxContainer" parent="Menu/List/Item5/Padding"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="Label" parent="Menu/List/Item5/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+size_flags_horizontal = 3
+clip_text = true
+theme_override_font_sizes/font_size = 15
+
+[node name="Check" type="Label" parent="Menu/List/Item5/Padding/Row"]
+layout_mode = 2
+mouse_filter = 2
+text = "✓"
+vertical_alignment = 1
+text_overrun_behavior = 0
+visible = false
+theme_type_variation = &"InspectorDropdownCheck"
+theme_override_font_sizes/font_size = 14

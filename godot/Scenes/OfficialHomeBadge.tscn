@@ -1,0 +1,2762 @@
+[gd_scene load_steps=213 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Shell/official_home_decorations.gd" id="decoration"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d313a4f9d7e3c4a2d4485a2972b5744f4565b3cd895672ca5d86656581a48c21.tres" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0bd3542744c9cae29c598f6b61387238db691936fb53c18e1fb4fa9cf9249c19.tres" id="atlas_1"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f124d129e6b9a6fcee48b6b16f641b0cf9917d7b811d20d722fce4a05c24c8ca.tres" id="atlas_2"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ba04112af0d5528c399e2baab6f153539f26db12ccb97c9f27d60d59be77638f.tres" id="atlas_3"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c2fecda8dffca0a21a6910719241a77ebde873669ee4ca7d9141298f9c0ca1d1.tres" id="atlas_4"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0115ea3b5811aaa1ceda9babbe80509462de8124f4e2d191581ada54a9099a0d.tres" id="atlas_5"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/64857691ffbac68f20439aa94320ced06c6d0724cd6a30ab340313e41ccb889a.tres" id="atlas_6"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1945e76d12a1b295b68aacbc570ee8624d6ee27199274521f2d8cb5c61e45dfb.tres" id="atlas_7"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0d4427f68ef0dfe78b42a7438d32e427d9cb1d298769341845ac2cf9356e7aca.tres" id="atlas_8"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/983a722cab9a1f2e133d99b8d741d29e8f33c0e9d13ef0770d62516fedd58227.tres" id="atlas_9"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/aa2107232379289ff6489ce14186c502af0a718fd553b4cc6c950c1093606102.tres" id="atlas_10"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/56e45a13f47b5028a96f9d8ce8ac81c9ed70313c44eeb93c41003a5d29fe703c.tres" id="atlas_11"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/dea54674ffee7b350371f7d67067d612657de6b06837af5f1f70746f48dd3768.tres" id="atlas_12"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/67631604ec8423c584b973820d36af10c687e43646dfe4b0602d3b8d46dee9f2.tres" id="atlas_13"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0fcc27968035dd1a8c9d342f61b484fa65204cd2f3a79727bf40e1e1c2e24654.tres" id="atlas_14"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7bebb764661e87e85c08887d909eba7e93ff3355302d4e5987f51c41659924bf.tres" id="atlas_15"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6e7bad8139555052adcd7c440e0795c5579c638656aad10c66ba72f261207adc.tres" id="atlas_16"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/cc8bed68ba551c47fbfbe1cbf4acb0f84fb86dce861fc3905a8547a826981444.tres" id="atlas_17"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/307026b54a50ef18286ae58f0ca0a19550c7fad546f4cf2848a53c0a8566decf.tres" id="atlas_18"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0ed3840ec5c362ea13cd8aaf850fa812b566cac37cd4a1be9255ad3df28c0f11.tres" id="atlas_19"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/826ac7c22ec0aa4d7288473ebba752c41fb7a702df39696d917c7f57ab7717e6.tres" id="atlas_20"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/3eb6d717533fe2a70f454fddba25d34f173df888ec1e8e34e784aebe03c65840.tres" id="atlas_21"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f369e48597bcd4b54577ad4f3ce97a62c410bce80bcf45a739878d18c1910e75.tres" id="atlas_22"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/855ab34ea3cf32c92693f086e8efc79751c4fb6a10e1bc96a715bf049476125a.tres" id="atlas_23"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7dc8cf245ec834cb470718d6ca891123a05e41a88a8dafe5fd79aa575a3c64f3.tres" id="atlas_24"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e026a4c4fc2eb1f638eb50c825835ff1f4c4234b1342b90e392d2763cc216e57.tres" id="atlas_25"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/dbf752b64c5d9d6da159b5928a4fcbeadd2ca257962a63ae91ed3169e60ec63a.tres" id="atlas_26"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0c42c69cab53ee1347b2a11f27337e8f71303847716d97d3973b808122a90799.tres" id="atlas_27"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9fb42c5a3ae729b022c4a4bb33bf4a538822b25b9fc72e717cca2e4deb2784c4.tres" id="atlas_28"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/243c16221e177af7b3624d26a1513fd30300a4948e79b1f4533fb350451f4e51.tres" id="atlas_29"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9de22a30ccb7a5324901b859c94e4987798d18a30be608f1e47c44c6875ba1fb.tres" id="atlas_30"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ebffa2a1d568006400d7b058b84bb625a8fee5894bf66b8c7f3c22810bf84105.tres" id="atlas_31"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d3cd54472efc0ac2ccd0477d2a9ffe18e62e03fa9546e3ec71e0ebe297d1e2cb.tres" id="atlas_32"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/815e8943966ce5811f04fdaebfc7e50357e90a6ad1c8661b1f5f2a9be79900a9.tres" id="atlas_33"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/907a1ab3bb771a51741bb46196bf2ec58eb6f8a9c7a76b80baf76bac7d76c113.tres" id="atlas_34"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1a7bbe21d495bea12c160ce39ac8a60144fd3c929b953b9f16e09774db1e755b.tres" id="atlas_35"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/875e4b617fe67e403fda800d3e4102487b037ab2f6f6acb01d16abfabd91a0c2.tres" id="atlas_36"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b20230db3ffa6721618a9dbe4beca0c3b7e32b415693574c465592b28e3a97a9.tres" id="atlas_37"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/3b77fdc5329298d8d28b00c5f9d5c6e4802fce9ee967a12d95d705304227ecff.tres" id="atlas_38"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/cf681dfe522fb8e984a75a7b2711dbd6c398efbd044401e4e14c633bd58a7030.tres" id="atlas_39"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b0b10a5181b365ce70c45a9748ca22415a3cffaba99a971d56c9d4fa2b04bab7.tres" id="atlas_40"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f5efe9a476ab51b09280126a526a06884f888d33a18bd8e42bb2d751ab350fc0.tres" id="atlas_41"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ebd2bfb2d8b081b78b22770c783ea030081de68fb1c43a63c4363f110f891a66.tres" id="atlas_42"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/84ea729864b6b0edd497d7041661b103107725a1abf0330ebe79fa9c5b7ea271.tres" id="atlas_43"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b1ae8e2d9130d1348e58ffcf3c96eba67ea3678d0602dcf46a5747b832304f7a.tres" id="atlas_44"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a01ef1e2aadeb7427799bb79a28473d3528d50f8e4434ed6eb696bae20eaba21.tres" id="atlas_45"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/11e76926eea9af3ebb584f2dff4b14e30d14c222445ca2026c393795e13a01df.tres" id="atlas_46"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9bfe7ae635b4fa9c3b1e8671463bda89b34b15a12e024ca0b91e2006a4abe69d.tres" id="atlas_47"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/be5880d8a29a8010a96628ea6b82da5639413176c23e982e40fa4cf61db8cc14.tres" id="atlas_48"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/488d2ecc29bbe456a54b40d13204b2273905b5c0debb36d4b9a9ecc07dbf45c7.tres" id="atlas_49"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a4319a0064b3f19c4c141d053550bbf7b7c1178451c0eac6769855b61b1332ed.tres" id="atlas_50"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/fb78c55f5b684846b9bc051e597f25569931bade2422660e1bd56be30692c264.tres" id="atlas_51"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/474942a6774421daeeb3a7bf61e8c92ff099e0e956dc2a4267fb2e149adf9f7c.tres" id="atlas_52"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/659712390972058afa2007b61844df34bffc8ae6a339806be33ec79573ddee11.tres" id="atlas_53"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/09b6b7bd9ce988bf01a2035570fe303225ed61157591cd88d5f9ee0ffd589efe.tres" id="atlas_54"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/80c4e6af6f3bbc1b68440550463db5f8768511cafc480c355da3c49f51de7072.tres" id="atlas_55"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/869412cf4bd2b7bc75a8203fec0f5a0d1082a740b77db4f6c146c270b170ae2a.tres" id="atlas_56"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9647727e108cbf7454f2c2ac9e91f580a1eb4e09655a18aa204c14edda2b38c8.tres" id="atlas_57"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/feb5e72b411e35d5d50eb15bf6bc73ce6b95491a1addc65f3d5f34f30e9f0cf1.tres" id="atlas_58"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a35b5031b6fac421996123dc950ad7f3fa9622d37d2a96cd1be1e22d651dd8a3.tres" id="atlas_59"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d4625a6188ee13518a8409d150ee36766b7103aa12a14eedb945d33bf7cf3d72.tres" id="atlas_60"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6cba5c0b2d7db7d91e0a42852f2ae195ba618ac9338307fc7fa998c441132972.tres" id="atlas_61"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b83c4562672d4814727624dc135c9818be54936108495db0d2e3b1b865207ae0.tres" id="atlas_62"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/693ddb4b160a96670c4b81ea111574ce9971277a97609171d810eeed6c5594fd.tres" id="atlas_63"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/4d65d20ba2caf9efa133929db03caa4fc0b806cfed93d762e420ef4a36204197.tres" id="atlas_64"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/4ea8906a55bd2557e1fad383316a83633d8751f2e28465c3ffb1667ccc7ada8c.tres" id="atlas_65"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/4841520cd62ef25939ecce6c383674ab3afb065fce4e159a1409e93ecca9e03f.tres" id="atlas_66"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d84f35792f2532590736988a07aad853702b6f7c15152bb15a08f1a28759148b.tres" id="atlas_67"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/25b5704a5ccd45b87e21f9b5050f616cff67cc236c68d815871b928c253c5b48.tres" id="atlas_68"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a995bb56c3d85197f6fe27134124b7fe04fbaac58b2e9c449722e1d15e574a3f.tres" id="atlas_69"]
+
+[sub_resource type="AtlasTexture" id="badge_1_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1, 66, 58)
+filter_clip = true
+resource_name = "badge_1_0001"
+
+[sub_resource type="Animation" id="badge_1_animation"]
+resource_local_to_scene = true
+resource_name = "badge_1"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_1_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(16, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(66, 58)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_2_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1, 1, 68, 56)
+filter_clip = true
+resource_name = "badge_2_0001"
+
+[sub_resource type="Animation" id="badge_2_animation"]
+resource_local_to_scene = true
+resource_name = "badge_2"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_2_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(16, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(68, 56)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_3_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_2")
+region = Rect2(1, 1, 72, 60)
+filter_clip = true
+resource_name = "badge_3_0001"
+
+[sub_resource type="Animation" id="badge_3_animation"]
+resource_local_to_scene = true
+resource_name = "badge_3"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_3_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(16, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(72, 60)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_4_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_3")
+region = Rect2(1, 1, 70, 60)
+filter_clip = true
+resource_name = "badge_4_0001"
+
+[sub_resource type="Animation" id="badge_4_animation"]
+resource_local_to_scene = true
+resource_name = "badge_4"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_4_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(70, 60)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_5_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_4")
+region = Rect2(1, 1, 74, 58)
+filter_clip = true
+resource_name = "badge_5_0001"
+
+[sub_resource type="Animation" id="badge_5_animation"]
+resource_local_to_scene = true
+resource_name = "badge_5"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_5_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(74, 58)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_6_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_5")
+region = Rect2(1, 1, 74, 62)
+filter_clip = true
+resource_name = "badge_6_0001"
+
+[sub_resource type="Animation" id="badge_6_animation"]
+resource_local_to_scene = true
+resource_name = "badge_6"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_6_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(74, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_7_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_6")
+region = Rect2(1, 1, 74, 68)
+filter_clip = true
+resource_name = "badge_7_0001"
+
+[sub_resource type="Animation" id="badge_7_animation"]
+resource_local_to_scene = true
+resource_name = "badge_7"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_7_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(74, 68)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_8_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_7")
+region = Rect2(1, 1, 72, 66)
+filter_clip = true
+resource_name = "badge_8_0001"
+
+[sub_resource type="Animation" id="badge_8_animation"]
+resource_local_to_scene = true
+resource_name = "badge_8"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_8_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(72, 66)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_9_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_8")
+region = Rect2(1, 1, 74, 62)
+filter_clip = true
+resource_name = "badge_9_0001"
+
+[sub_resource type="Animation" id="badge_9_animation"]
+resource_local_to_scene = true
+resource_name = "badge_9"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_9_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(74, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_10_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_9")
+region = Rect2(1, 1, 74, 62)
+filter_clip = true
+resource_name = "badge_10_0001"
+
+[sub_resource type="Animation" id="badge_10_animation"]
+resource_local_to_scene = true
+resource_name = "badge_10"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_10_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(74, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_11_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_10")
+region = Rect2(1, 1, 74, 62)
+filter_clip = true
+resource_name = "badge_11_0001"
+
+[sub_resource type="Animation" id="badge_11_animation"]
+resource_local_to_scene = true
+resource_name = "badge_11"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_11_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(74, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_12_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_11")
+region = Rect2(1, 1, 74, 66)
+filter_clip = true
+resource_name = "badge_12_0001"
+
+[sub_resource type="Animation" id="badge_12_animation"]
+resource_local_to_scene = true
+resource_name = "badge_12"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_12_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(74, 66)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_13_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_12")
+region = Rect2(1, 1, 66, 62)
+filter_clip = true
+resource_name = "badge_13_0001"
+
+[sub_resource type="Animation" id="badge_13_animation"]
+resource_local_to_scene = true
+resource_name = "badge_13"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_13_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(66, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_14_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_13")
+region = Rect2(1, 1, 66, 66)
+filter_clip = true
+resource_name = "badge_14_0001"
+
+[sub_resource type="Animation" id="badge_14_animation"]
+resource_local_to_scene = true
+resource_name = "badge_14"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_14_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(66, 66)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_15_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_14")
+region = Rect2(1, 1, 66, 66)
+filter_clip = true
+resource_name = "badge_15_0001"
+
+[sub_resource type="Animation" id="badge_15_animation"]
+resource_local_to_scene = true
+resource_name = "badge_15"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_15_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(66, 66)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_16_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_15")
+region = Rect2(1, 1, 66, 66)
+filter_clip = true
+resource_name = "badge_16_0001"
+
+[sub_resource type="Animation" id="badge_16_animation"]
+resource_local_to_scene = true
+resource_name = "badge_16"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_16_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(66, 66)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_17_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_16")
+region = Rect2(1, 1, 62, 66)
+filter_clip = true
+resource_name = "badge_17_0001"
+
+[sub_resource type="Animation" id="badge_17_animation"]
+resource_local_to_scene = true
+resource_name = "badge_17"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_17_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 66)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_18_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_17")
+region = Rect2(1, 1, 62, 66)
+filter_clip = true
+resource_name = "badge_18_0001"
+
+[sub_resource type="Animation" id="badge_18_animation"]
+resource_local_to_scene = true
+resource_name = "badge_18"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_18_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 66)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_19_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_18")
+region = Rect2(1, 1, 64, 66)
+filter_clip = true
+resource_name = "badge_19_0001"
+
+[sub_resource type="Animation" id="badge_19_animation"]
+resource_local_to_scene = true
+resource_name = "badge_19"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_19_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(21, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(64, 66)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_20_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_19")
+region = Rect2(1, 1, 62, 66)
+filter_clip = true
+resource_name = "badge_20_0001"
+
+[sub_resource type="Animation" id="badge_20_animation"]
+resource_local_to_scene = true
+resource_name = "badge_20"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_20_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 66)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_21_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_20")
+region = Rect2(1, 1, 64, 66)
+filter_clip = true
+resource_name = "badge_21_0001"
+
+[sub_resource type="Animation" id="badge_21_animation"]
+resource_local_to_scene = true
+resource_name = "badge_21"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_21_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(16, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(64, 66)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_22_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_21")
+region = Rect2(1, 1, 62, 66)
+filter_clip = true
+resource_name = "badge_22_0001"
+
+[sub_resource type="Animation" id="badge_22_animation"]
+resource_local_to_scene = true
+resource_name = "badge_22"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_22_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 66)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_23_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_22")
+region = Rect2(1, 1, 62, 70)
+filter_clip = true
+resource_name = "badge_23_0001"
+
+[sub_resource type="Animation" id="badge_23_animation"]
+resource_local_to_scene = true
+resource_name = "badge_23"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_23_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 70)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_24_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_23")
+region = Rect2(1, 1, 82, 74)
+filter_clip = true
+resource_name = "badge_24_0001"
+
+[sub_resource type="Animation" id="badge_24_animation"]
+resource_local_to_scene = true
+resource_name = "badge_24"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_24_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(82, 74)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_25_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_24")
+region = Rect2(1, 1, 84, 76)
+filter_clip = true
+resource_name = "badge_25_0001"
+
+[sub_resource type="Animation" id="badge_25_animation"]
+resource_local_to_scene = true
+resource_name = "badge_25"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_25_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(16, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(84, 76)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_27_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_25")
+region = Rect2(1, 1, 66, 62)
+filter_clip = true
+resource_name = "badge_27_0001"
+
+[sub_resource type="Animation" id="badge_27_animation"]
+resource_local_to_scene = true
+resource_name = "badge_27"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_27_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(66, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_28_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_26")
+region = Rect2(1, 1, 62, 62)
+filter_clip = true
+resource_name = "badge_28_0001"
+
+[sub_resource type="Animation" id="badge_28_animation"]
+resource_local_to_scene = true
+resource_name = "badge_28"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_28_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_29_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_27")
+region = Rect2(1, 1, 66, 62)
+filter_clip = true
+resource_name = "badge_29_0001"
+
+[sub_resource type="Animation" id="badge_29_animation"]
+resource_local_to_scene = true
+resource_name = "badge_29"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_29_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(66, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_30_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_28")
+region = Rect2(1, 1, 60, 64)
+filter_clip = true
+resource_name = "badge_30_0001"
+
+[sub_resource type="Animation" id="badge_30_animation"]
+resource_local_to_scene = true
+resource_name = "badge_30"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_30_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(60, 64)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_31_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_29")
+region = Rect2(1, 1, 70, 62)
+filter_clip = true
+resource_name = "badge_31_0001"
+
+[sub_resource type="Animation" id="badge_31_animation"]
+resource_local_to_scene = true
+resource_name = "badge_31"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_31_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(70, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_32_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_30")
+region = Rect2(1, 1, 62, 62)
+filter_clip = true
+resource_name = "badge_32_0001"
+
+[sub_resource type="Animation" id="badge_32_animation"]
+resource_local_to_scene = true
+resource_name = "badge_32"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_32_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_33_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_31")
+region = Rect2(1, 1, 72, 62)
+filter_clip = true
+resource_name = "badge_33_0001"
+
+[sub_resource type="Animation" id="badge_33_animation"]
+resource_local_to_scene = true
+resource_name = "badge_33"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_33_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(72, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_34_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_32")
+region = Rect2(1, 1, 62, 62)
+filter_clip = true
+resource_name = "badge_34_0001"
+
+[sub_resource type="Animation" id="badge_34_animation"]
+resource_local_to_scene = true
+resource_name = "badge_34"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_34_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_35_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_33")
+region = Rect2(1, 1, 58, 60)
+filter_clip = true
+resource_name = "badge_35_0001"
+
+[sub_resource type="Animation" id="badge_35_animation"]
+resource_local_to_scene = true
+resource_name = "badge_35"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_35_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(21, 22)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(58, 60)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_36_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_34")
+region = Rect2(1, 1, 64, 62)
+filter_clip = true
+resource_name = "badge_36_0001"
+
+[sub_resource type="Animation" id="badge_36_animation"]
+resource_local_to_scene = true
+resource_name = "badge_36"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_36_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(18, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(64, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_37_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_35")
+region = Rect2(1, 1, 72, 60)
+filter_clip = true
+resource_name = "badge_37_0001"
+
+[sub_resource type="Animation" id="badge_37_animation"]
+resource_local_to_scene = true
+resource_name = "badge_37"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_37_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(72, 60)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_38_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_36")
+region = Rect2(1, 1, 72, 60)
+filter_clip = true
+resource_name = "badge_38_0001"
+
+[sub_resource type="Animation" id="badge_38_animation"]
+resource_local_to_scene = true
+resource_name = "badge_38"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_38_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(72, 60)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_39_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_37")
+region = Rect2(1, 1, 72, 60)
+filter_clip = true
+resource_name = "badge_39_0001"
+
+[sub_resource type="Animation" id="badge_39_animation"]
+resource_local_to_scene = true
+resource_name = "badge_39"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_39_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(72, 60)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_40_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_38")
+region = Rect2(1, 1, 72, 60)
+filter_clip = true
+resource_name = "badge_40_0001"
+
+[sub_resource type="Animation" id="badge_40_animation"]
+resource_local_to_scene = true
+resource_name = "badge_40"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_40_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(72, 60)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_41_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_39")
+region = Rect2(1, 1, 72, 60)
+filter_clip = true
+resource_name = "badge_41_0001"
+
+[sub_resource type="Animation" id="badge_41_animation"]
+resource_local_to_scene = true
+resource_name = "badge_41"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_41_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(72, 60)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_42_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_40")
+region = Rect2(1, 1, 72, 60)
+filter_clip = true
+resource_name = "badge_42_0001"
+
+[sub_resource type="Animation" id="badge_42_animation"]
+resource_local_to_scene = true
+resource_name = "badge_42"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_42_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(72, 60)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_43_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_41")
+region = Rect2(1, 1, 62, 64)
+filter_clip = true
+resource_name = "badge_43_0001"
+
+[sub_resource type="Animation" id="badge_43_animation"]
+resource_local_to_scene = true
+resource_name = "badge_43"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_43_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 64)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_44_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_42")
+region = Rect2(1, 1, 62, 64)
+filter_clip = true
+resource_name = "badge_44_0001"
+
+[sub_resource type="Animation" id="badge_44_animation"]
+resource_local_to_scene = true
+resource_name = "badge_44"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_44_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 64)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_45_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_43")
+region = Rect2(1, 1, 62, 64)
+filter_clip = true
+resource_name = "badge_45_0001"
+
+[sub_resource type="Animation" id="badge_45_animation"]
+resource_local_to_scene = true
+resource_name = "badge_45"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_45_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 64)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_46_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_44")
+region = Rect2(1, 1, 76, 56)
+filter_clip = true
+resource_name = "badge_46_0001"
+
+[sub_resource type="Animation" id="badge_46_animation"]
+resource_local_to_scene = true
+resource_name = "badge_46"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_46_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(16, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(76, 56)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_47_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_45")
+region = Rect2(1, 1, 76, 56)
+filter_clip = true
+resource_name = "badge_47_0001"
+
+[sub_resource type="Animation" id="badge_47_animation"]
+resource_local_to_scene = true
+resource_name = "badge_47"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_47_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(16, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(76, 56)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_56_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_46")
+region = Rect2(1, 1, 66, 62)
+filter_clip = true
+resource_name = "badge_56_0001"
+
+[sub_resource type="Animation" id="badge_56_animation"]
+resource_local_to_scene = true
+resource_name = "badge_56"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_56_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(66, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_57_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_47")
+region = Rect2(1, 1, 70, 62)
+filter_clip = true
+resource_name = "badge_57_0001"
+
+[sub_resource type="Animation" id="badge_57_animation"]
+resource_local_to_scene = true
+resource_name = "badge_57"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_57_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(70, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_58_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_48")
+region = Rect2(1, 1, 74, 62)
+filter_clip = true
+resource_name = "badge_58_0001"
+
+[sub_resource type="Animation" id="badge_58_animation"]
+resource_local_to_scene = true
+resource_name = "badge_58"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_58_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(74, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_59_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_49")
+region = Rect2(1, 1, 74, 58)
+filter_clip = true
+resource_name = "badge_59_0001"
+
+[sub_resource type="Animation" id="badge_59_animation"]
+resource_local_to_scene = true
+resource_name = "badge_59"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_59_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(74, 58)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_60_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_50")
+region = Rect2(1, 1, 74, 64)
+filter_clip = true
+resource_name = "badge_60_0001"
+
+[sub_resource type="Animation" id="badge_60_animation"]
+resource_local_to_scene = true
+resource_name = "badge_60"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_60_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(16, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(74, 64)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_61_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_51")
+region = Rect2(1, 1, 70, 58)
+filter_clip = true
+resource_name = "badge_61_0001"
+
+[sub_resource type="Animation" id="badge_61_animation"]
+resource_local_to_scene = true
+resource_name = "badge_61"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_61_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(16, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(70, 58)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_62_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_52")
+region = Rect2(1, 1, 84, 62)
+filter_clip = true
+resource_name = "badge_62_0001"
+
+[sub_resource type="Animation" id="badge_62_animation"]
+resource_local_to_scene = true
+resource_name = "badge_62"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_62_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(12, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(84, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_63_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_53")
+region = Rect2(1, 1, 76, 70)
+filter_clip = true
+resource_name = "badge_63_0001"
+
+[sub_resource type="Animation" id="badge_63_animation"]
+resource_local_to_scene = true
+resource_name = "badge_63"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_63_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(76, 70)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_64_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_54")
+region = Rect2(1, 1, 80, 60)
+filter_clip = true
+resource_name = "badge_64_0001"
+
+[sub_resource type="Animation" id="badge_64_animation"]
+resource_local_to_scene = true
+resource_name = "badge_64"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_64_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 15)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(80, 60)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_65_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_55")
+region = Rect2(1, 1, 76, 56)
+filter_clip = true
+resource_name = "badge_65_0001"
+
+[sub_resource type="Animation" id="badge_65_animation"]
+resource_local_to_scene = true
+resource_name = "badge_65"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_65_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(14, 17)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(76, 56)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_66_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_56")
+region = Rect2(1, 1, 76, 68)
+filter_clip = true
+resource_name = "badge_66_0001"
+
+[sub_resource type="Animation" id="badge_66_animation"]
+resource_local_to_scene = true
+resource_name = "badge_66"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_66_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(14, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(76, 68)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_67_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_57")
+region = Rect2(1, 1, 62, 54)
+filter_clip = true
+resource_name = "badge_67_0001"
+
+[sub_resource type="Animation" id="badge_67_animation"]
+resource_local_to_scene = true
+resource_name = "badge_67"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_67_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(23, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 54)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_68_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_58")
+region = Rect2(1, 1, 68, 58)
+filter_clip = true
+resource_name = "badge_68_0001"
+
+[sub_resource type="Animation" id="badge_68_animation"]
+resource_local_to_scene = true
+resource_name = "badge_68"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_68_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(68, 58)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_69_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_59")
+region = Rect2(1, 1, 72, 54)
+filter_clip = true
+resource_name = "badge_69_0001"
+
+[sub_resource type="Animation" id="badge_69_animation"]
+resource_local_to_scene = true
+resource_name = "badge_69"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_69_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(72, 54)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_70_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_60")
+region = Rect2(1, 1, 70, 62)
+filter_clip = true
+resource_name = "badge_70_0001"
+
+[sub_resource type="Animation" id="badge_70_animation"]
+resource_local_to_scene = true
+resource_name = "badge_70"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_70_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(15, 16)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(70, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_71_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_61")
+region = Rect2(1, 1, 80, 64)
+filter_clip = true
+resource_name = "badge_71_0001"
+
+[sub_resource type="Animation" id="badge_71_animation"]
+resource_local_to_scene = true
+resource_name = "badge_71"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_71_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(17, 18)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(80, 64)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_72_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_62")
+region = Rect2(1, 1, 62, 62)
+filter_clip = true
+resource_name = "badge_72_0001"
+
+[sub_resource type="Animation" id="badge_72_animation"]
+resource_local_to_scene = true
+resource_name = "badge_72"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_72_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(19, 19)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_73_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_63")
+region = Rect2(1, 1, 62, 62)
+filter_clip = true
+resource_name = "badge_73_0001"
+
+[sub_resource type="Animation" id="badge_73_animation"]
+resource_local_to_scene = true
+resource_name = "badge_73"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_73_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(19, 19)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_74_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_64")
+region = Rect2(1, 1, 62, 62)
+filter_clip = true
+resource_name = "badge_74_0001"
+
+[sub_resource type="Animation" id="badge_74_animation"]
+resource_local_to_scene = true
+resource_name = "badge_74"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_74_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(19, 19)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_75_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_65")
+region = Rect2(1, 1, 62, 62)
+filter_clip = true
+resource_name = "badge_75_0001"
+
+[sub_resource type="Animation" id="badge_75_animation"]
+resource_local_to_scene = true
+resource_name = "badge_75"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_75_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(19, 19)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_76_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_66")
+region = Rect2(1, 1, 62, 62)
+filter_clip = true
+resource_name = "badge_76_0001"
+
+[sub_resource type="Animation" id="badge_76_animation"]
+resource_local_to_scene = true
+resource_name = "badge_76"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_76_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(19, 19)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_77_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_67")
+region = Rect2(1, 1, 62, 62)
+filter_clip = true
+resource_name = "badge_77_0001"
+
+[sub_resource type="Animation" id="badge_77_animation"]
+resource_local_to_scene = true
+resource_name = "badge_77"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_77_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(19, 19)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_78_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_68")
+region = Rect2(1, 1, 62, 62)
+filter_clip = true
+resource_name = "badge_78_0001"
+
+[sub_resource type="Animation" id="badge_78_animation"]
+resource_local_to_scene = true
+resource_name = "badge_78"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_78_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(19, 19)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AtlasTexture" id="badge_79_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_69")
+region = Rect2(1, 1, 62, 62)
+filter_clip = true
+resource_name = "badge_79_0001"
+
+[sub_resource type="Animation" id="badge_79_animation"]
+resource_local_to_scene = true
+resource_name = "badge_79"
+length = 0.0833333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [SubResource("badge_79_0")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(19, 19)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [Vector2(62, 62)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [0]}
+
+[sub_resource type="AnimationLibrary" id="playback"]
+resource_local_to_scene = true
+_data = {"badge_1": SubResource("badge_1_animation"), "badge_2": SubResource("badge_2_animation"), "badge_3": SubResource("badge_3_animation"), "badge_4": SubResource("badge_4_animation"), "badge_5": SubResource("badge_5_animation"), "badge_6": SubResource("badge_6_animation"), "badge_7": SubResource("badge_7_animation"), "badge_8": SubResource("badge_8_animation"), "badge_9": SubResource("badge_9_animation"), "badge_10": SubResource("badge_10_animation"), "badge_11": SubResource("badge_11_animation"), "badge_12": SubResource("badge_12_animation"), "badge_13": SubResource("badge_13_animation"), "badge_14": SubResource("badge_14_animation"), "badge_15": SubResource("badge_15_animation"), "badge_16": SubResource("badge_16_animation"), "badge_17": SubResource("badge_17_animation"), "badge_18": SubResource("badge_18_animation"), "badge_19": SubResource("badge_19_animation"), "badge_20": SubResource("badge_20_animation"), "badge_21": SubResource("badge_21_animation"), "badge_22": SubResource("badge_22_animation"), "badge_23": SubResource("badge_23_animation"), "badge_24": SubResource("badge_24_animation"), "badge_25": SubResource("badge_25_animation"), "badge_27": SubResource("badge_27_animation"), "badge_28": SubResource("badge_28_animation"), "badge_29": SubResource("badge_29_animation"), "badge_30": SubResource("badge_30_animation"), "badge_31": SubResource("badge_31_animation"), "badge_32": SubResource("badge_32_animation"), "badge_33": SubResource("badge_33_animation"), "badge_34": SubResource("badge_34_animation"), "badge_35": SubResource("badge_35_animation"), "badge_36": SubResource("badge_36_animation"), "badge_37": SubResource("badge_37_animation"), "badge_38": SubResource("badge_38_animation"), "badge_39": SubResource("badge_39_animation"), "badge_40": SubResource("badge_40_animation"), "badge_41": SubResource("badge_41_animation"), "badge_42": SubResource("badge_42_animation"), "badge_43": SubResource("badge_43_animation"), "badge_44": SubResource("badge_44_animation"), "badge_45": SubResource("badge_45_animation"), "badge_46": SubResource("badge_46_animation"), "badge_47": SubResource("badge_47_animation"), "badge_56": SubResource("badge_56_animation"), "badge_57": SubResource("badge_57_animation"), "badge_58": SubResource("badge_58_animation"), "badge_59": SubResource("badge_59_animation"), "badge_60": SubResource("badge_60_animation"), "badge_61": SubResource("badge_61_animation"), "badge_62": SubResource("badge_62_animation"), "badge_63": SubResource("badge_63_animation"), "badge_64": SubResource("badge_64_animation"), "badge_65": SubResource("badge_65_animation"), "badge_66": SubResource("badge_66_animation"), "badge_67": SubResource("badge_67_animation"), "badge_68": SubResource("badge_68_animation"), "badge_69": SubResource("badge_69_animation"), "badge_70": SubResource("badge_70_animation"), "badge_71": SubResource("badge_71_animation"), "badge_72": SubResource("badge_72_animation"), "badge_73": SubResource("badge_73_animation"), "badge_74": SubResource("badge_74_animation"), "badge_75": SubResource("badge_75_animation"), "badge_76": SubResource("badge_76_animation"), "badge_77": SubResource("badge_77_animation"), "badge_78": SubResource("badge_78_animation"), "badge_79": SubResource("badge_79_animation")}
+
+[node name="OfficialHomeBadge" type="Control"]
+layout_mode = 3
+visible = false
+offset_right = 100
+offset_bottom = 100
+mouse_filter = 2
+script = ExtResource("decoration")
+metadata/canvas = Vector2(100, 100)
+
+[node name="Artwork" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 16
+offset_top = 17
+offset_right = 82
+offset_bottom = 75
+texture = SubResource("badge_1_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Playback" type="AnimationPlayer" parent="."]
+libraries = {"": SubResource("playback")}
+metadata/deferred_ui_properties = PackedStringArray("libraries")

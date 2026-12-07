@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Settings/control_bindings.gd" id="script"]
+
+[sub_resource type="InputEventKey" id="shortcut"]
+resource_local_to_scene = true
+physical_keycode = 4194306
+
+[sub_resource type="InputEventKey" id="quick_actions"]
+resource_local_to_scene = true
+physical_keycode = 4194333
+
+[sub_resource type="InputEventKey" id="inspector_toggle"]
+resource_local_to_scene = true
+physical_keycode = 4194334
+
+[node name="ControlBindings" type="Node"]
+script = ExtResource("script")
+shortcut_event = SubResource("shortcut")
+inspector_toggle_event = SubResource("inspector_toggle")
+quick_actions_event = SubResource("quick_actions")

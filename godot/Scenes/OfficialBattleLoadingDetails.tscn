@@ -1,0 +1,1533 @@
+[gd_scene load_steps=47 format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/137b5ddf3.png" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/072f330f8bff7bdf25c90f7e4247e03f77d29758618b8ce90ee3d8ee11c01db9.tres" id="atlas_1"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/16daa1a1a.png" id="atlas_2"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/DFPHaiBaoW12.ttf" id="font_haibao"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote_image"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialRolePreview.tscn" id="role_preview"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(984, 3, 4, 420)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(854, 795, 34, 32)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(741, 317, 11, 37)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("atlas_0")
+region = Rect2(637, 1977, 58, 59)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas_2")
+region = Rect2(3, 1186, 184, 850)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas_0")
+region = Rect2(990, 1185, 322, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+atlas = ExtResource("atlas_0")
+region = Rect2(3, 165, 876, 184)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+atlas = ExtResource("atlas_0")
+region = Rect2(3, 1802, 204, 238)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1198, 1484, 394, 341)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_9"]
+atlas = ExtResource("atlas_0")
+region = Rect2(349, 1481, 247, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_10"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(637, 795, 211, 215)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_11"]
+atlas = ExtResource("atlas_0")
+region = Rect2(378, 791, 83, 82)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_12"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1960, 1778, 83, 83)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_13"]
+atlas = ExtResource("atlas_0")
+region = Rect2(996, 565, 282, 258)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_14"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1598, 1548, 356, 274)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_15"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1229, 610, 372, 292)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_16"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1229, 296, 372, 308)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_17"]
+atlas = ExtResource("atlas_0")
+region = Rect2(991, 829, 324, 350)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_18"]
+atlas = ExtResource("atlas_0")
+region = Rect2(3, 1376, 252, 340)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_19"]
+atlas = ExtResource("atlas_0")
+region = Rect2(613, 979, 264, 356)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_20"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1229, 908, 272, 372)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_21"]
+atlas = ExtResource("atlas_0")
+region = Rect2(999, 173, 282, 386)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_22"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1199, 1186, 402, 292)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_23"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1607, 315, 416, 298)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_24"]
+atlas = ExtResource("atlas_2")
+region = Rect2(1609, 3, 430, 306)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_25"]
+atlas = ExtResource("atlas_0")
+region = Rect2(613, 611, 264, 362)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_26"]
+atlas = ExtResource("atlas_0")
+region = Rect2(3, 951, 270, 368)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_27"]
+atlas = ExtResource("atlas_0")
+region = Rect2(613, 1341, 262, 248)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_28"]
+atlas = ExtResource("atlas_0")
+region = Rect2(613, 355, 266, 250)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_29"]
+atlas = ExtResource("atlas_0")
+region = Rect2(987, 1539, 238, 204)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_30"]
+atlas = ExtResource("atlas_0")
+region = Rect2(213, 1802, 204, 238)
+filter_clip = true
+
+[sub_resource type="Shader" id="official_vs_lighting_shader"]
+code = "shader_type canvas_item;\nuniform sampler2D mask_texture : source_color, filter_linear;\nuniform vec4 mask_region;\nuniform vec2 mask_texture_size;\nuniform vec2 mask_size;\nuniform vec2 source_scale;\nuniform vec2 source_origin;\nuniform float alpha_threshold;\nvarying vec2 light_local_position;\nvoid vertex() { light_local_position = VERTEX; }\nvoid fragment() {\n\tvec2 mask_position = source_origin + light_local_position * source_scale;\n\tif (mask_position.x < 0.0 || mask_position.y < 0.0 || mask_position.x > mask_size.x || mask_position.y > mask_size.y) discard;\n\tvec2 region_uv = mask_position / mask_size;\n\tvec2 source_uv = (mask_region.xy + region_uv * mask_region.zw) / mask_texture_size;\n\tvec2 source_min = (mask_region.xy + vec2(0.5)) / mask_texture_size;\n\tvec2 source_max = (mask_region.xy + mask_region.zw - vec2(0.5)) / mask_texture_size;\n\tfloat mask_alpha = texture(mask_texture, clamp(source_uv, source_min, source_max)).a;\n\tif (mask_alpha < alpha_threshold) discard;\n\tCOLOR = texture(TEXTURE, UV) * COLOR;\n}"
+
+[sub_resource type="ShaderMaterial" id="official_vs_lighting_material"]
+resource_local_to_scene = true
+shader = SubResource("official_vs_lighting_shader")
+shader_parameter/mask_texture = ExtResource("atlas_0")
+shader_parameter/mask_region = Vector4(349, 1481, 247, 208)
+shader_parameter/mask_texture_size = Vector2(1318, 2048)
+shader_parameter/mask_size = Vector2(250, 210)
+shader_parameter/source_scale = Vector2(2, 2)
+shader_parameter/source_origin = Vector2(-418, 4)
+shader_parameter/alpha_threshold = 0.6
+
+[sub_resource type="Animation" id="official_pk"]
+resource_name = "OfficialPkIntro"
+length = 0.316667
+step = 0.0166667
+loop_mode = 0
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("H5_18_ani_pk/Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.0166667, 0.0333333, 0.05, 0.0666667, 0.0833333, 0.1, 0.116667, 0.133333, 0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 0.266667, 0.283333, 0.3), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [SubResource("frame_13"), SubResource("frame_14"), SubResource("frame_15"), SubResource("frame_16"), SubResource("frame_17"), SubResource("frame_18"), SubResource("frame_19"), SubResource("frame_20"), SubResource("frame_21"), SubResource("frame_22"), SubResource("frame_23"), SubResource("frame_24"), SubResource("frame_25"), SubResource("frame_26"), SubResource("frame_27"), SubResource("frame_28"), SubResource("frame_29"), SubResource("frame_30"), SubResource("frame_7")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("H5_18_ani_pk:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.0166667, 0.0333333, 0.05, 0.0666667, 0.0833333, 0.1, 0.116667, 0.133333, 0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 0.266667, 0.283333, 0.3), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(587.86, 195.94), Vector2(574.58, 134.52), Vector2(559.64, 121.24), Vector2(546.36, 121.24), Vector2(533.08, 139.5), Vector2(519.8, 220.84), Vector2(506.52, 210.88), Vector2(493.24, 204.24), Vector2(481.62, 195.94), Vector2(468.34, 187.64), Vector2(456.72, 182.66), Vector2(445.1, 176.02), Vector2(501.54, 210.88), Vector2(496.56, 205.9), Vector2(596.16, 212.54), Vector2(594.5, 209.22), Vector2(604.46, 260.68), Vector2(604.46, 260.68), Vector2(604.46, 260.68)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("H5_18_ani_pk:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.0166667, 0.0333333, 0.05, 0.0666667, 0.0833333, 0.1, 0.116667, 0.133333, 0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 0.266667, 0.283333, 0.3), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(428.28, 468.12), Vector2(454.84, 590.96), Vector2(484.72, 617.52), Vector2(511.28, 617.52), Vector2(537.84, 581), Vector2(564.4, 418.32), Vector2(590.96, 438.24), Vector2(617.52, 451.52), Vector2(640.76, 468.12), Vector2(667.32, 484.72), Vector2(690.56, 494.68), Vector2(713.8, 507.96), Vector2(600.92, 438.24), Vector2(610.88, 448.2), Vector2(411.68, 434.92), Vector2(415, 441.56), Vector2(395.08, 338.64), Vector2(395.08, 338.64), Vector2(395.08, 338.64)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("H5_18_ani_pk/Artwork:position")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0, 0.0166667, 0.0333333, 0.05, 0.0666667, 0.0833333, 0.1, 0.116667, 0.133333, 0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 0.266667, 0.283333, 0.3), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(-19.92, 19.92), Vector2(-68.06, 68.06), Vector2(-66.4, 66.4), Vector2(-53.12, 53.12), Vector2(0, 0), Vector2(73.04, -73.04), Vector2(76.36, -76.36), Vector2(83, -83), Vector2(86.32, -86.32), Vector2(0, 0), Vector2(0, 0), Vector2(0, 0), Vector2(81.34, -81.34), Vector2(81.34, -81.34), Vector2(-11.62, 11.62), Vector2(-13.28, 13.28), Vector2(0, 0), Vector2(28.22, -28.22), Vector2(28.22, -28.22)]}
+tracks/4/type = "value"
+tracks/4/enabled = true
+tracks/4/path = NodePath("H5_18_ani_pk/Artwork:size")
+tracks/4/interp = 0
+tracks/4/loop_wrap = false
+tracks/4/keys = {"times": PackedFloat32Array(0, 0.0166667, 0.0333333, 0.05, 0.0666667, 0.0833333, 0.1, 0.116667, 0.133333, 0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 0.266667, 0.283333, 0.3), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(468.12, 428.28), Vector2(590.96, 454.84), Vector2(617.52, 484.72), Vector2(617.52, 511.28), Vector2(537.84, 581), Vector2(418.32, 564.4), Vector2(438.24, 590.96), Vector2(451.52, 617.52), Vector2(468.12, 640.76), Vector2(667.32, 484.72), Vector2(690.56, 494.68), Vector2(713.8, 507.96), Vector2(438.24, 600.92), Vector2(448.2, 610.88), Vector2(434.92, 411.68), Vector2(441.56, 415), Vector2(395.08, 338.64), Vector2(338.64, 395.08), Vector2(338.64, 395.08)]}
+tracks/5/type = "value"
+tracks/5/enabled = true
+tracks/5/path = NodePath("H5_18_ani_pk/Artwork:pivot_offset")
+tracks/5/interp = 0
+tracks/5/loop_wrap = false
+tracks/5/keys = {"times": PackedFloat32Array(0, 0.0166667, 0.0333333, 0.05, 0.0666667, 0.0833333, 0.1, 0.116667, 0.133333, 0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 0.266667, 0.283333, 0.3), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(234.06, 214.14), Vector2(295.48, 227.42), Vector2(308.76, 242.36), Vector2(308.76, 255.64), Vector2(268.92, 290.5), Vector2(209.16, 282.2), Vector2(219.12, 295.48), Vector2(225.76, 308.76), Vector2(234.06, 320.38), Vector2(333.66, 242.36), Vector2(345.28, 247.34), Vector2(356.9, 253.98), Vector2(219.12, 300.46), Vector2(224.1, 305.44), Vector2(217.46, 205.84), Vector2(220.78, 207.5), Vector2(197.54, 169.32), Vector2(169.32, 197.54), Vector2(169.32, 197.54)]}
+tracks/6/type = "value"
+tracks/6/enabled = true
+tracks/6/path = NodePath("H5_18_ani_pk/Artwork:rotation")
+tracks/6/interp = 0
+tracks/6/loop_wrap = false
+tracks/6/keys = {"times": PackedFloat32Array(0, 0.0166667, 0.0333333, 0.05, 0.0666667, 0.0833333, 0.1, 0.116667, 0.133333, 0.15, 0.166667, 0.183333, 0.2, 0.216667, 0.233333, 0.25, 0.266667, 0.283333, 0.3), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [-1.5708, -1.5708, -1.5708, -1.5708, 0, -1.5708, -1.5708, -1.5708, -1.5708, 0, 0, 0, -1.5708, -1.5708, -1.5708, -1.5708, 0, -1.5708, -1.5708]}
+
+[sub_resource type="AnimationLibrary" id="official_animations"]
+_data = {"OfficialPkIntro": SubResource("official_pk")}
+
+[sub_resource type="Animation" id="official_pk_background"]
+resource_name = "OfficialPkBackground"
+length = 1.875
+step = 0.0416667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("H5_19_ani_pk_lighting/H5_20_ani_pk_bg:rotation_degrees")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0, 1.875), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [-0, 360]}
+
+[sub_resource type="AnimationLibrary" id="official_pk_background_library"]
+_data = {"OfficialPkBackground": SubResource("official_pk_background")}
+
+[sub_resource type="Animation" id="official_pk_lighting"]
+resource_name = "OfficialPkLighting"
+length = 1.5
+step = 0.0416667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("H5_19_ani_pk_lighting/H5_21_ani_pk_lighting/H5_6_node_mask/H5_22_sp_lighting:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.958333, 1.5), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Vector2(-312.5, 111.5), Vector2(361.5, -244.5), Vector2(361.5, -244.5)]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("H5_19_ani_pk_lighting/H5_21_ani_pk_lighting/H5_6_node_mask/H5_22_sp_lighting/Artwork:material:shader_parameter/source_origin")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.958333, 1.5), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Vector2(-418, 4), Vector2(256, -352), Vector2(256, -352)]}
+
+[sub_resource type="AnimationLibrary" id="official_pk_lighting_library"]
+_data = {"OfficialPkLighting": SubResource("official_pk_lighting")}
+
+[node name="OfficialH5Details" type="Control"]
+layout_mode = 3
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+
+[node name="H5_1_LoadingResUILogic_1600" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+visible = false
+mouse_filter = 2
+metadata/source_node = 1
+metadata/source_parent = -1
+
+[node name="H5_2_avatarLeft" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 276
+offset_right = 850
+offset_bottom = 460
+visible = false
+mouse_filter = 2
+metadata/source_node = 2
+metadata/source_parent = 1
+
+[node name="H5_4_player_1_bar" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 460.25
+offset_right = 760
+offset_bottom = 461.75
+visible = false
+mouse_filter = 2
+metadata/source_node = 4
+metadata/source_parent = 2
+
+[node name="H5_10_bar" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 459
+offset_right = 0
+offset_bottom = 463
+visible = false
+mouse_filter = 2
+metadata/source_node = 10
+metadata/source_parent = 4
+
+[node name="Clip" type="Control" parent="H5_10_bar"]
+layout_mode = 0
+offset_bottom = 4
+clip_contents = true
+mouse_filter = 2
+metadata/progress_length = 760
+
+[node name="Artwork" type="TextureRect" parent="H5_10_bar/Clip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 4
+offset_right = 4
+offset_bottom = 764
+texture = SubResource("frame_0")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/base_x = 0
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="H5_11_sp_s" type="Control" parent="."]
+layout_mode = 0
+offset_left = -17
+offset_top = 445
+offset_right = 17
+offset_bottom = 477
+visible = false
+mouse_filter = 2
+metadata/source_node = 11
+metadata/source_parent = 10
+
+[node name="Artwork" type="TextureRect" parent="H5_11_sp_s"]
+layout_mode = 0
+offset_left = 2.89362
+offset_top = 3.47826
+offset_right = 27.4894
+offset_bottom = 25.7391
+texture = SubResource("frame_1")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 1)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="H5_8_sp_light_bottom" type="Control" parent="."]
+layout_mode = 0
+offset_left = 166.5
+offset_top = 456.5
+offset_right = 203.5
+offset_bottom = 467.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 8
+metadata/source_parent = 2
+
+[node name="Artwork" type="TextureRect" parent="H5_8_sp_light_bottom"]
+layout_mode = 0
+offset_left = 1.72093
+offset_top = 8.64286
+offset_right = 10.3638
+offset_bottom = 40.4801
+texture = SubResource("frame_2")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 1)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="H5_9_sp_light_top" type="Control" parent="."]
+layout_mode = 0
+offset_left = -0.5
+offset_top = 268.5
+offset_right = 36.5
+offset_bottom = 279.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 9
+metadata/source_parent = 2
+
+[node name="Artwork" type="TextureRect" parent="H5_9_sp_light_top"]
+layout_mode = 0
+offset_left = 1.72093
+offset_top = 8.64286
+offset_right = 10.3638
+offset_bottom = 40.4801
+texture = SubResource("frame_2")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 1)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="H5_12_loader" type="Control" parent="."]
+layout_mode = 0
+offset_left = -1075
+offset_top = -240
+offset_right = 1925
+offset_bottom = 460
+visible = false
+mouse_filter = 2
+metadata/source_node = 12
+metadata/source_parent = 2
+
+[node name="H5_44_iconMc_1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 365
+offset_top = 314
+offset_right = 365
+offset_bottom = 314
+visible = true
+mouse_filter = 2
+metadata/source_node = 44
+metadata/source_parent = 12
+
+[node name="H5_23_spirit_1_0" type="Control" parent="."]
+layout_mode = 0
+offset_left = 42
+offset_top = 488.5
+offset_right = 100
+offset_bottom = 547.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 23
+metadata/source_parent = 2
+
+[node name="Artwork" type="TextureRect" parent="H5_23_spirit_1_0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State1" type="TextureRect" parent="H5_23_spirit_1_0"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 59
+offset_right = 59
+offset_bottom = 117
+texture = SubResource("frame_11")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State2" type="TextureRect" parent="H5_23_spirit_1_0"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_12")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_24_spirit_1_1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 110
+offset_top = 488.5
+offset_right = 168
+offset_bottom = 547.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 24
+metadata/source_parent = 2
+
+[node name="Artwork" type="TextureRect" parent="H5_24_spirit_1_1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State1" type="TextureRect" parent="H5_24_spirit_1_1"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 59
+offset_right = 59
+offset_bottom = 117
+texture = SubResource("frame_11")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State2" type="TextureRect" parent="H5_24_spirit_1_1"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_12")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_25_spirit_1_2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 178
+offset_top = 488.5
+offset_right = 236
+offset_bottom = 547.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 25
+metadata/source_parent = 2
+
+[node name="Artwork" type="TextureRect" parent="H5_25_spirit_1_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State1" type="TextureRect" parent="H5_25_spirit_1_2"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 59
+offset_right = 59
+offset_bottom = 117
+texture = SubResource("frame_11")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State2" type="TextureRect" parent="H5_25_spirit_1_2"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_12")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_26_spirit_1_3" type="Control" parent="."]
+layout_mode = 0
+offset_left = 246
+offset_top = 488.5
+offset_right = 304
+offset_bottom = 547.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 26
+metadata/source_parent = 2
+
+[node name="Artwork" type="TextureRect" parent="H5_26_spirit_1_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State1" type="TextureRect" parent="H5_26_spirit_1_3"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 59
+offset_right = 59
+offset_bottom = 117
+texture = SubResource("frame_11")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State2" type="TextureRect" parent="H5_26_spirit_1_3"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_12")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_27_spirit_1_4" type="Control" parent="."]
+layout_mode = 0
+offset_left = 314
+offset_top = 488.5
+offset_right = 372
+offset_bottom = 547.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 27
+metadata/source_parent = 2
+
+[node name="Artwork" type="TextureRect" parent="H5_27_spirit_1_4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State1" type="TextureRect" parent="H5_27_spirit_1_4"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 59
+offset_right = 59
+offset_bottom = 117
+texture = SubResource("frame_11")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State2" type="TextureRect" parent="H5_27_spirit_1_4"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_12")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_28_spirit_1_5" type="Control" parent="."]
+layout_mode = 0
+offset_left = 382
+offset_top = 488.5
+offset_right = 440
+offset_bottom = 547.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 28
+metadata/source_parent = 2
+
+[node name="Artwork" type="TextureRect" parent="H5_28_spirit_1_5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State1" type="TextureRect" parent="H5_28_spirit_1_5"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 59
+offset_right = 59
+offset_bottom = 117
+texture = SubResource("frame_11")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State2" type="TextureRect" parent="H5_28_spirit_1_5"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_12")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_29_nameTxt" type="Control" parent="."]
+layout_mode = 0
+offset_left = 619
+offset_top = 229
+offset_right = 819
+offset_bottom = 263
+visible = false
+mouse_filter = 2
+metadata/source_node = 29
+metadata/source_parent = 2
+
+[node name="Text" type="Label" parent="H5_29_nameTxt"]
+layout_mode = 0
+offset_right = 200
+offset_bottom = 34
+text = "用户名称"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = ExtResource("font")
+clip_text = true
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.0784314, 0.152941, 0.313725, 1)
+theme_override_constants/outline_size = 1
+
+[node name="H5_30_load_1_txt" type="Control" parent="."]
+layout_mode = 0
+offset_left = 567.5
+offset_top = 350
+offset_right = 642.5
+offset_bottom = 386
+visible = false
+mouse_filter = 2
+metadata/source_node = 30
+metadata/source_parent = 2
+
+[node name="Text" type="Label" parent="H5_30_load_1_txt"]
+layout_mode = 0
+offset_right = 75
+offset_bottom = 36
+text = "60%"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("font_haibao")
+clip_text = true
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.8, 0.4, 0, 1)
+theme_override_constants/outline_size = 1
+
+[node name="H5_40_img_bg_loading1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 276
+offset_right = 850
+offset_bottom = 460
+visible = false
+mouse_filter = 2
+metadata/source_node = 40
+metadata/source_parent = 2
+
+[node name="Artwork" type="TextureRect" parent="H5_40_img_bg_loading1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 184
+offset_right = 184
+offset_bottom = 1034
+texture = SubResource("frame_4")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_41_sp_user_name_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 526
+offset_top = 218
+offset_right = 848
+offset_bottom = 282
+visible = false
+mouse_filter = 2
+metadata/source_node = 41
+metadata/source_parent = 2
+
+[node name="Artwork" type="TextureRect" parent="H5_41_sp_user_name_bg"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 322
+offset_bottom = 64
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_3_avatarRight" type="Control" parent="."]
+layout_mode = 0
+offset_left = 724
+offset_top = 408
+offset_right = 1600
+offset_bottom = 592
+visible = false
+mouse_filter = 2
+metadata/source_node = 3
+metadata/source_parent = 1
+
+[node name="H5_17_loader" type="Control" parent="."]
+layout_mode = 0
+offset_left = -338
+offset_top = -108
+offset_right = 2662
+offset_bottom = 592
+visible = false
+mouse_filter = 2
+metadata/source_node = 17
+metadata/source_parent = 3
+
+[node name="H5_46_iconMc_2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1262
+offset_top = 490
+offset_right = 1262
+offset_bottom = 490
+visible = true
+mouse_filter = 2
+metadata/source_node = 46
+metadata/source_parent = 17
+
+[node name="H5_5_player_2_bar" type="Control" parent="."]
+layout_mode = 0
+offset_left = 728
+offset_top = 591.25
+offset_right = 1600
+offset_bottom = 592.75
+visible = false
+mouse_filter = 2
+metadata/source_node = 5
+metadata/source_parent = 3
+
+[node name="H5_15_bar" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1600
+offset_top = 590
+offset_right = 1600
+offset_bottom = 594
+visible = false
+mouse_filter = 2
+metadata/source_node = 15
+metadata/source_parent = 5
+
+[node name="Clip" type="Control" parent="H5_15_bar"]
+layout_mode = 0
+offset_bottom = 4
+clip_contents = true
+mouse_filter = 2
+metadata/progress_length = 872
+
+[node name="Artwork" type="TextureRect" parent="H5_15_bar/Clip"]
+layout_mode = 0
+offset_left = -5.68434e-14
+offset_top = 4
+offset_right = 4
+offset_bottom = 876
+texture = SubResource("frame_0")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/base_x = -5.68434e-14
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="H5_16_sp_s" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1583
+offset_top = 576
+offset_right = 1617
+offset_bottom = 608
+visible = false
+mouse_filter = 2
+metadata/source_node = 16
+metadata/source_parent = 15
+
+[node name="Artwork" type="TextureRect" parent="H5_16_sp_s"]
+layout_mode = 0
+offset_left = 2.89362
+offset_top = 3.47826
+offset_right = 27.4894
+offset_bottom = 25.7391
+texture = SubResource("frame_1")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 1)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="H5_13_sp_light_top" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1389.08
+offset_top = 556.882
+offset_right = 1426.08
+offset_bottom = 567.882
+visible = false
+mouse_filter = 2
+metadata/source_node = 13
+metadata/source_parent = 3
+
+[node name="Artwork" type="TextureRect" parent="H5_13_sp_light_top"]
+layout_mode = 0
+offset_left = 1.72093
+offset_top = 8.64286
+offset_right = 10.3638
+offset_bottom = 40.4801
+texture = SubResource("frame_2")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 1)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="H5_14_sp_light_bottom" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1555.5
+offset_top = 592.5
+offset_right = 1592.5
+offset_bottom = 603.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 14
+metadata/source_parent = 3
+
+[node name="Artwork" type="TextureRect" parent="H5_14_sp_light_bottom"]
+layout_mode = 0
+offset_left = 1.72093
+offset_top = 8.64286
+offset_right = 10.3638
+offset_bottom = 40.4801
+texture = SubResource("frame_2")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 1)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="H5_31_sp_user_name_bg" type="Control" parent="."]
+layout_mode = 0
+offset_left = 871
+offset_top = 350
+offset_right = 1193
+offset_bottom = 414
+visible = false
+mouse_filter = 2
+metadata/source_node = 31
+metadata/source_parent = 3
+
+[node name="Artwork" type="TextureRect" parent="H5_31_sp_user_name_bg"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 322
+offset_bottom = 64
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 1)
+
+[node name="H5_32_spirit_2_0" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1159
+offset_top = 618.5
+offset_right = 1217
+offset_bottom = 677.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 32
+metadata/source_parent = 3
+
+[node name="Artwork" type="TextureRect" parent="H5_32_spirit_2_0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State1" type="TextureRect" parent="H5_32_spirit_2_0"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 59
+offset_right = 59
+offset_bottom = 117
+texture = SubResource("frame_11")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State2" type="TextureRect" parent="H5_32_spirit_2_0"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_12")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_33_spirit_2_1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1227
+offset_top = 618.5
+offset_right = 1285
+offset_bottom = 677.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 33
+metadata/source_parent = 3
+
+[node name="Artwork" type="TextureRect" parent="H5_33_spirit_2_1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State1" type="TextureRect" parent="H5_33_spirit_2_1"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 59
+offset_right = 59
+offset_bottom = 117
+texture = SubResource("frame_11")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State2" type="TextureRect" parent="H5_33_spirit_2_1"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_12")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_34_spirit_2_2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1295
+offset_top = 618.5
+offset_right = 1353
+offset_bottom = 677.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 34
+metadata/source_parent = 3
+
+[node name="Artwork" type="TextureRect" parent="H5_34_spirit_2_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State1" type="TextureRect" parent="H5_34_spirit_2_2"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 59
+offset_right = 59
+offset_bottom = 117
+texture = SubResource("frame_11")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State2" type="TextureRect" parent="H5_34_spirit_2_2"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_12")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_35_spirit_2_3" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1363
+offset_top = 618.5
+offset_right = 1421
+offset_bottom = 677.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 35
+metadata/source_parent = 3
+
+[node name="Artwork" type="TextureRect" parent="H5_35_spirit_2_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State1" type="TextureRect" parent="H5_35_spirit_2_3"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 59
+offset_right = 59
+offset_bottom = 117
+texture = SubResource("frame_11")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State2" type="TextureRect" parent="H5_35_spirit_2_3"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_12")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_36_spirit_2_4" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1431
+offset_top = 618.5
+offset_right = 1489
+offset_bottom = 677.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 36
+metadata/source_parent = 3
+
+[node name="Artwork" type="TextureRect" parent="H5_36_spirit_2_4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State1" type="TextureRect" parent="H5_36_spirit_2_4"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 59
+offset_right = 59
+offset_bottom = 117
+texture = SubResource("frame_11")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State2" type="TextureRect" parent="H5_36_spirit_2_4"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_12")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_37_spirit_2_5" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1499
+offset_top = 618.5
+offset_right = 1557
+offset_bottom = 677.5
+visible = false
+mouse_filter = 2
+metadata/source_node = 37
+metadata/source_parent = 3
+
+[node name="Artwork" type="TextureRect" parent="H5_37_spirit_2_5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_3")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State1" type="TextureRect" parent="H5_37_spirit_2_5"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 59
+offset_right = 59
+offset_bottom = 117
+texture = SubResource("frame_11")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="State2" type="TextureRect" parent="H5_37_spirit_2_5"]
+layout_mode = 0
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 58
+offset_bottom = 59
+texture = SubResource("frame_12")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_38_nameTxt" type="Control" parent="."]
+layout_mode = 0
+offset_left = 982
+offset_top = 363
+offset_right = 1182
+offset_bottom = 397
+visible = false
+mouse_filter = 2
+metadata/source_node = 38
+metadata/source_parent = 3
+
+[node name="Text" type="Label" parent="H5_38_nameTxt"]
+layout_mode = 0
+offset_right = 200
+offset_bottom = 34
+text = "用户名称"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = ExtResource("font")
+clip_text = true
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.0784314, 0.152941, 0.313725, 1)
+theme_override_constants/outline_size = 1
+
+[node name="H5_39_load_2_txt" type="Control" parent="."]
+layout_mode = 0
+offset_left = 966.5
+offset_top = 490
+offset_right = 1041.5
+offset_bottom = 526
+visible = false
+mouse_filter = 2
+metadata/source_node = 39
+metadata/source_parent = 3
+
+[node name="Text" type="Label" parent="H5_39_load_2_txt"]
+layout_mode = 0
+offset_right = 75
+offset_bottom = 36
+text = "60%"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("font_haibao")
+clip_text = true
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.8, 0.4, 0, 1)
+theme_override_constants/outline_size = 1
+
+[node name="H5_42_img_bg_loading2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 724
+offset_top = 408
+offset_right = 1600
+offset_bottom = 592
+visible = false
+mouse_filter = 2
+metadata/source_node = 42
+metadata/source_parent = 3
+
+[node name="Artwork" type="TextureRect" parent="H5_42_img_bg_loading2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 876
+offset_bottom = 184
+texture = SubResource("frame_6")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="H5_7_Node" type="Control" parent="."]
+layout_mode = 0
+offset_left = -200
+offset_top = -150
+offset_right = 1800
+offset_bottom = 1050
+visible = false
+mouse_filter = 2
+metadata/source_node = 7
+metadata/source_parent = 1
+
+[node name="H5_18_ani_pk" type="Control" parent="."]
+layout_mode = 0
+offset_left = 604.46
+offset_top = 260.68
+offset_right = 999.54
+offset_bottom = 599.32
+visible = false
+mouse_filter = 2
+metadata/source_node = 18
+metadata/source_parent = 1
+
+[node name="Artwork" type="TextureRect" parent="H5_18_ani_pk"]
+layout_mode = 0
+offset_left = 28.22
+offset_top = -28.22
+offset_right = 366.86
+offset_bottom = 366.86
+texture = SubResource("frame_7")
+rotation = -1.5708
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+pivot_offset = Vector2(169.32, 197.54)
+modulate = Color(1, 1, 1, 1)
+
+[node name="H5_19_ani_pk_lighting" type="Control" parent="."]
+layout_mode = 0
+offset_left = 800
+offset_top = 432
+offset_right = 800
+offset_bottom = 432
+visible = false
+mouse_filter = 2
+metadata/source_node = 19
+metadata/source_parent = 1
+
+[node name="H5_20_ani_pk_bg" type="Control" parent="H5_19_ani_pk_lighting"]
+layout_mode = 0
+offset_left = -197
+offset_top = -170.5
+offset_right = 197
+offset_bottom = 170.5
+visible = true
+mouse_filter = 2
+metadata/source_node = 20
+metadata/source_parent = 19
+pivot_offset = Vector2(197, 170.5)
+scale = Vector2(1, 1)
+
+[node name="Artwork" type="TextureRect" parent="H5_19_ani_pk_lighting/H5_20_ani_pk_bg"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 394
+offset_bottom = 341
+texture = SubResource("frame_8")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 1)
+
+[node name="H5_21_ani_pk_lighting" type="Control" parent="H5_19_ani_pk_lighting"]
+layout_mode = 0
+offset_left = -123.5
+offset_top = -104
+offset_right = 123.5
+offset_bottom = 104
+visible = true
+mouse_filter = 2
+metadata/source_node = 21
+metadata/source_parent = 19
+metadata/source_material_uuid = "fdoJXLgx1GAa2UhGATlj3o"
+
+[node name="Artwork" type="TextureRect" parent="H5_19_ani_pk_lighting/H5_21_ani_pk_lighting"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 247
+offset_bottom = 208
+texture = SubResource("frame_9")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 1)
+
+[node name="H5_6_node_mask" type="Control" parent="H5_19_ani_pk_lighting/H5_21_ani_pk_lighting"]
+layout_mode = 0
+offset_left = -1.5
+offset_top = -1
+offset_right = 248.5
+offset_bottom = 209
+visible = true
+mouse_filter = 2
+metadata/source_node = 6
+metadata/source_parent = 21
+metadata/mask_sprite_uuid = "08Xxcf6I1GUrDLGsyHhhA2@f9941"
+metadata/alpha_threshold = 0.6
+
+[node name="H5_22_sp_lighting" type="Control" parent="H5_19_ani_pk_lighting/H5_21_ani_pk_lighting/H5_6_node_mask"]
+layout_mode = 0
+offset_left = -312.5
+offset_top = 111.5
+offset_right = -101.5
+offset_bottom = 326.5
+visible = true
+mouse_filter = 2
+metadata/source_node = 22
+metadata/source_parent = 6
+pivot_offset = Vector2(105.5, 107.5)
+scale = Vector2(2, 2)
+metadata/source_material_uuid = "fdoJXLgx1GAa2UhGATlj3o"
+
+[node name="Artwork" type="TextureRect" parent="H5_19_ani_pk_lighting/H5_21_ani_pk_lighting/H5_6_node_mask/H5_22_sp_lighting"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 211
+offset_bottom = 215
+texture = SubResource("frame_10")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+material = SubResource("official_vs_lighting_material")
+modulate = Color(1, 1, 1, 1)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="OwnRolePreview" parent="H5_44_iconMc_1" instance=ExtResource("role_preview")]
+mirror = true
+
+[node name="RivalRolePreview" parent="H5_46_iconMc_2" instance=ExtResource("role_preview")]
+mirror = false
+
+[node name="OfficialPkAnimation" type="AnimationPlayer" parent="."]
+speed_scale = 1
+metadata/source_node = 18
+metadata/source_default_clip_uuid = "9dGppMFDJJrpqBRmE/8nls"
+libraries = {"": SubResource("official_animations")}
+
+[node name="OfficialPkBackgroundAnimation" type="AnimationPlayer" parent="."]
+speed_scale = 1
+metadata/source_node = 20
+metadata/source_default_clip_uuid = "7dRDtIVxVFgIRpIOhre9ne"
+libraries = {"": SubResource("official_pk_background_library")}
+
+[node name="OfficialPkLightingAnimation" type="AnimationPlayer" parent="."]
+speed_scale = 0.8
+metadata/source_node = 22
+metadata/source_default_clip_uuid = "32B+oylcFOU4Mey/YcYsVi"
+libraries = {"": SubResource("official_pk_lighting_library")}

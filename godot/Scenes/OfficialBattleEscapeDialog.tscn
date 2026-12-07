@@ -1,0 +1,143 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/16daa1a1a.png" id="atlas"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button_script"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas")
+region = Rect2(3, 799, 1220, 370)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas")
+region = Rect2(979, 1830, 213, 89)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+atlas = ExtResource("atlas")
+region = Rect2(979, 1450, 213, 89)
+filter_clip = true
+
+[node name="BattleEscapeDialog" type="Control"]
+layout_mode = 3
+visible = false
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+metadata/source_node = 1
+
+[node name="InputBlocker" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = -200
+offset_top = -150
+offset_right = 1800
+offset_bottom = 1050
+color = Color(0, 0, 0, 0.0392157)
+mouse_filter = 0
+metadata/source_node = 2
+metadata/source_parent = 1
+
+[node name="Background" type="Control" parent="."]
+layout_mode = 0
+offset_left = 190
+offset_top = 265
+offset_right = 1410
+offset_bottom = 635
+mouse_filter = 2
+metadata/source_node = 4
+metadata/source_parent = 1
+
+[node name="Artwork" type="TextureRect" parent="Background"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1220
+offset_bottom = 370
+texture = SubResource("frame_4")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Message" type="Label" parent="."]
+layout_mode = 0
+offset_left = 425
+offset_top = 299
+offset_right = 1175
+offset_bottom = 449
+text = "现在要逃离本次战斗吗？"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 0.952941, 0.815686, 1)
+theme_override_colors/font_outline_color = Color(0.0196078, 0.219608, 0.529412, 1)
+theme_override_constants/outline_size = 2
+mouse_filter = 2
+metadata/source_node = 3
+metadata/source_parent = 1
+
+[node name="SureButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 493.5
+offset_top = 505.5
+offset_right = 706.5
+offset_bottom = 594.5
+texture_normal = SubResource("frame_5")
+ignore_texture_size = true
+mouse_filter = 0
+script = ExtResource("button_script")
+metadata/source_node = 5
+metadata/source_parent = 1
+
+[node name="ButtonContent" type="Control" parent="SureButton"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="SureButton/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 213
+offset_bottom = 89
+texture = SubResource("frame_5")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="CancelButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 893.5
+offset_top = 505.5
+offset_right = 1106.5
+offset_bottom = 594.5
+texture_normal = SubResource("frame_6")
+ignore_texture_size = true
+mouse_filter = 0
+script = ExtResource("button_script")
+metadata/source_node = 6
+metadata/source_parent = 1
+
+[node name="ButtonContent" type="Control" parent="CancelButton"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="CancelButton/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 213
+offset_bottom = 89
+texture = SubResource("frame_6")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Feedback" parent="SureButton" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="CancelButton" instance=ExtResource("button_feedback")]

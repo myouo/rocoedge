@@ -1,0 +1,237 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Settings/background_settings.gd" id="script"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="image"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopDropdown.tscn" id="dropdown"]
+
+[node name="CombatBackgroundSettings" type="ScrollContainer"]
+layout_mode = 3
+custom_minimum_size = Vector2(276, 256)
+horizontal_scroll_mode = 0
+script = ExtResource("script")
+embedded = true
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Back" type="Button" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+
+[node name="Current" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = "默认背景"
+vertical_alignment = 1
+text_overrun_behavior = 3
+custom_minimum_size = Vector2(0, 26)
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+
+[node name="Status" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="ImageTitle" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = "图片背景"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 17
+
+[node name="ImageName" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = "未导入图片"
+vertical_alignment = 1
+text_overrun_behavior = 3
+clip_text = true
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+
+[node name="Actions" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Import" type="Button" parent="Content/Actions"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 40)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 3
+text = "导入图片"
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 15
+
+[node name="Apply" type="Button" parent="Content/Actions"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 40)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 3
+text = "应用"
+theme_type_variation = &"InspectorToolPrimary"
+theme_override_font_sizes/font_size = 15
+
+[node name="Reset" type="Button" parent="Content/Actions"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 40)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 3
+text = "恢复默认"
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 15
+
+[node name="MapTitle" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = "地图背景"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 17
+
+[node name="Source" parent="Content" instance=ExtResource("dropdown")]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+size_flags_horizontal = 3
+items = PackedStringArray("Flash 地图背景", "特殊：轻量版地图")
+selected = 0
+
+[node name="MapRow" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Id" type="SpinBox" parent="Content/MapRow"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(180, 40)
+size_flags_horizontal = 3
+mouse_filter = 0
+min_value = 1.0
+max_value = 65535.0
+value = 13.0
+theme_override_font_sizes/font_size = 16
+
+[node name="Apply" type="Button" parent="Content/MapRow"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(120, 40)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+text = "应用地图"
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 15
+
+[node name="OpacityTitle" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = "背景不透明度"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 17
+
+[node name="OpacityRow" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Slider" type="HSlider" parent="Content/OpacityRow"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 32)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 100.0
+
+[node name="Value" type="Label" parent="Content/OpacityRow"]
+layout_mode = 2
+mouse_filter = 2
+text = "100%"
+vertical_alignment = 1
+text_overrun_behavior = 3
+custom_minimum_size = Vector2(54, 32)
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="BrightnessTitle" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = "背景亮度"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 17
+
+[node name="BrightnessRow" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Slider" type="HSlider" parent="Content/BrightnessRow"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 32)
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 22.0
+
+[node name="Value" type="Label" parent="Content/BrightnessRow"]
+layout_mode = 2
+mouse_filter = 2
+text = "22%"
+vertical_alignment = 1
+text_overrun_behavior = 3
+custom_minimum_size = Vector2(54, 32)
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 15
+
+[node name="Preview" type="TextureRect" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+script = ExtResource("image")
+
+[node name="ImportHint" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+
+[node name="ImagePicker" type="FileDialog" parent="."]
+mouse_filter = 2
+visible = false
+title = "选择对战背景图片"
+file_mode = 0
+access = 2
+use_native_dialog = true
+filters = PackedStringArray("*.png;PNG;image/png", "*.jpg,*.jpeg;JPEG;image/jpeg", "*.webp;WebP;image/webp")

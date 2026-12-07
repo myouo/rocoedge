@@ -1,0 +1,873 @@
+[gd_scene load_steps=14 format=3]
+[ext_resource type="Script" path="res://Scripts/Bag/bag_equipment_filter_panel.gd" id="panel"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-filter-atlas.png" id="atlas_0"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+atlas = ExtResource("atlas_0")
+region = Rect2(2, 2, 603, 609)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1539, 2, 139, 35)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1028, 2, 507, 41)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("atlas_0")
+region = Rect2(840, 2, 184, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1721, 2, 31, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas_0")
+region = Rect2(1682, 2, 35, 33)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+atlas = ExtResource("atlas_0")
+region = Rect2(699, 2, 137, 55)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+atlas = ExtResource("atlas_0")
+region = Rect2(609, 2, 86, 85)
+filter_clip = true
+
+[node name="EquipmentAttributeFilter" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+script = ExtResource("panel")
+z_index = 210
+mouse_filter = 0
+visible = false
+
+[node name="EquipmentFilterMask" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0, 0, 0, 0.55)
+mouse_filter = 0
+
+[node name="EquipmentFilterBackground" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 498.5
+offset_top = 145.5
+offset_right = 1101.5
+offset_bottom = 754.5
+texture = SubResource("frame_0")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterTitle" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 730.5
+offset_top = 190.5
+offset_right = 869.5
+offset_bottom = 225.5
+texture = SubResource("frame_1")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterHeader" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 546.5
+offset_top = 205.5
+offset_right = 1053.5
+offset_bottom = 246.5
+texture = SubResource("frame_2")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentAttribute0" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 574
+offset_top = 293
+offset_right = 758
+offset_bottom = 343
+focus_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="EquipmentAttribute0"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentAttribute0/ButtonContent"]
+layout_mode = 0
+offset_right = 184
+offset_bottom = 50
+texture = null
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterBackground0" type="TextureRect" parent="EquipmentAttribute0/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 184
+offset_bottom = 50
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterEmpty0" type="TextureRect" parent="EquipmentAttribute0/ButtonContent"]
+layout_mode = 0
+offset_left = 128.5
+offset_top = 9.5
+offset_right = 159.5
+offset_bottom = 40.5
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="EquipmentFilterSelected0" type="TextureRect" parent="EquipmentAttribute0/ButtonContent"]
+layout_mode = 0
+offset_left = 127.5
+offset_top = 8.5
+offset_right = 162.5
+offset_bottom = 41.5
+texture = SubResource("frame_5")
+expand_mode = 1
+mouse_filter = 2
+visible = true
+
+[node name="EquipmentAttributeLabel0" type="Label" parent="EquipmentAttribute0/ButtonContent"]
+layout_mode = 0
+offset_left = 42
+offset_top = 0
+offset_right = 98
+offset_bottom = 46
+text = "全部"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+mouse_filter = 2
+
+[node name="EquipmentAttribute1" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 574
+offset_top = 361
+offset_right = 758
+offset_bottom = 411
+focus_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="EquipmentAttribute1"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentAttribute1/ButtonContent"]
+layout_mode = 0
+offset_right = 184
+offset_bottom = 50
+texture = null
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterBackground1" type="TextureRect" parent="EquipmentAttribute1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 184
+offset_bottom = 50
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterEmpty1" type="TextureRect" parent="EquipmentAttribute1/ButtonContent"]
+layout_mode = 0
+offset_left = 128.5
+offset_top = 9.5
+offset_right = 159.5
+offset_bottom = 40.5
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+visible = true
+
+[node name="EquipmentFilterSelected1" type="TextureRect" parent="EquipmentAttribute1/ButtonContent"]
+layout_mode = 0
+offset_left = 127.5
+offset_top = 8.5
+offset_right = 162.5
+offset_bottom = 41.5
+texture = SubResource("frame_5")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="EquipmentAttributeLabel1" type="Label" parent="EquipmentAttribute1/ButtonContent"]
+layout_mode = 0
+offset_left = 42
+offset_top = 0
+offset_right = 98
+offset_bottom = 46
+text = "物攻"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+mouse_filter = 2
+
+[node name="EquipmentAttribute3" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 574
+offset_top = 429
+offset_right = 758
+offset_bottom = 479
+focus_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="EquipmentAttribute3"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentAttribute3/ButtonContent"]
+layout_mode = 0
+offset_right = 184
+offset_bottom = 50
+texture = null
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterBackground2" type="TextureRect" parent="EquipmentAttribute3/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 184
+offset_bottom = 50
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterEmpty2" type="TextureRect" parent="EquipmentAttribute3/ButtonContent"]
+layout_mode = 0
+offset_left = 128.5
+offset_top = 9.5
+offset_right = 159.5
+offset_bottom = 40.5
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+visible = true
+
+[node name="EquipmentFilterSelected2" type="TextureRect" parent="EquipmentAttribute3/ButtonContent"]
+layout_mode = 0
+offset_left = 127.5
+offset_top = 8.5
+offset_right = 162.5
+offset_bottom = 41.5
+texture = SubResource("frame_5")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="EquipmentAttributeLabel3" type="Label" parent="EquipmentAttribute3/ButtonContent"]
+layout_mode = 0
+offset_left = 42
+offset_top = 0
+offset_right = 98
+offset_bottom = 46
+text = "魔攻"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+mouse_filter = 2
+
+[node name="EquipmentAttribute7" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 574
+offset_top = 497
+offset_right = 758
+offset_bottom = 547
+focus_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="EquipmentAttribute7"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentAttribute7/ButtonContent"]
+layout_mode = 0
+offset_right = 184
+offset_bottom = 50
+texture = null
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterBackground3" type="TextureRect" parent="EquipmentAttribute7/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 184
+offset_bottom = 50
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterEmpty3" type="TextureRect" parent="EquipmentAttribute7/ButtonContent"]
+layout_mode = 0
+offset_left = 128.5
+offset_top = 9.5
+offset_right = 159.5
+offset_bottom = 40.5
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+visible = true
+
+[node name="EquipmentFilterSelected3" type="TextureRect" parent="EquipmentAttribute7/ButtonContent"]
+layout_mode = 0
+offset_left = 127.5
+offset_top = 8.5
+offset_right = 162.5
+offset_bottom = 41.5
+texture = SubResource("frame_5")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="EquipmentAttributeLabel7" type="Label" parent="EquipmentAttribute7/ButtonContent"]
+layout_mode = 0
+offset_left = 42
+offset_top = 0
+offset_right = 98
+offset_bottom = 46
+text = "命中"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+mouse_filter = 2
+
+[node name="EquipmentAttribute9" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 574
+offset_top = 565
+offset_right = 758
+offset_bottom = 615
+focus_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="EquipmentAttribute9"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentAttribute9/ButtonContent"]
+layout_mode = 0
+offset_right = 184
+offset_bottom = 50
+texture = null
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterBackground4" type="TextureRect" parent="EquipmentAttribute9/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 184
+offset_bottom = 50
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterEmpty4" type="TextureRect" parent="EquipmentAttribute9/ButtonContent"]
+layout_mode = 0
+offset_left = 128.5
+offset_top = 9.5
+offset_right = 159.5
+offset_bottom = 40.5
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+visible = true
+
+[node name="EquipmentFilterSelected4" type="TextureRect" parent="EquipmentAttribute9/ButtonContent"]
+layout_mode = 0
+offset_left = 127.5
+offset_top = 8.5
+offset_right = 162.5
+offset_bottom = 41.5
+texture = SubResource("frame_5")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="EquipmentAttributeLabel9" type="Label" parent="EquipmentAttribute9/ButtonContent"]
+layout_mode = 0
+offset_left = 42
+offset_top = 0
+offset_right = 98
+offset_bottom = 46
+text = "暴击"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+mouse_filter = 2
+
+[node name="EquipmentAttribute6" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 836
+offset_top = 293
+offset_right = 1020
+offset_bottom = 343
+focus_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="EquipmentAttribute6"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentAttribute6/ButtonContent"]
+layout_mode = 0
+offset_right = 184
+offset_bottom = 50
+texture = null
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterBackground5" type="TextureRect" parent="EquipmentAttribute6/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 184
+offset_bottom = 50
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterEmpty5" type="TextureRect" parent="EquipmentAttribute6/ButtonContent"]
+layout_mode = 0
+offset_left = 128.5
+offset_top = 9.5
+offset_right = 159.5
+offset_bottom = 40.5
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+visible = true
+
+[node name="EquipmentFilterSelected5" type="TextureRect" parent="EquipmentAttribute6/ButtonContent"]
+layout_mode = 0
+offset_left = 127.5
+offset_top = 8.5
+offset_right = 162.5
+offset_bottom = 41.5
+texture = SubResource("frame_5")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="EquipmentAttributeLabel6" type="Label" parent="EquipmentAttribute6/ButtonContent"]
+layout_mode = 0
+offset_left = 42
+offset_top = 0
+offset_right = 98
+offset_bottom = 46
+text = "精力"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+mouse_filter = 2
+
+[node name="EquipmentAttribute2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 836
+offset_top = 361
+offset_right = 1020
+offset_bottom = 411
+focus_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="EquipmentAttribute2"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentAttribute2/ButtonContent"]
+layout_mode = 0
+offset_right = 184
+offset_bottom = 50
+texture = null
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterBackground6" type="TextureRect" parent="EquipmentAttribute2/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 184
+offset_bottom = 50
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterEmpty6" type="TextureRect" parent="EquipmentAttribute2/ButtonContent"]
+layout_mode = 0
+offset_left = 128.5
+offset_top = 9.5
+offset_right = 159.5
+offset_bottom = 40.5
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+visible = true
+
+[node name="EquipmentFilterSelected6" type="TextureRect" parent="EquipmentAttribute2/ButtonContent"]
+layout_mode = 0
+offset_left = 127.5
+offset_top = 8.5
+offset_right = 162.5
+offset_bottom = 41.5
+texture = SubResource("frame_5")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="EquipmentAttributeLabel2" type="Label" parent="EquipmentAttribute2/ButtonContent"]
+layout_mode = 0
+offset_left = 42
+offset_top = 0
+offset_right = 98
+offset_bottom = 46
+text = "物防"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+mouse_filter = 2
+
+[node name="EquipmentAttribute4" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 836
+offset_top = 429
+offset_right = 1020
+offset_bottom = 479
+focus_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="EquipmentAttribute4"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentAttribute4/ButtonContent"]
+layout_mode = 0
+offset_right = 184
+offset_bottom = 50
+texture = null
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterBackground7" type="TextureRect" parent="EquipmentAttribute4/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 184
+offset_bottom = 50
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterEmpty7" type="TextureRect" parent="EquipmentAttribute4/ButtonContent"]
+layout_mode = 0
+offset_left = 128.5
+offset_top = 9.5
+offset_right = 159.5
+offset_bottom = 40.5
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+visible = true
+
+[node name="EquipmentFilterSelected7" type="TextureRect" parent="EquipmentAttribute4/ButtonContent"]
+layout_mode = 0
+offset_left = 127.5
+offset_top = 8.5
+offset_right = 162.5
+offset_bottom = 41.5
+texture = SubResource("frame_5")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="EquipmentAttributeLabel4" type="Label" parent="EquipmentAttribute4/ButtonContent"]
+layout_mode = 0
+offset_left = 42
+offset_top = 0
+offset_right = 98
+offset_bottom = 46
+text = "魔防"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+mouse_filter = 2
+
+[node name="EquipmentAttribute8" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 836
+offset_top = 497
+offset_right = 1020
+offset_bottom = 547
+focus_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="EquipmentAttribute8"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentAttribute8/ButtonContent"]
+layout_mode = 0
+offset_right = 184
+offset_bottom = 50
+texture = null
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterBackground8" type="TextureRect" parent="EquipmentAttribute8/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 184
+offset_bottom = 50
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterEmpty8" type="TextureRect" parent="EquipmentAttribute8/ButtonContent"]
+layout_mode = 0
+offset_left = 128.5
+offset_top = 9.5
+offset_right = 159.5
+offset_bottom = 40.5
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+visible = true
+
+[node name="EquipmentFilterSelected8" type="TextureRect" parent="EquipmentAttribute8/ButtonContent"]
+layout_mode = 0
+offset_left = 127.5
+offset_top = 8.5
+offset_right = 162.5
+offset_bottom = 41.5
+texture = SubResource("frame_5")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="EquipmentAttributeLabel8" type="Label" parent="EquipmentAttribute8/ButtonContent"]
+layout_mode = 0
+offset_left = 42
+offset_top = 0
+offset_right = 98
+offset_bottom = 46
+text = "闪避"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+mouse_filter = 2
+
+[node name="EquipmentAttribute10" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 836
+offset_top = 565
+offset_right = 1020
+offset_bottom = 615
+focus_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="EquipmentAttribute10"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentAttribute10/ButtonContent"]
+layout_mode = 0
+offset_right = 184
+offset_bottom = 50
+texture = null
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterBackground9" type="TextureRect" parent="EquipmentAttribute10/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 184
+offset_bottom = 50
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterEmpty9" type="TextureRect" parent="EquipmentAttribute10/ButtonContent"]
+layout_mode = 0
+offset_left = 128.5
+offset_top = 9.5
+offset_right = 159.5
+offset_bottom = 40.5
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+visible = true
+
+[node name="EquipmentFilterSelected9" type="TextureRect" parent="EquipmentAttribute10/ButtonContent"]
+layout_mode = 0
+offset_left = 127.5
+offset_top = 8.5
+offset_right = 162.5
+offset_bottom = 41.5
+texture = SubResource("frame_5")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+
+[node name="EquipmentAttributeLabel10" type="Label" parent="EquipmentAttribute10/ButtonContent"]
+layout_mode = 0
+offset_left = 42
+offset_top = 0
+offset_right = 98
+offset_bottom = 46
+text = "抗暴"
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 27
+mouse_filter = 2
+
+[node name="EquipmentFilterConfirm" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 731.5
+offset_top = 648.5
+offset_right = 868.5
+offset_bottom = 703.5
+focus_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="EquipmentFilterConfirm"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentFilterConfirm/ButtonContent"]
+layout_mode = 0
+offset_right = 137
+offset_bottom = 55
+texture = null
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterConfirmArtwork" type="TextureRect" parent="EquipmentFilterConfirm/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 137
+offset_bottom = 55
+texture = SubResource("frame_6")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterClose" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1033
+offset_top = 121.5
+offset_right = 1119
+offset_bottom = 206.5
+focus_mode = 0
+script = ExtResource("button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="EquipmentFilterClose"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="EquipmentFilterClose/ButtonContent"]
+layout_mode = 0
+offset_right = 86
+offset_bottom = 85
+texture = null
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EquipmentFilterCloseArtwork" type="TextureRect" parent="EquipmentFilterClose/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 85
+texture = SubResource("frame_7")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Feedback" parent="EquipmentAttribute0" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentAttribute1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentAttribute3" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentAttribute7" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentAttribute9" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentAttribute6" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentAttribute2" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentAttribute4" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentAttribute8" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentAttribute10" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentFilterConfirm" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="EquipmentFilterClose" instance=ExtResource("button_feedback")]

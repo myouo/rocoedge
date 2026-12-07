@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Widgets/official_item_tooltip.gd" id="1_tooltip"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattleSkillTooltip.tscn" id="2_bubble"]
+
+[node name="ItemTooltip" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+z_index = 400
+script = ExtResource("1_tooltip")
+
+[node name="SkillTooltip" parent="." instance=ExtResource("2_bubble")]
+
+[node name="TipDelay" type="Timer" parent="."]
+one_shot = true

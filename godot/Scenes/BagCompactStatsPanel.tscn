@@ -1,0 +1,728 @@
+[gd_scene load_steps=11 format=3]
+[ext_resource type="Script" path="res://Scripts/Bag/bag_compact_stats_panel.gd" id="panel"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="atlas_1"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+atlas = ExtResource("atlas_1")
+region = Rect2(633, 2, 619, 253)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1696, 662, 33, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("atlas_1")
+region = Rect2(722, 662, 31, 34)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("atlas_1")
+region = Rect2(792, 662, 31, 33)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1744, 606, 30, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas_1")
+region = Rect2(338, 662, 31, 35)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1403, 662, 31, 31)
+filter_clip = true
+
+[node name="BagCompactStatsPanel" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+script = ExtResource("panel")
+z_index = 20
+mouse_filter = 2
+
+[node name="img_bg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 322.5
+offset_top = 613.5
+offset_right = 941.5
+offset_bottom = 866.5
+texture = SubResource("frame_0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="lab-001" type="Label" parent="."]
+layout_mode = 0
+offset_left = 380
+offset_top = 640
+offset_right = 459
+offset_bottom = 676
+text = "精力："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-002" type="Label" parent="."]
+layout_mode = 0
+offset_left = 380
+offset_top = 694
+offset_right = 459
+offset_bottom = 730
+text = "物攻："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-003" type="Label" parent="."]
+layout_mode = 0
+offset_left = 380
+offset_top = 748
+offset_right = 459
+offset_bottom = 784
+text = "物防："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-004" type="Label" parent="."]
+layout_mode = 0
+offset_left = 674
+offset_top = 640
+offset_right = 753
+offset_bottom = 676
+text = "速度："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-005" type="Label" parent="."]
+layout_mode = 0
+offset_left = 674
+offset_top = 694
+offset_right = 753
+offset_bottom = 730
+text = "魔攻："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-006" type="Label" parent="."]
+layout_mode = 0
+offset_left = 674
+offset_top = 748
+offset_right = 753
+offset_bottom = 784
+text = "魔防："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-007" type="Label" parent="."]
+layout_mode = 0
+offset_left = 338
+offset_top = 804
+offset_right = 417
+offset_bottom = 840
+text = "命中："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-008" type="Label" parent="."]
+layout_mode = 0
+offset_left = 486
+offset_top = 804
+offset_right = 565
+offset_bottom = 840
+text = "闪避："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-009" type="Label" parent="."]
+layout_mode = 0
+offset_left = 634
+offset_top = 804
+offset_right = 713
+offset_bottom = 840
+text = "暴击："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-012" type="Label" parent="."]
+layout_mode = 0
+offset_left = 536
+offset_top = 642
+offset_right = 615
+offset_bottom = 678
+text = "天赋："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-013" type="Label" parent="."]
+layout_mode = 0
+offset_left = 536
+offset_top = 696
+offset_right = 615
+offset_bottom = 732
+text = "天赋："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-014" type="Label" parent="."]
+layout_mode = 0
+offset_left = 536
+offset_top = 750
+offset_right = 615
+offset_bottom = 786
+text = "天赋："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-015" type="Label" parent="."]
+layout_mode = 0
+offset_left = 830
+offset_top = 642
+offset_right = 909
+offset_bottom = 678
+text = "天赋："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-016" type="Label" parent="."]
+layout_mode = 0
+offset_left = 830
+offset_top = 696
+offset_right = 909
+offset_bottom = 732
+text = "天赋："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-017" type="Label" parent="."]
+layout_mode = 0
+offset_left = 830
+offset_top = 750
+offset_right = 909
+offset_bottom = 786
+text = "天赋："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="lab-018" type="Label" parent="."]
+layout_mode = 0
+offset_left = 780
+offset_top = 804
+offset_right = 859
+offset_bottom = 840
+text = "抗暴："
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+mouse_filter = 2
+metadata/binding = ""
+
+[node name="hpText" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 440
+offset_top = 649.4
+offset_right = 540
+offset_bottom = 674.6
+text = ""
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/default_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 22
+mouse_filter = 1
+metadata/binding = "hpText"
+
+[node name="mdText" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 734
+offset_top = 757.4
+offset_right = 834
+offset_bottom = 782.6
+text = ""
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/default_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 22
+mouse_filter = 1
+metadata/binding = "mdText"
+
+[node name="paText" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 440
+offset_top = 703.4
+offset_right = 540
+offset_bottom = 728.6
+text = ""
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/default_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 22
+mouse_filter = 1
+metadata/binding = "paText"
+
+[node name="pdText" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 440
+offset_top = 757.4
+offset_right = 540
+offset_bottom = 782.6
+text = ""
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/default_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 22
+mouse_filter = 1
+metadata/binding = "pdText"
+
+[node name="spText" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 734
+offset_top = 649.4
+offset_right = 834
+offset_bottom = 674.6
+text = ""
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/default_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 22
+mouse_filter = 1
+metadata/binding = "spText"
+
+[node name="maText" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 734
+offset_top = 703.4
+offset_right = 834
+offset_bottom = 728.6
+text = ""
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/default_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 22
+mouse_filter = 1
+metadata/binding = "maText"
+
+[node name="hitText" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 394
+offset_top = 813.4
+offset_right = 494
+offset_bottom = 838.6
+text = ""
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/default_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 22
+mouse_filter = 1
+metadata/binding = "hitText"
+
+[node name="dodgeText" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 542
+offset_top = 813.4
+offset_right = 642
+offset_bottom = 838.6
+text = ""
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/default_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 22
+mouse_filter = 1
+metadata/binding = "dodgeText"
+
+[node name="critText" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 690
+offset_top = 813.4
+offset_right = 790
+offset_bottom = 838.6
+text = ""
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/default_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 22
+mouse_filter = 1
+metadata/binding = "critText"
+
+[node name="dcritText" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 836
+offset_top = 813.4
+offset_right = 936
+offset_bottom = 838.6
+text = ""
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/default_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 22
+mouse_filter = 1
+metadata/binding = "dcritText"
+
+[node name="talentedEnergyText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 592
+offset_top = 644
+offset_right = 671
+offset_bottom = 680
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+metadata/binding = "talentedEnergyText"
+
+[node name="talentedPhysicalAttackText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 592
+offset_top = 698
+offset_right = 671
+offset_bottom = 734
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+metadata/binding = "talentedPhysicalAttackText"
+
+[node name="talentedPhysicalDefenseText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 592
+offset_top = 752
+offset_right = 671
+offset_bottom = 788
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+metadata/binding = "talentedPhysicalDefenseText"
+
+[node name="talentedSpeedText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 886
+offset_top = 644
+offset_right = 965
+offset_bottom = 680
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+metadata/binding = "talentedSpeedText"
+
+[node name="talentedMagicAttackText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 886
+offset_top = 698
+offset_right = 965
+offset_bottom = 734
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+metadata/binding = "talentedMagicAttackText"
+
+[node name="talentedMagicDefenseText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 886
+offset_top = 752
+offset_right = 965
+offset_bottom = 788
+text = ""
+clip_text = true
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+metadata/binding = "talentedMagicDefenseText"
+
+[node name="img_jingli-001" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 343.5
+offset_top = 646
+offset_right = 376.5
+offset_bottom = 674
+texture = SubResource("frame_1")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="img_mofang-001" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 638.5
+offset_top = 749
+offset_right = 669.5
+offset_bottom = 783
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="img_mogong-001" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 638.5
+offset_top = 697.5
+offset_right = 669.5
+offset_bottom = 730.5
+texture = SubResource("frame_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="img_sudu-001" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 639
+offset_top = 640
+offset_right = 669
+offset_bottom = 680
+texture = SubResource("frame_4")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="img_wufang-001" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 344.5
+offset_top = 748.5
+offset_right = 375.5
+offset_bottom = 783.5
+texture = SubResource("frame_5")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="img_wugong-001" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 344.5
+offset_top = 696.5
+offset_right = 375.5
+offset_bottom = 727.5
+texture = SubResource("frame_6")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+

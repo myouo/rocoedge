@@ -1,0 +1,151 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-storage-menu-atlas.png" id="buttons"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Shop/button.png" id="gold"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Shop/button-over.png" id="gold_hover"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="fields"]
+
+[sub_resource type="AtlasTexture" id="blue_texture"]
+atlas = ExtResource("buttons")
+region = Rect2(94, 2, 64, 66)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="input_texture"]
+atlas = ExtResource("fields")
+region = Rect2(628, 2, 621, 253)
+filter_clip = true
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxTexture" id="blue"]
+texture = SubResource("blue_texture")
+texture_margin_left = 14.0
+texture_margin_top = 16.0
+texture_margin_right = 14.0
+texture_margin_bottom = 16.0
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="blue_hover"]
+texture = SubResource("blue_texture")
+modulate_color = Color(1.12, 1.12, 1.05, 1)
+texture_margin_left = 14.0
+texture_margin_top = 16.0
+texture_margin_right = 14.0
+texture_margin_bottom = 16.0
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="blue_disabled"]
+texture = SubResource("blue_texture")
+modulate_color = Color(0.7, 0.76, 0.9, 0.65)
+texture_margin_left = 14.0
+texture_margin_top = 16.0
+texture_margin_right = 14.0
+texture_margin_bottom = 16.0
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="gold"]
+texture = ExtResource("gold")
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="gold_hover"]
+texture = ExtResource("gold_hover")
+texture_margin_left = 0.0
+texture_margin_top = 0.0
+texture_margin_right = 0.0
+texture_margin_bottom = 0.0
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="focus"]
+texture = ExtResource("gold")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+draw_center = false
+
+[sub_resource type="StyleBoxTexture" id="input"]
+texture = SubResource("input_texture")
+texture_margin_left = 18.0
+texture_margin_top = 18.0
+texture_margin_right = 18.0
+texture_margin_bottom = 18.0
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 24
+Label/colors/font_color = Color(0.94, 0.98, 1, 1)
+Label/colors/font_outline_color = Color(0.08, 0.17, 0.45, 1)
+Label/constants/outline_size = 2
+RichTextLabel/colors/default_color = Color(0.82, 0.94, 1, 1)
+RichTextLabel/fonts/normal_font = ExtResource("font")
+RichTextLabel/font_sizes/normal_font_size = 24
+Panel/styles/panel = SubResource("empty")
+GamePanelFlat/base_type = &"Panel"
+GamePanelFlat/styles/panel = SubResource("empty")
+GameInput/base_type = &"Panel"
+GameInput/styles/panel = SubResource("input")
+GamePrimary/base_type = &"Button"
+GamePrimary/colors/font_color = Color(0.42, 0.15, 0.015, 1)
+GamePrimary/colors/font_hover_color = Color(0.36, 0.1, 0.01, 1)
+GamePrimary/colors/font_pressed_color = Color(0.36, 0.1, 0.01, 1)
+GamePrimary/styles/normal = SubResource("gold")
+GamePrimary/styles/hover = SubResource("gold_hover")
+GamePrimary/styles/pressed = SubResource("gold_hover")
+GamePrimary/styles/disabled = SubResource("blue_disabled")
+GamePrimary/styles/focus = SubResource("focus")
+GameChoice/base_type = &"Button"
+GameChoice/styles/normal = SubResource("empty")
+GameChoice/styles/hover = SubResource("empty")
+GameChoice/styles/pressed = SubResource("empty")
+GameChoice/styles/focus = SubResource("focus")
+GameChoice/styles/disabled = SubResource("empty")
+Button/colors/font_color = Color(0.06, 0.25, 0.58, 1)
+Button/colors/font_hover_color = Color(0.04, 0.18, 0.43, 1)
+Button/colors/font_pressed_color = Color(0.42, 0.15, 0.015, 1)
+Button/colors/font_disabled_color = Color(0.28, 0.39, 0.58, 1)
+Button/styles/normal = SubResource("blue")
+Button/styles/hover = SubResource("blue_hover")
+Button/styles/pressed = SubResource("gold")
+Button/styles/disabled = SubResource("blue_disabled")
+Button/styles/focus = SubResource("focus")
+TextEdit/colors/font_color = Color(0.05, 0.22, 0.48, 1)
+TextEdit/colors/font_readonly_color = Color(0.05, 0.22, 0.48, 1)
+TextEdit/colors/font_placeholder_color = Color(0.25, 0.42, 0.62, 1)
+TextEdit/colors/caret_color = Color(0.05, 0.22, 0.48, 1)
+TextEdit/colors/selection_color = Color(0.12, 0.34, 0.68, 1)
+TextEdit/colors/font_selected_color = Color(1, 1, 1, 1)
+TextEdit/styles/normal = SubResource("input")
+TextEdit/styles/focus = SubResource("input")
+TextEdit/styles/read_only = SubResource("input")
+LineEdit/colors/font_color = Color(0.05, 0.22, 0.48, 1)
+LineEdit/colors/font_uneditable_color = Color(0.05, 0.22, 0.48, 1)
+LineEdit/styles/normal = SubResource("input")
+LineEdit/styles/read_only = SubResource("input")
+LineEdit/styles/focus = SubResource("input")
+TooltipPanel/styles/panel = SubResource("input")
+TooltipLabel/colors/font_color = Color(0.05, 0.22, 0.48, 1)
+TooltipLabel/font_sizes/font_size = 22

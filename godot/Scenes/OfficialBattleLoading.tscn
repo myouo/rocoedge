@@ -1,0 +1,880 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_loading.gd" id="1_script"]
+[ext_resource type="Theme" path="res://Themes/OfficialSystemControls.tres" id="pk_controls"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="2_font"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/DFPHaiBaoW12.ttf" id="3_haibao"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/3ba33454463ab30018d44b8c0846f520d8944bb41d4f84aea2aa59252e73a796.tres" id="texture_0"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e8e06005f86431a757dc5c25a351942cda18c3fdba1bed3a77c7ea97a4ad13cc.tres" id="texture_1"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/55d04643111437c1a4757b2175034fa5e3568846c29d1094bafa3477aeaa1f90.tres" id="texture_2"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/dbf990f490fc3d67e7cf6cb333a537505df7365095f5905b20c95c99b35a35e6.tres" id="texture_3"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c16df712eaf28121a02971ffd6dc829c52a16560dba2e73b1ccc6c6aa31b76e8.tres" id="texture_4"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/bfb35998991533311c7c81611201dcc6253e196df832f888eaf9133a5a2808e3.tres" id="texture_5"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/dd95293b286cb34138a38a280bb23c520ce00a4637825b134ff31e79c023c118.tres" id="texture_6"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/003e46ee93f319fda0b29f9263642f6279ee495be1d4c01ae0626fe181a3d9d3.tres" id="texture_7"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattleLoadingDetails.tscn" id="details"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialVersusBackdrop.tscn" id="versus_background"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="animated_value"]
+
+[sub_resource type="Animation" id="slide_intro"]
+resource_name = "Slide"
+length = 0.16
+tracks/0/type = "value"
+tracks/0/path = NodePath("img_bg_loading1_40:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-1025.0, 276.0), Vector2(0.0, 276.0)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("img_bg_loading2_42:position")
+tracks/1/interp = 1
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(1762.0, 408.0), Vector2(724.0, 408.0)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("sp_user_name_bg_41:position")
+tracks/2/interp = 1
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-499.0, 218.0), Vector2(526.0, 218.0)]}
+tracks/3/type = "value"
+tracks/3/path = NodePath("sp_user_name_bg_31:position")
+tracks/3/interp = 1
+tracks/3/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(1909.0, 350.0), Vector2(871.0, 350.0)]}
+tracks/4/type = "value"
+tracks/4/path = NodePath("sp_light_bottom_8:position")
+tracks/4/interp = 1
+tracks/4/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-858.5, 456.5), Vector2(166.5, 456.5)]}
+tracks/5/type = "value"
+tracks/5/path = NodePath("sp_light_top_9:position")
+tracks/5/interp = 1
+tracks/5/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-1025.5, 268.5), Vector2(-0.5, 268.5)]}
+tracks/6/type = "value"
+tracks/6/path = NodePath("sp_light_top_13:position")
+tracks/6/interp = 1
+tracks/6/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2427.08, 556.88), Vector2(1389.08, 556.88)]}
+tracks/7/type = "value"
+tracks/7/path = NodePath("sp_light_bottom_14:position")
+tracks/7/interp = 1
+tracks/7/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2593.5, 592.5), Vector2(1555.5, 592.5)]}
+tracks/8/type = "value"
+tracks/8/path = NodePath("sp_s_11:position")
+tracks/8/interp = 1
+tracks/8/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-1042.0, 445.0), Vector2(-17.0, 445.0)]}
+tracks/9/type = "value"
+tracks/9/path = NodePath("sp_s_16:position")
+tracks/9/interp = 1
+tracks/9/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2621.0, 576.0), Vector2(1583.0, 576.0)]}
+tracks/10/type = "value"
+tracks/10/path = NodePath("spirit_1_0_23:position")
+tracks/10/interp = 1
+tracks/10/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-983.0, 488.5), Vector2(42.0, 488.5)]}
+tracks/11/type = "value"
+tracks/11/path = NodePath("spirit_1_1_24:position")
+tracks/11/interp = 1
+tracks/11/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-915.0, 488.5), Vector2(110.0, 488.5)]}
+tracks/12/type = "value"
+tracks/12/path = NodePath("spirit_1_2_25:position")
+tracks/12/interp = 1
+tracks/12/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-847.0, 488.5), Vector2(178.0, 488.5)]}
+tracks/13/type = "value"
+tracks/13/path = NodePath("spirit_1_3_26:position")
+tracks/13/interp = 1
+tracks/13/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-779.0, 488.5), Vector2(246.0, 488.5)]}
+tracks/14/type = "value"
+tracks/14/path = NodePath("spirit_1_4_27:position")
+tracks/14/interp = 1
+tracks/14/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-711.0, 488.5), Vector2(314.0, 488.5)]}
+tracks/15/type = "value"
+tracks/15/path = NodePath("spirit_1_5_28:position")
+tracks/15/interp = 1
+tracks/15/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-643.0, 488.5), Vector2(382.0, 488.5)]}
+tracks/16/type = "value"
+tracks/16/path = NodePath("spirit_2_0_32:position")
+tracks/16/interp = 1
+tracks/16/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2197.0, 618.5), Vector2(1159.0, 618.5)]}
+tracks/17/type = "value"
+tracks/17/path = NodePath("spirit_2_1_33:position")
+tracks/17/interp = 1
+tracks/17/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2265.0, 618.5), Vector2(1227.0, 618.5)]}
+tracks/18/type = "value"
+tracks/18/path = NodePath("spirit_2_2_34:position")
+tracks/18/interp = 1
+tracks/18/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2333.0, 618.5), Vector2(1295.0, 618.5)]}
+tracks/19/type = "value"
+tracks/19/path = NodePath("spirit_2_3_35:position")
+tracks/19/interp = 1
+tracks/19/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2401.0, 618.5), Vector2(1363.0, 618.5)]}
+tracks/20/type = "value"
+tracks/20/path = NodePath("spirit_2_4_36:position")
+tracks/20/interp = 1
+tracks/20/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2469.0, 618.5), Vector2(1431.0, 618.5)]}
+tracks/21/type = "value"
+tracks/21/path = NodePath("spirit_2_5_37:position")
+tracks/21/interp = 1
+tracks/21/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2537.0, 618.5), Vector2(1499.0, 618.5)]}
+tracks/22/type = "value"
+tracks/22/path = NodePath("OriginalDetails/H5_11_sp_s:position")
+tracks/22/interp = 1
+tracks/22/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-1042.0, 445.0), Vector2(-17.0, 445.0)]}
+tracks/23/type = "value"
+tracks/23/path = NodePath("OriginalDetails/H5_8_sp_light_bottom:position")
+tracks/23/interp = 1
+tracks/23/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-858.5, 456.5), Vector2(166.5, 456.5)]}
+tracks/24/type = "value"
+tracks/24/path = NodePath("OriginalDetails/H5_9_sp_light_top:position")
+tracks/24/interp = 1
+tracks/24/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-1025.5, 268.5), Vector2(-0.5, 268.5)]}
+tracks/25/type = "value"
+tracks/25/path = NodePath("OriginalDetails/H5_44_iconMc_1:position")
+tracks/25/interp = 1
+tracks/25/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-660.0, 314.0), Vector2(365.0, 314.0)]}
+tracks/26/type = "value"
+tracks/26/path = NodePath("OriginalDetails/H5_23_spirit_1_0:position")
+tracks/26/interp = 1
+tracks/26/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-983.0, 488.5), Vector2(42.0, 488.5)]}
+tracks/27/type = "value"
+tracks/27/path = NodePath("OriginalDetails/H5_24_spirit_1_1:position")
+tracks/27/interp = 1
+tracks/27/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-915.0, 488.5), Vector2(110.0, 488.5)]}
+tracks/28/type = "value"
+tracks/28/path = NodePath("OriginalDetails/H5_25_spirit_1_2:position")
+tracks/28/interp = 1
+tracks/28/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-847.0, 488.5), Vector2(178.0, 488.5)]}
+tracks/29/type = "value"
+tracks/29/path = NodePath("OriginalDetails/H5_26_spirit_1_3:position")
+tracks/29/interp = 1
+tracks/29/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-779.0, 488.5), Vector2(246.0, 488.5)]}
+tracks/30/type = "value"
+tracks/30/path = NodePath("OriginalDetails/H5_27_spirit_1_4:position")
+tracks/30/interp = 1
+tracks/30/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-711.0, 488.5), Vector2(314.0, 488.5)]}
+tracks/31/type = "value"
+tracks/31/path = NodePath("OriginalDetails/H5_28_spirit_1_5:position")
+tracks/31/interp = 1
+tracks/31/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-643.0, 488.5), Vector2(382.0, 488.5)]}
+tracks/32/type = "value"
+tracks/32/path = NodePath("OriginalDetails/H5_29_nameTxt:position")
+tracks/32/interp = 1
+tracks/32/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-406.0, 229.0), Vector2(619.0, 229.0)]}
+tracks/33/type = "value"
+tracks/33/path = NodePath("OriginalDetails/H5_30_load_1_txt:position")
+tracks/33/interp = 1
+tracks/33/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-457.5, 350.0), Vector2(567.5, 350.0)]}
+tracks/34/type = "value"
+tracks/34/path = NodePath("OriginalDetails/H5_40_img_bg_loading1:position")
+tracks/34/interp = 1
+tracks/34/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-1025.0, 276.0), Vector2(0.0, 276.0)]}
+tracks/35/type = "value"
+tracks/35/path = NodePath("OriginalDetails/H5_41_sp_user_name_bg:position")
+tracks/35/interp = 1
+tracks/35/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(-499.0, 218.0), Vector2(526.0, 218.0)]}
+tracks/36/type = "value"
+tracks/36/path = NodePath("OriginalDetails/H5_46_iconMc_2:position")
+tracks/36/interp = 1
+tracks/36/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2300.0, 490.0), Vector2(1262.0, 490.0)]}
+tracks/37/type = "value"
+tracks/37/path = NodePath("OriginalDetails/H5_16_sp_s:position")
+tracks/37/interp = 1
+tracks/37/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2621.0, 576.0), Vector2(1583.0, 576.0)]}
+tracks/38/type = "value"
+tracks/38/path = NodePath("OriginalDetails/H5_13_sp_light_top:position")
+tracks/38/interp = 1
+tracks/38/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2427.08, 556.882), Vector2(1389.08, 556.882)]}
+tracks/39/type = "value"
+tracks/39/path = NodePath("OriginalDetails/H5_14_sp_light_bottom:position")
+tracks/39/interp = 1
+tracks/39/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2593.5, 592.5), Vector2(1555.5, 592.5)]}
+tracks/40/type = "value"
+tracks/40/path = NodePath("OriginalDetails/H5_31_sp_user_name_bg:position")
+tracks/40/interp = 1
+tracks/40/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(1909.0, 350.0), Vector2(871.0, 350.0)]}
+tracks/41/type = "value"
+tracks/41/path = NodePath("OriginalDetails/H5_32_spirit_2_0:position")
+tracks/41/interp = 1
+tracks/41/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2197.0, 618.5), Vector2(1159.0, 618.5)]}
+tracks/42/type = "value"
+tracks/42/path = NodePath("OriginalDetails/H5_33_spirit_2_1:position")
+tracks/42/interp = 1
+tracks/42/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2265.0, 618.5), Vector2(1227.0, 618.5)]}
+tracks/43/type = "value"
+tracks/43/path = NodePath("OriginalDetails/H5_34_spirit_2_2:position")
+tracks/43/interp = 1
+tracks/43/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2333.0, 618.5), Vector2(1295.0, 618.5)]}
+tracks/44/type = "value"
+tracks/44/path = NodePath("OriginalDetails/H5_35_spirit_2_3:position")
+tracks/44/interp = 1
+tracks/44/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2401.0, 618.5), Vector2(1363.0, 618.5)]}
+tracks/45/type = "value"
+tracks/45/path = NodePath("OriginalDetails/H5_36_spirit_2_4:position")
+tracks/45/interp = 1
+tracks/45/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2469.0, 618.5), Vector2(1431.0, 618.5)]}
+tracks/46/type = "value"
+tracks/46/path = NodePath("OriginalDetails/H5_37_spirit_2_5:position")
+tracks/46/interp = 1
+tracks/46/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2537.0, 618.5), Vector2(1499.0, 618.5)]}
+tracks/47/type = "value"
+tracks/47/path = NodePath("OriginalDetails/H5_38_nameTxt:position")
+tracks/47/interp = 1
+tracks/47/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2020.0, 363.0), Vector2(982.0, 363.0)]}
+tracks/48/type = "value"
+tracks/48/path = NodePath("OriginalDetails/H5_39_load_2_txt:position")
+tracks/48/interp = 1
+tracks/48/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(2004.5, 490.0), Vector2(966.5, 490.0)]}
+tracks/49/type = "value"
+tracks/49/path = NodePath("OriginalDetails/H5_42_img_bg_loading2:position")
+tracks/49/interp = 1
+tracks/49/keys = {"times": PackedFloat32Array(0, 0.16), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(1762.0, 408.0), Vector2(724.0, 408.0)]}
+
+[sub_resource type="Animation" id="slide_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("img_bg_loading1_40:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(0.0, 276.0)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("img_bg_loading2_42:position")
+tracks/1/interp = 1
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(724.0, 408.0)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("sp_user_name_bg_41:position")
+tracks/2/interp = 1
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(526.0, 218.0)]}
+tracks/3/type = "value"
+tracks/3/path = NodePath("sp_user_name_bg_31:position")
+tracks/3/interp = 1
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(871.0, 350.0)]}
+tracks/4/type = "value"
+tracks/4/path = NodePath("sp_light_bottom_8:position")
+tracks/4/interp = 1
+tracks/4/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(166.5, 456.5)]}
+tracks/5/type = "value"
+tracks/5/path = NodePath("sp_light_top_9:position")
+tracks/5/interp = 1
+tracks/5/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(-0.5, 268.5)]}
+tracks/6/type = "value"
+tracks/6/path = NodePath("sp_light_top_13:position")
+tracks/6/interp = 1
+tracks/6/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1389.08, 556.88)]}
+tracks/7/type = "value"
+tracks/7/path = NodePath("sp_light_bottom_14:position")
+tracks/7/interp = 1
+tracks/7/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1555.5, 592.5)]}
+tracks/8/type = "value"
+tracks/8/path = NodePath("sp_s_11:position")
+tracks/8/interp = 1
+tracks/8/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(-17.0, 445.0)]}
+tracks/9/type = "value"
+tracks/9/path = NodePath("sp_s_16:position")
+tracks/9/interp = 1
+tracks/9/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1583.0, 576.0)]}
+tracks/10/type = "value"
+tracks/10/path = NodePath("spirit_1_0_23:position")
+tracks/10/interp = 1
+tracks/10/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(42.0, 488.5)]}
+tracks/11/type = "value"
+tracks/11/path = NodePath("spirit_1_1_24:position")
+tracks/11/interp = 1
+tracks/11/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(110.0, 488.5)]}
+tracks/12/type = "value"
+tracks/12/path = NodePath("spirit_1_2_25:position")
+tracks/12/interp = 1
+tracks/12/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(178.0, 488.5)]}
+tracks/13/type = "value"
+tracks/13/path = NodePath("spirit_1_3_26:position")
+tracks/13/interp = 1
+tracks/13/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(246.0, 488.5)]}
+tracks/14/type = "value"
+tracks/14/path = NodePath("spirit_1_4_27:position")
+tracks/14/interp = 1
+tracks/14/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(314.0, 488.5)]}
+tracks/15/type = "value"
+tracks/15/path = NodePath("spirit_1_5_28:position")
+tracks/15/interp = 1
+tracks/15/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(382.0, 488.5)]}
+tracks/16/type = "value"
+tracks/16/path = NodePath("spirit_2_0_32:position")
+tracks/16/interp = 1
+tracks/16/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1159.0, 618.5)]}
+tracks/17/type = "value"
+tracks/17/path = NodePath("spirit_2_1_33:position")
+tracks/17/interp = 1
+tracks/17/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1227.0, 618.5)]}
+tracks/18/type = "value"
+tracks/18/path = NodePath("spirit_2_2_34:position")
+tracks/18/interp = 1
+tracks/18/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1295.0, 618.5)]}
+tracks/19/type = "value"
+tracks/19/path = NodePath("spirit_2_3_35:position")
+tracks/19/interp = 1
+tracks/19/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1363.0, 618.5)]}
+tracks/20/type = "value"
+tracks/20/path = NodePath("spirit_2_4_36:position")
+tracks/20/interp = 1
+tracks/20/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1431.0, 618.5)]}
+tracks/21/type = "value"
+tracks/21/path = NodePath("spirit_2_5_37:position")
+tracks/21/interp = 1
+tracks/21/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1499.0, 618.5)]}
+tracks/22/type = "value"
+tracks/22/path = NodePath("OriginalDetails/H5_11_sp_s:position")
+tracks/22/interp = 1
+tracks/22/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(-17.0, 445.0)]}
+tracks/23/type = "value"
+tracks/23/path = NodePath("OriginalDetails/H5_8_sp_light_bottom:position")
+tracks/23/interp = 1
+tracks/23/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(166.5, 456.5)]}
+tracks/24/type = "value"
+tracks/24/path = NodePath("OriginalDetails/H5_9_sp_light_top:position")
+tracks/24/interp = 1
+tracks/24/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(-0.5, 268.5)]}
+tracks/25/type = "value"
+tracks/25/path = NodePath("OriginalDetails/H5_44_iconMc_1:position")
+tracks/25/interp = 1
+tracks/25/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(365.0, 314.0)]}
+tracks/26/type = "value"
+tracks/26/path = NodePath("OriginalDetails/H5_23_spirit_1_0:position")
+tracks/26/interp = 1
+tracks/26/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(42.0, 488.5)]}
+tracks/27/type = "value"
+tracks/27/path = NodePath("OriginalDetails/H5_24_spirit_1_1:position")
+tracks/27/interp = 1
+tracks/27/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(110.0, 488.5)]}
+tracks/28/type = "value"
+tracks/28/path = NodePath("OriginalDetails/H5_25_spirit_1_2:position")
+tracks/28/interp = 1
+tracks/28/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(178.0, 488.5)]}
+tracks/29/type = "value"
+tracks/29/path = NodePath("OriginalDetails/H5_26_spirit_1_3:position")
+tracks/29/interp = 1
+tracks/29/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(246.0, 488.5)]}
+tracks/30/type = "value"
+tracks/30/path = NodePath("OriginalDetails/H5_27_spirit_1_4:position")
+tracks/30/interp = 1
+tracks/30/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(314.0, 488.5)]}
+tracks/31/type = "value"
+tracks/31/path = NodePath("OriginalDetails/H5_28_spirit_1_5:position")
+tracks/31/interp = 1
+tracks/31/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(382.0, 488.5)]}
+tracks/32/type = "value"
+tracks/32/path = NodePath("OriginalDetails/H5_29_nameTxt:position")
+tracks/32/interp = 1
+tracks/32/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(619.0, 229.0)]}
+tracks/33/type = "value"
+tracks/33/path = NodePath("OriginalDetails/H5_30_load_1_txt:position")
+tracks/33/interp = 1
+tracks/33/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(567.5, 350.0)]}
+tracks/34/type = "value"
+tracks/34/path = NodePath("OriginalDetails/H5_40_img_bg_loading1:position")
+tracks/34/interp = 1
+tracks/34/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(0.0, 276.0)]}
+tracks/35/type = "value"
+tracks/35/path = NodePath("OriginalDetails/H5_41_sp_user_name_bg:position")
+tracks/35/interp = 1
+tracks/35/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(526.0, 218.0)]}
+tracks/36/type = "value"
+tracks/36/path = NodePath("OriginalDetails/H5_46_iconMc_2:position")
+tracks/36/interp = 1
+tracks/36/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1262.0, 490.0)]}
+tracks/37/type = "value"
+tracks/37/path = NodePath("OriginalDetails/H5_16_sp_s:position")
+tracks/37/interp = 1
+tracks/37/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1583.0, 576.0)]}
+tracks/38/type = "value"
+tracks/38/path = NodePath("OriginalDetails/H5_13_sp_light_top:position")
+tracks/38/interp = 1
+tracks/38/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1389.08, 556.882)]}
+tracks/39/type = "value"
+tracks/39/path = NodePath("OriginalDetails/H5_14_sp_light_bottom:position")
+tracks/39/interp = 1
+tracks/39/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1555.5, 592.5)]}
+tracks/40/type = "value"
+tracks/40/path = NodePath("OriginalDetails/H5_31_sp_user_name_bg:position")
+tracks/40/interp = 1
+tracks/40/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(871.0, 350.0)]}
+tracks/41/type = "value"
+tracks/41/path = NodePath("OriginalDetails/H5_32_spirit_2_0:position")
+tracks/41/interp = 1
+tracks/41/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1159.0, 618.5)]}
+tracks/42/type = "value"
+tracks/42/path = NodePath("OriginalDetails/H5_33_spirit_2_1:position")
+tracks/42/interp = 1
+tracks/42/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1227.0, 618.5)]}
+tracks/43/type = "value"
+tracks/43/path = NodePath("OriginalDetails/H5_34_spirit_2_2:position")
+tracks/43/interp = 1
+tracks/43/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1295.0, 618.5)]}
+tracks/44/type = "value"
+tracks/44/path = NodePath("OriginalDetails/H5_35_spirit_2_3:position")
+tracks/44/interp = 1
+tracks/44/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1363.0, 618.5)]}
+tracks/45/type = "value"
+tracks/45/path = NodePath("OriginalDetails/H5_36_spirit_2_4:position")
+tracks/45/interp = 1
+tracks/45/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1431.0, 618.5)]}
+tracks/46/type = "value"
+tracks/46/path = NodePath("OriginalDetails/H5_37_spirit_2_5:position")
+tracks/46/interp = 1
+tracks/46/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(1499.0, 618.5)]}
+tracks/47/type = "value"
+tracks/47/path = NodePath("OriginalDetails/H5_38_nameTxt:position")
+tracks/47/interp = 1
+tracks/47/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(982.0, 363.0)]}
+tracks/48/type = "value"
+tracks/48/path = NodePath("OriginalDetails/H5_39_load_2_txt:position")
+tracks/48/interp = 1
+tracks/48/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(966.5, 490.0)]}
+tracks/49/type = "value"
+tracks/49/path = NodePath("OriginalDetails/H5_42_img_bg_loading2:position")
+tracks/49/interp = 1
+tracks/49/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(724.0, 408.0)]}
+
+[sub_resource type="AnimationLibrary" id="slide_library"]
+_data = {&"Slide": SubResource("slide_intro"), &"RESET": SubResource("slide_reset")}
+
+
+[node name="BattleLoading" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="VersusBackground" parent="." instance=ExtResource("versus_background")]
+z_index = -40
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+color = Color(0, 0, 0, 0.039216)
+mouse_filter = 2
+
+[node name="img_bg_loading1_40" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 276
+offset_right = 850
+offset_bottom = 460
+texture = ExtResource("texture_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 40
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_bg_loading2_42" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 724
+offset_top = 408
+offset_right = 1600
+offset_bottom = 592
+texture = ExtResource("texture_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 42
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="sp_user_name_bg_41" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 526
+offset_top = 218
+offset_right = 848
+offset_bottom = 282
+texture = ExtResource("texture_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 41
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="sp_user_name_bg_31" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 871
+offset_top = 350
+offset_right = 1193
+offset_bottom = 414
+texture = ExtResource("texture_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 31
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ani_pk_bg_20" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 603
+offset_top = 261.5
+offset_right = 997
+offset_bottom = 602.5
+texture = ExtResource("texture_3")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 20
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ani_pk_lighting_21" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 676.5
+offset_top = 328
+offset_right = 923.5
+offset_bottom = 536
+texture = ExtResource("texture_4")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 21
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="sp_light_bottom_8" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 166.5
+offset_top = 456.5
+offset_right = 203.5
+offset_bottom = 467.5
+texture = ExtResource("texture_5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 8
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="sp_light_top_9" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -0.5
+offset_top = 268.5
+offset_right = 36.5
+offset_bottom = 279.5
+texture = ExtResource("texture_5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 9
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="sp_light_top_13" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1389.08
+offset_top = 556.88
+offset_right = 1426.08
+offset_bottom = 567.88
+texture = ExtResource("texture_5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 13
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="sp_light_bottom_14" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1555.5
+offset_top = 592.5
+offset_right = 1592.5
+offset_bottom = 603.5
+texture = ExtResource("texture_5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 14
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="sp_s_11" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = -17
+offset_top = 445
+offset_right = 17
+offset_bottom = 477
+texture = ExtResource("texture_6")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 11
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="sp_s_16" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 1583
+offset_top = 576
+offset_right = 1617
+offset_bottom = 608
+texture = ExtResource("texture_6")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 16
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="spirit_1_0_23" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 42
+offset_top = 488.5
+offset_right = 100
+offset_bottom = 547.5
+texture = ExtResource("texture_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 23
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="spirit_1_1_24" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 110
+offset_top = 488.5
+offset_right = 168
+offset_bottom = 547.5
+texture = ExtResource("texture_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 24
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="spirit_1_2_25" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 178
+offset_top = 488.5
+offset_right = 236
+offset_bottom = 547.5
+texture = ExtResource("texture_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 25
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="spirit_1_3_26" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 246
+offset_top = 488.5
+offset_right = 304
+offset_bottom = 547.5
+texture = ExtResource("texture_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 26
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="spirit_1_4_27" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 314
+offset_top = 488.5
+offset_right = 372
+offset_bottom = 547.5
+texture = ExtResource("texture_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 27
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="spirit_1_5_28" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 382
+offset_top = 488.5
+offset_right = 440
+offset_bottom = 547.5
+texture = ExtResource("texture_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 28
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="spirit_2_0_32" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 1159
+offset_top = 618.5
+offset_right = 1217
+offset_bottom = 677.5
+texture = ExtResource("texture_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 32
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="spirit_2_1_33" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 1227
+offset_top = 618.5
+offset_right = 1285
+offset_bottom = 677.5
+texture = ExtResource("texture_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 33
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="spirit_2_2_34" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 1295
+offset_top = 618.5
+offset_right = 1353
+offset_bottom = 677.5
+texture = ExtResource("texture_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 34
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="spirit_2_3_35" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 1363
+offset_top = 618.5
+offset_right = 1421
+offset_bottom = 677.5
+texture = ExtResource("texture_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 35
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="spirit_2_4_36" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 1431
+offset_top = 618.5
+offset_right = 1489
+offset_bottom = 677.5
+texture = ExtResource("texture_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 36
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="spirit_2_5_37" type="TextureRect" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 1499
+offset_top = 618.5
+offset_right = 1557
+offset_bottom = 677.5
+texture = ExtResource("texture_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_node = 37
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="OwnName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 619
+offset_top = 229
+offset_right = 819
+offset_bottom = 263
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.0784314, 0.152941, 0.313725, 1)
+theme_override_constants/outline_size = 1
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+
+[node name="OwnLoading" type="Label" parent="."]
+layout_mode = 0
+offset_left = 567.5
+offset_top = 350
+offset_right = 642.5
+offset_bottom = 386
+theme_override_fonts/font = ExtResource("3_haibao")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.8, 0.4, 0, 1)
+theme_override_constants/outline_size = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+
+[node name="RivalName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 982
+offset_top = 363
+offset_right = 1182
+offset_bottom = 397
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.0784314, 0.152941, 0.313725, 1)
+theme_override_constants/outline_size = 1
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+
+[node name="RivalLoading" type="Label" parent="."]
+layout_mode = 0
+offset_left = 966.5
+offset_top = 490
+offset_right = 1041.5
+offset_bottom = 526
+theme_override_fonts/font = ExtResource("3_haibao")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.8, 0.4, 0, 1)
+theme_override_constants/outline_size = 1
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
+
+[node name="LoadingStatus" type="Label" parent="OwnLoading"]
+layout_mode = 0
+offset_left = -72.5
+offset_top = 40.0
+offset_right = 147.5
+offset_bottom = 96.0
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.0784314, 0.152941, 0.313725, 1)
+theme_override_constants/outline_size = 1
+horizontal_alignment = 1
+vertical_alignment = 0
+text = "正在准备战斗"
+autowrap_mode = 3
+max_lines_visible = 2
+clip_text = true
+mouse_filter = 2
+
+[node name="OriginalDetails" parent="." instance=ExtResource("details")]
+
+[node name="SlidePlayback" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("slide_library")}
+
+[node name="MyProgress" parent="." instance=ExtResource("animated_value")]
+
+[node name="RivalProgress" parent="." instance=ExtResource("animated_value")]
+
+[node name="CancelPvpWaiting" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 660.0
+offset_top = 730.0
+offset_right = 940.0
+offset_bottom = 788.0
+theme = ExtResource("pk_controls")
+theme_override_font_sizes/font_size = 26
+text = "取消战斗等待"
+mouse_default_cursor_shape = 2

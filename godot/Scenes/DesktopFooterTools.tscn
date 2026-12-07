@@ -1,0 +1,636 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/DesktopTools.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopStatePreparation.tscn" id="preparation"]
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[node name="DesktopFooterTools" instance=ExtResource("base")]
+custom_minimum_size = Vector2(0, 200)
+
+[node name="Menu" parent="." index="2"]
+theme_override_styles/panel = SubResource("empty")
+
+[node name="Actions" parent="Menu/Content/Scroll" index="0"]
+custom_minimum_size = Vector2(0, 200)
+
+[node name="PetTitle" parent="Menu/Content/Scroll/Actions"]
+text = "压血"
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 20
+
+[node name="PpTitle" parent="Menu/Content/Scroll/Actions"]
+text = "压 PP"
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 20
+
+[node name="ToolsTitle" parent="Menu/Content/Scroll/Actions"]
+text = "偏好设置"
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 20
+
+[node name="MapTitle" parent="Menu/Content/Scroll/Actions"]
+text = "地图"
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 20
+
+[node name="RuntimeLogs" parent="Menu/Content/Scroll/Actions"]
+text = "运行日志"
+theme_type_variation = &"InspectorActionButton"
+mouse_default_cursor_shape = 2
+
+[node name="Theatre" parent="Menu/Content/Scroll/Actions"]
+theme_type_variation = &"InspectorActionButton"
+mouse_default_cursor_shape = 2
+
+[node name="Go" parent="Menu/Content/Scroll/Actions/MapRow"]
+theme_type_variation = &"InspectorActionButton"
+mouse_default_cursor_shape = 2
+
+[node name="HpArea" parent="Menu/Content/Scroll/Actions"]
+theme_type_variation = &"InspectorToolCard"
+
+[node name="PpArea" parent="Menu/Content/Scroll/Actions"]
+theme_type_variation = &"InspectorToolCard"
+
+[node name="OptionsCard" type="Panel" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 577
+offset_bottom = 200
+mouse_filter = 2
+show_behind_parent = true
+theme_type_variation = &"InspectorToolCard"
+
+[node name="ExecuteCard" type="Panel" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 577
+offset_bottom = 200
+mouse_filter = 2
+show_behind_parent = true
+theme_type_variation = &"InspectorToolCard"
+
+[node name="AccountCard" type="Panel" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 577
+offset_bottom = 200
+mouse_filter = 2
+show_behind_parent = true
+theme_type_variation = &"InspectorToolCard"
+
+[node name="DisplayCard" type="Panel" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 577
+offset_bottom = 200
+mouse_filter = 2
+show_behind_parent = true
+theme_type_variation = &"InspectorToolCard"
+
+[node name="TravelCard" type="Panel" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 577
+offset_bottom = 200
+mouse_filter = 2
+show_behind_parent = true
+theme_type_variation = &"InspectorToolCard"
+
+[node name="HpPotionLabel" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 537
+offset_bottom = 28
+mouse_filter = 2
+text = "恢复药剂"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 20
+
+[node name="PpSkillLabel" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 537
+offset_bottom = 28
+mouse_filter = 2
+text = "目标技能"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 20
+
+[node name="PpTargetLabel" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 537
+offset_bottom = 28
+mouse_filter = 2
+text = "保留 PP"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 20
+
+[node name="ExecuteTitle" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 537
+offset_bottom = 28
+mouse_filter = 2
+text = "执行"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 20
+
+[node name="DisplayTitle" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 537
+offset_bottom = 28
+mouse_filter = 2
+text = "记录与回放"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 20
+
+[node name="PotionHint" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 537
+offset_bottom = 28
+mouse_filter = 2
+text = "可选；每只目标使用 1 瓶"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 17
+
+[node name="ExecuteHint" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 537
+offset_bottom = 28
+mouse_filter = 2
+text = "完成后恢复原站位"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 17
+
+[node name="SettingsHint" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 537
+offset_bottom = 28
+mouse_filter = 2
+text = "包含透视与界面、对战与恢复、录像与回放\n以及对战背景、战斗音乐、快捷键的全部配置"
+vertical_alignment = 1
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+vertical_alignment = 0
+
+[node name="RuntimeLogsHint" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 537
+offset_bottom = 28
+mouse_filter = 2
+text = "查看客户端运行状态、协议与异常诊断记录"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 15
+
+[node name="LocalReplayHint" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 537
+offset_bottom = 28
+mouse_filter = 2
+text = "离线浏览并播放本机保存的全部账号对战录像"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 15
+
+[node name="RecordsHint" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 537
+offset_bottom = 28
+mouse_filter = 2
+text = "本机录像按账号自动归档，无需登录即可回看"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+
+[node name="TravelHint" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 537
+offset_bottom = 28
+mouse_filter = 2
+text = "输入编号或名称快速跳转；大剧院可暂停在线挂机计时"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+
+[node name="Label" parent="Menu/Content/Scroll/Actions/Display"]
+visible = false
+
+[node name="Label" parent="Menu/Content/Scroll/Actions/PpRow"]
+visible = false
+
+[node name="Hp" parent="Menu/Content/Scroll/Actions/MaintenanceActions"]
+theme_type_variation = &"InspectorToolPrimary"
+theme_override_font_sizes/font_size = 19
+
+[node name="Pp" parent="Menu/Content/Scroll/Actions/MaintenanceActions"]
+theme_type_variation = &"InspectorToolPrimary"
+theme_override_font_sizes/font_size = 19
+
+[node name="Preferences" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 537
+offset_bottom = 46
+mouse_filter = 2
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+text = "打开偏好设置"
+tooltip_text = "打开独立设置窗口，集中配置透视布局、外观、恢复、背景、音乐与快捷键"
+theme_type_variation = &"InspectorToolPrimary"
+theme_override_font_sizes/font_size = 18
+
+[node name="LocalReplay" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+text = "本机回放"
+tooltip_text = "离线播放本机所有账号的录像"
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 17
+
+[node name="SectionLayouts" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="StatePreparation" parent="." instance=ExtResource("preparation")]
+layout_mode = 0
+offset_right = 1749
+offset_bottom = 240
+
+[node name="State" type="Control" parent="SectionLayouts"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="HpArea" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 870
+offset_bottom = 200
+mouse_filter = 2
+
+[node name="PpArea" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 879
+offset_top = 0
+offset_right = 1749
+offset_bottom = 200
+mouse_filter = 2
+
+[node name="PetTitle" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 20
+offset_top = 12
+offset_right = 160
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="HpMode" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 180
+offset_top = 10
+offset_right = 320
+offset_bottom = 44
+mouse_filter = 2
+
+[node name="Pet" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 20
+offset_top = 54
+offset_right = 420
+offset_bottom = 94
+mouse_filter = 2
+
+[node name="HpSecondPet" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 450
+offset_top = 54
+offset_right = 850
+offset_bottom = 94
+mouse_filter = 2
+
+[node name="HpRequirement" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 450
+offset_top = 54
+offset_right = 850
+offset_bottom = 94
+mouse_filter = 2
+
+[node name="HpPotionLabel" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 20
+offset_top = 110
+offset_right = 140
+offset_bottom = 150
+mouse_filter = 2
+
+[node name="HpPotion" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 140
+offset_top = 110
+offset_right = 420
+offset_bottom = 150
+mouse_filter = 2
+
+[node name="PotionHint" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 20
+offset_top = 164
+offset_right = 850
+offset_bottom = 188
+mouse_filter = 2
+
+[node name="StatePresets" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 1190
+offset_top = 158
+offset_right = 1729
+offset_bottom = 192
+mouse_filter = 2
+
+[node name="PpTitle" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 899
+offset_top = 12
+offset_right = 1299
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="PpPet" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 899
+offset_top = 54
+offset_right = 1299
+offset_bottom = 94
+mouse_filter = 2
+
+[node name="PpSkillLabel" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 1329
+offset_top = 12
+offset_right = 1729
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Skill" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 1329
+offset_top = 54
+offset_right = 1729
+offset_bottom = 94
+mouse_filter = 2
+
+[node name="PpTargetLabel" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 899
+offset_top = 110
+offset_right = 1019
+offset_bottom = 150
+mouse_filter = 2
+
+[node name="PpRow" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 1019
+offset_top = 110
+offset_right = 1299
+offset_bottom = 150
+mouse_filter = 2
+
+[node name="MaintenanceActions" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 0
+offset_top = 110
+offset_right = 1749
+offset_bottom = 150
+mouse_filter = 2
+
+[node name="Hp" type="Control" parent="SectionLayouts/State/MaintenanceActions"]
+layout_mode = 0
+offset_left = 450
+offset_top = 0
+offset_right = 850
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Pp" type="Control" parent="SectionLayouts/State/MaintenanceActions"]
+layout_mode = 0
+offset_left = 1329
+offset_top = 0
+offset_right = 1729
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="ExecuteHint" type="Control" parent="SectionLayouts/State"]
+layout_mode = 0
+offset_left = 899
+offset_top = 164
+offset_right = 1169
+offset_bottom = 188
+mouse_filter = 2
+
+[node name="Tools" type="Control" parent="SectionLayouts"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="AccountCard" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 577
+offset_bottom = 200
+mouse_filter = 2
+
+[node name="DisplayCard" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 586
+offset_top = 0
+offset_right = 1163
+offset_bottom = 200
+mouse_filter = 2
+
+[node name="TravelCard" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 1172
+offset_top = 0
+offset_right = 1749
+offset_bottom = 200
+mouse_filter = 2
+
+[node name="ToolsTitle" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 20
+offset_top = 14
+offset_right = 557
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 20
+offset_top = 56
+offset_right = 557
+offset_bottom = 102
+mouse_filter = 2
+
+[node name="SettingsHint" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 20
+offset_top = 118
+offset_right = 557
+offset_bottom = 182
+mouse_filter = 2
+
+[node name="DisplayTitle" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 606
+offset_top = 14
+offset_right = 1143
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="RuntimeLogs" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 606
+offset_top = 56
+offset_right = 774
+offset_bottom = 100
+mouse_filter = 2
+
+[node name="RuntimeLogsHint" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 788
+offset_top = 56
+offset_right = 1143
+offset_bottom = 100
+mouse_filter = 2
+
+[node name="LocalReplay" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 606
+offset_top = 112
+offset_right = 774
+offset_bottom = 156
+mouse_filter = 2
+
+[node name="LocalReplayHint" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 788
+offset_top = 112
+offset_right = 1143
+offset_bottom = 156
+mouse_filter = 2
+
+[node name="RecordsHint" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 606
+offset_top = 166
+offset_right = 1143
+offset_bottom = 188
+mouse_filter = 2
+
+[node name="MapTitle" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 1192
+offset_top = 14
+offset_right = 1729
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="MapSearch" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 1192
+offset_top = 56
+offset_right = 1545
+offset_bottom = 100
+mouse_filter = 2
+
+[node name="MapChoices" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 1553
+offset_top = 56
+offset_right = 1597
+offset_bottom = 100
+mouse_filter = 2
+
+[node name="MapRow" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 1605
+offset_top = 56
+offset_right = 1729
+offset_bottom = 100
+mouse_filter = 2
+
+[node name="Go" type="Control" parent="SectionLayouts/Tools/MapRow"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 44
+mouse_filter = 2
+
+[node name="Theatre" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 1192
+offset_top = 112
+offset_right = 1729
+offset_bottom = 156
+mouse_filter = 2
+
+[node name="TravelHint" type="Control" parent="SectionLayouts/Tools"]
+layout_mode = 0
+offset_left = 1192
+offset_top = 166
+offset_right = 1729
+offset_bottom = 188
+mouse_filter = 2

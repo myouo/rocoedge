@@ -1,0 +1,136 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Widgets/tool_notification.gd" id="script"]
+[ext_resource type="Theme" path="res://Themes/ToolNotification.tres" id="theme"]
+
+[ext_resource type="Texture2D" path="res://Assets/Brand/rocoedge-icon.png" id="brand"]
+
+[sub_resource type="Animation" id="enter"]
+resource_name = "Enter"
+length = 0.24
+tracks/0/type = "value"
+tracks/0/path = NodePath("Panel:modulate")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.24), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Panel:offset_top")
+tracks/1/interp = 1
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.24), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [-2.0, -24.0]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Panel:offset_bottom")
+tracks/2/interp = 1
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.24), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [-2.0, -24.0]}
+
+[sub_resource type="AnimationLibrary" id="entrance_library"]
+_data = {&"Enter": SubResource("enter")}
+
+[sub_resource type="Animation" id="remaining"]
+resource_name = "Remaining"
+length = 9.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("Panel/Margin/Content/Progress:value")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0, 9), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [100.0, 0.0]}
+
+[sub_resource type="AnimationLibrary" id="lifetime_library"]
+_data = {&"Remaining": SubResource("remaining")}
+
+[node name="ToolNotification" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("script")
+theme = ExtResource("theme")
+
+[node name="Panel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -464.0
+offset_top = -24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 0
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Content" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Brand" type="TextureRect" parent="Panel/Margin/Content/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 32)
+texture = ExtResource("brand")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Margin/Content/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "操作通知"
+theme_override_font_sizes/font_size = 16
+
+[node name="Copy" type="Button" parent="Panel/Margin/Content/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 32)
+text = "复制"
+tooltip_text = "复制完整通知"
+
+[node name="Close" type="Button" parent="Panel/Margin/Content/Header"]
+layout_mode = 2
+custom_minimum_size = Vector2(32, 32)
+text = "×"
+tooltip_text = "关闭通知"
+
+[node name="Body" type="RichTextLabel" parent="Panel/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 1
+focus_mode = 2
+selection_enabled = true
+context_menu_enabled = false
+theme_override_font_sizes/normal_font_size = 21
+scroll_active = true
+metadata/maximum_height = 112.0
+autowrap_mode = 3
+
+[node name="Progress" type="ProgressBar" parent="Panel/Margin/Content"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 4)
+value = 100.0
+show_percentage = false
+mouse_filter = 2
+
+[node name="Entrance" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("entrance_library")}
+
+[node name="Lifetime" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("lifetime_library")}
+
+[node name="Dismiss" type="Timer" parent="."]
+wait_time = 9.0
+one_shot = true

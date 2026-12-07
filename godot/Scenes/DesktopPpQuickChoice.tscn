@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/QuickActions/desktop_preparation_choice.gd" id="script"]
+
+[node name="DesktopPpQuickChoice" type="Button"]
+layout_mode = 3
+offset_left = 0
+offset_top = 0
+offset_right = 312
+offset_bottom = 52
+custom_minimum_size = Vector2(312, 52)
+toggle_mode = true
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ChoiceCard"
+script = ExtResource("script")
+
+[node name="Content" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 312
+offset_bottom = 52
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 12
+offset_top = 0
+offset_right = 300
+offset_bottom = 52
+mouse_filter = 2
+vertical_alignment = 1
+autowrap_mode = 2
+max_lines_visible = 2
+clip_text = true
+text_overrun_behavior = 3
+theme_type_variation = &"ChoiceName"
+
+[node name="Detail" type="Label" parent="Content"]
+layout_mode = 0
+offset_left = 12
+offset_top = 52
+offset_right = 300
+offset_bottom = 52
+mouse_filter = 2
+vertical_alignment = 1
+max_lines_visible = 1
+clip_text = true
+text_overrun_behavior = 3
+theme_type_variation = &"Detail"
+visible = false

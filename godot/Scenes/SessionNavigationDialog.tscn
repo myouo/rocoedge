@@ -1,0 +1,69 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Auth/session_navigation_dialog.gd" id="script"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCommonAlert.tscn" id="confirmation"]
+
+[node name="SessionNavigationDialog" type="Control"]
+layout_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("script")
+
+[node name="Canvas" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+
+[node name="Confirmation" parent="Canvas" instance=ExtResource("confirmation")]
+
+[node name="Shade" parent="Canvas/Confirmation" index="0"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1600.0
+offset_bottom = 900.0
+
+[node name="Okay" parent="Canvas/Confirmation" index="2"]
+offset_left = 661.0
+offset_right = 786.0
+focus_mode = 2
+focus_next = NodePath("../Cancel")
+focus_previous = NodePath("../Cancel")
+focus_neighbor_left = NodePath("../Cancel")
+focus_neighbor_right = NodePath("../Cancel")
+focus_neighbor_top = NodePath("../Cancel")
+focus_neighbor_bottom = NodePath("../Cancel")
+
+[node name="Cancel" parent="Canvas/Confirmation" index="3"]
+offset_left = 814.0
+offset_right = 939.0
+focus_mode = 2
+focus_next = NodePath("../Okay")
+focus_previous = NodePath("../Okay")
+focus_neighbor_left = NodePath("../Okay")
+focus_neighbor_right = NodePath("../Okay")
+focus_neighbor_top = NodePath("../Okay")
+focus_neighbor_bottom = NodePath("../Okay")
+
+[node name="Title" parent="Canvas/Confirmation" index="4"]
+offset_top = 332.0
+offset_bottom = 368.0
+theme_override_font_sizes/font_size = 25
+
+[node name="Message" parent="Canvas/Confirmation" index="5"]
+offset_top = 382.0
+offset_bottom = 462.0
+theme_override_font_sizes/font_size = 22
+
+[node name="ConfirmPosition" parent="Canvas/Confirmation" index="6"]
+offset_left = 661.0
+offset_top = 493.0
+offset_right = 786.0
+offset_bottom = 543.0
+
+[editable path="Canvas/Confirmation"]

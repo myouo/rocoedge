@@ -1,0 +1,144 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/18b15380816bee6b4e00b8901d9eb42aa6ced685ef2daddac0a265514f283dd8.tres" id="frame"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/96a6f594c5cc4183dd762b0d25c7c7cdd0b6f7a30869f51772b2f964952e0fb4.tres" id="gloss"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/15b3787a3f371f7dc1cb3d3c506a2b0b95e0fcb6dc68a2b2619ddb535cd08664.tres" id="ribbon"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2c0088abdf7296a05f26b83cb2456f738299cb3b2a21123f63fc63fdd3a0710e.tres" id="new"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a5e3ad8aef5cba1cf69d6a76a9186dcb2f97654ff0e0329e57f0795590bf237d.tres" id="unseen"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Shader" path="res://Assets/Shaders/h5_sprite_gray.gdshader" id="gray"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="ShaderMaterial" id="icon_gray"]
+resource_local_to_scene = true
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[node name="OfficialSpiritBookCard" type="Control"]
+layout_mode = 3
+offset_right = 102.5
+offset_bottom = 93.4
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 102.5
+offset_bottom = 93.4
+texture = ExtResource("frame")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 3
+offset_top = 3
+offset_right = 99.6
+offset_bottom = 64
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("icon_gray")
+
+[node name="Unseen" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 102.5
+offset_bottom = 93.4
+texture = ExtResource("unseen")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Gloss" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 102.5
+offset_bottom = 93.4
+texture = ExtResource("gloss")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ribbon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 102.5
+offset_bottom = 93.4
+texture = ExtResource("ribbon")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 68.5
+offset_right = 102.5
+offset_bottom = 86.5
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="New" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 102.5
+offset_bottom = 93.4
+texture = ExtResource("new")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Hit" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 102.5
+offset_bottom = 93.4
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button")
+
+[node name="ButtonContent" type="Control" parent="./Hit"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 102.5
+offset_bottom = 93.4
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="./Hit/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 102.5
+offset_bottom = 93.4
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Feedback" parent="Hit" instance=ExtResource("button_feedback")]

@@ -1,0 +1,214 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="FontFile" path="res://Assets/UI/CombatInspector/InspectorSans.otf" id="font"]
+
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="pet_font"]
+
+[sub_resource type="FontVariation" id="strong"]
+base_font = ExtResource("font")
+variation_embolden = 0.55
+
+[sub_resource type="StyleBoxFlat" id="avatar_frame"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_left = 14
+corner_radius_bottom_right = 14
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="target_avatar_frame"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+
+[node name="DesktopDigestBubble" type="HBoxContainer"]
+layout_mode = 3
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 0
+theme_type_variation = &"DigestBubbleMine"
+
+[node name="Content" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="MineHeader" type="HBoxContainer" parent="Panel/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="AvatarFrame" type="PanelContainer" parent="Panel/Content/MineHeader"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("avatar_frame")
+size_flags_vertical = 4
+
+[node name="Avatar" type="TextureRect" parent="Panel/Content/MineHeader/AvatarFrame"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(24, 24)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Prefix" type="Label" parent="Panel/Content/MineHeader"]
+layout_mode = 2
+mouse_filter = 2
+text = "[我方]"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 13
+
+[node name="Name" type="Label" parent="Panel/Content/MineHeader"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("pet_font")
+theme_override_font_sizes/font_size = 13
+
+[node name="Arrow" type="Label" parent="Panel/Content/MineHeader"]
+layout_mode = 2
+mouse_filter = 2
+text = "➔"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 13
+
+[node name="TargetAvatarFrame" type="PanelContainer" parent="Panel/Content/MineHeader"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("target_avatar_frame")
+size_flags_vertical = 4
+
+[node name="TargetAvatar" type="TextureRect" parent="Panel/Content/MineHeader/TargetAvatarFrame"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(20, 20)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TargetName" type="Label" parent="Panel/Content/MineHeader"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("pet_font")
+theme_override_font_sizes/font_size = 12
+
+[node name="RivalHeader" type="HBoxContainer" parent="Panel/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 2
+visible = false
+
+[node name="TargetAvatarFrame" type="PanelContainer" parent="Panel/Content/RivalHeader"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("target_avatar_frame")
+size_flags_vertical = 4
+
+[node name="TargetAvatar" type="TextureRect" parent="Panel/Content/RivalHeader/TargetAvatarFrame"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(20, 20)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TargetName" type="Label" parent="Panel/Content/RivalHeader"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("pet_font")
+theme_override_font_sizes/font_size = 12
+
+[node name="Arrow" type="Label" parent="Panel/Content/RivalHeader"]
+layout_mode = 2
+mouse_filter = 2
+text = "⬅"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 13
+
+[node name="AvatarFrame" type="PanelContainer" parent="Panel/Content/RivalHeader"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("avatar_frame")
+size_flags_vertical = 4
+
+[node name="Avatar" type="TextureRect" parent="Panel/Content/RivalHeader/AvatarFrame"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(24, 24)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Prefix" type="Label" parent="Panel/Content/RivalHeader"]
+layout_mode = 2
+mouse_filter = 2
+text = "[敌方]"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 13
+
+[node name="Name" type="Label" parent="Panel/Content/RivalHeader"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("pet_font")
+theme_override_font_sizes/font_size = 13
+
+[node name="SkillRow" type="HBoxContainer" parent="Panel/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Skill" type="Label" parent="Panel/Content/SkillRow"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+text = ""
+vertical_alignment = 1
+theme_override_fonts/font = SubResource("strong")
+theme_override_font_sizes/font_size = 15
+
+[node name="Miss" type="Label" parent="Panel/Content/SkillRow"]
+layout_mode = 2
+mouse_filter = 2
+text = "〈未命中〉"
+vertical_alignment = 1
+visible = false
+theme_override_font_sizes/font_size = 12
+
+[node name="Consequences" type="RichTextLabel" parent="Panel/Content"]
+layout_mode = 2
+mouse_filter = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+custom_minimum_size = Vector2(360, 0)
+theme_override_font_sizes/normal_font_size = 12

@@ -1,0 +1,481 @@
+[gd_scene load_steps=62 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Shell/official_home_decorations.gd" id="decoration"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6bf9c915c3966a9336aec30661b0a587a0796b46270772e0b2ebb1e289189932.tres" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f50654be259d3b23ff2348ebd64530629a4b1ebc459ca0cb6c5c52d08a1d6719.tres" id="atlas_1"]
+
+[sub_resource type="AtlasTexture" id="lunals_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1061, 90, 100)
+filter_clip = true
+resource_name = "lunals_10001"
+
+[sub_resource type="AtlasTexture" id="lunals_1"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1163, 90, 100)
+filter_clip = true
+resource_name = "lunals_10002"
+
+[sub_resource type="AtlasTexture" id="lunals_2"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1853, 92, 90)
+filter_clip = true
+resource_name = "lunals_10003"
+
+[sub_resource type="AtlasTexture" id="lunals_3"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1665, 92, 92)
+filter_clip = true
+resource_name = "lunals_10004"
+
+[sub_resource type="AtlasTexture" id="lunals_4"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1759, 92, 92)
+filter_clip = true
+resource_name = "lunals_10005"
+
+[sub_resource type="AtlasTexture" id="lunals_5"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1759, 92, 92)
+filter_clip = true
+resource_name = "lunals_10006"
+
+[sub_resource type="AtlasTexture" id="lunals_6"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1569, 92, 94)
+filter_clip = true
+resource_name = "lunals_10007"
+
+[sub_resource type="AtlasTexture" id="lunals_7"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1, 92, 116)
+filter_clip = true
+resource_name = "lunals_10008"
+
+[sub_resource type="AtlasTexture" id="lunals_8"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 119, 92, 112)
+filter_clip = true
+resource_name = "lunals_10009"
+
+[sub_resource type="AtlasTexture" id="lunals_9"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 233, 92, 104)
+filter_clip = true
+resource_name = "lunals_10010"
+
+[sub_resource type="AtlasTexture" id="lunals_10"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 755, 92, 100)
+filter_clip = true
+resource_name = "lunals_10011"
+
+[sub_resource type="AtlasTexture" id="lunals_11"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1367, 92, 98)
+filter_clip = true
+resource_name = "lunals_10012"
+
+[sub_resource type="AtlasTexture" id="lunals_12"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 857, 92, 100)
+filter_clip = true
+resource_name = "lunals_10013"
+
+[sub_resource type="AtlasTexture" id="lunals_13"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 339, 92, 102)
+filter_clip = true
+resource_name = "lunals_10014"
+
+[sub_resource type="AtlasTexture" id="lunals_14"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 339, 92, 102)
+filter_clip = true
+resource_name = "lunals_10015"
+
+[sub_resource type="AtlasTexture" id="lunals_15"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 443, 92, 102)
+filter_clip = true
+resource_name = "lunals_10016"
+
+[sub_resource type="AtlasTexture" id="lunals_16"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 547, 92, 102)
+filter_clip = true
+resource_name = "lunals_10017"
+
+[sub_resource type="AtlasTexture" id="lunals_17"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 651, 92, 102)
+filter_clip = true
+resource_name = "lunals_10018"
+
+[sub_resource type="AtlasTexture" id="lunals_18"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 959, 92, 100)
+filter_clip = true
+resource_name = "lunals_10019"
+
+[sub_resource type="AtlasTexture" id="lunals_19"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1265, 90, 100)
+filter_clip = true
+resource_name = "lunals_10020"
+
+[sub_resource type="AtlasTexture" id="lunals_20"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1467, 88, 100)
+filter_clip = true
+resource_name = "lunals_10021"
+
+[sub_resource type="AtlasTexture" id="lunals_21"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(1, 1061, 90, 100)
+filter_clip = true
+resource_name = "lunals_10022"
+
+[sub_resource type="Animation" id="lunals_animation"]
+resource_local_to_scene = true
+resource_name = "lunals"
+length = 1.83333
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.0833333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75, 0.833333, 0.916667, 1, 1.08333, 1.16667, 1.25, 1.33333, 1.41667, 1.5, 1.58333, 1.66667, 1.75), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [SubResource("lunals_0"), SubResource("lunals_1"), SubResource("lunals_2"), SubResource("lunals_3"), SubResource("lunals_4"), SubResource("lunals_5"), SubResource("lunals_6"), SubResource("lunals_7"), SubResource("lunals_8"), SubResource("lunals_9"), SubResource("lunals_10"), SubResource("lunals_11"), SubResource("lunals_12"), SubResource("lunals_13"), SubResource("lunals_14"), SubResource("lunals_15"), SubResource("lunals_16"), SubResource("lunals_17"), SubResource("lunals_18"), SubResource("lunals_19"), SubResource("lunals_20"), SubResource("lunals_21")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.0833333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75, 0.833333, 0.916667, 1, 1.08333, 1.16667, 1.25, 1.33333, 1.41667, 1.5, 1.58333, 1.66667, 1.75), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(30, 94), Vector2(29, 94), Vector2(27, 104), Vector2(27, 102), Vector2(27, 102), Vector2(27, 102), Vector2(27, 100), Vector2(27, 78), Vector2(27, 82), Vector2(27, 90), Vector2(27, 94), Vector2(27, 96), Vector2(27, 94), Vector2(27, 92), Vector2(27, 92), Vector2(27, 92), Vector2(27, 92), Vector2(27, 92), Vector2(27, 94), Vector2(29, 94), Vector2(31, 94), Vector2(30, 94)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.0833333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75, 0.833333, 0.916667, 1, 1.08333, 1.16667, 1.25, 1.33333, 1.41667, 1.5, 1.58333, 1.66667, 1.75), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(90, 100), Vector2(90, 100), Vector2(92, 90), Vector2(92, 92), Vector2(92, 92), Vector2(92, 92), Vector2(92, 94), Vector2(92, 116), Vector2(92, 112), Vector2(92, 104), Vector2(92, 100), Vector2(92, 98), Vector2(92, 100), Vector2(92, 102), Vector2(92, 102), Vector2(92, 102), Vector2(92, 102), Vector2(92, 102), Vector2(92, 100), Vector2(90, 100), Vector2(88, 100), Vector2(90, 100)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0, 0.0833333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75, 0.833333, 0.916667, 1, 1.08333, 1.16667, 1.25, 1.33333, 1.41667, 1.5, 1.58333, 1.66667, 1.75), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+
+[sub_resource type="AtlasTexture" id="lunahs_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1305, 133, 126, 126)
+filter_clip = true
+resource_name = "lunahs_10001"
+
+[sub_resource type="AtlasTexture" id="lunahs_1"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1173, 145, 130, 130)
+filter_clip = true
+resource_name = "lunahs_10002"
+
+[sub_resource type="AtlasTexture" id="lunahs_2"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1009, 293, 132, 142)
+filter_clip = true
+resource_name = "lunahs_10003"
+
+[sub_resource type="AtlasTexture" id="lunahs_3"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(745, 305, 130, 144)
+filter_clip = true
+resource_name = "lunahs_10004"
+
+[sub_resource type="AtlasTexture" id="lunahs_4"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(745, 305, 130, 144)
+filter_clip = true
+resource_name = "lunahs_10004"
+
+[sub_resource type="AtlasTexture" id="lunahs_5"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(613, 319, 130, 148)
+filter_clip = true
+resource_name = "lunahs_10006"
+
+[sub_resource type="AtlasTexture" id="lunahs_6"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(509, 163, 132, 154)
+filter_clip = true
+resource_name = "lunahs_10007"
+
+[sub_resource type="AtlasTexture" id="lunahs_7"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(451, 1, 130, 160)
+filter_clip = true
+resource_name = "lunahs_10008"
+
+[sub_resource type="AtlasTexture" id="lunahs_8"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(451, 1, 130, 160)
+filter_clip = true
+resource_name = "lunahs_10008"
+
+[sub_resource type="AtlasTexture" id="lunahs_9"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(319, 1, 130, 166)
+filter_clip = true
+resource_name = "lunahs_10010"
+
+[sub_resource type="AtlasTexture" id="lunahs_10"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(185, 1, 132, 168)
+filter_clip = true
+resource_name = "lunahs_10011"
+
+[sub_resource type="AtlasTexture" id="lunahs_11"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(775, 147, 130, 144)
+filter_clip = true
+resource_name = "lunahs_10012"
+
+[sub_resource type="AtlasTexture" id="lunahs_12"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(775, 147, 130, 144)
+filter_clip = true
+resource_name = "lunahs_10012"
+
+[sub_resource type="AtlasTexture" id="lunahs_13"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1249, 1, 130, 130)
+filter_clip = true
+resource_name = "lunahs_10014"
+
+[sub_resource type="AtlasTexture" id="lunahs_14"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1039, 147, 132, 142)
+filter_clip = true
+resource_name = "lunahs_10015"
+
+[sub_resource type="AtlasTexture" id="lunahs_15"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(855, 1, 130, 144)
+filter_clip = true
+resource_name = "lunahs_10016"
+
+[sub_resource type="AtlasTexture" id="lunahs_16"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1433, 133, 126, 126)
+filter_clip = true
+resource_name = "lunahs_10017"
+
+[sub_resource type="AtlasTexture" id="lunahs_17"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1381, 1, 130, 130)
+filter_clip = true
+resource_name = "lunahs_10018"
+
+[sub_resource type="AtlasTexture" id="lunahs_18"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1115, 1, 132, 142)
+filter_clip = true
+resource_name = "lunahs_10019"
+
+[sub_resource type="AtlasTexture" id="lunahs_19"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(715, 1, 138, 144)
+filter_clip = true
+resource_name = "lunahs_10020"
+
+[sub_resource type="AtlasTexture" id="lunahs_20"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(877, 293, 130, 144)
+filter_clip = true
+resource_name = "lunahs_10021"
+
+[sub_resource type="AtlasTexture" id="lunahs_21"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(643, 155, 130, 148)
+filter_clip = true
+resource_name = "lunahs_10022"
+
+[sub_resource type="AtlasTexture" id="lunahs_22"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(459, 331, 152, 154)
+filter_clip = true
+resource_name = "lunahs_10023"
+
+[sub_resource type="AtlasTexture" id="lunahs_23"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(359, 169, 148, 160)
+filter_clip = true
+resource_name = "lunahs_10024"
+
+[sub_resource type="AtlasTexture" id="lunahs_24"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1, 197, 186, 180)
+filter_clip = true
+resource_name = "lunahs_10025"
+
+[sub_resource type="AtlasTexture" id="lunahs_25"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1, 1, 194, 182)
+filter_clip = true
+resource_name = "lunahs_10026"
+
+[sub_resource type="AtlasTexture" id="lunahs_26"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(183, 197, 186, 174)
+filter_clip = true
+resource_name = "lunahs_10027"
+
+[sub_resource type="AtlasTexture" id="lunahs_27"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(583, 1, 130, 152)
+filter_clip = true
+resource_name = "lunahs_10028"
+
+[sub_resource type="AtlasTexture" id="lunahs_28"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(987, 1, 126, 144)
+filter_clip = true
+resource_name = "lunahs_10029"
+
+[sub_resource type="AtlasTexture" id="lunahs_29"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1277, 277, 130, 130)
+filter_clip = true
+resource_name = "lunahs_10030"
+
+[sub_resource type="AtlasTexture" id="lunahs_30"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1143, 291, 132, 142)
+filter_clip = true
+resource_name = "lunahs_10031"
+
+[sub_resource type="AtlasTexture" id="lunahs_31"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(907, 147, 130, 144)
+filter_clip = true
+resource_name = "lunahs_10032"
+
+[sub_resource type="AtlasTexture" id="lunahs_32"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_1")
+region = Rect2(1409, 261, 126, 126)
+filter_clip = true
+resource_name = "lunahs_10033"
+
+[sub_resource type="Animation" id="lunahs_animation"]
+resource_local_to_scene = true
+resource_name = "lunahs"
+length = 2.75
+loop_mode = 1
+step = 0.0833333
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.0833333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75, 0.833333, 0.916667, 1, 1.08333, 1.16667, 1.25, 1.33333, 1.41667, 1.5, 1.58333, 1.66667, 1.75, 1.83333, 1.91667, 2, 2.08333, 2.16667, 2.25, 2.33333, 2.41667, 2.5, 2.58333, 2.66667), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [SubResource("lunahs_0"), SubResource("lunahs_1"), SubResource("lunahs_2"), SubResource("lunahs_3"), SubResource("lunahs_4"), SubResource("lunahs_5"), SubResource("lunahs_6"), SubResource("lunahs_7"), SubResource("lunahs_8"), SubResource("lunahs_9"), SubResource("lunahs_10"), SubResource("lunahs_11"), SubResource("lunahs_12"), SubResource("lunahs_13"), SubResource("lunahs_14"), SubResource("lunahs_15"), SubResource("lunahs_16"), SubResource("lunahs_17"), SubResource("lunahs_18"), SubResource("lunahs_19"), SubResource("lunahs_20"), SubResource("lunahs_21"), SubResource("lunahs_22"), SubResource("lunahs_23"), SubResource("lunahs_24"), SubResource("lunahs_25"), SubResource("lunahs_26"), SubResource("lunahs_27"), SubResource("lunahs_28"), SubResource("lunahs_29"), SubResource("lunahs_30"), SubResource("lunahs_31"), SubResource("lunahs_32")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.0833333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75, 0.833333, 0.916667, 1, 1.08333, 1.16667, 1.25, 1.33333, 1.41667, 1.5, 1.58333, 1.66667, 1.75, 1.83333, 1.91667, 2, 2.08333, 2.16667, 2.25, 2.33333, 2.41667, 2.5, 2.58333, 2.66667), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(15, 75), Vector2(12, 70), Vector2(13, 59), Vector2(14, 57), Vector2(14, 57), Vector2(12, 52), Vector2(13, 47), Vector2(14, 41), Vector2(14, 41), Vector2(12, 34), Vector2(13, 33), Vector2(14, 57), Vector2(14, 57), Vector2(12, 70), Vector2(13, 59), Vector2(14, 57), Vector2(15, 75), Vector2(12, 70), Vector2(13, 59), Vector2(6, 57), Vector2(11, 57), Vector2(12, 52), Vector2(13, 47), Vector2(14, 41), Vector2(8, 21), Vector2(11, 18), Vector2(14, 27), Vector2(14, 49), Vector2(15, 57), Vector2(12, 70), Vector2(13, 59), Vector2(14, 57), Vector2(15, 75)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.0833333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75, 0.833333, 0.916667, 1, 1.08333, 1.16667, 1.25, 1.33333, 1.41667, 1.5, 1.58333, 1.66667, 1.75, 1.83333, 1.91667, 2, 2.08333, 2.16667, 2.25, 2.33333, 2.41667, 2.5, 2.58333, 2.66667), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(126, 126), Vector2(130, 130), Vector2(132, 142), Vector2(130, 144), Vector2(130, 144), Vector2(130, 148), Vector2(132, 154), Vector2(130, 160), Vector2(130, 160), Vector2(130, 166), Vector2(132, 168), Vector2(130, 144), Vector2(130, 144), Vector2(130, 130), Vector2(132, 142), Vector2(130, 144), Vector2(126, 126), Vector2(130, 130), Vector2(132, 142), Vector2(138, 144), Vector2(130, 144), Vector2(130, 148), Vector2(152, 154), Vector2(148, 160), Vector2(186, 180), Vector2(194, 182), Vector2(186, 174), Vector2(130, 152), Vector2(126, 144), Vector2(130, 130), Vector2(132, 142), Vector2(130, 144), Vector2(126, 126)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0, 0.0833333, 0.166667, 0.25, 0.333333, 0.416667, 0.5, 0.583333, 0.666667, 0.75, 0.833333, 0.916667, 1, 1.08333, 1.16667, 1.25, 1.33333, 1.41667, 1.5, 1.58333, 1.66667, 1.75, 1.83333, 1.91667, 2, 2.08333, 2.16667, 2.25, 2.33333, 2.41667, 2.5, 2.58333, 2.66667), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+
+[sub_resource type="AnimationLibrary" id="playback"]
+resource_local_to_scene = true
+_data = {"lunals": SubResource("lunals_animation"), "lunahs": SubResource("lunahs_animation")}
+
+[node name="OfficialHomeLuna" type="Control"]
+layout_mode = 3
+visible = false
+offset_right = 208
+offset_bottom = 208
+mouse_filter = 2
+script = ExtResource("decoration")
+metadata/canvas = Vector2(208, 208)
+
+[node name="Artwork" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 30
+offset_top = 94
+offset_right = 120
+offset_bottom = 194
+texture = SubResource("lunals_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Playback" type="AnimationPlayer" parent="."]
+libraries = {"": SubResource("playback")}
+metadata/deferred_ui_properties = PackedStringArray("libraries")

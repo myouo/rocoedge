@@ -1,0 +1,115 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/DFPHaiBaoW12.ttf" id="font"]
+
+[ext_resource type="Script" path="res://Scripts/combat_number_feedback.gd" id="script"]
+
+[ext_resource type="Shader" path="res://Assets/Shaders/combat_source_number.gdshader" id="source_shader"]
+
+[ext_resource type="FontVariation" path="res://Assets/Official/Fonts/BattleSourceFont.tres" id="source_font"]
+
+[ext_resource type="Texture2D" path="res://Assets/Official/Fonts/FlashBattleSourceMask.res" id="source_mask"]
+
+[sub_resource type="ShaderMaterial" id="source_number_material"]
+resource_local_to_scene = true
+shader = ExtResource("source_shader")
+shader_parameter/label_center = Vector2(400.0, 36.0)
+[sub_resource type="ShaderMaterial" id="bitmap_number_material"]
+resource_local_to_scene = true
+shader = ExtResource("source_shader")
+shader_parameter/bitmap_premultiplied = true
+shader_parameter/source_mask_texture = ExtResource("source_mask")
+shader_parameter/label_center = Vector2(256.25, 14.5)
+[sub_resource type="Animation" id="Damage"]
+resource_name = "Damage"
+length = 1.6800000000000002
+tracks/0/type = "value"
+tracks/0/path = NodePath("Text:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0.0, 0.042, 0.084, 0.126, 0.168, 0.21000000000000002, 0.252, 0.29400000000000004, 0.336, 0.378, 0.42000000000000004, 0.462, 0.504, 0.546, 0.5880000000000001, 0.63, 0.672, 0.7140000000000001, 0.756, 0.798, 0.8400000000000001, 0.882, 0.924, 0.9660000000000001, 1.008, 1.05, 1.092, 1.1340000000000001, 1.1760000000000002, 1.218, 1.26, 1.302, 1.344, 1.3860000000000001, 1.4280000000000002, 1.4700000000000002, 1.512, 1.554, 1.596, 1.6380000000000001), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(-400.0, -52.000000), Vector2(-400.0, -68.000000), Vector2(-400.0, -84.000000), Vector2(-400.0, -100.000000), Vector2(-400.0, -116.000000), Vector2(-400.0, -132.000000), Vector2(-400.0, -148.000000), Vector2(-400.0, -164.000000), Vector2(-400.0, -180.000000), Vector2(-400.0, -196.000000), Vector2(-400.0, -212.000000), Vector2(-400.0, -228.000000), Vector2(-400.0, -244.000000), Vector2(-400.0, -260.000000), Vector2(-400.0, -276.000000), Vector2(-400.0, -292.000000), Vector2(-400.0, -308.000000), Vector2(-400.0, -324.000000), Vector2(-400.0, -340.000000), Vector2(-400.0, -356.000000), Vector2(-400.0, -372.000000), Vector2(-400.0, -388.000000), Vector2(-400.0, -404.000000), Vector2(-400.0, -420.000000), Vector2(-400.0, -436.000000), Vector2(-400.0, -452.000000), Vector2(-400.0, -468.000000), Vector2(-400.0, -484.000000), Vector2(-400.0, -500.000000), Vector2(-400.0, -516.000000), Vector2(-400.0, -532.000000), Vector2(-400.0, -548.000000), Vector2(-400.0, -564.000000), Vector2(-400.0, -580.000000), Vector2(-400.0, -596.000000), Vector2(-400.0, -612.000000), Vector2(-400.0, -628.000000), Vector2(-400.0, -644.000000), Vector2(-400.0, -660.000000), Vector2(-400.0, -676.000000)]}
+tracks/1/type = "method"
+tracks/1/path = NodePath(".")
+tracks/1/keys = {"times": PackedFloat32Array(0.252), "transitions": PackedFloat32Array(1), "values": [{"method": &"_on_readable", "args": []}]}
+[sub_resource type="Animation" id="Recovery"]
+resource_name = "Recovery"
+length = 1.6800000000000002
+tracks/0/type = "value"
+tracks/0/path = NodePath("Text:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0.0, 0.042, 0.084, 0.126, 0.168, 0.21000000000000002, 0.252, 0.29400000000000004, 0.336, 0.378, 0.42000000000000004, 0.462, 0.504, 0.546, 0.5880000000000001, 0.63, 0.672, 0.7140000000000001, 0.756, 0.798, 0.8400000000000001, 0.882, 0.924, 0.9660000000000001, 1.008, 1.05, 1.092, 1.1340000000000001, 1.1760000000000002, 1.218, 1.26, 1.302, 1.344, 1.3860000000000001, 1.4280000000000002, 1.4700000000000002, 1.512, 1.554, 1.596, 1.6380000000000001), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(-400.0, -44.000000), Vector2(-400.0, -52.000000), Vector2(-400.0, -60.000000), Vector2(-400.0, -68.000000), Vector2(-400.0, -76.000000), Vector2(-400.0, -84.000000), Vector2(-400.0, -92.000000), Vector2(-400.0, -100.000000), Vector2(-400.0, -108.000000), Vector2(-400.0, -116.000000), Vector2(-400.0, -124.000000), Vector2(-400.0, -132.000000), Vector2(-400.0, -140.000000), Vector2(-400.0, -148.000000), Vector2(-400.0, -156.000000), Vector2(-400.0, -164.000000), Vector2(-400.0, -172.000000), Vector2(-400.0, -180.000000), Vector2(-400.0, -188.000000), Vector2(-400.0, -196.000000), Vector2(-400.0, -204.000000), Vector2(-400.0, -212.000000), Vector2(-400.0, -220.000000), Vector2(-400.0, -228.000000), Vector2(-400.0, -236.000000), Vector2(-400.0, -244.000000), Vector2(-400.0, -252.000000), Vector2(-400.0, -260.000000), Vector2(-400.0, -268.000000), Vector2(-400.0, -276.000000), Vector2(-400.0, -284.000000), Vector2(-400.0, -292.000000), Vector2(-400.0, -300.000000), Vector2(-400.0, -308.000000), Vector2(-400.0, -316.000000), Vector2(-400.0, -324.000000), Vector2(-400.0, -332.000000), Vector2(-400.0, -340.000000), Vector2(-400.0, -348.000000), Vector2(-400.0, -356.000000)]}
+tracks/1/type = "method"
+tracks/1/path = NodePath(".")
+tracks/1/keys = {"times": PackedFloat32Array(0.252), "transitions": PackedFloat32Array(1), "values": [{"method": &"_on_readable", "args": []}]}
+[sub_resource type="Animation" id="Miss"]
+resource_name = "Miss"
+length = 0.8400000000000001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Text:position")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0.0, 0.042, 0.084, 0.126, 0.168, 0.21000000000000002, 0.252, 0.29400000000000004, 0.336, 0.378, 0.42000000000000004, 0.462, 0.504, 0.546, 0.5880000000000001, 0.63, 0.672, 0.7140000000000001, 0.756, 0.798), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(-400.0, -41.000000), Vector2(-400.0, -46.000000), Vector2(-400.0, -51.000000), Vector2(-400.0, -56.000000), Vector2(-400.0, -61.000000), Vector2(-400.0, -66.000000), Vector2(-400.0, -71.000000), Vector2(-400.0, -76.000000), Vector2(-400.0, -81.000000), Vector2(-400.0, -86.000000), Vector2(-400.0, -91.000000), Vector2(-400.0, -96.000000), Vector2(-400.0, -101.000000), Vector2(-400.0, -106.000000), Vector2(-400.0, -111.000000), Vector2(-400.0, -116.000000), Vector2(-400.0, -121.000000), Vector2(-400.0, -126.000000), Vector2(-400.0, -131.000000), Vector2(-400.0, -136.000000)]}
+tracks/1/type = "method"
+tracks/1/path = NodePath(".")
+tracks/1/keys = {"times": PackedFloat32Array(0.252), "transitions": PackedFloat32Array(1), "values": [{"method": &"_on_readable", "args": []}]}
+[sub_resource type="Animation" id="OriginalFlash"]
+resource_name = "OriginalFlash"
+length = 0.833333333
+tracks/0/type = "value"
+tracks/0/path = NodePath("SourceText:material:shader_parameter/source_tick")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0.0, 0.041666666666666664, 0.08333333333333333, 0.125, 0.16666666666666666, 0.20833333333333331, 0.25, 0.29166666666666663, 0.3333333333333333, 0.375, 0.41666666666666663, 0.4583333333333333, 0.5, 0.5416666666666666, 0.5833333333333333, 0.625, 0.6666666666666666, 0.7083333333333333, 0.75, 0.7916666666666666), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]}
+tracks/1/type = "method"
+tracks/1/path = NodePath(".")
+tracks/1/keys = {"times": PackedFloat32Array(0.25), "transitions": PackedFloat32Array(1), "values": [{"method": &"_on_readable", "args": []}]}
+[sub_resource type="AnimationLibrary" id="motion_library"]
+_data = {&"Damage": SubResource("Damage"), &"Recovery": SubResource("Recovery"), &"Miss": SubResource("Miss"), &"OriginalFlash": SubResource("OriginalFlash")}
+
+[node name="BattleNumberFeedback" type="Node2D"]
+z_index = -5
+script = ExtResource("script")
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 3
+material = SubResource("source_number_material")
+offset_left = -400.0
+offset_top = -36.0
+offset_right = 400.0
+offset_bottom = 36.0
+mouse_filter = 2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 50
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.8, 0.4, 0.4, 1)
+theme_override_colors/font_color = Color(0.007843137, 0.62745098, 0.890196078, 1)
+
+[node name="SourceText" type="Label" parent="."]
+layout_mode = 3
+visible = false
+material = SubResource("bitmap_number_material")
+offset_left = -256.0
+offset_top = -14.0
+offset_right = 256.0
+offset_bottom = 26.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.25, -0.5)
+offset_transform_visual_only = true
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 0
+custom_maximum_size = Vector2(512, 40)
+max_lines_visible = 1
+theme_override_fonts/font = ExtResource("source_font")
+theme_override_font_sizes/font_size = 20
+theme_override_constants/outline_size = 2
+theme_override_constants/line_spacing = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="Motion" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("motion_library")}
+
+[node name="SourceDelay" type="Timer" parent="."]
+one_shot = true
+process_callback = 0
+wait_time = 0.041666667

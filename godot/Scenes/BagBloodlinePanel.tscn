@@ -1,0 +1,2334 @@
+[gd_scene load_steps=27 format=3]
+[ext_resource type="Shader" path="res://Assets/Shaders/combat_inspector_cell_state.gdshader" id="gray"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialItemTooltip.tscn" id="material_tooltip"]
+[ext_resource type="Script" path="res://Scripts/Bag/bag_bloodline_panel.gd" id="panel"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/21ccd0484c8ca9c8304e7d4e936cd603397b63f9b19cc8a4fa8e4c9165892c9c.tres" id="badge"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/127d8f592cb82f01c50ea6e23403fda76038c452ed5cab0f077c3523ebafebf6.tres" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="atlas_1"]
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="StyleBoxFlat" id="tooltip_style"]
+bg_color = Color(0.968627, 0.976471, 0.984314, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.623529, 0.780392, 0.886275, 1)
+
+[sub_resource type="StyleBoxFlat" id="selection_style"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.333333, 0.717647, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="AtlasTexture" id="badge_frame"]
+resource_local_to_scene = true
+atlas = ExtResource("badge")
+region = Rect2(1714, 729, 72, 72)
+filter_clip = true
+
+[sub_resource type="ShaderMaterial" id="badge_gray"]
+resource_local_to_scene = true
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="option_gray_0"]
+resource_local_to_scene = true
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="option_gray_1"]
+resource_local_to_scene = true
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="option_gray_2"]
+resource_local_to_scene = true
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+atlas = ExtResource("atlas_1")
+region = Rect2(629, 606, 124, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("atlas_1")
+region = Rect2(501, 606, 124, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("atlas_1")
+region = Rect2(757, 606, 123, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(2, 3224, 1128, 534)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas_1")
+region = Rect2(986, 606, 181, 47)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas_1")
+region = Rect2(627, 2, 2, 374)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1256, 2, 147, 147)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+atlas = ExtResource("atlas_1")
+region = Rect2(720, 416, 49, 88)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+atlas = ExtResource("atlas_1")
+region = Rect2(998, 416, 86, 85)
+filter_clip = true
+
+
+[node name="BagBloodlinePanel" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+script = ExtResource("panel")
+z_index = 40
+mouse_filter = 2
+
+[node name="BloodlineBadge" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 872
+offset_top = 138
+offset_right = 944
+offset_bottom = 210
+script = ExtResource("button")
+texture_normal = SubResource("badge_frame")
+texture_disabled = SubResource("badge_frame")
+ignore_texture_size = true
+dim_when_disabled = false
+mouse_default_cursor_shape = 2
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
+
+[node name="ButtonContent" type="Control" parent="BloodlineBadge"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="BloodlineBadge/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 72
+offset_bottom = 72
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="BloodlineIcon" type="TextureRect" parent="BloodlineBadge/ButtonContent"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 66
+offset_bottom = 66
+material = SubResource("badge_gray")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="BloodlineTooltip" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 616
+offset_top = 138
+offset_right = 870
+offset_bottom = 438
+visible = false
+z_index = 50
+mouse_filter = 1
+theme_override_styles/panel = SubResource("tooltip_style")
+
+[node name="Padding" type="MarginContainer" parent="BloodlineTooltip"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Scroll" type="ScrollContainer" parent="BloodlineTooltip/Padding"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="BloodlineTooltipText" type="Label" parent="BloodlineTooltip/Padding/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 21
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(0.4666666666666667,0.4666666666666667,0.4666666666666667,1)
+
+[node name="TooltipCloseDelay" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="BloodlineChooser" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+visible = false
+z_index = 300
+
+[node name="BloodlineChooserBlocker" type="ColorRect" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0, 0, 0, 0)
+
+[node name="img_bg" type="TextureRect" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 236
+offset_top = 183
+offset_right = 1364
+offset_bottom = 717
+texture = SubResource("frame_3")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_title" type="TextureRect" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 709.5
+offset_top = 230.5
+offset_right = 890.5
+offset_bottom = 277.5
+texture = SubResource("frame_4")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="img_line" type="TextureRect" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 903
+offset_top = 301
+offset_right = 905
+offset_bottom = 675
+texture = SubResource("frame_5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="bgShow0" type="TextureRect" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 326.5
+offset_top = 368.5
+offset_right = 473.5
+offset_bottom = 515.5
+texture = SubResource("frame_6")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="BloodlineOptionSelection0" type="Panel" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 326.5
+offset_top = 368.5
+offset_right = 473.5
+offset_bottom = 515.5
+mouse_filter = 0
+theme_override_styles/panel = SubResource("selection_style")
+
+[node name="bgShow1" type="TextureRect" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 506.5
+offset_top = 368.5
+offset_right = 653.5
+offset_bottom = 515.5
+texture = SubResource("frame_6")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="BloodlineOptionSelection1" type="Panel" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 506.5
+offset_top = 368.5
+offset_right = 653.5
+offset_bottom = 515.5
+mouse_filter = 0
+theme_override_styles/panel = SubResource("selection_style")
+
+[node name="bgShow2" type="TextureRect" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 686.5
+offset_top = 368.5
+offset_right = 833.5
+offset_bottom = 515.5
+texture = SubResource("frame_6")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="BloodlineOptionSelection2" type="Panel" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 686.5
+offset_top = 368.5
+offset_right = 833.5
+offset_bottom = 515.5
+mouse_filter = 0
+theme_override_styles/panel = SubResource("selection_style")
+
+[node name="BloodlineOptionIcon0" type="TextureRect" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 340
+offset_top = 382
+offset_right = 460
+offset_bottom = 502
+material = SubResource("option_gray_0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="BloodlineOptionName0" type="Label" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 322.535
+offset_top = 539.25
+offset_right = 477.465
+offset_bottom = 572.75
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 1
+
+[node name="BloodlineOptionButton0" type="TextureButton" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 338
+offset_top = 591
+offset_right = 462
+offset_bottom = 641
+texture_normal = null
+texture_disabled = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+
+
+[node name="ButtonContent" type="Control" parent="BloodlineChooser/BloodlineOptionButton0"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="BloodlineChooser/BloodlineOptionButton0/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 50
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Frame0" type="TextureRect" parent="BloodlineChooser/BloodlineOptionButton0/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 50
+visible = false
+texture = SubResource("frame_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Frame1" type="TextureRect" parent="BloodlineChooser/BloodlineOptionButton0/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 50
+visible = true
+texture = SubResource("frame_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Frame2" type="TextureRect" parent="BloodlineChooser/BloodlineOptionButton0/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 50
+visible = false
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="BloodlineOptionIcon1" type="TextureRect" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 520
+offset_top = 382
+offset_right = 640
+offset_bottom = 502
+material = SubResource("option_gray_1")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="BloodlineOptionName1" type="Label" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 502.535
+offset_top = 539.25
+offset_right = 657.465
+offset_bottom = 572.75
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 1
+
+[node name="BloodlineOptionButton1" type="TextureButton" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 518
+offset_top = 591
+offset_right = 642
+offset_bottom = 641
+texture_normal = null
+texture_disabled = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+
+
+[node name="ButtonContent" type="Control" parent="BloodlineChooser/BloodlineOptionButton1"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="BloodlineChooser/BloodlineOptionButton1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 50
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Frame0" type="TextureRect" parent="BloodlineChooser/BloodlineOptionButton1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 50
+visible = false
+texture = SubResource("frame_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Frame1" type="TextureRect" parent="BloodlineChooser/BloodlineOptionButton1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 50
+visible = true
+texture = SubResource("frame_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Frame2" type="TextureRect" parent="BloodlineChooser/BloodlineOptionButton1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 50
+visible = false
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="BloodlineOptionIcon2" type="TextureRect" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 700
+offset_top = 382
+offset_right = 820
+offset_bottom = 502
+material = SubResource("option_gray_2")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="BloodlineOptionName2" type="Label" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 682.535
+offset_top = 539.25
+offset_right = 837.465
+offset_bottom = 572.75
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 1
+
+[node name="BloodlineOptionButton2" type="TextureButton" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 698
+offset_top = 591
+offset_right = 822
+offset_bottom = 641
+texture_normal = null
+texture_disabled = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+
+
+[node name="ButtonContent" type="Control" parent="BloodlineChooser/BloodlineOptionButton2"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="BloodlineChooser/BloodlineOptionButton2/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 50
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Frame0" type="TextureRect" parent="BloodlineChooser/BloodlineOptionButton2/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 50
+visible = false
+texture = SubResource("frame_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Frame1" type="TextureRect" parent="BloodlineChooser/BloodlineOptionButton2/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 50
+visible = true
+texture = SubResource("frame_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Frame2" type="TextureRect" parent="BloodlineChooser/BloodlineOptionButton2/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 50
+visible = false
+texture = SubResource("frame_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="btnUp" type="TextureButton" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 263.5
+offset_top = 398
+offset_right = 312.5
+offset_bottom = 486
+texture_normal = SubResource("frame_7")
+texture_disabled = SubResource("frame_7")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+
+
+[node name="ButtonContent" type="Control" parent="BloodlineChooser/btnUp"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="BloodlineChooser/btnUp/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 49
+offset_bottom = 88
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="btnDown" type="TextureButton" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 847.5
+offset_top = 398
+offset_right = 896.5
+offset_bottom = 486
+texture_normal = SubResource("frame_7")
+texture_disabled = SubResource("frame_7")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+
+flip_h = true
+
+[node name="ButtonContent" type="Control" parent="BloodlineChooser/btnDown"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="BloodlineChooser/btnDown/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 49
+offset_bottom = 88
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="btnClose" type="TextureButton" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 1303
+offset_top = 169.5
+offset_right = 1389
+offset_bottom = 254.5
+texture_normal = SubResource("frame_8")
+texture_disabled = SubResource("frame_8")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+
+
+[node name="ButtonContent" type="Control" parent="BloodlineChooser/btnClose"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="BloodlineChooser/btnClose/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 85
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="BloodlineDetails" type="VBoxContainer" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 916
+offset_top = 366
+offset_right = 1336
+offset_bottom = 736
+mouse_filter = 1
+theme_override_constants/separation = 8
+
+[node name="DescriptionScroll" type="ScrollContainer" parent="BloodlineChooser/BloodlineDetails"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="BloodlineChoiceDescription" type="Label" parent="BloodlineChooser/BloodlineDetails/DescriptionScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 1
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 21
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+
+[node name="Materials" type="VBoxContainer" parent="BloodlineChooser/BloodlineDetails"]
+layout_mode = 2
+visible = false
+theme_override_constants/separation = 3
+
+[node name="BloodlineMaterialsTitle" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 29)
+text = "觉醒材料"
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+
+[node name="BloodlineMaterialsScroll" type="ScrollContainer" parent="BloodlineChooser/BloodlineDetails/Materials"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 143)
+horizontal_scroll_mode = 0
+mouse_filter = 0
+
+[node name="BloodlineMaterialsList" type="HFlowContainer" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll"]
+layout_mode = 2
+mouse_filter = 1
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 8
+
+[node name="BloodlineMaterial0" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial0"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial1" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial1"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial2" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial2"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial3" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial3"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial4" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial4"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial5" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial5"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial6" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial6"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial6"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial7" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial7"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial7"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial7"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial8" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial8"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial8"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial8"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial9" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial9"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial9"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial9"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial10" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial10"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial10"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial10"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial11" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial11"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial11"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial11"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial12" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial12"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial12"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial12"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial13" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial13"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial13"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial13"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial14" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial14"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial14"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial14"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial15" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial15"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial15"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial15"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial16" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial16"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial16"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial16"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial17" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial17"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial17"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial17"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial18" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial18"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial18"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial18"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial19" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial19"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial19"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial19"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial20" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial20"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial20"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial20"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial21" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial21"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial21"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial21"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial22" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial22"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial22"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial22"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial23" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial23"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial23"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial23"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial24" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial24"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial24"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial24"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial25" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial25"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial25"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial25"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial26" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial26"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial26"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial26"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial27" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial27"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial27"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial27"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial28" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial28"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial28"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial28"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial29" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial29"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial29"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial29"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial30" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial30"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial30"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial30"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineMaterial31" type="Control" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList"]
+layout_mode = 2
+offset_left = 0
+offset_top = 0
+offset_right = 124
+offset_bottom = 138
+visible = false
+custom_minimum_size = Vector2(124, 138)
+mouse_filter = 1
+
+[node name="MaterialIcon" type="TextureRect" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial31"]
+layout_mode = 0
+offset_left = 38
+offset_top = 2
+offset_right = 86
+offset_bottom = 50
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MaterialName" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial31"]
+layout_mode = 0
+offset_left = 0
+offset_top = 56
+offset_right = 124
+offset_bottom = 104
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.0,0.30980392156862746,0.6980392156862745,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="MaterialCount" type="Label" parent="BloodlineChooser/BloodlineDetails/Materials/BloodlineMaterialsScroll/BloodlineMaterialsList/BloodlineMaterial31"]
+layout_mode = 0
+offset_left = 0
+offset_top = 104
+offset_right = 124
+offset_bottom = 132
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.08627450980392157,0.5529411764705883,0.2823529411764706,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="BloodlineChoiceStatus" type="Label" parent="BloodlineChooser"]
+layout_mode = 0
+offset_left = 916
+offset_top = 309
+offset_right = 1336
+offset_bottom = 357
+clip_text = true
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.6313725490196078,0.2901960784313726,0.09019607843137255,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+
+[node name="MaterialTooltip" parent="BloodlineChooser" instance=ExtResource("material_tooltip")]
+layout_mode = 1
+anchor_to_cell = true
+maximum_height = 300.0
+maximum_width = 320.0
+
+[node name="BloodlineAwakeningConfirmation" type="ConfirmationDialog" parent="."]
+title = "觉醒血脉"
+ok_button_text = "确认觉醒"
+cancel_button_text = "取消"
+
+[node name="Feedback" parent="BloodlineBadge" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="BloodlineChooser/BloodlineOptionButton0" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="BloodlineChooser/BloodlineOptionButton1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="BloodlineChooser/BloodlineOptionButton2" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="BloodlineChooser/btnUp" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="BloodlineChooser/btnDown" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="BloodlineChooser/btnClose" instance=ExtResource("button_feedback")]

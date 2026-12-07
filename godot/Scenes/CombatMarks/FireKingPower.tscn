@@ -1,0 +1,254 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_mark_composition.gd" id="script"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatMarks/fire_king.power-digit-0.svg" id="part0"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatMarks/fire_king.power-digit-1.svg" id="part1"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatMarks/fire_king.power-digit-2.svg" id="part2"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatMarks/fire_king.power-digit-3.svg" id="part3"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatMarks/fire_king.power-digit-4.svg" id="part4"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatMarks/fire_king.power-digit-5.svg" id="part5"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatMarks/fire_king.power-digit-6.svg" id="part6"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatMarks/fire_king.power-digit-7.svg" id="part7"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatMarks/fire_king.power-digit-8.svg" id="part8"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatMarks/fire_king.power-digit-9.svg" id="part9"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatMarks/fire_king.power-digit-plus.svg" id="part10"]
+
+[node name="Composition" type="Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("script")
+mark_id = "fire_king.power"
+kind = 1
+glyphs = Array[Texture2D]([ExtResource("part0"), ExtResource("part1"), ExtResource("part2"), ExtResource("part3"), ExtResource("part4"), ExtResource("part5"), ExtResource("part6"), ExtResource("part7"), ExtResource("part8"), ExtResource("part9")])
+
+[node name="Digits1" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Prefix" type="TextureRect" parent="Digits1"]
+visible = false
+layout_mode = 1
+anchor_left = 0.26625
+anchor_top = 0.575
+anchor_right = 0.50575
+anchor_bottom = 0.970833333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part10")
+
+[node name="Glyph0" type="TextureRect" parent="Digits1"]
+visible = false
+layout_mode = 1
+anchor_left = 0.50575
+anchor_top = 0.575
+anchor_right = 0.73375
+anchor_bottom = 0.970833333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Digits2" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Prefix" type="TextureRect" parent="Digits2"]
+visible = false
+layout_mode = 1
+anchor_left = 0.15225
+anchor_top = 0.575
+anchor_right = 0.39175
+anchor_bottom = 0.970833333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part10")
+
+[node name="Glyph0" type="TextureRect" parent="Digits2"]
+visible = false
+layout_mode = 1
+anchor_left = 0.39175
+anchor_top = 0.575
+anchor_right = 0.61975
+anchor_bottom = 0.970833333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Glyph1" type="TextureRect" parent="Digits2"]
+visible = false
+layout_mode = 1
+anchor_left = 0.61975
+anchor_top = 0.575
+anchor_right = 0.84775
+anchor_bottom = 0.970833333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Digits3" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Prefix" type="TextureRect" parent="Digits3"]
+visible = false
+layout_mode = 1
+anchor_left = 0.03825
+anchor_top = 0.575
+anchor_right = 0.27775
+anchor_bottom = 0.970833333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part10")
+
+[node name="Glyph0" type="TextureRect" parent="Digits3"]
+visible = false
+layout_mode = 1
+anchor_left = 0.27775
+anchor_top = 0.575
+anchor_right = 0.50575
+anchor_bottom = 0.970833333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Glyph1" type="TextureRect" parent="Digits3"]
+visible = false
+layout_mode = 1
+anchor_left = 0.50575
+anchor_top = 0.575
+anchor_right = 0.73375
+anchor_bottom = 0.970833333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Glyph2" type="TextureRect" parent="Digits3"]
+visible = false
+layout_mode = 1
+anchor_left = 0.73375
+anchor_top = 0.575
+anchor_right = 0.96175
+anchor_bottom = 0.970833333333
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Digits4" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Prefix" type="TextureRect" parent="Digits4"]
+visible = false
+layout_mode = 1
+anchor_left = 0.03125
+anchor_top = 0.64469170647
+anchor_right = 0.226240230135
+anchor_bottom = 0.966961571863
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+texture = ExtResource("part10")
+
+[node name="Glyph0" type="TextureRect" parent="Digits4"]
+visible = false
+layout_mode = 1
+anchor_left = 0.226240230135
+anchor_top = 0.64469170647
+anchor_right = 0.411867672601
+anchor_bottom = 0.966961571863
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Glyph1" type="TextureRect" parent="Digits4"]
+visible = false
+layout_mode = 1
+anchor_left = 0.411867672601
+anchor_top = 0.64469170647
+anchor_right = 0.597495115067
+anchor_bottom = 0.966961571863
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Glyph2" type="TextureRect" parent="Digits4"]
+visible = false
+layout_mode = 1
+anchor_left = 0.597495115067
+anchor_top = 0.64469170647
+anchor_right = 0.783122557534
+anchor_bottom = 0.966961571863
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Glyph3" type="TextureRect" parent="Digits4"]
+visible = false
+layout_mode = 1
+anchor_left = 0.783122557534
+anchor_top = 0.64469170647
+anchor_right = 0.96875
+anchor_bottom = 0.966961571863
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0

@@ -1,0 +1,96 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/1.tscn" id="weather_1"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/10.tscn" id="weather_10"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/11.tscn" id="weather_11"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/12.tscn" id="weather_12"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/13.tscn" id="weather_13"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/14.tscn" id="weather_14"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/15.tscn" id="weather_15"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/16.tscn" id="weather_16"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/17.tscn" id="weather_17"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/18.tscn" id="weather_18"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/19.tscn" id="weather_19"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/2.tscn" id="weather_2"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/20.tscn" id="weather_20"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/22.tscn" id="weather_22"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/23.tscn" id="weather_23"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/24.tscn" id="weather_24"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/3.tscn" id="weather_3"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/4.tscn" id="weather_4"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/5.tscn" id="weather_5"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/6.tscn" id="weather_6"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/7.tscn" id="weather_7"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/8.tscn" id="weather_8"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialWeather/9.tscn" id="weather_9"]
+
+[node name="WeatherSlots" type="Node2D"]
+
+[node name="Weather1" parent="." instance=ExtResource("weather_1")]
+visible = false
+
+[node name="Weather10" parent="." instance=ExtResource("weather_10")]
+visible = false
+
+[node name="Weather11" parent="." instance=ExtResource("weather_11")]
+visible = false
+
+[node name="Weather12" parent="." instance=ExtResource("weather_12")]
+visible = false
+
+[node name="Weather13" parent="." instance=ExtResource("weather_13")]
+visible = false
+
+[node name="Weather14" parent="." instance=ExtResource("weather_14")]
+visible = false
+
+[node name="Weather15" parent="." instance=ExtResource("weather_15")]
+visible = false
+
+[node name="Weather16" parent="." instance=ExtResource("weather_16")]
+visible = false
+
+[node name="Weather17" parent="." instance=ExtResource("weather_17")]
+visible = false
+
+[node name="Weather18" parent="." instance=ExtResource("weather_18")]
+visible = false
+
+[node name="Weather19" parent="." instance=ExtResource("weather_19")]
+visible = false
+
+[node name="Weather2" parent="." instance=ExtResource("weather_2")]
+visible = false
+
+[node name="Weather20" parent="." instance=ExtResource("weather_20")]
+visible = false
+
+[node name="Weather22" parent="." instance=ExtResource("weather_22")]
+visible = false
+
+[node name="Weather23" parent="." instance=ExtResource("weather_23")]
+visible = false
+
+[node name="Weather24" parent="." instance=ExtResource("weather_24")]
+visible = false
+
+[node name="Weather3" parent="." instance=ExtResource("weather_3")]
+visible = false
+
+[node name="Weather4" parent="." instance=ExtResource("weather_4")]
+visible = false
+
+[node name="Weather5" parent="." instance=ExtResource("weather_5")]
+visible = false
+
+[node name="Weather6" parent="." instance=ExtResource("weather_6")]
+visible = false
+
+[node name="Weather7" parent="." instance=ExtResource("weather_7")]
+visible = false
+
+[node name="Weather8" parent="." instance=ExtResource("weather_8")]
+visible = false
+
+[node name="Weather9" parent="." instance=ExtResource("weather_9")]
+visible = false

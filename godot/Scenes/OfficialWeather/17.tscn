@@ -1,0 +1,275 @@
+[gd_scene load_steps=41 format=3]
+
+[ext_resource type="Script" path="res://Scripts/official_weather_animation.gd" id="weather_script"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1ea673af0803ad945262211b6a041f685f7881b1c0ca06cc8d7921a42920c84d.tres" id="atlas"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(1, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(1, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(89, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(89, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(177, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(177, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(265, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(265, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(265, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_9"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(265, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_10"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(353, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_11"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(353, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_12"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(353, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_13"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(353, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_14"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(441, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_15"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(441, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_16"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(529, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_17"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(529, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_18"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(617, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_19"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(617, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_20"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(617, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_21"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(617, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_22"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(705, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_23"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(705, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_24"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(705, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_25"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(705, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_26"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(793, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_27"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(793, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_28"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(881, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_29"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(881, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_30"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(969, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_31"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(969, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_32"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(969, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_33"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(1057, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_34"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(1, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_35"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(1, 1, 86, 86)
+filter_clip = true
+
+[sub_resource type="Animation" id="weather_animation"]
+resource_local_to_scene = true
+resource_name = "Normal"
+length = 1.5
+loop_mode = 1
+step = 0.0416667
+tracks/0/type = "value"
+tracks/0/enabled = true
+tracks/0/path = NodePath("Artwork:texture")
+tracks/0/interp = 0
+tracks/0/loop_wrap = false
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.0416667, 0.0833333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.04167, 1.08333, 1.125, 1.16667, 1.20833, 1.25, 1.29167, 1.33333, 1.375, 1.41667, 1.45833), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [SubResource("frame_0"), SubResource("frame_1"), SubResource("frame_2"), SubResource("frame_3"), SubResource("frame_4"), SubResource("frame_5"), SubResource("frame_6"), SubResource("frame_7"), SubResource("frame_8"), SubResource("frame_9"), SubResource("frame_10"), SubResource("frame_11"), SubResource("frame_12"), SubResource("frame_13"), SubResource("frame_14"), SubResource("frame_15"), SubResource("frame_16"), SubResource("frame_17"), SubResource("frame_18"), SubResource("frame_19"), SubResource("frame_20"), SubResource("frame_21"), SubResource("frame_22"), SubResource("frame_23"), SubResource("frame_24"), SubResource("frame_25"), SubResource("frame_26"), SubResource("frame_27"), SubResource("frame_28"), SubResource("frame_29"), SubResource("frame_30"), SubResource("frame_31"), SubResource("frame_32"), SubResource("frame_33"), SubResource("frame_34"), SubResource("frame_35")]}
+tracks/1/type = "value"
+tracks/1/enabled = true
+tracks/1/path = NodePath("Artwork:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = false
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.0416667, 0.0833333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.04167, 1.08333, 1.125, 1.16667, 1.20833, 1.25, 1.29167, 1.33333, 1.375, 1.41667, 1.45833), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44), Vector2(-44, -44)]}
+tracks/2/type = "value"
+tracks/2/enabled = true
+tracks/2/path = NodePath("Artwork:size")
+tracks/2/interp = 0
+tracks/2/loop_wrap = false
+tracks/2/keys = {"times": PackedFloat32Array(0, 0.0416667, 0.0833333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.04167, 1.08333, 1.125, 1.16667, 1.20833, 1.25, 1.29167, 1.33333, 1.375, 1.41667, 1.45833), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86), Vector2(86, 86)]}
+tracks/3/type = "value"
+tracks/3/enabled = true
+tracks/3/path = NodePath("Artwork:rotation")
+tracks/3/interp = 0
+tracks/3/loop_wrap = false
+tracks/3/keys = {"times": PackedFloat32Array(0, 0.0416667, 0.0833333, 0.125, 0.166667, 0.208333, 0.25, 0.291667, 0.333333, 0.375, 0.416667, 0.458333, 0.5, 0.541667, 0.583333, 0.625, 0.666667, 0.708333, 0.75, 0.791667, 0.833333, 0.875, 0.916667, 0.958333, 1, 1.04167, 1.08333, 1.125, 1.16667, 1.20833, 1.25, 1.29167, 1.33333, 1.375, 1.41667, 1.45833), "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1), "update": 1, "values": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]}
+
+[sub_resource type="AnimationLibrary" id="weather_library"]
+resource_local_to_scene = true
+_data = {"Normal": SubResource("weather_animation")}
+
+[node name="OfficialWeatherAnimation" type="Node2D"]
+script = ExtResource("weather_script")
+
+[node name="Artwork" type="TextureRect" parent="."]
+layout_mode = 3
+offset_left = -44
+offset_top = -44
+offset_right = 42
+offset_bottom = 42
+texture = SubResource("frame_0")
+rotation = 0
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Playback" type="AnimationPlayer" parent="."]
+libraries = {"": SubResource("weather_library")}
+metadata/deferred_ui_properties = PackedStringArray("libraries")

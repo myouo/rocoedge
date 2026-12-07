@@ -1,0 +1,751 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/QuickActions/quick_actions.gd" id="script"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktop.tres" id="theme"]
+[ext_resource type="PackedScene" path="res://Scenes/CombatBackgroundSettings.tscn" id="background"]
+[ext_resource type="PackedScene" path="res://Scenes/CombatMusicSettings.tscn" id="music"]
+[node name="DesktopTools" type="Control"]
+layout_mode = 3
+custom_minimum_size = Vector2(560, 444)
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+embedded = true
+dashboard = true
+
+[node name="Shield" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="Entry" type="Button" parent="."]
+layout_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="Logo" type="TextureRect" parent="Entry"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Menu" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 586
+offset_bottom = 444
+mouse_filter = 2
+mouse_filter = 0
+
+[node name="Content" type="VBoxContainer" parent="Menu"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="HBoxContainer" parent="Menu/Content"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+
+[node name="Title" type="Label" parent="Menu/Content/Header"]
+layout_mode = 2
+mouse_filter = 2
+text = "设置与工具"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Close" type="Button" parent="Menu/Content/Header"]
+layout_mode = 2
+mouse_filter = 2
+text = "×"
+
+[node name="Divider" type="HSeparator" parent="Menu/Content"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+
+[node name="Scroll" type="ScrollContainer" parent="Menu/Content"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 0
+
+[node name="Actions" type="Control" parent="Menu/Content/Scroll"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(560, 434)
+size_flags_horizontal = 3
+
+[node name="CombatTitle" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 10
+offset_top = 6
+offset_right = 120
+offset_bottom = 36
+mouse_filter = 2
+text = "战斗功能"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 19
+
+[node name="AutoRecovery" type="CheckBox" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 124
+offset_top = 6
+offset_right = 270
+offset_bottom = 38
+mouse_filter = 2
+mouse_filter = 0
+text = "战斗恢复"
+theme_override_font_sizes/font_size = 17
+tooltip_text = "对局结束后自动恢复：优先 VIP，然后医院；两者失败时使用洛克贝，可能消耗游戏货币"
+
+[node name="RecoverAll" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 278
+offset_top = 6
+offset_right = 410
+offset_bottom = 38
+mouse_filter = 2
+mouse_filter = 0
+text = "一键恢复"
+tooltip_text = "恢复背包宠物：优先 VIP，然后医院；两者失败时使用洛克贝，可能消耗游戏货币"
+theme_override_font_sizes/font_size = 17
+
+[node name="StoreAll" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 418
+offset_top = 6
+offset_right = 550
+offset_bottom = 38
+mouse_filter = 2
+mouse_filter = 0
+text = "一键入库"
+tooltip_text = "将当前背包的全部宠物移入仓库"
+theme_override_font_sizes/font_size = 17
+
+[node name="HpArea" type="Panel" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 10
+offset_top = 44
+offset_right = 272
+offset_bottom = 260
+mouse_filter = 2
+theme_type_variation = &"InspectorSkill"
+
+[node name="PetTitle" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 20
+offset_top = 50
+offset_right = 78
+offset_bottom = 78
+mouse_filter = 2
+text = "压血"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 17
+
+[node name="HpMode" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 108
+offset_top = 50
+offset_right = 264
+offset_bottom = 78
+mouse_filter = 2
+mouse_filter = 0
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 17
+item_count = 2
+selected = 0
+popup/item_0/text = "单宠"
+popup/item_1/text = "双宠"
+
+[node name="HpPotion" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 20
+offset_top = 166
+offset_right = 264
+offset_bottom = 198
+mouse_filter = 2
+mouse_filter = 0
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 17
+item_count = 64
+selected = 0
+popup/item_0/text = "不使用药剂"
+
+[node name="Pet" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 20
+offset_top = 86
+offset_right = 264
+offset_bottom = 118
+mouse_filter = 2
+mouse_filter = 0
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 17
+item_count = 6
+selected = 0
+popup/item_0/text = "第 1 位宠物"
+popup/item_1/text = "第 2 位宠物"
+popup/item_2/text = "第 3 位宠物"
+popup/item_3/text = "第 4 位宠物"
+popup/item_4/text = "第 5 位宠物"
+popup/item_5/text = "第 6 位宠物"
+
+[node name="HpSecondPet" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 20
+offset_top = 122
+offset_right = 264
+offset_bottom = 154
+mouse_filter = 2
+mouse_filter = 0
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 17
+item_count = 6
+selected = 0
+popup/item_0/text = "第 1 位宠物"
+popup/item_1/text = "第 2 位宠物"
+popup/item_2/text = "第 3 位宠物"
+popup/item_3/text = "第 4 位宠物"
+popup/item_4/text = "第 5 位宠物"
+popup/item_5/text = "第 6 位宠物"
+
+[node name="HpRequirement" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 20
+offset_top = 122
+offset_right = 264
+offset_bottom = 154
+mouse_filter = 2
+text = "至少 2 只存活宠物"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="PpArea" type="Panel" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 288
+offset_top = 44
+offset_right = 550
+offset_bottom = 260
+mouse_filter = 2
+theme_type_variation = &"InspectorSkill"
+
+[node name="PpTitle" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 298
+offset_top = 50
+offset_right = 542
+offset_bottom = 78
+mouse_filter = 2
+text = "压 PP"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 17
+
+[node name="PpPet" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 298
+offset_top = 86
+offset_right = 542
+offset_bottom = 118
+mouse_filter = 2
+mouse_filter = 0
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 17
+item_count = 6
+selected = 0
+popup/item_0/text = "第 1 位宠物"
+popup/item_1/text = "第 2 位宠物"
+popup/item_2/text = "第 3 位宠物"
+popup/item_3/text = "第 4 位宠物"
+popup/item_4/text = "第 5 位宠物"
+popup/item_5/text = "第 6 位宠物"
+
+[node name="Skill" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 298
+offset_top = 122
+offset_right = 542
+offset_bottom = 154
+mouse_filter = 2
+mouse_filter = 0
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 17
+item_count = 4
+selected = 0
+popup/item_0/text = "技能 1"
+popup/item_1/text = "技能 2"
+popup/item_2/text = "技能 3"
+popup/item_3/text = "技能 4"
+
+[node name="PpRow" type="HBoxContainer" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 298
+offset_top = 166
+offset_right = 542
+offset_bottom = 198
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Menu/Content/Scroll/Actions/PpRow"]
+layout_mode = 2
+mouse_filter = 2
+text = "目标 PP"
+vertical_alignment = 1
+text_overrun_behavior = 3
+custom_minimum_size = Vector2(74, 32)
+theme_override_font_sizes/font_size = 16
+
+[node name="Target" type="SpinBox" parent="Menu/Content/Scroll/Actions/PpRow"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(102, 32)
+size_flags_horizontal = 3
+mouse_filter = 0
+min_value = 0.0
+max_value = 0.0
+theme_override_font_sizes/font_size = 17
+
+[node name="MaintenanceActions" type="Control" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 560
+offset_bottom = 260
+mouse_filter = 2
+
+[node name="Hp" type="Button" parent="Menu/Content/Scroll/Actions/MaintenanceActions"]
+layout_mode = 0
+offset_left = 20
+offset_top = 218
+offset_right = 264
+offset_bottom = 250
+mouse_filter = 2
+mouse_filter = 0
+text = "开始压血"
+tooltip_text = ""
+theme_override_font_sizes/font_size = 17
+
+[node name="Pp" type="Button" parent="Menu/Content/Scroll/Actions/MaintenanceActions"]
+layout_mode = 0
+offset_left = 298
+offset_top = 218
+offset_right = 542
+offset_bottom = 250
+mouse_filter = 2
+mouse_filter = 0
+text = "开始压 PP"
+tooltip_text = ""
+theme_override_font_sizes/font_size = 17
+
+[node name="ToolsTitle" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 10
+offset_top = 268
+offset_right = 550
+offset_bottom = 296
+mouse_filter = 2
+text = "常用工具"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 19
+
+[node name="SessionActions" type="HBoxContainer" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 10
+offset_top = 302
+offset_right = 270
+offset_bottom = 334
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="SwitchServer" type="Button" parent="Menu/Content/Scroll/Actions/SessionActions"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+text = "换服"
+theme_override_font_sizes/font_size = 17
+
+[node name="Relogin" type="Button" parent="Menu/Content/Scroll/Actions/SessionActions"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+text = "重登"
+theme_override_font_sizes/font_size = 17
+
+[node name="RuntimeLogs" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 278
+offset_top = 302
+offset_right = 364
+offset_bottom = 334
+mouse_filter = 2
+mouse_filter = 0
+text = "日志"
+tooltip_text = ""
+theme_override_font_sizes/font_size = 17
+
+[node name="BattleBackground" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 372
+offset_top = 302
+offset_right = 470
+offset_bottom = 334
+mouse_filter = 2
+mouse_filter = 0
+text = "对战背景"
+tooltip_text = ""
+theme_override_font_sizes/font_size = 17
+
+[node name="Shortcuts" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 478
+offset_top = 302
+offset_right = 550
+offset_bottom = 334
+mouse_filter = 2
+mouse_filter = 0
+text = "快捷键"
+tooltip_text = ""
+theme_override_font_sizes/font_size = 17
+
+[node name="BattleMusic" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 10
+offset_top = 302
+offset_right = 130
+offset_bottom = 334
+mouse_filter = 2
+visible = false
+mouse_filter = 0
+text = "战斗音乐"
+tooltip_text = "选择自定义音频替换战斗音乐"
+theme_override_font_sizes/font_size = 17
+
+[node name="CombatMusicMute" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 140
+offset_top = 302
+offset_right = 260
+offset_bottom = 334
+mouse_filter = 2
+visible = false
+mouse_filter = 0
+toggle_mode = true
+text = "战斗静音 · 关"
+tooltip_text = "将战斗音乐静音"
+theme_override_font_sizes/font_size = 17
+
+[node name="Display" type="HBoxContainer" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 10
+offset_top = 344
+offset_right = 550
+offset_bottom = 376
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Menu/Content/Scroll/Actions/Display"]
+layout_mode = 2
+mouse_filter = 2
+text = "透视布局"
+vertical_alignment = 1
+text_overrun_behavior = 3
+custom_minimum_size = Vector2(76, 0)
+theme_override_font_sizes/font_size = 17
+
+[node name="Scope" type="OptionButton" parent="Menu/Content/Scroll/Actions/Display"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.35
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 17
+item_count = 4
+selected = 0
+popup/item_0/text = "双方阵容"
+popup/item_1/text = "仅我方"
+popup/item_2/text = "仅敌方 · 底栏"
+popup/item_3/text = "关闭透视"
+
+[node name="Placement" type="OptionButton" parent="Menu/Content/Scroll/Actions/Display"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.75
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 17
+item_count = 2
+selected = 1
+popup/item_0/text = "左侧"
+popup/item_1/text = "右侧"
+
+[node name="LogLayout" type="OptionButton" parent="Menu/Content/Scroll/Actions/Display"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+mouse_filter = 0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.95
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 17
+item_count = 2
+popup/item_0/text = "宠物在上"
+popup/item_1/text = "日志在上"
+tooltip_text = "我方宠物透视与战斗简报的上下顺序"
+
+[node name="CellLayout" type="OptionButton" parent="Menu/Content/Scroll/Actions/Display"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.95
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 17
+item_count = 2
+selected = 1
+popup/item_0/text = "双列透视"
+popup/item_1/text = "单列透视"
+tooltip_text = "单列透视将四个技能竖排在左侧，右侧分块展示标记与强化"
+
+[node name="MapChoices" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 246
+offset_top = 388
+offset_right = 280
+offset_bottom = 420
+mouse_filter = 2
+mouse_filter = 0
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 17
+item_count = 1024
+selected = 0
+popup/item_0/text = "选择地图"
+theme_override_colors/font_color = Color(0, 0, 0, 0)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 0)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 0)
+
+[node name="MapSearch" type="LineEdit" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 10
+offset_top = 388
+offset_right = 238
+offset_bottom = 420
+mouse_filter = 2
+mouse_filter = 0
+placeholder_text = "输入编号或选择地图"
+theme_override_font_sizes/font_size = 17
+
+[node name="MapRow" type="Control" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 288
+offset_top = 388
+offset_right = 364
+offset_bottom = 420
+mouse_filter = 2
+
+[node name="Go" type="Button" parent="Menu/Content/Scroll/Actions/MapRow"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 76
+offset_bottom = 32
+mouse_filter = 2
+mouse_filter = 0
+text = "跳转"
+tooltip_text = ""
+theme_override_font_sizes/font_size = 17
+
+[node name="Theatre" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 372
+offset_top = 388
+offset_right = 550
+offset_bottom = 420
+mouse_filter = 2
+mouse_filter = 0
+text = "剧院免时"
+tooltip_text = "进入大剧院，暂停在线挂机计时"
+theme_override_font_sizes/font_size = 17
+
+[node name="Id" type="SpinBox" parent="Menu/Content/Scroll/Actions/MapRow"]
+layout_mode = 0
+mouse_filter = 2
+visible = false
+min_value = 1.0
+max_value = 65535.0
+value = 13.0
+
+[node name="RecoveryMethod" type="OptionButton" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+mouse_filter = 0
+fit_to_longest_item = false
+clip_text = true
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 17
+item_count = 4
+selected = 0
+popup/item_0/text = "自动（VIP／医院／洛克贝）"
+popup/item_1/text = "VIP 恢复"
+popup/item_2/text = "宠物医院"
+popup/item_3/text = "洛克贝恢复"
+visible = false
+tooltip_text = "选择后开启战后恢复；一键恢复始终自动选择路线"
+popup/item_0/id = 1
+popup/item_1/id = 2
+popup/item_2/id = 3
+popup/item_3/id = 4
+
+[node name="HpSecondPetLabel" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+
+[node name="HpRoute" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+
+[node name="MaintenanceRoute" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+
+[node name="MaintenanceHint" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+
+[node name="MapTitle" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+
+[node name="MapName" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+
+[node name="Status" type="Label" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 10
+offset_top = 422
+offset_right = 550
+offset_bottom = 434
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+theme_override_font_sizes/font_size = 13
+clip_text = true
+
+[node name="BackgroundSettings" parent="Menu/Content" instance=ExtResource("background")]
+layout_mode = 2
+visible = false
+
+[node name="MusicSettings" parent="Menu/Content" instance=ExtResource("music")]
+layout_mode = 2
+visible = false
+
+[node name="Hint" type="Label" parent="Menu/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+
+[node name="StatePresets" type="Control" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_left = 20
+offset_top = 342
+offset_right = 550
+offset_bottom = 406
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Menu/Content/Scroll/Actions/StatePresets"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 100
+offset_bottom = 28
+mouse_filter = 2
+text = "快捷档位"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 18
+
+[node name="Slots" type="HBoxContainer" parent="Menu/Content/Scroll/Actions/StatePresets"]
+layout_mode = 0
+offset_left = 110
+offset_top = 0
+offset_right = 510
+offset_bottom = 28
+mouse_filter = 2
+
+[node name="Empty" type="Label" parent="Menu/Content/Scroll/Actions/StatePresets/Slots"]
+layout_mode = 2
+mouse_filter = 2
+text = "暂无预设"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 16
+custom_minimum_size = Vector2(120, 28)
+size_flags_horizontal = 3

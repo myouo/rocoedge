@@ -1,0 +1,176 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/16daa1a1a.png" id="atlas"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+
+[sub_resource type="AtlasTexture" id="background"]
+atlas = ExtResource("atlas")
+region = Rect2(1517, 1831, 221, 210)
+filter_clip = true
+
+[node name="BloodlineTooltip" type="Control"]
+layout_mode = 3
+visible = false
+offset_right = 221.0
+offset_bottom = 300.0
+mouse_filter = 2
+z_index = 100
+
+[node name="Background" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_right = 221.0
+offset_bottom = 300.0
+texture = SubResource("background")
+mouse_filter = 2
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="State" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="State3" type="Label" parent="State"]
+layout_mode = 0
+offset_left = 5.5
+offset_top = 254
+offset_right = 215.5
+offset_bottom = 280
+visible = false
+text = "未觉醒"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(0.788235, 0.14902, 0.14902, 1)
+autowrap_mode = 0
+clip_text = true
+mouse_filter = 2
+metadata/bloodline_source_node = 3
+
+[node name="State4" type="Label" parent="State"]
+layout_mode = 0
+offset_left = 5.5
+offset_top = 254
+offset_right = 215.5
+offset_bottom = 280
+visible = false
+text = "已觉醒"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(0.309804, 0.627451, 0.14902, 1)
+autowrap_mode = 0
+clip_text = true
+mouse_filter = 2
+metadata/bloodline_source_node = 4
+
+[node name="State5" type="Label" parent="State"]
+layout_mode = 0
+offset_left = 5.5
+offset_top = 241
+offset_right = 215.5
+offset_bottom = 293
+visible = false
+text = "精灵暂未发现拥\n有血脉天赋能力"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(0.968627, 0.968627, 0.968627, 1)
+autowrap_mode = 0
+clip_text = true
+mouse_filter = 2
+metadata/bloodline_source_node = 5
+
+[node name="State6" type="Label" parent="State"]
+layout_mode = 0
+offset_left = 5.5
+offset_top = 254
+offset_right = 215.5
+offset_bottom = 280
+visible = false
+text = "未佩戴血脉天赋能力"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(0.968627, 0.968627, 0.968627, 1)
+autowrap_mode = 0
+clip_text = true
+mouse_filter = 2
+metadata/bloodline_source_node = 6
+
+[node name="State7" type="Label" parent="State"]
+layout_mode = 0
+offset_left = 5.5
+offset_top = 241
+offset_right = 215.5
+offset_bottom = 293
+visible = false
+text = "精灵发现待觉醒\n的血脉天赋能力"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(0.968627, 0.968627, 0.968627, 1)
+autowrap_mode = 0
+clip_text = true
+mouse_filter = 2
+metadata/bloodline_source_node = 7
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 12.5
+offset_top = 15
+offset_right = 212.5
+offset_bottom = 41
+visible = true
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(1, 0.6, 0, 1)
+autowrap_mode = 0
+clip_text = true
+mouse_filter = 2
+metadata/bloodline_source_node = 9
+
+[node name="Caption" type="Label" parent="."]
+layout_mode = 0
+offset_left = 12.5
+offset_top = 43
+offset_right = 212.5
+offset_bottom = 69
+visible = true
+text = "效果描述"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(0.470588, 0.470588, 0.470588, 1)
+autowrap_mode = 0
+clip_text = true
+mouse_filter = 2
+metadata/bloodline_source_node = 10
+
+[node name="Description" type="Label" parent="."]
+layout_mode = 0
+offset_left = 12.5
+offset_top = 73
+offset_right = 202.5
+offset_bottom = 263
+visible = true
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_font_sizes/font_size = 14
+theme_override_fonts/font = ExtResource("font")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+autowrap_mode = 3
+clip_text = true
+mouse_filter = 2
+metadata/bloodline_source_node = 11

@@ -1,0 +1,275 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Settings/pet_model_pack_settings.gd" id="script"]
+
+[node name="PetModelPackSettings" type="ScrollContainer"]
+layout_mode = 3
+horizontal_scroll_mode = 0
+script = ExtResource("script")
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Current" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = "当前：官方模型"
+vertical_alignment = 1
+text_overrun_behavior = 3
+custom_minimum_size = Vector2(0, 26)
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+
+[node name="Status" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+autowrap_mode = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+
+[node name="EnableRow" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Info" type="VBoxContainer" parent="Content/EnableRow"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Content/EnableRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "启用本地模型包"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="Hint" type="Label" parent="Content/EnableRow/Info"]
+layout_mode = 2
+mouse_filter = 2
+text = "优先使用本地导入的宠物 GAF；未命中时仍回退官方模型。战斗中不能修改。"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Control" type="Button" parent="Content/EnableRow"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(112, 36)
+size_flags_vertical = 4
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = false
+text = ""
+theme_type_variation = &"InspectorSwitchButton"
+
+[node name="Layout" type="HBoxContainer" parent="Content/EnableRow/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+alignment = 2
+theme_override_constants/separation = 10
+mouse_filter = 2
+
+[node name="State" type="Label" parent="Content/EnableRow/Control/Layout"]
+layout_mode = 2
+mouse_filter = 2
+text = "已关闭"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+
+[node name="Track" type="Control" parent="Content/EnableRow/Control/Layout"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(46, 26)
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Off" type="Panel" parent="Content/EnableRow/Control/Layout/Track"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 46
+offset_bottom = 26
+mouse_filter = 2
+visible = true
+theme_type_variation = &"InspectorSwitchTrackOff"
+
+[node name="Thumb" type="Panel" parent="Content/EnableRow/Control/Layout/Track/Off"]
+layout_mode = 0
+offset_left = 3
+offset_top = 3
+offset_right = 23
+offset_bottom = 23
+mouse_filter = 2
+theme_type_variation = &"InspectorSwitchThumb"
+
+[node name="On" type="Panel" parent="Content/EnableRow/Control/Layout/Track"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 46
+offset_bottom = 26
+mouse_filter = 2
+visible = false
+theme_type_variation = &"InspectorSwitchTrackOn"
+
+[node name="Thumb" type="Panel" parent="Content/EnableRow/Control/Layout/Track/On"]
+layout_mode = 0
+offset_left = 23
+offset_top = 3
+offset_right = 43
+offset_bottom = 23
+mouse_filter = 2
+theme_type_variation = &"InspectorSwitchThumb"
+
+[node name="DividerList" type="HSeparator" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="ListTitle" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = "已安装的模型包"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="PackList" type="ItemList" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 188)
+mouse_filter = 0
+size_flags_horizontal = 3
+allow_reselect = true
+
+[node name="ListHint" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = "尚未安装本地模型包。导入后可在战斗中优先使用真实模型。"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="Actions" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="ImportFolder" type="Button" parent="Content/Actions"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 40)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 3
+text = "从文件夹添加"
+theme_type_variation = &"InspectorToolPrimary"
+theme_override_font_sizes/font_size = 15
+
+[node name="ImportZip" type="Button" parent="Content/Actions"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 40)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 3
+text = "导入 ZIP"
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 15
+
+[node name="Activate" type="Button" parent="Content/Actions"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 40)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 3
+text = "设为当前"
+theme_type_variation = &"InspectorToolPrimary"
+theme_override_font_sizes/font_size = 15
+
+[node name="Remove" type="Button" parent="Content/Actions"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 40)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 3
+text = "移除"
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 15
+
+[node name="ProgressRow" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="Content/ProgressRow"]
+layout_mode = 2
+mouse_filter = 2
+text = "正在准备导入模型包…"
+vertical_alignment = 1
+text_overrun_behavior = 3
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+
+[node name="Cancel" type="Button" parent="Content/ProgressRow"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(96, 34)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+text = "取消导入"
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 14
+
+[node name="ProgressTimer" type="Timer" parent="."]
+wait_time = 0.25
+
+[node name="FolderPicker" type="FileDialog" parent="."]
+mouse_filter = 2
+visible = false
+title = "选择宠物模型包文件夹"
+file_mode = 2
+access = 2
+use_native_dialog = true
+
+[node name="ZipPicker" type="FileDialog" parent="."]
+mouse_filter = 2
+visible = false
+title = "选择宠物模型包 ZIP"
+file_mode = 0
+access = 2
+use_native_dialog = true
+filters = PackedStringArray("*.zip;ZIP 模型包;application/zip")

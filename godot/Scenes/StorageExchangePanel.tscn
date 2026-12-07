@@ -1,0 +1,277 @@
+[gd_scene load_steps=11 format=3]
+[ext_resource type="Script" path="res://Scripts/Storage/official_storage_exchange_panel.gd" id="panel"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Shop/button.png" id="retry_skin"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Shop/button-over.png" id="retry_hover"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/080970006c45994b900517adc7f69c86afd08783b50637383c3340423b83966c.tres" id="atlas"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(2, 2, 603, 267)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(609, 2, 125, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas")
+region = Rect2(738, 2, 125, 50)
+filter_clip = true
+
+[node name="StorageExchangePanel" type="Control"]
+layout_mode = 3
+visible = false
+offset_right = 1600.0
+offset_bottom = 900.0
+script = ExtResource("panel")
+z_index = 220
+mouse_filter = 0
+
+[node name="StorageExchangeInputBlocker" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 0
+
+[node name="StorageExchangeArtwork_img_bg1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 498.5
+offset_top = 316.5
+offset_right = 1101.5
+offset_bottom = 583.5
+texture = SubResource("frame_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 1
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="StorageExchangeConfirm" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 627.5
+offset_top = 483
+offset_right = 752.5
+offset_bottom = 533
+texture_normal = SubResource("frame_1")
+texture_hover = SubResource("frame_1")
+texture_pressed = SubResource("frame_1")
+texture_disabled = SubResource("frame_1")
+ignore_texture_size = true
+focus_mode = 2
+mouse_filter = 0
+z_index = 10
+script = ExtResource("button")
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover", "texture_pressed", "texture_disabled")
+
+[node name="ButtonContent" type="Control" parent="StorageExchangeConfirm"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StorageExchangeConfirm/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+texture = SubResource("frame_1")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="StorageExchangeCancel" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 847.5
+offset_top = 483
+offset_right = 972.5
+offset_bottom = 533
+texture_normal = SubResource("frame_2")
+texture_hover = SubResource("frame_2")
+texture_pressed = SubResource("frame_2")
+texture_disabled = SubResource("frame_2")
+ignore_texture_size = true
+focus_mode = 2
+mouse_filter = 0
+z_index = 10
+script = ExtResource("button")
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover", "texture_pressed", "texture_disabled")
+
+[node name="ButtonContent" type="Control" parent="StorageExchangeCancel"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StorageExchangeCancel/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+texture = SubResource("frame_2")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="StorageExchangeRetry" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 627.5
+offset_top = 483
+offset_right = 752.5
+offset_bottom = 533
+texture_normal = ExtResource("retry_skin")
+texture_hover = ExtResource("retry_hover")
+texture_pressed = ExtResource("retry_skin")
+visible = false
+ignore_texture_size = true
+focus_mode = 2
+mouse_filter = 0
+z_index = 10
+script = ExtResource("button")
+
+[node name="ButtonContent" type="Control" parent="StorageExchangeRetry"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StorageExchangeRetry/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+texture = ExtResource("retry_skin")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="StorageExchangeRetry/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+text = "重试"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+
+[node name="StorageExchangeHome" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 847.5
+offset_top = 483
+offset_right = 972.5
+offset_bottom = 533
+texture_normal = ExtResource("retry_skin")
+texture_hover = ExtResource("retry_hover")
+texture_pressed = ExtResource("retry_skin")
+visible = false
+ignore_texture_size = true
+focus_mode = 2
+mouse_filter = 0
+z_index = 10
+script = ExtResource("button")
+
+[node name="ButtonContent" type="Control" parent="StorageExchangeHome"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="StorageExchangeHome/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+texture = ExtResource("retry_skin")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="StorageExchangeHome/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+text = "进入主界面"
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+
+[node name="StorageExchangeMessage" type="Label" parent="."]
+layout_mode = 0
+offset_left = 550
+offset_top = 386
+offset_right = 1050
+offset_bottom = 476
+text = ""
+clip_text = false
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.278431, 0.556863, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+mouse_filter = 2
+autowrap_mode = 3
+z_index = 5
+
+[node name="StorageSafeCodeLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 555
+offset_top = 443
+offset_right = 680
+offset_bottom = 477
+text = "安全码"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.22, 0.15, 0.32, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+z_index = 8
+visible = false
+
+[node name="StorageSafeCode" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 686
+offset_top = 443
+offset_right = 921
+offset_bottom = 477
+visible = false
+placeholder_text = "六位数字安全码"
+max_length = 6
+secret = true
+z_index = 8
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+
+[node name="StorageActionError" type="Label" parent="."]
+layout_mode = 0
+offset_left = 550
+offset_top = 538
+offset_right = 1050
+offset_bottom = 568
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.65098, 0.196078, 0.12549, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+z_index = 8
+
+[node name="Feedback" parent="StorageExchangeConfirm" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StorageExchangeCancel" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StorageExchangeRetry" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="StorageExchangeHome" instance=ExtResource("button_feedback")]

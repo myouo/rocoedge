@@ -1,0 +1,425 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Updater/updater_panel.gd" id="script"]
+[ext_resource type="Theme" path="res://Themes/GamePanels.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-filter-atlas.png" id="track_atlas"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="fill_atlas"]
+[ext_resource type="PackedScene" path="res://Scenes/GamePanelClose.tscn" id="game_close"]
+[ext_resource type="PackedScene" path="res://Scenes/GamePanelFrame.tscn" id="game_frame"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/dd945e2739650d86ceafc511e6db91206d7137ce6bb126edb93283fa18434030.tres" id="refresh"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Shop/button.png" id="plate"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/DFPHaiBaoW12.ttf" id="poster_font"]
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+
+[sub_resource type="AtlasTexture" id="track_texture"]
+atlas = ExtResource("track_atlas")
+region = Rect2(840, 2, 184, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="fill_texture"]
+atlas = ExtResource("fill_atlas")
+region = Rect2(864, 662, 261, 31)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="track"]
+texture = SubResource("track_texture")
+texture_margin_left = 20.0
+texture_margin_right = 20.0
+texture_margin_top = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="fill"]
+texture = SubResource("fill_texture")
+texture_margin_left = 14.0
+texture_margin_right = 14.0
+texture_margin_top = 10.0
+texture_margin_bottom = 10.0
+
+
+[node name="Updater" type="Control"]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+script = ExtResource("script")
+theme = ExtResource("theme")
+
+
+[node name="Entry" type="TextureButton" parent="."]
+layout_mode = 0
+visible = false
+offset_left = 20.0
+offset_top = 836.0
+offset_right = 116.0
+offset_bottom = 886.0
+tooltip_text = "检查更新"
+focus_mode = 2
+texture_normal = ExtResource("plate")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+hit_uses_full_rect = true
+press_scale = 0.94
+hover_scale = 1.0
+mouse_default_cursor_shape = 2
+
+
+[node name="ButtonContent" type="Control" parent="Entry"]
+layout_mode = 0
+offset_right = 96.0
+offset_bottom = 50.0
+mouse_filter = 2
+
+
+[node name="Artwork" type="TextureRect" parent="Entry/ButtonContent"]
+layout_mode = 0
+offset_right = 96.0
+offset_bottom = 50.0
+texture = ExtResource("plate")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+
+[node name="Refresh" type="TextureRect" parent="Entry/ButtonContent"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 6.0
+offset_right = 66.0
+offset_bottom = 45.0
+texture = ExtResource("refresh")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Feedback" parent="Entry" instance=ExtResource("button_feedback")]
+
+
+[node name="Dialog" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+visible = false
+z_index = 700
+mouse_filter = 0
+
+
+[node name="Shade" type="ColorRect" parent="Dialog"]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+color = Color(0.02, 0.06, 0.12, 0.5)
+
+
+[node name="Panel" type="Panel" parent="Dialog"]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 100.0
+offset_right = 1320.0
+offset_bottom = 800.0
+
+
+[node name="BackgroundFrame" parent="Dialog/Panel" instance=ExtResource("game_frame")]
+layout_mode = 1
+
+
+[node name="Title" type="Label" parent="Dialog/Panel"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 140.0
+offset_right = 948.0
+offset_bottom = 192.0
+text = "客户端更新"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.91, 0.4, 1)
+theme_override_font_sizes/font_size = 38
+
+
+[node name="Close" parent="Dialog/Panel" instance=ExtResource("game_close")]
+layout_mode = 0
+offset_left = 955.0
+offset_top = 20.0
+offset_right = 1032.0
+offset_bottom = 98.0
+tooltip_text = "关闭更新窗口，已开始的下载会继续"
+
+
+[node name="Versions" type="Label" parent="Dialog/Panel"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 196.0
+offset_right = 948.0
+offset_bottom = 228.0
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.62, 0.82, 1, 0.85)
+theme_override_font_sizes/font_size = 22
+text = "更新服务初始化中"
+
+
+[node name="Release" type="Label" parent="Dialog/Panel"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 234.0
+offset_right = 948.0
+offset_bottom = 278.0
+visible = false
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.62, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = ""
+
+
+[node name="Body" type="ScrollContainer" parent="Dialog/Panel"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 292.0
+offset_right = 948.0
+offset_bottom = 510.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+
+[node name="Content" type="VBoxContainer" parent="Dialog/Panel/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+
+[node name="Status" type="Label" parent="Dialog/Panel/Body/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.97, 1, 1)
+theme_override_constants/line_spacing = 8
+theme_override_font_sizes/font_size = 26
+horizontal_alignment = 1
+vertical_alignment = 0
+autowrap_mode = 3
+text = ""
+
+
+[node name="Progress" type="ProgressBar" parent="Dialog/Panel/Body/Content"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_horizontal = 3
+visible = false
+show_percentage = false
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("fill")
+
+
+[node name="Actions" type="HBoxContainer" parent="Dialog/Panel"]
+layout_mode = 0
+offset_left = 92.0
+offset_top = 530.0
+offset_right = 948.0
+offset_bottom = 614.0
+alignment = 1
+theme_override_constants/separation = 24
+
+
+[node name="Check" type="TextureButton" parent="Dialog/Panel/Actions"]
+custom_minimum_size = Vector2(230, 84)
+layout_mode = 2
+focus_mode = 2
+texture_normal = ExtResource("plate")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.0
+mouse_default_cursor_shape = 2
+
+
+[node name="ButtonContent" type="Control" parent="Dialog/Panel/Actions/Check"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 84.0
+mouse_filter = 2
+
+
+[node name="Artwork" type="TextureRect" parent="Dialog/Panel/Actions/Check/ButtonContent"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 84.0
+texture = ExtResource("plate")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+
+[node name="Caption" type="Label" parent="Dialog/Panel/Actions/Check/ButtonContent"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 84.0
+text = "检查更新"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("poster_font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.22, 0.08, 0.09, 1)
+theme_override_constants/outline_size = 0
+
+
+[node name="Feedback" parent="Dialog/Panel/Actions/Check" instance=ExtResource("button_feedback")]
+
+
+[node name="Download" type="TextureButton" parent="Dialog/Panel/Actions"]
+custom_minimum_size = Vector2(230, 84)
+layout_mode = 2
+visible = false
+focus_mode = 2
+texture_normal = ExtResource("plate")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.0
+mouse_default_cursor_shape = 2
+
+
+[node name="ButtonContent" type="Control" parent="Dialog/Panel/Actions/Download"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 84.0
+mouse_filter = 2
+
+
+[node name="Artwork" type="TextureRect" parent="Dialog/Panel/Actions/Download/ButtonContent"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 84.0
+texture = ExtResource("plate")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+
+[node name="Caption" type="Label" parent="Dialog/Panel/Actions/Download/ButtonContent"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 84.0
+text = "下载更新"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("poster_font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.22, 0.08, 0.09, 1)
+theme_override_constants/outline_size = 0
+
+
+[node name="Feedback" parent="Dialog/Panel/Actions/Download" instance=ExtResource("button_feedback")]
+
+
+[node name="Install" type="TextureButton" parent="Dialog/Panel/Actions"]
+custom_minimum_size = Vector2(230, 84)
+layout_mode = 2
+visible = false
+focus_mode = 2
+texture_normal = ExtResource("plate")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.0
+mouse_default_cursor_shape = 2
+
+
+[node name="ButtonContent" type="Control" parent="Dialog/Panel/Actions/Install"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 84.0
+mouse_filter = 2
+
+
+[node name="Artwork" type="TextureRect" parent="Dialog/Panel/Actions/Install/ButtonContent"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 84.0
+texture = ExtResource("plate")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+
+[node name="Caption" type="Label" parent="Dialog/Panel/Actions/Install/ButtonContent"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 84.0
+text = "安装并重启"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("poster_font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.22, 0.08, 0.09, 1)
+theme_override_constants/outline_size = 0
+
+
+[node name="Feedback" parent="Dialog/Panel/Actions/Install" instance=ExtResource("button_feedback")]
+
+
+[node name="Cancel" type="TextureButton" parent="Dialog/Panel/Actions"]
+custom_minimum_size = Vector2(230, 84)
+layout_mode = 2
+visible = false
+focus_mode = 2
+texture_normal = ExtResource("plate")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.0
+mouse_default_cursor_shape = 2
+
+
+[node name="ButtonContent" type="Control" parent="Dialog/Panel/Actions/Cancel"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 84.0
+mouse_filter = 2
+
+
+[node name="Artwork" type="TextureRect" parent="Dialog/Panel/Actions/Cancel/ButtonContent"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 84.0
+texture = ExtResource("plate")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+
+[node name="Caption" type="Label" parent="Dialog/Panel/Actions/Cancel/ButtonContent"]
+layout_mode = 0
+offset_right = 230.0
+offset_bottom = 84.0
+text = "取消下载"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("poster_font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.22, 0.08, 0.09, 1)
+theme_override_constants/outline_size = 0
+
+
+[node name="Feedback" parent="Dialog/Panel/Actions/Cancel" instance=ExtResource("button_feedback")]
+
+
+[node name="Poll" type="Timer" parent="."]
+wait_time = 0.2

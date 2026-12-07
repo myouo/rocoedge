@@ -1,0 +1,288 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Shell/official_versus_menu.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d5b88a5b744a22603e574448fa996cda2f88b0e1593511b67dcc4d63fa0ceafa.tres" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e90cd293dd0e7dc5e34e94185d2822307728df42eb06a40dbeb3356f8558ecf2.tres" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f38e11688f72965fb237b678f2b2296afa8b12f2d14dbd73986c8655d8e00c94.tres" id="4"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9b858c6f1529d4dcc20303ca0bd8997bad26ff6ae2a5081553d845edd2e7d688.tres" id="5"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/16c28fe7656c3e0b5acb72161553c955c52dbfa10aa2a18b780c53f630f61fb0.tres" id="6"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c7c09df739366f3207abedd53f47a1ae3b0ca638204ff0477f3b0f45c4c94e49.tres" id="7"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/aad97727b217dbbb976887f28cd544eb26c697f134e01c1f200cb2f7e1ee6717.tres" id="8"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7519e016ff1152d2dbb6d0b1c52faa7a1ee0efa72e76140ae910af50d4a255e7.tres" id="10"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/DFPHaiBaoW12.ttf" id="haibao"]
+[ext_resource type="Shader" path="res://Assets/Shaders/versus_title_gradient.gdshader" id="title_gradient"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1ab9dcd39e6ed9d6ff5ae06b56879cb629b0df1afa66f2086682fd85cde65b70.tres" id="qingfeng_card"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_title_gradient"]
+shader = ExtResource("title_gradient")
+shader_parameter/glyph_top = 14.0
+shader_parameter/glyph_bottom = 46.0
+
+[node name="OfficialVersusMenu" type="Control"]
+layout_mode = 3
+offset_right = 1600.0
+offset_bottom = 900.0
+script = ExtResource("1")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+texture = ExtResource("2")
+mouse_filter = 1
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Card1" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 261.0
+offset_top = 169.0
+offset_right = 523.0
+offset_bottom = 731.0
+texture_normal = ExtResource("3")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/card_index = 1
+script = ExtResource("button")
+self_modulate = Color(1, 1, 1, 0)
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="Card1"]
+layout_mode = 0
+offset_right = 262.0
+offset_bottom = 562.0
+pivot_offset = Vector2(131, 281)
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Card1/ButtonContent"]
+layout_mode = 0
+offset_right = 262.0
+offset_bottom = 562.0
+texture = ExtResource("3")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Art" type="TextureRect" parent="Card1/ButtonContent"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 31.0
+offset_right = 227.0
+offset_bottom = 526.0
+texture = ExtResource("4")
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Title" type="TextureRect" parent="Card1/ButtonContent"]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 489.0
+offset_right = 188.0
+offset_bottom = 539.0
+texture = ExtResource("7")
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Feedback" parent="Card1" instance=ExtResource("button_feedback")]
+
+[node name="Card2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 533.0
+offset_top = 169.0
+offset_right = 795.0
+offset_bottom = 731.0
+texture_normal = ExtResource("3")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/card_index = 2
+script = ExtResource("button")
+self_modulate = Color(1, 1, 1, 0)
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="Card2"]
+layout_mode = 0
+offset_right = 262.0
+offset_bottom = 562.0
+pivot_offset = Vector2(131, 281)
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Card2/ButtonContent"]
+layout_mode = 0
+offset_right = 262.0
+offset_bottom = 562.0
+texture = ExtResource("3")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Art" type="TextureRect" parent="Card2/ButtonContent"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 31.0
+offset_right = 227.0
+offset_bottom = 526.0
+texture = ExtResource("5")
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Title" type="TextureRect" parent="Card2/ButtonContent"]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 489.0
+offset_right = 188.0
+offset_bottom = 539.0
+texture = ExtResource("8")
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Feedback" parent="Card2" instance=ExtResource("button_feedback")]
+
+[node name="Card3" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 805.0
+offset_top = 169.0
+offset_right = 1067.0
+offset_bottom = 731.0
+texture_normal = ExtResource("3")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/card_index = 3
+script = ExtResource("button")
+self_modulate = Color(1, 1, 1, 0)
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="Card3"]
+layout_mode = 0
+offset_right = 262.0
+offset_bottom = 562.0
+pivot_offset = Vector2(131, 281)
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Card3/ButtonContent"]
+layout_mode = 0
+offset_right = 262.0
+offset_bottom = 562.0
+texture = ExtResource("3")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Art" type="TextureRect" parent="Card3/ButtonContent"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 31.0
+offset_right = 227.0
+offset_bottom = 526.0
+texture = ExtResource("6")
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="FreePvpLabel" type="Label" parent="Card3/ButtonContent"]
+material = SubResource("ShaderMaterial_title_gradient")
+layout_mode = 0
+offset_left = 21.0
+offset_top = 482.0
+offset_right = 241.0
+offset_bottom = 542.0
+text = "自由对战"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("haibao")
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 0.93, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.08, 0.09, 1)
+theme_override_constants/outline_size = 5
+mouse_filter = 2
+
+[node name="Feedback" parent="Card3" instance=ExtResource("button_feedback")]
+
+[node name="Card4" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1077.0
+offset_top = 169.0
+offset_right = 1339.0
+offset_bottom = 731.0
+texture_normal = ExtResource("3")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/card_index = 4
+metadata/scene_id = 127
+script = ExtResource("button")
+self_modulate = Color(1, 1, 1, 0)
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="Card4"]
+layout_mode = 0
+offset_right = 262.0
+offset_bottom = 562.0
+pivot_offset = Vector2(131, 281)
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Card4/ButtonContent"]
+layout_mode = 0
+offset_right = 262.0
+offset_bottom = 562.0
+texture = ExtResource("3")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Art" type="TextureRect" parent="Card4/ButtonContent"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 31.0
+offset_right = 227.0
+offset_bottom = 526.0
+texture = ExtResource("qingfeng_card")
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Title" type="Label" parent="Card4/ButtonContent"]
+material = SubResource("ShaderMaterial_title_gradient")
+layout_mode = 0
+offset_left = 21.0
+offset_top = 482.0
+offset_right = 241.0
+offset_bottom = 542.0
+text = "回忆挑战赛"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("haibao")
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 0.93, 0.58, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.08, 0.09, 1)
+theme_override_constants/outline_size = 5
+mouse_filter = 2
+
+[node name="Feedback" parent="Card4" instance=ExtResource("button_feedback")]
+
+[node name="Back" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1480.0
+offset_top = 36.0
+offset_right = 1569.0
+offset_bottom = 124.0
+texture_normal = ExtResource("10")
+ignore_texture_size = true
+script = ExtResource("button")
+self_modulate = Color(1, 1, 1, 0)
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="Back"]
+layout_mode = 0
+offset_right = 89.0
+offset_bottom = 88.0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Back/ButtonContent"]
+layout_mode = 0
+offset_right = 89.0
+offset_bottom = 88.0
+texture = ExtResource("10")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Feedback" parent="Back" instance=ExtResource("button_feedback")]

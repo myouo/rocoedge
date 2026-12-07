@@ -1,0 +1,3641 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://Scripts/desktop_combat_inspector.gd" id="script"]
+[ext_resource type="PackedScene" path="res://Scenes/CombatInspectorCell.tscn" id="cell"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktop.tres" id="theme"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktopDark.tres" id="dark_theme"]
+[ext_resource type="Theme" path="res://Themes/DesktopPreparation.tres" id="light_preparation"]
+[ext_resource type="Theme" path="res://Themes/DesktopPresetEditor.tres" id="dark_preparation"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopCombatInspectorTooltip.tscn" id="tooltip"]
+[ext_resource type="PackedScene" path="res://Scenes/CombatPreferencesSettings.tscn" id="preferences"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopTools.tscn" id="dashboard"]
+[ext_resource type="Script" path="res://Scripts/Core/view_slot.gd" id="view_slot"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatInspector/Desktop/settings.svg" id="settings"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatInspector/Desktop/chevron-up.svg" id="up"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatInspector/Desktop/chevron-down.svg" id="down"]
+
+[sub_resource type="StyleBoxEmpty" id="preparation_panel"]
+
+[node name="DesktopCombatInspector" type="Control"]
+layout_mode = 3
+visible = false
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("script")
+light_inspector_theme = ExtResource("theme")
+dark_inspector_theme = ExtResource("dark_theme")
+light_preparation_theme = ExtResource("light_preparation")
+dark_preparation_theme = ExtResource("dark_preparation")
+metadata/design_size = Vector2(2371, 1332.5625)
+
+[node name="Geometry" type="Control" parent="."]
+layout_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="Both" type="Control" parent="Geometry"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 2371
+offset_bottom = 1332.5625
+mouse_filter = 2
+
+[node name="Left" type="Control" parent="Geometry/Both"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Both/Left"]
+layout_mode = 0
+offset_left = 604
+offset_top = 6
+offset_right = 2365
+offset_bottom = 996.5625
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Both/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 595
+offset_bottom = 762
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Both/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 774
+offset_right = 595
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Both/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 570.5625
+offset_right = 595
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Both/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 595
+offset_bottom = 558.5625
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Both/Left"]
+layout_mode = 0
+offset_left = 604
+offset_top = 1074.5625
+offset_right = 2365
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Toolbar" type="Control" parent="Geometry/Both/Left"]
+layout_mode = 0
+offset_left = 604
+offset_top = 1005.5625
+offset_right = 2365
+offset_bottom = 1065.5625
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Both/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 774
+offset_right = 595
+offset_bottom = 1218
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Both/Left"]
+layout_mode = 0
+offset_left = 12
+offset_top = 1278.5625
+offset_right = 589
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Both/Left"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 604
+offset_top = 1074.5625
+offset_right = 2365
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 604
+offset_top = 1074.5625
+offset_right = 2365
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 604
+offset_top = 1074.5625
+offset_right = 2365
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 268.28125
+offset_right = 1765.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 268.28125
+offset_right = 1765.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 268.28125
+offset_right = 1765.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 268.28125
+offset_right = 1765.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="Right" type="Control" parent="Geometry/Both"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Both/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 1767
+offset_bottom = 996.5625
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Both/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 6
+offset_right = 2365
+offset_bottom = 762
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Both/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 774
+offset_right = 2365
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Both/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 570.5625
+offset_right = 2365
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Both/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 6
+offset_right = 2365
+offset_bottom = 558.5625
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Both/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Toolbar" type="Control" parent="Geometry/Both/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1005.5625
+offset_right = 1767
+offset_bottom = 1065.5625
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Both/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 774
+offset_right = 2365
+offset_bottom = 1218
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Both/Right"]
+layout_mode = 0
+offset_left = 1782
+offset_top = 1278.5625
+offset_right = 2359
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Both/Right"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 268.28125
+offset_right = 1765.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 268.28125
+offset_right = 1765.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 268.28125
+offset_right = 1765.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 268.28125
+offset_right = 1765.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 2371
+offset_bottom = 1002.5625
+mouse_filter = 2
+
+[node name="Left" type="Control" parent="Geometry/Own"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Own/Left"]
+layout_mode = 0
+offset_left = 604
+offset_top = 6
+offset_right = 2365
+offset_bottom = 996.5625
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Own/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 595
+offset_bottom = 762
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Own/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 774
+offset_right = 595
+offset_bottom = 936.5625
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Own/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 180.5625
+offset_right = 595
+offset_bottom = 936.5625
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Own/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 595
+offset_bottom = 168.5625
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Own/Left"]
+layout_mode = 0
+offset_left = 604
+offset_top = 1074.5625
+offset_right = 2365
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Toolbar" type="Control" parent="Geometry/Own/Left"]
+layout_mode = 0
+offset_left = 604
+offset_top = 1005.5625
+offset_right = 2365
+offset_bottom = 1065.5625
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Own/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 774
+offset_right = 595
+offset_bottom = 1218
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Own/Left"]
+layout_mode = 0
+offset_left = 12
+offset_top = 948.5625
+offset_right = 589
+offset_bottom = 996.5625
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Own/Left"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 604
+offset_top = 1074.5625
+offset_right = 2365
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 604
+offset_top = 1074.5625
+offset_right = 2365
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 604
+offset_top = 1074.5625
+offset_right = 2365
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 151.28125
+offset_right = 1765.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 151.28125
+offset_right = 1765.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 151.28125
+offset_right = 1765.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 151.28125
+offset_right = 1765.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="Right" type="Control" parent="Geometry/Own"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Own/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 1767
+offset_bottom = 996.5625
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Own/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 6
+offset_right = 2365
+offset_bottom = 762
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Own/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 774
+offset_right = 2365
+offset_bottom = 936.5625
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Own/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 180.5625
+offset_right = 2365
+offset_bottom = 936.5625
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Own/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 6
+offset_right = 2365
+offset_bottom = 168.5625
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Own/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Toolbar" type="Control" parent="Geometry/Own/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1005.5625
+offset_right = 1767
+offset_bottom = 1065.5625
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Own/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 774
+offset_right = 2365
+offset_bottom = 1218
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Own/Right"]
+layout_mode = 0
+offset_left = 1782
+offset_top = 948.5625
+offset_right = 2359
+offset_bottom = 996.5625
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Own/Right"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 151.28125
+offset_right = 1765.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 151.28125
+offset_right = 1765.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 151.28125
+offset_right = 1765.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 605.5
+offset_top = 151.28125
+offset_right = 1765.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="Footer" type="Control" parent="Geometry"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1773
+offset_bottom = 1332.5625
+mouse_filter = 2
+
+[node name="Left" type="Control" parent="Geometry/Footer"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Footer/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 1767
+offset_bottom = 996.5625
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Footer/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 762
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Footer/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 774
+offset_right = 6
+offset_bottom = 774.0
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Footer/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 18.0
+offset_right = 6
+offset_bottom = 774.0
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Footer/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6.0
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Footer/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Toolbar" type="Control" parent="Geometry/Footer/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1005.5625
+offset_right = 1767
+offset_bottom = 1065.5625
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Footer/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 774
+offset_right = 6
+offset_bottom = 1218
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Footer/Left"]
+layout_mode = 0
+offset_left = 1723
+offset_top = 1006.5625
+offset_right = 1763
+offset_bottom = 1036.5625
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Footer/Left"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 268.28125
+offset_right = 1466.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 268.28125
+offset_right = 1466.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 268.28125
+offset_right = 1466.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 268.28125
+offset_right = 1466.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="Right" type="Control" parent="Geometry/Footer"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Footer/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 1767
+offset_bottom = 996.5625
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Footer/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 6
+offset_right = 1776
+offset_bottom = 762
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Footer/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 774
+offset_right = 1776
+offset_bottom = 774.0
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Footer/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 18.0
+offset_right = 1776
+offset_bottom = 774.0
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Footer/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 6
+offset_right = 1776
+offset_bottom = 6.0
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Footer/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Toolbar" type="Control" parent="Geometry/Footer/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1005.5625
+offset_right = 1767
+offset_bottom = 1065.5625
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Footer/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 774
+offset_right = 1776
+offset_bottom = 1218
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Footer/Right"]
+layout_mode = 0
+offset_left = 1723
+offset_top = 1006.5625
+offset_right = 1763
+offset_bottom = 1036.5625
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Footer/Right"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 268.28125
+offset_right = 1466.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 268.28125
+offset_right = 1466.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 268.28125
+offset_right = 1466.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 268.28125
+offset_right = 1466.5
+offset_bottom = 968.28125
+mouse_filter = 2
+
+[node name="Off" type="Control" parent="Geometry"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1773
+offset_bottom = 1002.5625
+mouse_filter = 2
+
+[node name="Left" type="Control" parent="Geometry/Off"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Off/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 1767
+offset_bottom = 996.5625
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Off/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 762
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Off/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 774
+offset_right = 6
+offset_bottom = 774.0
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Off/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 18.0
+offset_right = 6
+offset_bottom = 774.0
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Off/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6.0
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Off/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Toolbar" type="Control" parent="Geometry/Off/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1005.5625
+offset_right = 1767
+offset_bottom = 1065.5625
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Off/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 774
+offset_right = 6
+offset_bottom = 1218
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Off/Left"]
+layout_mode = 0
+offset_left = 1723
+offset_top = 10
+offset_right = 1763
+offset_bottom = 50
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Off/Left"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 151.28125
+offset_right = 1466.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 151.28125
+offset_right = 1466.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 151.28125
+offset_right = 1466.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 151.28125
+offset_right = 1466.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="Right" type="Control" parent="Geometry/Off"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Off/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 1767
+offset_bottom = 996.5625
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Off/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 6
+offset_right = 1776
+offset_bottom = 762
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Off/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 774
+offset_right = 1776
+offset_bottom = 774.0
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Off/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 18.0
+offset_right = 1776
+offset_bottom = 774.0
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Off/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 6
+offset_right = 1776
+offset_bottom = 6.0
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Off/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Toolbar" type="Control" parent="Geometry/Off/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1005.5625
+offset_right = 1767
+offset_bottom = 1065.5625
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Off/Right"]
+layout_mode = 0
+offset_left = 1776
+offset_top = 774
+offset_right = 1776
+offset_bottom = 1218
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Off/Right"]
+layout_mode = 0
+offset_left = 1723
+offset_top = 10
+offset_right = 1763
+offset_bottom = 50
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Off/Right"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1074.5625
+offset_right = 1767
+offset_bottom = 1326.5625
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 151.28125
+offset_right = 1466.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 151.28125
+offset_right = 1466.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 151.28125
+offset_right = 1466.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 306.5
+offset_top = 151.28125
+offset_right = 1466.5
+offset_bottom = 851.28125
+mouse_filter = 2
+
+[node name="Mobile" type="Control" parent="Geometry"]
+layout_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="Both" type="Control" parent="Geometry/Mobile"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1984.24
+offset_bottom = 1180.19
+mouse_filter = 2
+
+[node name="Left" type="Control" parent="Geometry/Mobile/Both"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Mobile/Both/Left"]
+layout_mode = 0
+offset_left = 698.24
+offset_top = 6
+offset_right = 1978.24
+offset_bottom = 726
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Mobile/Both/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 689.24
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Mobile/Both/Left"]
+layout_mode = 0
+offset_left = 698.24
+offset_top = 735
+offset_right = 1978.24
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Mobile/Both/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 689.24
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Mobile/Both/Left"]
+layout_mode = 0
+offset_left = 698.24
+offset_top = 735
+offset_right = 1978.24
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Mobile/Both/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 891.96
+offset_right = 1978.24
+offset_bottom = 1174.19
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Mobile/Both/Left"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Mobile/Both/Left"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Mobile/Both/Left"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="Right" type="Control" parent="Geometry/Mobile/Both"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Mobile/Both/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 1286
+offset_bottom = 726
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Mobile/Both/Right"]
+layout_mode = 0
+offset_left = 1295
+offset_top = 6
+offset_right = 1978.24
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Mobile/Both/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 735
+offset_right = 1286
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Mobile/Both/Right"]
+layout_mode = 0
+offset_left = 1295
+offset_top = 6
+offset_right = 1978.24
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Mobile/Both/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 735
+offset_right = 1286
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Mobile/Both/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 891.96
+offset_right = 1978.24
+offset_bottom = 1174.19
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Mobile/Both/Right"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Mobile/Both/Right"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Mobile/Both/Right"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 170.1
+offset_right = 1622.12
+offset_bottom = 1010.1
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Mobile"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1984.24
+offset_bottom = 888.96
+mouse_filter = 2
+
+[node name="Left" type="Control" parent="Geometry/Mobile/Own"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Mobile/Own/Left"]
+layout_mode = 0
+offset_left = 698.24
+offset_top = 6
+offset_right = 1978.24
+offset_bottom = 726
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Mobile/Own/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 689.24
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Mobile/Own/Left"]
+layout_mode = 0
+offset_left = 698.24
+offset_top = 735
+offset_right = 1978.24
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Mobile/Own/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 689.24
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Mobile/Own/Left"]
+layout_mode = 0
+offset_left = 698.24
+offset_top = 735
+offset_right = 1978.24
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Mobile/Own/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 891.96
+offset_right = 1978.24
+offset_bottom = 1174.19
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Mobile/Own/Left"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Mobile/Own/Left"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Mobile/Own/Left"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="Right" type="Control" parent="Geometry/Mobile/Own"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Mobile/Own/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 1286
+offset_bottom = 726
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Mobile/Own/Right"]
+layout_mode = 0
+offset_left = 1295
+offset_top = 6
+offset_right = 1978.24
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Mobile/Own/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 735
+offset_right = 1286
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Mobile/Own/Right"]
+layout_mode = 0
+offset_left = 1295
+offset_top = 6
+offset_right = 1978.24
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Mobile/Own/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 735
+offset_right = 1286
+offset_bottom = 882.96
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Mobile/Own/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 891.96
+offset_right = 1978.24
+offset_bottom = 1174.19
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Mobile/Own/Right"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Mobile/Own/Right"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Mobile/Own/Right"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
+layout_mode = 0
+offset_left = 362.12
+offset_top = 24.48
+offset_right = 1622.12
+offset_bottom = 864.48
+mouse_filter = 2
+
+[node name="Footer" type="Control" parent="Geometry/Mobile"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1773
+offset_bottom = 993
+mouse_filter = 2
+
+[node name="Left" type="Control" parent="Geometry/Mobile/Footer"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Mobile/Footer/Left"]
+layout_mode = 0
+offset_left = 246.5
+offset_top = 6
+offset_right = 1526.5
+offset_bottom = 726
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Mobile/Footer/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Mobile/Footer/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Mobile/Footer/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Mobile/Footer/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Mobile/Footer/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 735
+offset_right = 1767
+offset_bottom = 987
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Mobile/Footer/Left"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Mobile/Footer/Left"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Mobile/Footer/Left"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="Right" type="Control" parent="Geometry/Mobile/Footer"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Mobile/Footer/Right"]
+layout_mode = 0
+offset_left = 246.5
+offset_top = 6
+offset_right = 1526.5
+offset_bottom = 726
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Mobile/Footer/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Mobile/Footer/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Mobile/Footer/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Mobile/Footer/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Mobile/Footer/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 735
+offset_right = 1767
+offset_bottom = 987
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Mobile/Footer/Right"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Mobile/Footer/Right"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Mobile/Footer/Right"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
+layout_mode = 0
+offset_left = 256.5
+offset_top = 76.5
+offset_right = 1516.5
+offset_bottom = 916.5
+mouse_filter = 2
+
+[node name="Off" type="Control" parent="Geometry/Mobile"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1292
+offset_bottom = 732
+mouse_filter = 2
+
+[node name="Left" type="Control" parent="Geometry/Mobile/Off"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Mobile/Off/Left"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6
+offset_right = 1286.0
+offset_bottom = 726
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Mobile/Off/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Mobile/Off/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Mobile/Off/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Mobile/Off/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Mobile/Off/Left"]
+layout_mode = 0
+offset_left = 6
+offset_top = 735
+offset_right = 1767
+offset_bottom = 987
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Mobile/Off/Left"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Mobile/Off/Left"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Mobile/Off/Left"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Right" type="Control" parent="Geometry/Mobile/Off"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Stage" type="Control" parent="Geometry/Mobile/Off/Right"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6
+offset_right = 1286.0
+offset_bottom = 726
+mouse_filter = 2
+
+[node name="Own" type="Control" parent="Geometry/Mobile/Off/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="Log" type="Control" parent="Geometry/Mobile/Off/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="OwnSwapped" type="Control" parent="Geometry/Mobile/Off/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="LogSwapped" type="Control" parent="Geometry/Mobile/Off/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 6
+offset_bottom = 6
+mouse_filter = 2
+
+[node name="Rival" type="Control" parent="Geometry/Mobile/Off/Right"]
+layout_mode = 0
+offset_left = 6
+offset_top = 735
+offset_right = 1767
+offset_bottom = 987
+mouse_filter = 2
+
+[node name="InlineTools" type="Control" parent="Geometry/Mobile/Off/Right"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Corner" type="Control" parent="Geometry/Mobile/Off/Right"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Menus" type="Control" parent="Geometry/Mobile/Off/Right"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Directory" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="State" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Shortcuts" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="BattleBackground" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="BattleMusic" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Preferences" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 1276.0
+offset_bottom = 720.0
+mouse_filter = 2
+
+[node name="Layout" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 2371
+offset_bottom = 1332.5625
+mouse_filter = 2
+
+[node name="StageBounds" type="Control" parent="Layout"]
+layout_mode = 0
+offset_left = 604
+offset_top = 6
+offset_right = 2365
+offset_bottom = 996.5625
+mouse_filter = 2
+
+[node name="OwnPanel" type="Panel" parent="Layout"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 595
+offset_bottom = 762
+mouse_filter = 2
+theme_type_variation = &"InspectorRoster"
+
+[node name="Collapse" type="Button" parent="Layout/OwnPanel"]
+layout_mode = 0
+offset_left = 521
+offset_top = 3
+offset_right = 581
+offset_bottom = 29
+mouse_filter = 2
+visible = false
+mouse_filter = 0
+text = "收起"
+icon = ExtResource("up")
+metadata/up = ExtResource("up")
+metadata/down = ExtResource("down")
+
+[node name="Roster" type="GridContainer" parent="Layout/OwnPanel"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 583
+offset_bottom = 750
+mouse_filter = 2
+columns = 2
+theme_override_constants/h_separation = 9
+theme_override_constants/v_separation = 12
+
+[node name="Pet0" parent="Layout/OwnPanel/Roster" instance=ExtResource("cell")]
+layout_mode = 2
+metadata/position = 1
+
+[node name="Pet1" parent="Layout/OwnPanel/Roster" instance=ExtResource("cell")]
+layout_mode = 2
+metadata/position = 2
+
+[node name="Pet2" parent="Layout/OwnPanel/Roster" instance=ExtResource("cell")]
+layout_mode = 2
+metadata/position = 3
+
+[node name="Pet3" parent="Layout/OwnPanel/Roster" instance=ExtResource("cell")]
+layout_mode = 2
+metadata/position = 4
+
+[node name="Pet4" parent="Layout/OwnPanel/Roster" instance=ExtResource("cell")]
+layout_mode = 2
+metadata/position = 5
+
+[node name="Pet5" parent="Layout/OwnPanel/Roster" instance=ExtResource("cell")]
+layout_mode = 2
+metadata/position = 6
+
+[node name="Error" type="Label" parent="Layout/OwnPanel"]
+layout_mode = 0
+offset_left = 8
+offset_top = 6
+offset_right = 581
+offset_bottom = 750
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+autowrap_mode = 2
+
+[node name="DigestPanel" type="Panel" parent="Layout"]
+layout_mode = 0
+offset_left = 6
+offset_top = 774
+offset_right = 595
+offset_bottom = 1326.5625
+mouse_filter = 2
+theme_type_variation = &"InspectorPanel"
+
+[node name="Header" type="HBoxContainer" parent="Layout/DigestPanel"]
+layout_mode = 0
+offset_left = 8
+offset_top = 6
+offset_right = 581
+offset_bottom = 34
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Layout/DigestPanel/Header"]
+layout_mode = 2
+mouse_filter = 2
+text = "战斗简报"
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="ConciseTab" type="Button" parent="Layout/DigestPanel/Header"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+toggle_mode = true
+button_pressed = true
+text = "简洁"
+theme_override_font_sizes/font_size = 12
+theme_type_variation = &"InspectorToolPlainTab"
+
+[node name="FullTab" type="Button" parent="Layout/DigestPanel/Header"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+toggle_mode = true
+button_pressed = false
+text = "全信息"
+theme_override_font_sizes/font_size = 12
+theme_type_variation = &"InspectorToolPlainTab"
+
+[node name="HeaderSpacer" type="Control" parent="Layout/DigestPanel/Header"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="JumpLatest" type="Button" parent="Layout/DigestPanel/Header"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+text = "最新"
+theme_override_font_sizes/font_size = 12
+
+[node name="TimelineScroll" type="ScrollContainer" parent="Layout/DigestPanel"]
+layout_mode = 0
+offset_left = 8
+offset_top = 38
+offset_right = 38
+offset_bottom = 544
+mouse_filter = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+mouse_filter = 1
+
+[node name="TimelineText" type="RichTextLabel" parent="Layout/DigestPanel/TimelineScroll"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 13
+
+[node name="Scroll" type="ScrollContainer" parent="Layout/DigestPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 60
+offset_top = 38
+offset_right = -8
+offset_bottom = -8
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="Text" type="RichTextLabel" parent="Layout/DigestPanel/Scroll"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+mouse_filter = 1
+theme_override_font_sizes/normal_font_size = 15
+
+[node name="RoundScroll" type="ScrollContainer" parent="Layout/DigestPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 60
+offset_top = 38
+offset_right = -8
+offset_bottom = -8
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+mouse_filter = 1
+visible = false
+
+[node name="RoundView" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="TopSpacer" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 0)
+size_flags_horizontal = 3
+
+[node name="Round0" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+visible = false
+theme_override_constants/separation = 10
+
+[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DigestRoundHeader"
+
+[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(20, 20)
+
+[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 20
+offset_bottom = 20
+mouse_filter = 2
+theme_type_variation = &"DigestNodeRing"
+
+[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 14
+offset_bottom = 14
+mouse_filter = 2
+theme_type_variation = &"DigestNodeDot"
+
+[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+
+[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+visible = false
+horizontal_alignment = 1
+autowrap_mode = 3
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 12)
+size_flags_horizontal = 3
+
+[node name="Round1" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+visible = false
+theme_override_constants/separation = 10
+
+[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DigestRoundHeader"
+
+[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(20, 20)
+
+[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 20
+offset_bottom = 20
+mouse_filter = 2
+theme_type_variation = &"DigestNodeRing"
+
+[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 14
+offset_bottom = 14
+mouse_filter = 2
+theme_type_variation = &"DigestNodeDot"
+
+[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+
+[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+visible = false
+horizontal_alignment = 1
+autowrap_mode = 3
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 12)
+size_flags_horizontal = 3
+
+[node name="Round2" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+visible = false
+theme_override_constants/separation = 10
+
+[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DigestRoundHeader"
+
+[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(20, 20)
+
+[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 20
+offset_bottom = 20
+mouse_filter = 2
+theme_type_variation = &"DigestNodeRing"
+
+[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 14
+offset_bottom = 14
+mouse_filter = 2
+theme_type_variation = &"DigestNodeDot"
+
+[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+
+[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+visible = false
+horizontal_alignment = 1
+autowrap_mode = 3
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 12)
+size_flags_horizontal = 3
+
+[node name="Round3" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+visible = false
+theme_override_constants/separation = 10
+
+[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DigestRoundHeader"
+
+[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(20, 20)
+
+[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 20
+offset_bottom = 20
+mouse_filter = 2
+theme_type_variation = &"DigestNodeRing"
+
+[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 14
+offset_bottom = 14
+mouse_filter = 2
+theme_type_variation = &"DigestNodeDot"
+
+[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+
+[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+visible = false
+horizontal_alignment = 1
+autowrap_mode = 3
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 12)
+size_flags_horizontal = 3
+
+[node name="Round4" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+visible = false
+theme_override_constants/separation = 10
+
+[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DigestRoundHeader"
+
+[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(20, 20)
+
+[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 20
+offset_bottom = 20
+mouse_filter = 2
+theme_type_variation = &"DigestNodeRing"
+
+[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 14
+offset_bottom = 14
+mouse_filter = 2
+theme_type_variation = &"DigestNodeDot"
+
+[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+
+[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+visible = false
+horizontal_alignment = 1
+autowrap_mode = 3
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 12)
+size_flags_horizontal = 3
+
+[node name="Round5" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+visible = false
+theme_override_constants/separation = 10
+
+[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DigestRoundHeader"
+
+[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(20, 20)
+
+[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 20
+offset_bottom = 20
+mouse_filter = 2
+theme_type_variation = &"DigestNodeRing"
+
+[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 14
+offset_bottom = 14
+mouse_filter = 2
+theme_type_variation = &"DigestNodeDot"
+
+[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+
+[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+visible = false
+horizontal_alignment = 1
+autowrap_mode = 3
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 12)
+size_flags_horizontal = 3
+
+[node name="Round6" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+visible = false
+theme_override_constants/separation = 10
+
+[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DigestRoundHeader"
+
+[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(20, 20)
+
+[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 20
+offset_bottom = 20
+mouse_filter = 2
+theme_type_variation = &"DigestNodeRing"
+
+[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 14
+offset_bottom = 14
+mouse_filter = 2
+theme_type_variation = &"DigestNodeDot"
+
+[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+
+[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+visible = false
+horizontal_alignment = 1
+autowrap_mode = 3
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 12)
+size_flags_horizontal = 3
+
+[node name="Round7" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+visible = false
+theme_override_constants/separation = 10
+
+[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DigestRoundHeader"
+
+[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(20, 20)
+
+[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 20
+offset_bottom = 20
+mouse_filter = 2
+theme_type_variation = &"DigestNodeRing"
+
+[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader/Content/Node"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 14
+offset_bottom = 14
+mouse_filter = 2
+theme_type_variation = &"DigestNodeDot"
+
+[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+
+[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader/Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 12
+
+[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7"]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+visible = false
+horizontal_alignment = 1
+autowrap_mode = 3
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 12)
+size_flags_horizontal = 3
+
+[node name="BottomSpacer" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 0)
+size_flags_horizontal = 3
+
+[node name="Failure" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+visible = false
+autowrap_mode = 3
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+
+[node name="RivalPanel" type="Panel" parent="Layout"]
+layout_mode = 0
+offset_left = 604
+offset_top = 1074.5625
+offset_right = 2365
+offset_bottom = 1326.5625
+mouse_filter = 2
+theme_type_variation = &"InspectorRoster"
+
+[node name="Roster" type="GridContainer" parent="Layout/RivalPanel"]
+layout_mode = 0
+offset_left = 6
+offset_top = 6
+offset_right = 1755
+offset_bottom = 246
+mouse_filter = 2
+columns = 6
+theme_override_constants/h_separation = 9
+
+[node name="Pet0" parent="Layout/RivalPanel/Roster" instance=ExtResource("cell")]
+layout_mode = 2
+metadata/position = 1
+
+[node name="Pet1" parent="Layout/RivalPanel/Roster" instance=ExtResource("cell")]
+layout_mode = 2
+metadata/position = 2
+
+[node name="Pet2" parent="Layout/RivalPanel/Roster" instance=ExtResource("cell")]
+layout_mode = 2
+metadata/position = 3
+
+[node name="Pet3" parent="Layout/RivalPanel/Roster" instance=ExtResource("cell")]
+layout_mode = 2
+metadata/position = 4
+
+[node name="Pet4" parent="Layout/RivalPanel/Roster" instance=ExtResource("cell")]
+layout_mode = 2
+metadata/position = 5
+
+[node name="Pet5" parent="Layout/RivalPanel/Roster" instance=ExtResource("cell")]
+layout_mode = 2
+metadata/position = 6
+
+[node name="Error" type="Label" parent="Layout/RivalPanel"]
+layout_mode = 0
+offset_left = 8
+offset_top = 6
+offset_right = 1753
+offset_bottom = 246
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+autowrap_mode = 2
+
+[node name="SettingsButton" type="Button" parent="Layout"]
+layout_mode = 0
+offset_left = 12
+offset_top = 1278.5625
+offset_right = 589
+offset_bottom = 1326.5625
+mouse_filter = 2
+mouse_filter = 0
+icon = ExtResource("settings")
+text = "设置与工具"
+tooltip_text = "设置与工具"
+
+[node name="InlineTools" parent="Layout" instance=ExtResource("dashboard")]
+layout_mode = 0
+offset_left = 6
+offset_top = 774
+offset_right = 595
+offset_bottom = 1218
+
+[node name="QuickBar" type="Panel" parent="Layout"]
+layout_mode = 0
+offset_left = 604
+offset_top = 1005.5625
+offset_right = 2365
+offset_bottom = 1065.5625
+mouse_filter = 2
+mouse_filter = 0
+theme_type_variation = &"InspectorRoster"
+
+[node name="AutoRecovery" type="Button" parent="Layout/QuickBar"]
+layout_mode = 0
+offset_left = 12
+offset_top = 9
+offset_right = 248
+offset_bottom = 51
+mouse_filter = 2
+mouse_filter = 0
+toggle_mode = true
+text = "战后恢复 · 关闭"
+theme_type_variation = &"InspectorToolTab"
+theme_override_font_sizes/font_size = 18
+
+[node name="ActionDivider" type="VSeparator" parent="Layout/QuickBar"]
+layout_mode = 0
+offset_left = 564
+offset_top = 18
+offset_right = 566
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="SessionDivider" type="VSeparator" parent="Layout/QuickBar"]
+layout_mode = 0
+offset_left = 1457
+offset_top = 18
+offset_right = 1459
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="RecoverAll" type="Button" parent="Layout/QuickBar"]
+layout_mode = 0
+offset_left = 264
+offset_top = 9
+offset_right = 400
+offset_bottom = 51
+mouse_filter = 2
+mouse_filter = 0
+text = "一键恢复"
+theme_override_font_sizes/font_size = 18
+theme_type_variation = &"InspectorToolTab"
+toggle_mode = false
+
+[node name="StoreAll" type="Button" parent="Layout/QuickBar"]
+layout_mode = 0
+offset_left = 412
+offset_top = 9
+offset_right = 548
+offset_bottom = 51
+mouse_filter = 2
+mouse_filter = 0
+text = "一键入库"
+theme_override_font_sizes/font_size = 18
+theme_type_variation = &"InspectorToolTab"
+toggle_mode = false
+
+[node name="Inspect" type="Button" parent="Layout/QuickBar"]
+layout_mode = 0
+offset_left = 590
+offset_top = 9
+offset_right = 694
+offset_bottom = 51
+mouse_filter = 2
+mouse_filter = 0
+text = "透视"
+theme_override_font_sizes/font_size = 18
+theme_type_variation = &"InspectorToolPlainTab"
+toggle_mode = true
+
+[node name="PrepareState" type="Button" parent="Layout/QuickBar"]
+layout_mode = 0
+offset_left = 706
+offset_top = 9
+offset_right = 838
+offset_bottom = 51
+mouse_filter = 2
+mouse_filter = 0
+text = "压状态"
+theme_override_font_sizes/font_size = 18
+theme_type_variation = &"InspectorToolPlainTab"
+toggle_mode = true
+
+[node name="PrepareBattle" type="Button" parent="Layout/QuickBar"]
+layout_mode = 0
+offset_left = 850
+offset_top = 9
+offset_right = 1006
+offset_bottom = 51
+mouse_filter = 2
+mouse_filter = 0
+text = "战前准备"
+theme_override_font_sizes/font_size = 18
+theme_type_variation = &"InspectorToolPlainTab"
+toggle_mode = true
+
+[node name="More" type="Button" parent="Layout/QuickBar"]
+layout_mode = 0
+offset_left = 1018
+offset_top = 9
+offset_right = 1162
+offset_bottom = 51
+mouse_filter = 2
+mouse_filter = 0
+text = "更多功能"
+theme_override_font_sizes/font_size = 18
+theme_type_variation = &"InspectorToolPlainTab"
+toggle_mode = true
+
+[node name="Appearance" type="Button" parent="Layout/QuickBar"]
+layout_mode = 0
+offset_left = 1180
+offset_top = 9
+offset_right = 1336
+offset_bottom = 51
+mouse_filter = 2
+mouse_filter = 0
+text = "切为深色"
+theme_override_font_sizes/font_size = 18
+theme_type_variation = &"InspectorToolTab"
+toggle_mode = false
+
+[node name="SwitchServer" type="Button" parent="Layout/QuickBar"]
+layout_mode = 0
+offset_left = 1481
+offset_top = 9
+offset_right = 1605
+offset_bottom = 51
+mouse_filter = 2
+mouse_filter = 0
+text = "换服"
+theme_override_font_sizes/font_size = 18
+theme_type_variation = &"InspectorToolTab"
+toggle_mode = false
+
+[node name="Relogin" type="Button" parent="Layout/QuickBar"]
+layout_mode = 0
+offset_left = 1621
+offset_top = 9
+offset_right = 1745
+offset_bottom = 51
+mouse_filter = 2
+mouse_filter = 0
+text = "重登"
+theme_override_font_sizes/font_size = 18
+theme_type_variation = &"InspectorToolTab"
+toggle_mode = false
+
+[node name="ToolbarLayouts" type="Control" parent="Layout"]
+layout_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="Standard" type="Control" parent="Layout/ToolbarLayouts"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1761
+offset_bottom = 60
+mouse_filter = 2
+metadata/theme = ExtResource("theme")
+metadata/font_size = 18
+
+[node name="AutoRecovery" type="Control" parent="Layout/ToolbarLayouts/Standard"]
+layout_mode = 0
+offset_left = 12
+offset_top = 9
+offset_right = 248
+offset_bottom = 51
+mouse_filter = 2
+metadata/shown = true
+
+[node name="RecoverAll" type="Control" parent="Layout/ToolbarLayouts/Standard"]
+layout_mode = 0
+offset_left = 264
+offset_top = 9
+offset_right = 400
+offset_bottom = 51
+mouse_filter = 2
+metadata/shown = true
+
+[node name="StoreAll" type="Control" parent="Layout/ToolbarLayouts/Standard"]
+layout_mode = 0
+offset_left = 412
+offset_top = 9
+offset_right = 548
+offset_bottom = 51
+mouse_filter = 2
+metadata/shown = true
+
+[node name="Inspect" type="Control" parent="Layout/ToolbarLayouts/Standard"]
+layout_mode = 0
+offset_left = 590
+offset_top = 9
+offset_right = 694
+offset_bottom = 51
+mouse_filter = 2
+metadata/shown = true
+
+[node name="PrepareState" type="Control" parent="Layout/ToolbarLayouts/Standard"]
+layout_mode = 0
+offset_left = 706
+offset_top = 9
+offset_right = 838
+offset_bottom = 51
+mouse_filter = 2
+metadata/shown = true
+
+[node name="PrepareBattle" type="Control" parent="Layout/ToolbarLayouts/Standard"]
+layout_mode = 0
+offset_left = 850
+offset_top = 9
+offset_right = 1006
+offset_bottom = 51
+mouse_filter = 2
+metadata/shown = true
+
+[node name="More" type="Control" parent="Layout/ToolbarLayouts/Standard"]
+layout_mode = 0
+offset_left = 1018
+offset_top = 9
+offset_right = 1162
+offset_bottom = 51
+mouse_filter = 2
+metadata/shown = true
+
+[node name="Appearance" type="Control" parent="Layout/ToolbarLayouts/Standard"]
+layout_mode = 0
+offset_left = 1180
+offset_top = 9
+offset_right = 1336
+offset_bottom = 51
+mouse_filter = 2
+metadata/shown = true
+
+[node name="SwitchServer" type="Control" parent="Layout/ToolbarLayouts/Standard"]
+layout_mode = 0
+offset_left = 1481
+offset_top = 9
+offset_right = 1605
+offset_bottom = 51
+mouse_filter = 2
+metadata/shown = true
+
+[node name="Relogin" type="Control" parent="Layout/ToolbarLayouts/Standard"]
+layout_mode = 0
+offset_left = 1621
+offset_top = 9
+offset_right = 1745
+offset_bottom = 51
+mouse_filter = 2
+metadata/shown = true
+
+[node name="ActionDivider" type="Control" parent="Layout/ToolbarLayouts/Standard"]
+layout_mode = 0
+offset_left = 564
+offset_top = 18
+offset_right = 566
+offset_bottom = 42
+mouse_filter = 2
+metadata/shown = true
+
+[node name="SessionDivider" type="Control" parent="Layout/ToolbarLayouts/Standard"]
+layout_mode = 0
+offset_left = 1457
+offset_top = 18
+offset_right = 1459
+offset_bottom = 42
+mouse_filter = 2
+metadata/shown = true
+
+[node name="SettingsPanel" type="Panel" parent="Layout"]
+layout_mode = 0
+offset_left = 604
+offset_top = 1074.5625
+offset_right = 2365
+offset_bottom = 1326.5625
+mouse_filter = 2
+visible = false
+mouse_filter = 0
+theme_type_variation = &"InspectorRoster"
+
+[node name="Title" type="Label" parent="Layout/SettingsPanel"]
+layout_mode = 0
+offset_left = 18
+offset_top = 6
+offset_right = 318
+offset_bottom = 38
+mouse_filter = 2
+text = "设置与工具"
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 20
+
+[node name="Close" type="Button" parent="Layout/SettingsPanel"]
+layout_mode = 1
+offset_left = -156
+offset_top = 6
+offset_right = -12
+offset_bottom = 38
+mouse_filter = 2
+visible = false
+anchor_left = 1.0
+anchor_right = 1.0
+mouse_filter = 0
+text = "返回透视"
+tooltip_text = "Esc 返回"
+theme_type_variation = &"InspectorActionButton"
+
+[node name="PopupBody" type="Panel" parent="Layout/SettingsPanel"]
+layout_mode = 1
+mouse_filter = 2
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 46.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"InspectorToolCard"
+
+[node name="Content" type="MarginContainer" parent="Layout/SettingsPanel"]
+layout_mode = 1
+mouse_filter = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="ContentLayouts" type="Control" parent="Layout/SettingsPanel"]
+layout_mode = 0
+mouse_filter = 2
+visible = false
+
+[node name="State" type="Control" parent="Layout/SettingsPanel/ContentLayouts"]
+layout_mode = 0
+mouse_filter = 2
+offset_top = 6
+metadata/content_margin = 6
+metadata/panel_style = SubResource("preparation_panel")
+
+[node name="Other" type="Control" parent="Layout/SettingsPanel/ContentLayouts"]
+layout_mode = 0
+mouse_filter = 2
+offset_top = 46
+metadata/content_margin = 6
+
+[node name="Directory" type="MarginContainer" parent="Layout/SettingsPanel/Content"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/DesktopFooterTools.tscn"
+mounted_name = "DirectoryView"
+
+[node name="SettingsShield" type="Panel" parent="Layout"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 2371
+offset_bottom = 1332.5625
+mouse_filter = 2
+visible = false
+mouse_filter = 0
+theme_type_variation = &"InspectorModalBackdrop"
+
+[node name="SettingsModal" type="Panel" parent="Layout"]
+layout_mode = 0
+offset_left = 605
+offset_top = 316
+offset_right = 1765
+offset_bottom = 1016
+mouse_filter = 2
+visible = false
+mouse_filter = 0
+theme_type_variation = &"InspectorModalWindow"
+
+[node name="Window" parent="Layout/SettingsModal" instance=ExtResource("preferences")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Tooltip" parent="." instance=ExtResource("tooltip")]
+theme = ExtResource("theme")
+
+[node name="HoverDelay" type="Timer" parent="."]
+one_shot = true
+wait_time = 0.2
+
+[node name="HoverHide" type="Timer" parent="."]
+one_shot = true
+wait_time = 0.15

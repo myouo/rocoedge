@@ -1,0 +1,335 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e90cd293dd0e7dc5e34e94185d2822307728df42eb06a40dbeb3356f8558ecf2.tres" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d5b88a5b744a22603e574448fa996cda2f88b0e1593511b67dcc4d63fa0ceafa.tres" id="background"]
+[ext_resource type="Theme" path="res://Themes/OfficialSystemControls.tres" id="theme"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="2"]
+[ext_resource type="Script" path="res://Scripts/Shell/official_free_pvp_arena.gd" id="3"]
+[node name="OfficialFreePvpArena" type="Control"]
+layout_mode = 3
+offset_right = 1600.0
+offset_bottom = 900.0
+theme = ExtResource("theme")
+script = ExtResource("3")
+
+[node name="PresenceRefreshTimer" type="Timer" parent="."]
+wait_time = 8.0
+
+[node name="Backdrop" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+texture = ExtResource("background")
+expand_mode = 1
+mouse_filter = 0
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Panel" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 130.0
+offset_right = 1310.0
+offset_bottom = 806.0
+texture = ExtResource("1")
+patch_margin_left = 32
+patch_margin_top = 32
+patch_margin_right = 32
+patch_margin_bottom = 32
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 155.0
+offset_right = 1090.0
+offset_bottom = 207.0
+text = "绿野擂台 · 自由对战"
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.06, 0.31, 0.62, 1)
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 220.0
+offset_right = 1300.0
+offset_bottom = 265.0
+text = "正在进入绿野擂台…"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 22
+
+[node name="Page" type="Label" parent="."]
+layout_mode = 0
+offset_left = 720.0
+offset_top = 688.0
+offset_right = 880.0
+offset_bottom = 730.0
+text = "1 / 1"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+
+[node name="PlayerRow0" type="Control" parent="."]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 260.0
+offset_right = 1278.0
+offset_bottom = 312.0
+
+[node name="Name" type="Label" parent="PlayerRow0"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 7.0
+offset_right = 520.0
+offset_bottom = 55.0
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.06, 0.31, 0.62, 1)
+
+[node name="PkStatus" type="Label" parent="PlayerRow0"]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 7.0
+offset_right = 740.0
+offset_bottom = 55.0
+text = "PK 状态：—"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="Pk" type="Button" parent="PlayerRow0"]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 4.0
+offset_right = 902.0
+offset_bottom = 58.0
+text = "PK"
+theme_override_font_sizes/font_size = 24
+
+[node name="PlayerRow1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 320.0
+offset_right = 1278.0
+offset_bottom = 372.0
+
+[node name="Name" type="Label" parent="PlayerRow1"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 7.0
+offset_right = 520.0
+offset_bottom = 55.0
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.06, 0.31, 0.62, 1)
+
+[node name="PkStatus" type="Label" parent="PlayerRow1"]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 7.0
+offset_right = 740.0
+offset_bottom = 55.0
+text = "PK 状态：—"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="Pk" type="Button" parent="PlayerRow1"]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 4.0
+offset_right = 902.0
+offset_bottom = 58.0
+text = "PK"
+theme_override_font_sizes/font_size = 24
+
+[node name="PlayerRow2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 380.0
+offset_right = 1278.0
+offset_bottom = 432.0
+
+[node name="Name" type="Label" parent="PlayerRow2"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 7.0
+offset_right = 520.0
+offset_bottom = 55.0
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.06, 0.31, 0.62, 1)
+
+[node name="PkStatus" type="Label" parent="PlayerRow2"]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 7.0
+offset_right = 740.0
+offset_bottom = 55.0
+text = "PK 状态：—"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="Pk" type="Button" parent="PlayerRow2"]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 4.0
+offset_right = 902.0
+offset_bottom = 58.0
+text = "PK"
+theme_override_font_sizes/font_size = 24
+
+[node name="PlayerRow3" type="Control" parent="."]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 440.0
+offset_right = 1278.0
+offset_bottom = 492.0
+
+[node name="Name" type="Label" parent="PlayerRow3"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 7.0
+offset_right = 520.0
+offset_bottom = 55.0
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.06, 0.31, 0.62, 1)
+
+[node name="PkStatus" type="Label" parent="PlayerRow3"]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 7.0
+offset_right = 740.0
+offset_bottom = 55.0
+text = "PK 状态：—"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="Pk" type="Button" parent="PlayerRow3"]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 4.0
+offset_right = 902.0
+offset_bottom = 58.0
+text = "PK"
+theme_override_font_sizes/font_size = 24
+
+[node name="PlayerRow4" type="Control" parent="."]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 500.0
+offset_right = 1278.0
+offset_bottom = 552.0
+
+[node name="Name" type="Label" parent="PlayerRow4"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 7.0
+offset_right = 520.0
+offset_bottom = 55.0
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.06, 0.31, 0.62, 1)
+
+[node name="PkStatus" type="Label" parent="PlayerRow4"]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 7.0
+offset_right = 740.0
+offset_bottom = 55.0
+text = "PK 状态：—"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="Pk" type="Button" parent="PlayerRow4"]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 4.0
+offset_right = 902.0
+offset_bottom = 58.0
+text = "PK"
+theme_override_font_sizes/font_size = 24
+
+[node name="PlayerRow5" type="Control" parent="."]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 560.0
+offset_right = 1278.0
+offset_bottom = 612.0
+
+[node name="Name" type="Label" parent="PlayerRow5"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 7.0
+offset_right = 520.0
+offset_bottom = 55.0
+vertical_alignment = 1
+text_overrun_behavior = 3
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.06, 0.31, 0.62, 1)
+
+[node name="PkStatus" type="Label" parent="PlayerRow5"]
+layout_mode = 0
+offset_left = 536.0
+offset_top = 7.0
+offset_right = 740.0
+offset_bottom = 55.0
+text = "PK 状态：—"
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 22
+mouse_filter = 2
+
+[node name="Pk" type="Button" parent="PlayerRow5"]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 4.0
+offset_right = 902.0
+offset_bottom = 58.0
+text = "PK"
+theme_override_font_sizes/font_size = 24
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 353.0
+offset_top = 675.0
+offset_right = 498.0
+offset_bottom = 734.0
+text = "返回"
+theme_override_font_sizes/font_size = 23
+
+[node name="Previous" type="Button" parent="."]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 675.0
+offset_right = 655.0
+offset_bottom = 734.0
+text = "上一页"
+theme_override_font_sizes/font_size = 23
+
+[node name="Next" type="Button" parent="."]
+layout_mode = 0
+offset_left = 925.0
+offset_top = 675.0
+offset_right = 1070.0
+offset_bottom = 734.0
+text = "下一页"
+theme_override_font_sizes/font_size = 23
+
+[node name="Refresh" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1090.0
+offset_top = 675.0
+offset_right = 1235.0
+offset_bottom = 734.0
+text = "刷新"
+theme_override_font_sizes/font_size = 23

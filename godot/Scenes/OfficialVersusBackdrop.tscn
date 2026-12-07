@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/231de248611774fa851e270bbc49b8b496fb41eedce08638dd78d71dbea7434d.tres" id="backdrop"]
+
+[node name="OfficialVersusBackdrop" type="TextureRect"]
+layout_mode = 3
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+texture = ExtResource("backdrop")
+expand_mode = 1
+stretch_mode = 0
+metadata/deferred_ui_properties = PackedStringArray("texture")

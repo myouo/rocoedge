@@ -1,0 +1,1680 @@
+[gd_scene load_steps=32 format=3]
+[ext_resource type="Script" path="res://Scripts/Bag/bag_training_panel.gd" id="panel"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Theme" path="res://Themes/OfficialSystemControls.tres" id="targets_theme"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-filter-atlas.png" id="target_atlas"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialTrainingHelp.tscn" id="help"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCommonAlert.tscn" id="alert"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/127d8f592cb82f01c50ea6e23403fda76038c452ed5cab0f077c3523ebafebf6.tres" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="atlas_1"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(563, 2502, 880, 571)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("atlas_1")
+region = Rect2(440, 662, 163, 34)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("atlas_1")
+region = Rect2(67, 662, 61, 38)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1405, 606, 38, 44)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas_1")
+region = Rect2(243, 606, 125, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1541, 606, 101, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1116, 704, 355, 8)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+atlas = ExtResource("atlas_1")
+region = Rect2(175, 662, 39, 38)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+atlas = ExtResource("atlas_1")
+region = Rect2(218, 662, 39, 38)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_9"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1357, 606, 44, 44)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_10"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1744, 606, 30, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_11"]
+atlas = ExtResource("atlas_1")
+region = Rect2(338, 662, 31, 35)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_12"]
+atlas = ExtResource("atlas_1")
+region = Rect2(792, 662, 31, 33)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_13"]
+atlas = ExtResource("atlas_1")
+region = Rect2(722, 662, 31, 34)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_14"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1403, 662, 31, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_15"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1696, 662, 33, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_16"]
+atlas = ExtResource("atlas_1")
+region = Rect2(998, 416, 86, 85)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_17"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1516, 662, 39, 30)
+filter_clip = true
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="AtlasTexture" id="target_plate"]
+atlas = ExtResource("target_atlas")
+region = Rect2(840, 2, 184, 50)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="target_button"]
+texture = SubResource("target_plate")
+texture_margin_left = 12.0
+texture_margin_right = 12.0
+texture_margin_top = 10.0
+texture_margin_bottom = 10.0
+content_margin_left = 6.0
+content_margin_right = 6.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[node name="BagTrainingPanel" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+script = ExtResource("panel")
+visible = false
+z_index = 300
+mouse_filter = 2
+
+[node name="Blocker" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0, 0, 0, 0.18)
+mouse_filter = 0
+
+[node name="Source_0_img_bg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 360
+offset_top = 164.5
+offset_right = 1240
+offset_bottom = 735.5
+texture = SubResource("frame_0")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Source_1_img_title" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 718.5
+offset_top = 203
+offset_right = 881.5
+offset_bottom = 237
+texture = SubResource("frame_1")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_2_img_bg1" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 731.5
+offset_top = 431
+offset_right = 792.5
+offset_bottom = 469
+texture = SubResource("frame_2")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_3_img_bg2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 731.5
+offset_top = 537
+offset_right = 792.5
+offset_bottom = 575
+texture = SubResource("frame_2")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_4_img_bg3" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 731.5
+offset_top = 483
+offset_right = 792.5
+offset_bottom = 521
+texture = SubResource("frame_2")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_5_img_bg4" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 731.5
+offset_top = 377
+offset_right = 792.5
+offset_bottom = 415
+texture = SubResource("frame_2")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_6_img_bg5" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 731.5
+offset_top = 323
+offset_right = 792.5
+offset_bottom = 361
+texture = SubResource("frame_2")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_7_img_bg6" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 731.5
+offset_top = 269
+offset_right = 792.5
+offset_bottom = 307
+texture = SubResource("frame_2")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_8_img_nuli" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 599
+offset_top = 424
+offset_right = 637
+offset_bottom = 468
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_9_img_nuli-001" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 599
+offset_top = 478
+offset_right = 637
+offset_bottom = 522
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_10_img_nuli-002" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 599
+offset_top = 530
+offset_right = 637
+offset_bottom = 574
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_11_img_nuli-003" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 599
+offset_top = 370
+offset_right = 637
+offset_bottom = 414
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_12_img_nuli-004" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 599
+offset_top = 318
+offset_right = 637
+offset_bottom = 362
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_13_img_nuli-005" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 599
+offset_top = 264
+offset_right = 637
+offset_bottom = 308
+texture = SubResource("frame_3")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="saveChangeBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 737.5
+offset_top = 663
+offset_right = 862.5
+offset_bottom = 713
+texture_normal = SubResource("frame_4")
+texture_disabled = SubResource("frame_4")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="saveChangeBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="saveChangeBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 125
+offset_bottom = 50
+texture = SubResource("frame_4")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="forgetBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 623.5
+offset_top = 604
+offset_right = 724.5
+offset_bottom = 644
+texture_normal = SubResource("frame_5")
+texture_disabled = SubResource("frame_5")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="forgetBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 101
+offset_bottom = 40
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="forgetBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 101
+offset_bottom = 40
+texture = SubResource("frame_5")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_16_img_line" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 824.5
+offset_top = 444
+offset_right = 1179.5
+offset_bottom = 452
+texture = SubResource("frame_6")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_17_img_line-001" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 824.5
+offset_top = 552
+offset_right = 1179.5
+offset_bottom = 560
+texture = SubResource("frame_6")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_18_img_line-002" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 824.5
+offset_top = 498
+offset_right = 1179.5
+offset_bottom = 506
+texture = SubResource("frame_6")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_19_img_line-003" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 824.5
+offset_top = 390
+offset_right = 1179.5
+offset_bottom = 398
+texture = SubResource("frame_6")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_20_img_line-004" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 824.5
+offset_top = 338
+offset_right = 1179.5
+offset_bottom = 346
+texture = SubResource("frame_6")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_21_img_line-005" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 824.5
+offset_top = 284
+offset_right = 1179.5
+offset_bottom = 292
+texture = SubResource("frame_6")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btn_0" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1156.5
+offset_top = 269
+offset_right = 1195.5
+offset_bottom = 307
+texture_normal = SubResource("frame_7")
+texture_disabled = SubResource("frame_7")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="btn_0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_0/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_7")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btn_1" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1156.5
+offset_top = 323
+offset_right = 1195.5
+offset_bottom = 361
+texture_normal = SubResource("frame_7")
+texture_disabled = SubResource("frame_7")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="btn_1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_7")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btn_2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1156.5
+offset_top = 375
+offset_right = 1195.5
+offset_bottom = 413
+texture_normal = SubResource("frame_7")
+texture_disabled = SubResource("frame_7")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="btn_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_2/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_7")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btn_3" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1156.5
+offset_top = 429
+offset_right = 1195.5
+offset_bottom = 467
+texture_normal = SubResource("frame_7")
+texture_disabled = SubResource("frame_7")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="btn_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_3/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_7")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btn_4" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1156.5
+offset_top = 483
+offset_right = 1195.5
+offset_bottom = 521
+texture_normal = SubResource("frame_7")
+texture_disabled = SubResource("frame_7")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="btn_4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_4/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_7")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btn_5" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1156.5
+offset_top = 537
+offset_right = 1195.5
+offset_bottom = 575
+texture_normal = SubResource("frame_7")
+texture_disabled = SubResource("frame_7")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="btn_5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btn_5/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_7")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btnm_0" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 800.5
+offset_top = 269
+offset_right = 839.5
+offset_bottom = 307
+texture_normal = SubResource("frame_8")
+texture_disabled = SubResource("frame_8")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="btnm_0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnm_0/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_8")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btnm_1" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 800.5
+offset_top = 323
+offset_right = 839.5
+offset_bottom = 361
+texture_normal = SubResource("frame_8")
+texture_disabled = SubResource("frame_8")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="btnm_1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnm_1/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_8")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btnm_2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 800.5
+offset_top = 375
+offset_right = 839.5
+offset_bottom = 413
+texture_normal = SubResource("frame_8")
+texture_disabled = SubResource("frame_8")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="btnm_2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnm_2/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_8")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btnm_3" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 800.5
+offset_top = 429
+offset_right = 839.5
+offset_bottom = 467
+texture_normal = SubResource("frame_8")
+texture_disabled = SubResource("frame_8")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="btnm_3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnm_3/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_8")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btnm_4" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 800.5
+offset_top = 483
+offset_right = 839.5
+offset_bottom = 521
+texture_normal = SubResource("frame_8")
+texture_disabled = SubResource("frame_8")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="btnm_4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnm_4/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_8")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="btnm_5" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 800.5
+offset_top = 537
+offset_right = 839.5
+offset_bottom = 575
+texture_normal = SubResource("frame_8")
+texture_disabled = SubResource("frame_8")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="btnm_5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="btnm_5/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 39
+offset_bottom = 38
+texture = SubResource("frame_8")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="explainBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 504
+offset_top = 200
+offset_right = 548
+offset_bottom = 244
+texture_normal = SubResource("frame_9")
+texture_disabled = SubResource("frame_9")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="explainBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="explainBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 44
+offset_bottom = 44
+texture = SubResource("frame_9")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_41_img_sudu" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 401
+offset_top = 532
+offset_right = 431
+offset_bottom = 572
+texture = SubResource("frame_10")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_42_img_wufang" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 400.5
+offset_top = 482.5
+offset_right = 431.5
+offset_bottom = 517.5
+texture = SubResource("frame_11")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_43_img_mogong" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 400.5
+offset_top = 429.5
+offset_right = 431.5
+offset_bottom = 462.5
+texture = SubResource("frame_12")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_44_img_mofang" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 400.5
+offset_top = 375
+offset_right = 431.5
+offset_bottom = 409
+texture = SubResource("frame_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Source_45_img_wugong" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 400.5
+offset_top = 322.5
+offset_right = 431.5
+offset_bottom = 353.5
+texture = SubResource("frame_14")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="lab-003" type="Label" parent="."]
+layout_mode = 0
+offset_left = 442
+offset_top = 372
+offset_right = 521
+offset_bottom = 408
+text = "物防："
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="lab-005" type="Label" parent="."]
+layout_mode = 0
+offset_left = 442
+offset_top = 426
+offset_right = 521
+offset_bottom = 462
+text = "魔攻："
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="lab-006" type="Label" parent="."]
+layout_mode = 0
+offset_left = 442
+offset_top = 478
+offset_right = 521
+offset_bottom = 514
+text = "魔防："
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="lab-004" type="Label" parent="."]
+layout_mode = 0
+offset_left = 442
+offset_top = 532
+offset_right = 521
+offset_bottom = 568
+text = "速度："
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="SpeedText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 508
+offset_top = 532
+offset_right = 608
+offset_bottom = 568
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="MagicDefenseText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 508
+offset_top = 480
+offset_right = 608
+offset_bottom = 516
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="MagicAttackText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 508
+offset_top = 428
+offset_right = 608
+offset_bottom = 464
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="PhysicalDefenseText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 508
+offset_top = 374
+offset_right = 608
+offset_bottom = 410
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="PhysicalAttackText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 508
+offset_top = 322
+offset_right = 608
+offset_bottom = 358
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="lab-002" type="Label" parent="."]
+layout_mode = 0
+offset_left = 442
+offset_top = 320
+offset_right = 521
+offset_bottom = 356
+text = "物攻："
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="EnergyText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 508
+offset_top = 268
+offset_right = 608
+offset_bottom = 304
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="lab-001" type="Label" parent="."]
+layout_mode = 0
+offset_left = 442
+offset_top = 266
+offset_right = 521
+offset_bottom = 302
+text = "精力："
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="Source_58_img_jingli" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 399.5
+offset_top = 272
+offset_right = 432.5
+offset_bottom = 300
+texture = SubResource("frame_15")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="StriveSpeedText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 646
+offset_top = 532
+offset_right = 731
+offset_bottom = 568
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="StriveMagicDefenseText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 646
+offset_top = 480
+offset_right = 731
+offset_bottom = 516
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="StriveMagicAttackText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 646
+offset_top = 428
+offset_right = 731
+offset_bottom = 464
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="StrivePhysicalDefenseText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 646
+offset_top = 374
+offset_right = 731
+offset_bottom = 410
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="StrivePhysicalAttackText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 646
+offset_top = 322
+offset_right = 731
+offset_bottom = 358
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="StriveEnergyText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 646
+offset_top = 268
+offset_right = 731
+offset_bottom = 304
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="allEnergyText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 568
+offset_top = 608
+offset_right = 718
+offset_bottom = 644
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="lab-007" type="Label" parent="."]
+layout_mode = 0
+offset_left = 446
+offset_top = 606
+offset_right = 578
+offset_bottom = 642
+text = "总努力值："
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="txt_surplus" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1062
+offset_top = 608
+offset_right = 1212
+offset_bottom = 644
+text = ""
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="lab-008" type="Label" parent="."]
+layout_mode = 0
+offset_left = 838
+offset_top = 606.62
+offset_right = 1074
+offset_bottom = 641.38
+text = "剩余未分配努力值："
+mouse_filter = 2
+clip_text = true
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+
+[node name="closeBtn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1171
+offset_top = 147.5
+offset_right = 1257
+offset_bottom = 232.5
+texture_normal = SubResource("frame_16")
+texture_disabled = SubResource("frame_16")
+ignore_texture_size = true
+script = ExtResource("button")
+hit_uses_full_rect = true
+z_index = 3
+
+[node name="ButtonContent" type="Control" parent="closeBtn"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 85
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="closeBtn/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 85
+texture = SubResource("frame_16")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="EffortInput0" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 732
+offset_top = 270.5
+offset_right = 792
+offset_bottom = 305.5
+text = "0"
+max_length = 3
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/focus = SubResource("empty")
+theme_override_constants/minimum_character_width = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.0431373, 0.0196078, 0.584314, 1)
+z_index = 2
+
+[node name="EffortSlider0" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = 840
+offset_top = 270.5
+offset_right = 1030
+offset_bottom = 305.5
+max_value = 255
+step = 1
+theme_override_styles/slider = SubResource("empty")
+z_index = 1
+theme_override_styles/grabber_area = SubResource("empty")
+theme_override_styles/grabber_area_highlight = SubResource("empty")
+theme_override_icons/grabber = SubResource("frame_17")
+theme_override_icons/grabber_highlight = SubResource("frame_17")
+
+[node name="EffortTarget0_128" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1038
+offset_top = 270.5
+offset_right = 1092
+offset_bottom = 305.5
+text = "128"
+disabled = true
+theme = ExtResource("targets_theme")
+z_index = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("target_button")
+theme_override_styles/hover = SubResource("target_button")
+theme_override_styles/pressed = SubResource("target_button")
+theme_override_styles/disabled = SubResource("target_button")
+
+[node name="EffortTarget0_252" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1098
+offset_top = 270.5
+offset_right = 1152
+offset_bottom = 305.5
+text = "252"
+disabled = true
+theme = ExtResource("targets_theme")
+z_index = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("target_button")
+theme_override_styles/hover = SubResource("target_button")
+theme_override_styles/pressed = SubResource("target_button")
+theme_override_styles/disabled = SubResource("target_button")
+
+[node name="EffortInput1" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 732
+offset_top = 324.5
+offset_right = 792
+offset_bottom = 359.5
+text = "0"
+max_length = 3
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/focus = SubResource("empty")
+theme_override_constants/minimum_character_width = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.0431373, 0.0196078, 0.584314, 1)
+z_index = 2
+
+[node name="EffortSlider1" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = 840
+offset_top = 324.5
+offset_right = 1030
+offset_bottom = 359.5
+max_value = 255
+step = 1
+theme_override_styles/slider = SubResource("empty")
+z_index = 1
+theme_override_styles/grabber_area = SubResource("empty")
+theme_override_styles/grabber_area_highlight = SubResource("empty")
+theme_override_icons/grabber = SubResource("frame_17")
+theme_override_icons/grabber_highlight = SubResource("frame_17")
+
+[node name="EffortTarget1_128" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1038
+offset_top = 324.5
+offset_right = 1092
+offset_bottom = 359.5
+text = "128"
+disabled = true
+theme = ExtResource("targets_theme")
+z_index = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("target_button")
+theme_override_styles/hover = SubResource("target_button")
+theme_override_styles/pressed = SubResource("target_button")
+theme_override_styles/disabled = SubResource("target_button")
+
+[node name="EffortTarget1_252" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1098
+offset_top = 324.5
+offset_right = 1152
+offset_bottom = 359.5
+text = "252"
+disabled = true
+theme = ExtResource("targets_theme")
+z_index = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("target_button")
+theme_override_styles/hover = SubResource("target_button")
+theme_override_styles/pressed = SubResource("target_button")
+theme_override_styles/disabled = SubResource("target_button")
+
+[node name="EffortInput2" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 732
+offset_top = 376.5
+offset_right = 792
+offset_bottom = 411.5
+text = "0"
+max_length = 3
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/focus = SubResource("empty")
+theme_override_constants/minimum_character_width = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.0431373, 0.0196078, 0.584314, 1)
+z_index = 2
+
+[node name="EffortSlider2" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = 840
+offset_top = 376.5
+offset_right = 1030
+offset_bottom = 411.5
+max_value = 255
+step = 1
+theme_override_styles/slider = SubResource("empty")
+z_index = 1
+theme_override_styles/grabber_area = SubResource("empty")
+theme_override_styles/grabber_area_highlight = SubResource("empty")
+theme_override_icons/grabber = SubResource("frame_17")
+theme_override_icons/grabber_highlight = SubResource("frame_17")
+
+[node name="EffortTarget2_128" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1038
+offset_top = 376.5
+offset_right = 1092
+offset_bottom = 411.5
+text = "128"
+disabled = true
+theme = ExtResource("targets_theme")
+z_index = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("target_button")
+theme_override_styles/hover = SubResource("target_button")
+theme_override_styles/pressed = SubResource("target_button")
+theme_override_styles/disabled = SubResource("target_button")
+
+[node name="EffortTarget2_252" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1098
+offset_top = 376.5
+offset_right = 1152
+offset_bottom = 411.5
+text = "252"
+disabled = true
+theme = ExtResource("targets_theme")
+z_index = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("target_button")
+theme_override_styles/hover = SubResource("target_button")
+theme_override_styles/pressed = SubResource("target_button")
+theme_override_styles/disabled = SubResource("target_button")
+
+[node name="EffortInput3" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 732
+offset_top = 430.5
+offset_right = 792
+offset_bottom = 465.5
+text = "0"
+max_length = 3
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/focus = SubResource("empty")
+theme_override_constants/minimum_character_width = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.0431373, 0.0196078, 0.584314, 1)
+z_index = 2
+
+[node name="EffortSlider3" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = 840
+offset_top = 430.5
+offset_right = 1030
+offset_bottom = 465.5
+max_value = 255
+step = 1
+theme_override_styles/slider = SubResource("empty")
+z_index = 1
+theme_override_styles/grabber_area = SubResource("empty")
+theme_override_styles/grabber_area_highlight = SubResource("empty")
+theme_override_icons/grabber = SubResource("frame_17")
+theme_override_icons/grabber_highlight = SubResource("frame_17")
+
+[node name="EffortTarget3_128" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1038
+offset_top = 430.5
+offset_right = 1092
+offset_bottom = 465.5
+text = "128"
+disabled = true
+theme = ExtResource("targets_theme")
+z_index = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("target_button")
+theme_override_styles/hover = SubResource("target_button")
+theme_override_styles/pressed = SubResource("target_button")
+theme_override_styles/disabled = SubResource("target_button")
+
+[node name="EffortTarget3_252" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1098
+offset_top = 430.5
+offset_right = 1152
+offset_bottom = 465.5
+text = "252"
+disabled = true
+theme = ExtResource("targets_theme")
+z_index = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("target_button")
+theme_override_styles/hover = SubResource("target_button")
+theme_override_styles/pressed = SubResource("target_button")
+theme_override_styles/disabled = SubResource("target_button")
+
+[node name="EffortInput4" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 732
+offset_top = 484.5
+offset_right = 792
+offset_bottom = 519.5
+text = "0"
+max_length = 3
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/focus = SubResource("empty")
+theme_override_constants/minimum_character_width = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.0431373, 0.0196078, 0.584314, 1)
+z_index = 2
+
+[node name="EffortSlider4" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = 840
+offset_top = 484.5
+offset_right = 1030
+offset_bottom = 519.5
+max_value = 255
+step = 1
+theme_override_styles/slider = SubResource("empty")
+z_index = 1
+theme_override_styles/grabber_area = SubResource("empty")
+theme_override_styles/grabber_area_highlight = SubResource("empty")
+theme_override_icons/grabber = SubResource("frame_17")
+theme_override_icons/grabber_highlight = SubResource("frame_17")
+
+[node name="EffortTarget4_128" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1038
+offset_top = 484.5
+offset_right = 1092
+offset_bottom = 519.5
+text = "128"
+disabled = true
+theme = ExtResource("targets_theme")
+z_index = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("target_button")
+theme_override_styles/hover = SubResource("target_button")
+theme_override_styles/pressed = SubResource("target_button")
+theme_override_styles/disabled = SubResource("target_button")
+
+[node name="EffortTarget4_252" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1098
+offset_top = 484.5
+offset_right = 1152
+offset_bottom = 519.5
+text = "252"
+disabled = true
+theme = ExtResource("targets_theme")
+z_index = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("target_button")
+theme_override_styles/hover = SubResource("target_button")
+theme_override_styles/pressed = SubResource("target_button")
+theme_override_styles/disabled = SubResource("target_button")
+
+[node name="EffortInput5" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 732
+offset_top = 538.5
+offset_right = 792
+offset_bottom = 573.5
+text = "0"
+max_length = 3
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/focus = SubResource("empty")
+theme_override_constants/minimum_character_width = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.0431373, 0.0196078, 0.584314, 1)
+z_index = 2
+
+[node name="EffortSlider5" type="HSlider" parent="."]
+layout_mode = 0
+offset_left = 840
+offset_top = 538.5
+offset_right = 1030
+offset_bottom = 573.5
+max_value = 255
+step = 1
+theme_override_styles/slider = SubResource("empty")
+z_index = 1
+theme_override_styles/grabber_area = SubResource("empty")
+theme_override_styles/grabber_area_highlight = SubResource("empty")
+theme_override_icons/grabber = SubResource("frame_17")
+theme_override_icons/grabber_highlight = SubResource("frame_17")
+
+[node name="EffortTarget5_128" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1038
+offset_top = 538.5
+offset_right = 1092
+offset_bottom = 573.5
+text = "128"
+disabled = true
+theme = ExtResource("targets_theme")
+z_index = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("target_button")
+theme_override_styles/hover = SubResource("target_button")
+theme_override_styles/pressed = SubResource("target_button")
+theme_override_styles/disabled = SubResource("target_button")
+
+[node name="EffortTarget5_252" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1098
+offset_top = 538.5
+offset_right = 1152
+offset_bottom = 573.5
+text = "252"
+disabled = true
+theme = ExtResource("targets_theme")
+z_index = 2
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("target_button")
+theme_override_styles/hover = SubResource("target_button")
+theme_override_styles/pressed = SubResource("target_button")
+theme_override_styles/disabled = SubResource("target_button")
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 0
+offset_left = 430
+offset_top = 738
+offset_right = 1170
+offset_bottom = 772
+mouse_filter = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0,0.31,0.7,1)
+
+[node name="TrainingHelp" parent="." instance=ExtResource("help")]
+z_index = 10
+
+[node name="ForgetConfirmation" parent="." instance=ExtResource("alert")]
+z_index = 10
+
+[node name="ForgetUnavailable" parent="." instance=ExtResource("alert")]
+z_index = 10
+
+[node name="Feedback" parent="saveChangeBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="forgetBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_0" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_2" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_3" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_4" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btn_5" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnm_0" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnm_1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnm_2" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnm_3" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnm_4" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="btnm_5" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="explainBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="closeBtn" instance=ExtResource("button_feedback")]

@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Widgets/text_context_menu.gd" id="script"]
+[ext_resource type="Theme" path="res://Themes/TextContextMenu.tres" id="theme"]
+
+[node name="TextContextMenu" type="Node" groups=["rocoedge_text_context_menus"]]
+script = ExtResource("script")
+
+[node name="Menu" type="PopupMenu" parent="."]
+theme = ExtResource("theme")
+item_count = 3
+item_0/text = "剪切"
+item_0/id = 0
+item_1/text = "复制"
+item_1/id = 1
+item_2/text = "粘贴"
+item_2/id = 2

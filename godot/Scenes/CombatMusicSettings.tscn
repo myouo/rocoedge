@@ -1,0 +1,100 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Settings/combat_music_settings.gd" id="script"]
+
+[node name="CombatMusicSettings" type="ScrollContainer"]
+layout_mode = 3
+custom_minimum_size = Vector2(276, 188)
+horizontal_scroll_mode = 0
+script = ExtResource("script")
+embedded = true
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Back" type="Button" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+visible = false
+
+[node name="Current" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = "当前：官方战斗音乐"
+vertical_alignment = 1
+text_overrun_behavior = 3
+custom_minimum_size = Vector2(0, 26)
+autowrap_mode = 3
+text_overrun_behavior = 0
+theme_override_font_sizes/font_size = 16
+
+[node name="Status" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+visible = false
+autowrap_mode = 3
+text_overrun_behavior = 0
+theme_override_font_sizes/font_size = 14
+
+[node name="Mute" type="CheckBox" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 38)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+text = "静音战斗音乐"
+theme_override_font_sizes/font_size = 16
+
+[node name="Actions" type="HBoxContainer" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Import" type="Button" parent="Content/Actions"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 40)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 3
+text = "选择音频"
+theme_type_variation = &"InspectorToolPrimary"
+theme_override_font_sizes/font_size = 15
+
+[node name="Reset" type="Button" parent="Content/Actions"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(0, 40)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+size_flags_horizontal = 3
+text = "恢复默认"
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 15
+
+[node name="ImportHint" type="Label" parent="Content"]
+layout_mode = 2
+mouse_filter = 2
+text = "支持 MP3、OGG、WAV（不超过 32 MiB），选择后本地保存并实时生效。"
+vertical_alignment = 1
+text_overrun_behavior = 3
+custom_minimum_size = Vector2(0, 44)
+autowrap_mode = 3
+text_overrun_behavior = 0
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+
+[node name="AudioPicker" type="FileDialog" parent="."]
+mouse_filter = 2
+visible = false
+title = "选择战斗音乐音频"
+file_mode = 0
+access = 2
+use_native_dialog = true
+filters = PackedStringArray("*.mp3;MP3 音频;audio/mpeg", "*.ogg;OGG 音频;audio/ogg", "*.wav;WAV 音频;audio/wav")

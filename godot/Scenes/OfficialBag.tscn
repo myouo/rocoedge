@@ -1,0 +1,2425 @@
+[gd_scene load_steps=99 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/GafPlayer.tscn" id="gaf_player"]
+[ext_resource type="Script" path="res://Scripts/Bag/official_bag.gd" id="1_bag"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="2_button"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="3_remote"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/127d8f592cb82f01c50ea6e23403fda76038c452ed5cab0f077c3523ebafebf6.tres" id="4_atlas"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="5_atlas"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="6_font"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/DFPHaiBaoW12.ttf" id="cultivation_font"]
+[ext_resource type="Texture2D" path="res://Assets/UI/Bag/cultivation.png" id="cultivation_icon"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialItemTooltip.tscn" id="7_tooltip"]
+[ext_resource type="PackedScene" path="res://Scenes/BagAttributesPanel.tscn" id="8_attributes"]
+[ext_resource type="PackedScene" path="res://Scenes/BagCompactStatsPanel.tscn" id="9_compact"]
+[ext_resource type="PackedScene" path="res://Scenes/BagSkillCards.tscn" id="10_cards"]
+[ext_resource type="PackedScene" path="res://Scenes/BagBloodlinePanel.tscn" id="11_bloodline"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBagSkillChooser.tscn" id="12_skills"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBagAppearance.tscn" id="13_appearance"]
+[ext_resource type="Script" path="res://Scripts/official_pet_preview.gd" id="14_preview"]
+[ext_resource type="PackedScene" path="res://Scenes/BagInventory.tscn" id="15_inventory"]
+[ext_resource type="PackedScene" path="res://Scenes/BagDialogs.tscn" id="16_dialogs"]
+[ext_resource type="PackedScene" path="res://Scenes/BagEquipmentStoragePanel.tscn" id="17_storage"]
+[ext_resource type="PackedScene" path="res://Scenes/BagEquipmentFilterPanel.tscn" id="18_filter"]
+[ext_resource type="PackedScene" path="res://Scenes/BagTalentRefreshResultPanel.tscn" id="19_talent"]
+[ext_resource type="PackedScene" path="res://Scenes/BagTrainingPanel.tscn" id="20_training"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialSkillStonePanel.tscn" id="21_skill_stone"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b41245fa66085e3b4a7319be4d710ba1e59fdd3ad82e1ee431dfac2a4f78eeb3.tres" id="22_recovery_bg"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/21ccd0484c8ca9c8304e7d4e936cd603397b63f9b19cc8a4fa8e4c9165892c9c.tres" id="23_recovery_check"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialAutoRecoveryTooltip.tscn" id="auto_recovery_tooltip"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialGuardianPet.tscn" id="24_guardian"]
+[ext_resource type="PackedScene" path="res://Scenes/BagTalentRefreshAssistantPanel.tscn" id="25_talent_assistant"]
+[ext_resource type="PackedScene" path="res://Scenes/BagParadiseCultivationPanel.tscn" id="26_paradise"]
+[ext_resource type="PackedScene" path="res://Scenes/BagIntimacyAllocationPanel.tscn" id="27_intimacy"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialFixTemper.tscn" id="28_fix_temper"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="sprite_0"]
+resource_local_to_scene = true
+atlas = ExtResource("4_atlas")
+region = Rect2(2, 2, 1600, 900)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_1"]
+resource_local_to_scene = true
+atlas = ExtResource("4_atlas")
+region = Rect2(2, 906, 1324, 868)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_2"]
+resource_local_to_scene = true
+atlas = ExtResource("4_atlas")
+region = Rect2(1124, 1778, 556, 719)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_3"]
+atlas = ExtResource("5_atlas")
+region = Rect2(773, 416, 221, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_4"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1493, 606, 44, 41)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_5"]
+resource_local_to_scene = true
+atlas = ExtResource("4_atlas")
+region = Rect2(1134, 3224, 549, 520)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_6"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1656, 526, 251, 55)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_7"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1475, 704, 416, 2)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_8"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1088, 416, 408, 84)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_9"]
+atlas = ExtResource("5_atlas")
+region = Rect2(884, 606, 98, 49)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_10"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1570, 416, 68, 79)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_11"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1722, 416, 66, 78)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_12"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1500, 416, 66, 80)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_13"]
+atlas = ExtResource("5_atlas")
+region = Rect2(246, 526, 68, 74)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_14"]
+atlas = ExtResource("5_atlas")
+region = Rect2(318, 526, 67, 74)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_15"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1646, 606, 94, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_16"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1154, 526, 76, 71)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_17"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1954, 416, 75, 77)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_18"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1085, 526, 65, 72)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_19"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1002, 526, 79, 72)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_20"]
+atlas = ExtResource("5_atlas")
+region = Rect2(165, 526, 77, 75)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_21"]
+atlas = ExtResource("5_atlas")
+region = Rect2(389, 526, 75, 73)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_22"]
+atlas = ExtResource("5_atlas")
+region = Rect2(2, 526, 78, 76)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_23"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1642, 416, 76, 78)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_24"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1475, 704, 416, 2)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_25"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1733, 662, 33, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_26"]
+atlas = ExtResource("5_atlas")
+region = Rect2(757, 662, 31, 34)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_27"]
+atlas = ExtResource("5_atlas")
+region = Rect2(827, 662, 31, 33)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_28"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1778, 606, 30, 40)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_29"]
+atlas = ExtResource("5_atlas")
+region = Rect2(373, 662, 31, 35)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="sprite_30"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1438, 662, 31, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="tab_0"]
+resource_local_to_scene = true
+atlas = ExtResource("4_atlas")
+region = Rect2(2, 2502, 557, 718)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="tab_1"]
+resource_local_to_scene = true
+atlas = ExtResource("4_atlas")
+region = Rect2(1330, 906, 557, 720)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="tab_2"]
+resource_local_to_scene = true
+atlas = ExtResource("4_atlas")
+region = Rect2(1124, 1778, 556, 719)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="tab_3"]
+resource_local_to_scene = true
+atlas = ExtResource("4_atlas")
+region = Rect2(2, 1778, 557, 720)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="tab_4"]
+resource_local_to_scene = true
+atlas = ExtResource("4_atlas")
+region = Rect2(563, 1778, 557, 719)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_0_normal"]
+atlas = ExtResource("5_atlas")
+region = Rect2(276, 416, 270, 106)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_0_selected"]
+atlas = ExtResource("5_atlas")
+region = Rect2(2, 416, 270, 106)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_0_dec_0"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1559, 662, 133, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_0_hp"]
+atlas = ExtResource("5_atlas")
+region = Rect2(95, 704, 127, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_1_normal"]
+atlas = ExtResource("5_atlas")
+region = Rect2(276, 416, 270, 106)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_1_selected"]
+atlas = ExtResource("5_atlas")
+region = Rect2(2, 416, 270, 106)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_1_dec_0"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1559, 662, 133, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_1_hp"]
+atlas = ExtResource("5_atlas")
+region = Rect2(95, 704, 127, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_2_normal"]
+atlas = ExtResource("5_atlas")
+region = Rect2(276, 416, 270, 106)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_2_selected"]
+atlas = ExtResource("5_atlas")
+region = Rect2(2, 416, 270, 106)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_2_dec_0"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1559, 662, 133, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_2_hp"]
+atlas = ExtResource("5_atlas")
+region = Rect2(95, 704, 127, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_3_normal"]
+atlas = ExtResource("5_atlas")
+region = Rect2(276, 416, 270, 106)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_3_selected"]
+atlas = ExtResource("5_atlas")
+region = Rect2(2, 416, 270, 106)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_3_dec_0"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1559, 662, 133, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_3_hp"]
+atlas = ExtResource("5_atlas")
+region = Rect2(95, 704, 127, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_4_normal"]
+atlas = ExtResource("5_atlas")
+region = Rect2(276, 416, 270, 106)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_4_selected"]
+atlas = ExtResource("5_atlas")
+region = Rect2(2, 416, 270, 106)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_4_dec_0"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1559, 662, 133, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_4_hp"]
+atlas = ExtResource("5_atlas")
+region = Rect2(95, 704, 127, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_5_normal"]
+atlas = ExtResource("5_atlas")
+region = Rect2(276, 416, 270, 106)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_5_selected"]
+atlas = ExtResource("5_atlas")
+region = Rect2(2, 416, 270, 106)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_5_dec_0"]
+atlas = ExtResource("5_atlas")
+region = Rect2(1559, 662, 133, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="slot_5_hp"]
+atlas = ExtResource("5_atlas")
+region = Rect2(95, 704, 127, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="auto_recovery_bg"]
+resource_local_to_scene = true
+atlas = ExtResource("22_recovery_bg")
+region = Rect2(1360, 2015, 28, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="auto_recovery_check"]
+resource_local_to_scene = true
+atlas = ExtResource("23_recovery_check")
+region = Rect2(1951, 165, 41, 34)
+filter_clip = true
+
+[sub_resource type="Animation" id="without_rebirth"]
+resource_name = "without_rebirth"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("OfficialBagCanvas/Artwork/guardianPetBtn:position:x")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [1044.5]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("OfficialBagCanvas/Artwork/offlinePracticeButton:position:x")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [1150.5]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("OfficialBagCanvas/Artwork/edenButton:position:x")
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [1256.5]}
+tracks/3/type = "value"
+tracks/3/path = NodePath("OfficialBagCanvas/Artwork/spiritStorageButton:position:x")
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [1360]}
+tracks/4/type = "value"
+tracks/4/path = NodePath("OfficialBagCanvas/Artwork/spiritRecoveryButton:position:x")
+tracks/4/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [1466]}
+tracks/5/type = "value"
+tracks/5/path = NodePath("OfficialBagCanvas/Artwork/AutoRecovery:position:x")
+tracks/5/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [1514]}
+tracks/6/type = "value"
+tracks/6/path = NodePath("OfficialBagCanvas/Artwork/rebirthBtn:visible")
+tracks/6/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [false]}
+
+[sub_resource type="Animation" id="with_rebirth"]
+resource_name = "with_rebirth"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("OfficialBagCanvas/Artwork/guardianPetBtn:position:x")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [1118.5]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("OfficialBagCanvas/Artwork/offlinePracticeButton:position:x")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [1211.5]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("OfficialBagCanvas/Artwork/edenButton:position:x")
+tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [1304.5]}
+tracks/3/type = "value"
+tracks/3/path = NodePath("OfficialBagCanvas/Artwork/spiritStorageButton:position:x")
+tracks/3/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [1399]}
+tracks/4/type = "value"
+tracks/4/path = NodePath("OfficialBagCanvas/Artwork/spiritRecoveryButton:position:x")
+tracks/4/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [1494]}
+tracks/5/type = "value"
+tracks/5/path = NodePath("OfficialBagCanvas/Artwork/AutoRecovery:position:x")
+tracks/5/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [1542]}
+tracks/6/type = "value"
+tracks/6/path = NodePath("OfficialBagCanvas/Artwork/rebirthBtn:visible")
+tracks/6/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 1, "values": [true]}
+
+[sub_resource type="AnimationLibrary" id="rebirth_layout"]
+_data = {&"without_rebirth": SubResource("without_rebirth"), &"with_rebirth": SubResource("with_rebirth")}
+
+[node name="OfficialBagView" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bag")
+
+[node name="OfficialBagCanvas" type="Control" parent="."]
+layout_mode = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+
+[node name="RebirthLayout" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("rebirth_layout")}
+
+[node name="Artwork" type="Control" parent="OfficialBagCanvas"]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Details" type="Control" parent="OfficialBagCanvas"]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="PetRoster" type="Control" parent="OfficialBagCanvas"]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="bg" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+texture = SubResource("sprite_0")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_bg1" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 266
+offset_top = 16
+offset_right = 1590
+offset_bottom = 884
+texture = SubResource("sprite_1")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="bgMC" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1022
+offset_top = 69.5
+offset_right = 1578
+offset_bottom = 788.5
+texture = SubResource("sprite_2")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 2
+metadata/tab_frame_Appearance = SubResource("tab_0")
+metadata/tab_frame_Details = SubResource("tab_1")
+metadata/tab_frame_Equipment = SubResource("tab_2")
+metadata/tab_frame_Info = SubResource("tab_3")
+metadata/tab_frame_Items = SubResource("tab_4")
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture", "metadata/tab_frame_Appearance", "metadata/tab_frame_Details", "metadata/tab_frame_Equipment", "metadata/tab_frame_Info", "metadata/tab_frame_Items")
+
+[node name="mcTitle" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 45.5
+offset_top = 23
+offset_right = 266.5
+offset_bottom = 109
+texture = SubResource("sprite_3")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 3
+mouse_filter = 2
+
+[node name="closeButton" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1518
+offset_top = 21.5
+offset_right = 1562
+offset_bottom = 62.5
+texture_normal = SubResource("sprite_4")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 4
+metadata/binding = "Close"
+script = ExtResource("2_button")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/closeButton"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/closeButton/ButtonContent"]
+layout_mode = 0
+offset_right = 44
+offset_bottom = 41
+texture = SubResource("sprite_4")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="img_bg2" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 339.5
+offset_top = 86
+offset_right = 888.5
+offset_bottom = 606
+texture = SubResource("sprite_5")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="img_titleBG" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 490.5
+offset_top = 56.5
+offset_right = 741.5
+offset_bottom = 111.5
+texture = SubResource("sprite_6")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 6
+mouse_filter = 2
+
+[node name="img_lineBG" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1054
+offset_top = 291
+offset_right = 1470
+offset_bottom = 293
+texture = SubResource("sprite_7")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 7
+metadata/tab = "Details"
+mouse_filter = 2
+
+[node name="img_raceBG" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1056
+offset_top = 350
+offset_right = 1464
+offset_bottom = 434
+texture = SubResource("sprite_8")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 8
+metadata/tab = "Details"
+mouse_filter = 2
+
+[node name="mcCheck" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 299
+offset_top = 550.5
+offset_right = 397
+offset_bottom = 599.5
+texture = SubResource("sprite_9")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 9
+metadata/following_mark = true
+mouse_filter = 2
+
+[node name="basicDetailsButtonUI" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1496
+offset_top = 120.5
+offset_right = 1564
+offset_bottom = 199.5
+texture_normal = SubResource("sprite_10")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 10
+metadata/binding = "Info"
+script = ExtResource("2_button")
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/basicDetailsButtonUI"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/basicDetailsButtonUI/ButtonContent"]
+layout_mode = 0
+offset_right = 68
+offset_bottom = 79
+texture = SubResource("sprite_10")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="propsDetailButtonUI" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1497
+offset_top = 253
+offset_right = 1563
+offset_bottom = 331
+texture_normal = SubResource("sprite_11")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 11
+metadata/binding = "Items"
+script = ExtResource("2_button")
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/propsDetailButtonUI"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/propsDetailButtonUI/ButtonContent"]
+layout_mode = 0
+offset_right = 66
+offset_bottom = 78
+texture = SubResource("sprite_11")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="equipDetailsButtonUI" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1497
+offset_top = 390
+offset_right = 1563
+offset_bottom = 470
+texture_normal = SubResource("sprite_12")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 12
+metadata/binding = "Equipment"
+script = ExtResource("2_button")
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/equipDetailsButtonUI"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/equipDetailsButtonUI/ButtonContent"]
+layout_mode = 0
+offset_right = 66
+offset_bottom = 80
+texture = SubResource("sprite_12")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="exteriorDetailsButtonUI" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1496
+offset_top = 533
+offset_right = 1564
+offset_bottom = 607
+texture_normal = SubResource("sprite_13")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 13
+metadata/binding = "Appearance"
+script = ExtResource("2_button")
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/exteriorDetailsButtonUI"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/exteriorDetailsButtonUI/ButtonContent"]
+layout_mode = 0
+offset_right = 68
+offset_bottom = 74
+texture = SubResource("sprite_13")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="dataDetailsButtonUI" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1496.5
+offset_top = 667
+offset_right = 1563.5
+offset_bottom = 741
+texture_normal = SubResource("sprite_14")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 14
+metadata/binding = "Details"
+script = ExtResource("2_button")
+hit_uses_full_rect = true
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/dataDetailsButtonUI"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/dataDetailsButtonUI/ButtonContent"]
+layout_mode = 0
+offset_right = 67
+offset_bottom = 74
+texture = SubResource("sprite_14")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="followToggleButton" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 303
+offset_top = 560
+offset_right = 397
+offset_bottom = 600
+texture_normal = SubResource("sprite_15")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 15
+metadata/binding = "Follow"
+script = ExtResource("2_button")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/followToggleButton"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/followToggleButton/ButtonContent"]
+layout_mode = 0
+offset_right = 94
+offset_bottom = 40
+texture = SubResource("sprite_15")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="setToFirstButton" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 46
+offset_top = 800.5
+offset_right = 122
+offset_bottom = 871.5
+texture_normal = SubResource("sprite_16")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 16
+metadata/binding = "SetFirst"
+script = ExtResource("2_button")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/setToFirstButton"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/setToFirstButton/ButtonContent"]
+layout_mode = 0
+offset_right = 76
+offset_bottom = 71
+texture = SubResource("sprite_16")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="moveToStorageButton" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 160.5
+offset_top = 797.5
+offset_right = 235.5
+offset_bottom = 874.5
+texture_normal = SubResource("sprite_17")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 17
+metadata/binding = "MoveToStorage"
+script = ExtResource("2_button")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/moveToStorageButton"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/moveToStorageButton/ButtonContent"]
+layout_mode = 0
+offset_right = 75
+offset_bottom = 77
+texture = SubResource("sprite_17")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="rebirthBtn" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1032.5
+offset_top = 797
+offset_right = 1097.5
+offset_bottom = 869
+texture_normal = SubResource("sprite_18")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 18
+metadata/binding = "Rebirth"
+visible = false
+script = ExtResource("2_button")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/rebirthBtn"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/rebirthBtn/ButtonContent"]
+layout_mode = 0
+offset_right = 65
+offset_bottom = 72
+texture = SubResource("sprite_18")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="guardianPetBtn" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1118.5
+offset_top = 798
+offset_right = 1197.5
+offset_bottom = 870
+texture_normal = SubResource("sprite_19")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 19
+metadata/binding = "Guardian"
+script = ExtResource("2_button")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/guardianPetBtn"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/guardianPetBtn/ButtonContent"]
+layout_mode = 0
+offset_right = 79
+offset_bottom = 72
+texture = SubResource("sprite_19")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="offlinePracticeButton" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1211.5
+offset_top = 796.5
+offset_right = 1288.5
+offset_bottom = 871.5
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 20
+metadata/binding = "Training"
+tooltip_text = "天赋培养：使用果儿糖或开心豆刷新天赋"
+hit_uses_full_rect = true
+script = ExtResource("2_button")
+dim_when_disabled = false
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/offlinePracticeButton"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/offlinePracticeButton/ButtonContent"]
+layout_mode = 0
+offset_right = 77
+offset_bottom = 75
+texture = null
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="OfficialBagCanvas/Artwork/offlinePracticeButton/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = -2
+offset_right = 77
+offset_bottom = 75
+texture = ExtResource("cultivation_icon")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Caption" type="Label" parent="OfficialBagCanvas/Artwork/offlinePracticeButton/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 37
+offset_right = 77
+offset_bottom = 75
+text = "天赋\n培养"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("cultivation_font")
+theme_override_font_sizes/font_size = 18
+theme_override_constants/line_spacing = -3
+theme_override_colors/font_color = Color(1, 0.77, 0.13, 1)
+theme_override_colors/font_outline_color = Color(0.34, 0.16, 0.02, 1)
+theme_override_constants/outline_size = 4
+mouse_filter = 2
+
+[node name="edenButton" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1304.5
+offset_top = 799.5
+offset_right = 1379.5
+offset_bottom = 872.5
+texture_normal = SubResource("sprite_21")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 21
+metadata/binding = "Garden"
+script = ExtResource("2_button")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/edenButton"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/edenButton/ButtonContent"]
+layout_mode = 0
+offset_right = 75
+offset_bottom = 73
+texture = SubResource("sprite_21")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="spiritStorageButton" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1399
+offset_top = 797.5
+offset_right = 1477
+offset_bottom = 874.5
+texture_normal = SubResource("sprite_22")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 22
+metadata/binding = "Storage"
+script = ExtResource("2_button")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/spiritStorageButton"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/spiritStorageButton/ButtonContent"]
+layout_mode = 0
+offset_right = 78
+offset_bottom = 77
+texture = SubResource("sprite_22")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="spiritRecoveryButton" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1494
+offset_top = 797
+offset_right = 1570
+offset_bottom = 875
+texture_normal = SubResource("sprite_23")
+ignore_texture_size = true
+stretch_mode = 0
+metadata/source_index = 23
+metadata/binding = "HealAll"
+script = ExtResource("2_button")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/spiritRecoveryButton"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/spiritRecoveryButton/ButtonContent"]
+layout_mode = 0
+offset_right = 76
+offset_bottom = 78
+texture = SubResource("sprite_23")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="img_lineBG_2" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1052
+offset_top = 171
+offset_right = 1468
+offset_bottom = 173
+texture = SubResource("sprite_24")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 24
+metadata/tab = "Info"
+mouse_filter = 2
+
+[node name="img_jingli" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1059.5
+offset_top = 196
+offset_right = 1092.5
+offset_bottom = 224
+texture = SubResource("sprite_25")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 25
+metadata/tab = "Info"
+mouse_filter = 2
+
+[node name="img_mofang" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1060.5
+offset_top = 297
+offset_right = 1091.5
+offset_bottom = 331
+texture = SubResource("sprite_26")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 26
+metadata/tab = "Info"
+mouse_filter = 2
+
+[node name="img_mogong" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1060.5
+offset_top = 349.5
+offset_right = 1091.5
+offset_bottom = 382.5
+texture = SubResource("sprite_27")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 27
+metadata/tab = "Info"
+mouse_filter = 2
+
+[node name="img_sudu" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1061
+offset_top = 450
+offset_right = 1091
+offset_bottom = 490
+texture = SubResource("sprite_28")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 28
+metadata/tab = "Info"
+mouse_filter = 2
+
+[node name="img_wufang" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1060.5
+offset_top = 402.5
+offset_right = 1091.5
+offset_bottom = 437.5
+texture = SubResource("sprite_29")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 29
+metadata/tab = "Info"
+mouse_filter = 2
+
+[node name="img_wugong" type="TextureRect" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+offset_left = 1060.5
+offset_top = 244.5
+offset_right = 1091.5
+offset_bottom = 275.5
+texture = SubResource("sprite_30")
+expand_mode = 1
+stretch_mode = 0
+metadata/source_index = 30
+metadata/tab = "Info"
+mouse_filter = 2
+
+[node name="AutoRecovery" type="TextureButton" parent="OfficialBagCanvas/Artwork"]
+layout_mode = 0
+visible = false
+offset_left = 1542
+offset_top = 797
+offset_right = 1570
+offset_bottom = 825
+texture_normal = SubResource("auto_recovery_bg")
+ignore_texture_size = true
+stretch_mode = 0
+z_index = 30
+metadata/binding = "AutoRecover"
+script = ExtResource("2_button")
+hit_uses_full_rect = true
+hit_padding = 8.0
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/Artwork/AutoRecovery"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/Artwork/AutoRecovery/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 28
+offset_bottom = 28
+texture = SubResource("auto_recovery_bg")
+expand_mode = 1
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Check" type="TextureRect" parent="OfficialBagCanvas/Artwork/AutoRecovery"]
+layout_mode = 0
+offset_left = -6.5
+offset_top = -3
+offset_right = 34.5
+offset_bottom = 31
+texture = SubResource("auto_recovery_check")
+expand_mode = 1
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="BagLabel_Name" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 516
+offset_top = 66
+offset_right = 716
+offset_bottom = 102
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 30
+metadata/source_index = 0
+metadata/binding = "Name"
+mouse_filter = 2
+
+[node name="BagLabel_IdCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1058
+offset_top = 110
+offset_right = 1132
+offset_bottom = 146
+text = "编号："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 1
+metadata/binding = "IdCaption"
+mouse_filter = 2
+
+[node name="BagLabel_Id" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1122
+offset_top = 110
+offset_right = 1272
+offset_bottom = 146
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 2
+metadata/binding = "Id"
+mouse_filter = 2
+
+[node name="BagLabel_SexCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1058
+offset_top = 154
+offset_right = 1132
+offset_bottom = 190
+text = "性别："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 3
+metadata/binding = "SexCaption"
+mouse_filter = 2
+
+[node name="BagLabel_Sex" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1122
+offset_top = 154
+offset_right = 1272
+offset_bottom = 190
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 4
+metadata/binding = "Sex"
+mouse_filter = 2
+
+[node name="BagLabel_GroupCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1058
+offset_top = 198
+offset_right = 1132
+offset_bottom = 234
+text = "组别："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 5
+metadata/binding = "GroupCaption"
+mouse_filter = 2
+
+[node name="BagLabel_Group" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1122
+offset_top = 198
+offset_right = 1272
+offset_bottom = 234
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 6
+metadata/binding = "Group"
+mouse_filter = 2
+
+[node name="BagLabel_EvolutionCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1058
+offset_top = 242
+offset_right = 1178
+offset_bottom = 278
+text = "下阶进化："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 7
+metadata/binding = "EvolutionCaption"
+mouse_filter = 2
+
+[node name="BagLabel_Evolution" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1166
+offset_top = 242
+offset_right = 1466
+offset_bottom = 278
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 8
+metadata/binding = "Evolution"
+mouse_filter = 2
+
+[node name="BagLabel_BaseStatsCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1058
+offset_top = 308
+offset_right = 1178
+offset_bottom = 344
+text = "种族值："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 9
+metadata/binding = "BaseStatsCaption"
+mouse_filter = 2
+
+[node name="BagLabel_BirthdayCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1058
+offset_top = 472
+offset_right = 1133
+offset_bottom = 508
+text = "生日："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 10
+metadata/binding = "BirthdayCaption"
+mouse_filter = 2
+
+[node name="BagLabel_Birthday" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1122
+offset_top = 472
+offset_right = 1462
+offset_bottom = 508
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 11
+metadata/binding = "Birthday"
+mouse_filter = 2
+
+[node name="BagLabel_HobbyCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1058
+offset_top = 518
+offset_right = 1133
+offset_bottom = 554
+text = "喜好："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 12
+metadata/binding = "HobbyCaption"
+mouse_filter = 2
+
+[node name="BagLabel_Hobby" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1122
+offset_top = 518
+offset_right = 1462
+offset_bottom = 554
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 13
+metadata/binding = "Hobby"
+mouse_filter = 2
+
+[node name="BagLabel_DescriptionCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1058
+offset_top = 562
+offset_right = 1133
+offset_bottom = 598
+text = "简介："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 14
+metadata/binding = "DescriptionCaption"
+mouse_filter = 2
+
+[node name="PetDescription" type="RichTextLabel" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1126
+offset_top = 568
+offset_right = 1466
+offset_bottom = 788
+theme_override_fonts/normal_font = ExtResource("6_font")
+theme_override_font_sizes/normal_font_size = 24
+theme_override_colors/default_color = Color(0, 0.309804, 0.698039, 1)
+metadata/source_index = 15
+metadata/binding = "Description"
+mouse_filter = 2
+
+[node name="BagLabel_HeightCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1278
+offset_top = 114
+offset_right = 1352
+offset_bottom = 150
+text = "身高："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 16
+metadata/binding = "HeightCaption"
+mouse_filter = 2
+
+[node name="BagLabel_Height" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1342
+offset_top = 114
+offset_right = 1492
+offset_bottom = 150
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 17
+metadata/binding = "Height"
+mouse_filter = 2
+
+[node name="BagLabel_WeightCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1278
+offset_top = 154
+offset_right = 1352
+offset_bottom = 190
+text = "体重："
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 18
+metadata/binding = "WeightCaption"
+mouse_filter = 2
+
+[node name="BagLabel_Weight" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1342
+offset_top = 154
+offset_right = 1492
+offset_bottom = 190
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 19
+metadata/binding = "Weight"
+mouse_filter = 2
+
+[node name="BagLabel_BaseHpCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1056
+offset_top = 354
+offset_right = 1124
+offset_bottom = 390
+text = "精力"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 20
+metadata/binding = "BaseHpCaption"
+mouse_filter = 2
+
+[node name="BagLabel_BaseAttackCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1124
+offset_top = 354
+offset_right = 1192
+offset_bottom = 390
+text = "物攻"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 21
+metadata/binding = "BaseAttackCaption"
+mouse_filter = 2
+
+[node name="BagLabel_BaseDefenseCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1192
+offset_top = 354
+offset_right = 1260
+offset_bottom = 390
+text = "物防"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 22
+metadata/binding = "BaseDefenseCaption"
+mouse_filter = 2
+
+[node name="BagLabel_BaseMagicAttackCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1260
+offset_top = 354
+offset_right = 1328
+offset_bottom = 390
+text = "魔攻"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 23
+metadata/binding = "BaseMagicAttackCaption"
+mouse_filter = 2
+
+[node name="BagLabel_BaseMagicDefenseCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1328
+offset_top = 354
+offset_right = 1396
+offset_bottom = 390
+text = "魔防"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 24
+metadata/binding = "BaseMagicDefenseCaption"
+mouse_filter = 2
+
+[node name="BagLabel_BaseSpeedCaption" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1396
+offset_top = 354
+offset_right = 1464
+offset_bottom = 390
+text = "速度"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 25
+metadata/binding = "BaseSpeedCaption"
+mouse_filter = 2
+
+[node name="BagLabel_BaseHp" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1056
+offset_top = 394
+offset_right = 1124
+offset_bottom = 430
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 26
+metadata/binding = "BaseHp"
+mouse_filter = 2
+
+[node name="BagLabel_BaseAttack" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1124
+offset_top = 394
+offset_right = 1192
+offset_bottom = 430
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 27
+metadata/binding = "BaseAttack"
+mouse_filter = 2
+
+[node name="BagLabel_BaseDefense" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1192
+offset_top = 394
+offset_right = 1260
+offset_bottom = 430
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 28
+metadata/binding = "BaseDefense"
+mouse_filter = 2
+
+[node name="BagLabel_BaseMagicAttack" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1260
+offset_top = 394
+offset_right = 1328
+offset_bottom = 430
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 29
+metadata/binding = "BaseMagicAttack"
+mouse_filter = 2
+
+[node name="BagLabel_BaseMagicDefense" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1328
+offset_top = 394
+offset_right = 1396
+offset_bottom = 430
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 30
+metadata/binding = "BaseMagicDefense"
+mouse_filter = 2
+
+[node name="BagLabel_BaseSpeed" type="Label" parent="OfficialBagCanvas/Details"]
+layout_mode = 0
+offset_left = 1396
+offset_top = 394
+offset_right = 1464
+offset_bottom = 430
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/source_index = 31
+metadata/binding = "BaseSpeed"
+mouse_filter = 2
+
+[node name="PetSlot0" type="TextureButton" parent="OfficialBagCanvas/PetRoster"]
+layout_mode = 0
+offset_left = 24
+offset_top = 116
+offset_right = 294
+offset_bottom = 222
+texture_normal = SubResource("slot_0_normal")
+texture_disabled = SubResource("slot_0_normal")
+ignore_texture_size = true
+stretch_mode = 0
+z_index = 20
+script = ExtResource("2_button")
+metadata/source_index = 0
+metadata/selected_frame = SubResource("slot_0_selected")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/PetRoster/PetSlot0"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot0/ButtonContent"]
+layout_mode = 0
+offset_right = 270
+offset_bottom = 106
+texture = SubResource("slot_0_normal")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="PetIcon" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot0/ButtonContent"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 92.0
+offset_bottom = 92.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("3_remote")
+
+[node name="Slot0Decoration0" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot0/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 68
+offset_right = 235
+offset_bottom = 96
+texture = SubResource("slot_0_dec_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot0HpBar" type="TextureProgressBar" parent="OfficialBagCanvas/PetRoster/PetSlot0/ButtonContent"]
+layout_mode = 0
+offset_left = 105
+offset_top = 71
+offset_right = 232
+offset_bottom = 93
+texture_progress = SubResource("slot_0_hp")
+max_value = 1.0
+step = 0.001
+mouse_filter = 2
+
+[node name="Slot0Name" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot0/ButtonContent"]
+layout_mode = 0
+offset_left = 104
+offset_top = 9
+offset_right = 254
+offset_bottom = 39
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 20
+metadata/binding = "Name"
+mouse_filter = 2
+
+[node name="Slot0Level" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot0/ButtonContent"]
+layout_mode = 0
+offset_left = 104
+offset_top = 40
+offset_right = 176
+offset_bottom = 64
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/binding = "Level"
+mouse_filter = 2
+
+[node name="Slot0Hp" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot0/ButtonContent"]
+layout_mode = 0
+offset_left = 105.5
+offset_top = 66
+offset_right = 230.5
+offset_bottom = 96
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 19
+metadata/binding = "Hp"
+mouse_filter = 2
+
+[node name="PetSlot1" type="TextureButton" parent="OfficialBagCanvas/PetRoster"]
+layout_mode = 0
+offset_left = 24
+offset_top = 228
+offset_right = 294
+offset_bottom = 334
+texture_normal = SubResource("slot_1_normal")
+texture_disabled = SubResource("slot_1_normal")
+ignore_texture_size = true
+stretch_mode = 0
+z_index = 20
+script = ExtResource("2_button")
+metadata/source_index = 1
+metadata/selected_frame = SubResource("slot_1_selected")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/PetRoster/PetSlot1"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot1/ButtonContent"]
+layout_mode = 0
+offset_right = 270
+offset_bottom = 106
+texture = SubResource("slot_1_normal")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="PetIcon" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot1/ButtonContent"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 92.0
+offset_bottom = 92.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("3_remote")
+
+[node name="Slot1Decoration0" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot1/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 68
+offset_right = 235
+offset_bottom = 96
+texture = SubResource("slot_1_dec_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot1HpBar" type="TextureProgressBar" parent="OfficialBagCanvas/PetRoster/PetSlot1/ButtonContent"]
+layout_mode = 0
+offset_left = 105
+offset_top = 71
+offset_right = 232
+offset_bottom = 93
+texture_progress = SubResource("slot_1_hp")
+max_value = 1.0
+step = 0.001
+mouse_filter = 2
+
+[node name="Slot1Name" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot1/ButtonContent"]
+layout_mode = 0
+offset_left = 104
+offset_top = 9
+offset_right = 254
+offset_bottom = 39
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 20
+metadata/binding = "Name"
+mouse_filter = 2
+
+[node name="Slot1Level" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot1/ButtonContent"]
+layout_mode = 0
+offset_left = 104
+offset_top = 40
+offset_right = 176
+offset_bottom = 64
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/binding = "Level"
+mouse_filter = 2
+
+[node name="Slot1Hp" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot1/ButtonContent"]
+layout_mode = 0
+offset_left = 105.5
+offset_top = 66
+offset_right = 230.5
+offset_bottom = 96
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 19
+metadata/binding = "Hp"
+mouse_filter = 2
+
+[node name="PetSlot2" type="TextureButton" parent="OfficialBagCanvas/PetRoster"]
+layout_mode = 0
+offset_left = 24
+offset_top = 340
+offset_right = 294
+offset_bottom = 446
+texture_normal = SubResource("slot_2_normal")
+texture_disabled = SubResource("slot_2_normal")
+ignore_texture_size = true
+stretch_mode = 0
+z_index = 20
+script = ExtResource("2_button")
+metadata/source_index = 2
+metadata/selected_frame = SubResource("slot_2_selected")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/PetRoster/PetSlot2"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot2/ButtonContent"]
+layout_mode = 0
+offset_right = 270
+offset_bottom = 106
+texture = SubResource("slot_2_normal")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="PetIcon" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot2/ButtonContent"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 92.0
+offset_bottom = 92.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("3_remote")
+
+[node name="Slot2Decoration0" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot2/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 68
+offset_right = 235
+offset_bottom = 96
+texture = SubResource("slot_2_dec_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot2HpBar" type="TextureProgressBar" parent="OfficialBagCanvas/PetRoster/PetSlot2/ButtonContent"]
+layout_mode = 0
+offset_left = 105
+offset_top = 71
+offset_right = 232
+offset_bottom = 93
+texture_progress = SubResource("slot_2_hp")
+max_value = 1.0
+step = 0.001
+mouse_filter = 2
+
+[node name="Slot2Name" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot2/ButtonContent"]
+layout_mode = 0
+offset_left = 104
+offset_top = 9
+offset_right = 254
+offset_bottom = 39
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 20
+metadata/binding = "Name"
+mouse_filter = 2
+
+[node name="Slot2Level" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot2/ButtonContent"]
+layout_mode = 0
+offset_left = 104
+offset_top = 40
+offset_right = 176
+offset_bottom = 64
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/binding = "Level"
+mouse_filter = 2
+
+[node name="Slot2Hp" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot2/ButtonContent"]
+layout_mode = 0
+offset_left = 105.5
+offset_top = 66
+offset_right = 230.5
+offset_bottom = 96
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 19
+metadata/binding = "Hp"
+mouse_filter = 2
+
+[node name="PetSlot3" type="TextureButton" parent="OfficialBagCanvas/PetRoster"]
+layout_mode = 0
+offset_left = 24
+offset_top = 452
+offset_right = 294
+offset_bottom = 558
+texture_normal = SubResource("slot_3_normal")
+texture_disabled = SubResource("slot_3_normal")
+ignore_texture_size = true
+stretch_mode = 0
+z_index = 20
+script = ExtResource("2_button")
+metadata/source_index = 3
+metadata/selected_frame = SubResource("slot_3_selected")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/PetRoster/PetSlot3"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot3/ButtonContent"]
+layout_mode = 0
+offset_right = 270
+offset_bottom = 106
+texture = SubResource("slot_3_normal")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="PetIcon" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot3/ButtonContent"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 92.0
+offset_bottom = 92.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("3_remote")
+
+[node name="Slot3Decoration0" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot3/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 68
+offset_right = 235
+offset_bottom = 96
+texture = SubResource("slot_3_dec_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot3HpBar" type="TextureProgressBar" parent="OfficialBagCanvas/PetRoster/PetSlot3/ButtonContent"]
+layout_mode = 0
+offset_left = 105
+offset_top = 71
+offset_right = 232
+offset_bottom = 93
+texture_progress = SubResource("slot_3_hp")
+max_value = 1.0
+step = 0.001
+mouse_filter = 2
+
+[node name="Slot3Name" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot3/ButtonContent"]
+layout_mode = 0
+offset_left = 104
+offset_top = 9
+offset_right = 254
+offset_bottom = 39
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 20
+metadata/binding = "Name"
+mouse_filter = 2
+
+[node name="Slot3Level" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot3/ButtonContent"]
+layout_mode = 0
+offset_left = 104
+offset_top = 40
+offset_right = 176
+offset_bottom = 64
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/binding = "Level"
+mouse_filter = 2
+
+[node name="Slot3Hp" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot3/ButtonContent"]
+layout_mode = 0
+offset_left = 105.5
+offset_top = 66
+offset_right = 230.5
+offset_bottom = 96
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 19
+metadata/binding = "Hp"
+mouse_filter = 2
+
+[node name="PetSlot4" type="TextureButton" parent="OfficialBagCanvas/PetRoster"]
+layout_mode = 0
+offset_left = 24
+offset_top = 564
+offset_right = 294
+offset_bottom = 670
+texture_normal = SubResource("slot_4_normal")
+texture_disabled = SubResource("slot_4_normal")
+ignore_texture_size = true
+stretch_mode = 0
+z_index = 20
+script = ExtResource("2_button")
+metadata/source_index = 4
+metadata/selected_frame = SubResource("slot_4_selected")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/PetRoster/PetSlot4"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot4/ButtonContent"]
+layout_mode = 0
+offset_right = 270
+offset_bottom = 106
+texture = SubResource("slot_4_normal")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="PetIcon" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot4/ButtonContent"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 92.0
+offset_bottom = 92.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("3_remote")
+
+[node name="Slot4Decoration0" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot4/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 68
+offset_right = 235
+offset_bottom = 96
+texture = SubResource("slot_4_dec_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot4HpBar" type="TextureProgressBar" parent="OfficialBagCanvas/PetRoster/PetSlot4/ButtonContent"]
+layout_mode = 0
+offset_left = 105
+offset_top = 71
+offset_right = 232
+offset_bottom = 93
+texture_progress = SubResource("slot_4_hp")
+max_value = 1.0
+step = 0.001
+mouse_filter = 2
+
+[node name="Slot4Name" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot4/ButtonContent"]
+layout_mode = 0
+offset_left = 104
+offset_top = 9
+offset_right = 254
+offset_bottom = 39
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 20
+metadata/binding = "Name"
+mouse_filter = 2
+
+[node name="Slot4Level" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot4/ButtonContent"]
+layout_mode = 0
+offset_left = 104
+offset_top = 40
+offset_right = 176
+offset_bottom = 64
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/binding = "Level"
+mouse_filter = 2
+
+[node name="Slot4Hp" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot4/ButtonContent"]
+layout_mode = 0
+offset_left = 105.5
+offset_top = 66
+offset_right = 230.5
+offset_bottom = 96
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 19
+metadata/binding = "Hp"
+mouse_filter = 2
+
+[node name="PetSlot5" type="TextureButton" parent="OfficialBagCanvas/PetRoster"]
+layout_mode = 0
+offset_left = 24
+offset_top = 676
+offset_right = 294
+offset_bottom = 782
+texture_normal = SubResource("slot_5_normal")
+texture_disabled = SubResource("slot_5_normal")
+ignore_texture_size = true
+stretch_mode = 0
+z_index = 20
+script = ExtResource("2_button")
+metadata/source_index = 5
+metadata/selected_frame = SubResource("slot_5_selected")
+
+[node name="ButtonContent" type="Control" parent="OfficialBagCanvas/PetRoster/PetSlot5"]
+layout_mode = 0
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot5/ButtonContent"]
+layout_mode = 0
+offset_right = 270
+offset_bottom = 106
+texture = SubResource("slot_5_normal")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="PetIcon" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot5/ButtonContent"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 92.0
+offset_bottom = 92.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("3_remote")
+
+[node name="Slot5Decoration0" type="TextureRect" parent="OfficialBagCanvas/PetRoster/PetSlot5/ButtonContent"]
+layout_mode = 0
+offset_left = 102
+offset_top = 68
+offset_right = 235
+offset_bottom = 96
+texture = SubResource("slot_5_dec_0")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Slot5HpBar" type="TextureProgressBar" parent="OfficialBagCanvas/PetRoster/PetSlot5/ButtonContent"]
+layout_mode = 0
+offset_left = 105
+offset_top = 71
+offset_right = 232
+offset_bottom = 93
+texture_progress = SubResource("slot_5_hp")
+max_value = 1.0
+step = 0.001
+mouse_filter = 2
+
+[node name="Slot5Name" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot5/ButtonContent"]
+layout_mode = 0
+offset_left = 104
+offset_top = 9
+offset_right = 254
+offset_bottom = 39
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 20
+metadata/binding = "Name"
+mouse_filter = 2
+
+[node name="Slot5Level" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot5/ButtonContent"]
+layout_mode = 0
+offset_left = 104
+offset_top = 40
+offset_right = 176
+offset_bottom = 64
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+metadata/binding = "Level"
+mouse_filter = 2
+
+[node name="Slot5Hp" type="Label" parent="OfficialBagCanvas/PetRoster/PetSlot5/ButtonContent"]
+layout_mode = 0
+offset_left = 105.5
+offset_top = 66
+offset_right = 230.5
+offset_bottom = 96
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 19
+metadata/binding = "Hp"
+mouse_filter = 2
+
+[node name="ItemTooltip" parent="OfficialBagCanvas" instance=ExtResource("7_tooltip")]
+layout_mode = 1
+anchor_to_cell = true
+
+[node name="EquipmentTooltip" parent="OfficialBagCanvas" instance=ExtResource("7_tooltip")]
+layout_mode = 1
+maximum_height = 260.0
+maximum_width = 320.0
+anchor_to_cell = true
+
+[node name="AutoRecoveryTooltip" parent="OfficialBagCanvas" instance=ExtResource("auto_recovery_tooltip")]
+
+[node name="OwnedPetPreview" type="Node2D" parent="OfficialBagCanvas"]
+position = Vector2(616, 424)
+z_index = 10
+script = ExtResource("14_preview")
+
+[node name="PetAnimation" parent="OfficialBagCanvas/OwnedPetPreview" instance=ExtResource("gaf_player")]
+
+[node name="UploadDeadline" type="Timer" parent="OfficialBagCanvas/OwnedPetPreview"]
+one_shot = true
+wait_time = 60.0
+
+[node name="BagStatus" type="Label" parent="OfficialBagCanvas"]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 876.0
+offset_right = 1450.0
+offset_bottom = 900.0
+horizontal_alignment = 1
+vertical_alignment = 1
+z_index = 40
+theme_override_colors/font_color = Color(0.22, 0.15, 0.32, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 18
+
+[node name="PetDragPreview" type="Control" parent="OfficialBagCanvas"]
+layout_mode = 0
+visible = false
+custom_minimum_size = Vector2(270, 106)
+offset_right = 270.0
+offset_bottom = 106.0
+mouse_filter = 2
+z_index = 80
+modulate = Color(1, 1, 1, 0.85)
+
+[node name="Artwork" type="TextureRect" parent="OfficialBagCanvas/PetDragPreview"]
+layout_mode = 0
+offset_right = 270.0
+offset_bottom = 106.0
+texture = SubResource("slot_0_selected")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="PetIcon" type="TextureRect" parent="OfficialBagCanvas/PetDragPreview"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 92.0
+offset_bottom = 92.0
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("3_remote")
+
+[node name="PetName" type="Label" parent="OfficialBagCanvas/PetDragPreview"]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 18.0
+offset_right = 254.0
+offset_bottom = 48.0
+text = ""
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0, 0.309804, 0.698039, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 20
+mouse_filter = 2
+
+[node name="PetLevel" type="Label" parent="OfficialBagCanvas/PetDragPreview"]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 50.0
+offset_right = 176.0
+offset_bottom = 74.0
+text = ""
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.784314, 0, 0.164706, 1)
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 24
+mouse_filter = 2
+
+[node name="BagAppearancePanel" parent="OfficialBagCanvas" instance=ExtResource("13_appearance")]
+
+[node name="BagAttributesPanel" parent="OfficialBagCanvas" instance=ExtResource("8_attributes")]
+
+[node name="BagSkillCards" parent="OfficialBagCanvas" instance=ExtResource("10_cards")]
+
+[node name="BagCompactStatsPanel" parent="OfficialBagCanvas" instance=ExtResource("9_compact")]
+
+[node name="BagInventory" parent="OfficialBagCanvas" instance=ExtResource("15_inventory")]
+
+[node name="BagBloodlinePanel" parent="OfficialBagCanvas" instance=ExtResource("11_bloodline")]
+
+[node name="BagSkillChooser" parent="OfficialBagCanvas" instance=ExtResource("12_skills")]
+
+[node name="BagDialogs" parent="OfficialBagCanvas" instance=ExtResource("16_dialogs")]
+
+[node name="EquipmentStoragePanel" parent="OfficialBagCanvas" instance=ExtResource("17_storage")]
+
+[node name="TalentRefreshResultPanel" parent="OfficialBagCanvas" instance=ExtResource("19_talent")]
+
+[node name="EquipmentAttributeFilter" parent="OfficialBagCanvas" instance=ExtResource("18_filter")]
+
+[node name="TalentRefreshAssistantPanel" parent="OfficialBagCanvas" instance=ExtResource("25_talent_assistant")]
+
+[node name="BagTrainingPanel" parent="OfficialBagCanvas" instance=ExtResource("20_training")]
+
+[node name="SkillStonePanel" parent="OfficialBagCanvas" instance=ExtResource("21_skill_stone")]
+
+[node name="BagParadiseCultivationPanel" parent="OfficialBagCanvas" instance=ExtResource("26_paradise")]
+
+[node name="BagIntimacyAllocationPanel" parent="OfficialBagCanvas" instance=ExtResource("27_intimacy")]
+
+[node name="GuardianPet" parent="OfficialBagCanvas" instance=ExtResource("24_guardian")]
+
+[node name="FixTemper" parent="OfficialBagCanvas" instance=ExtResource("28_fix_temper")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/closeButton" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/basicDetailsButtonUI" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/propsDetailButtonUI" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/equipDetailsButtonUI" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/exteriorDetailsButtonUI" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/dataDetailsButtonUI" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/followToggleButton" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/setToFirstButton" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/moveToStorageButton" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/rebirthBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/guardianPetBtn" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/offlinePracticeButton" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/edenButton" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/spiritStorageButton" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/spiritRecoveryButton" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/Artwork/AutoRecovery" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/PetRoster/PetSlot0" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/PetRoster/PetSlot1" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/PetRoster/PetSlot2" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/PetRoster/PetSlot3" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/PetRoster/PetSlot4" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="OfficialBagCanvas/PetRoster/PetSlot5" instance=ExtResource("button_feedback")]

@@ -1,0 +1,2262 @@
+[gd_scene load_steps=55 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/OfficialSpiritBookCard.tscn" id="card_scene"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7b5b77b969151169cb25ecfe267848d9fa3ec3c9c863da17b670371ad90ba059.tres" id="rail"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/4fed066873287a7ee7006252c3a46702f017a18e79b3c52a9320b998f0fe1131.tres" id="tab"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d88095768beba9ab9af26c722d34a4d8f1022444564961ce454d60e217d8c8e5.tres" id="owner"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d6b16a27304aabea34dc3f3ec63384b8d5ae9667569b33f7dc184e8b3e67ac41.tres" id="pager"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/66ccbe26beefad7501e74f790fe8eaf735169239aa60c297eb24020a75a0c487.tres" id="pager_prev"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e1e5c96da7b1bfee758a7bd1d5f4825fcb5306bbd83bf0bc9117c0bf7aa8684a.tres" id="pager_prev_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2f0e7ae12825e759578c62a591411b78450405b5fb9dbd69d4a5f2de479bbde0.tres" id="pager_next"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/8f266e3207204be2a625f97c39f2cd0484d909683748c5073ca044f73b5cd1df.tres" id="pager_next_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/57610b9c9dbb370b2c5637bb0c206b8c3dc35fe27b1a8dc19c7713c4fad29989.tres" id="detail"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/db7b3f17af3885fbe464ad837086436a6d748aaa60a8acc300a278eb1820185e.tres" id="radar"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d44e3d65fea5bfc9fc49dd949c90dd5854227fa3a60b2de5473c503bf8cc4042.tres" id="unfind"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/96b0f8ce86ba08ec1b7413cb5059a3830a39a2d76d88593e34996d2067bc5ed2.tres" id="storage"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/cbac1acf17e36385b1a4a91eca506165aa4ad4ee68c3cb192f9e89d6539d3647.tres" id="storage_over"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/5ddc27547be82139feaba01ba9167a769191734915ea88fbb63bed911b1b19c6.tres" id="storage_down"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/be5900b50027f29b6a212ea4acce563d597499a46ba71d78d56256c512ebdecb.tres" id="noevolve"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/cb1a9fdf0770716639bd2fa56382c423a5d8ca56e8128eb9758f84e25969287c.tres" id="allunknown"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2f91075dcaa9fda6717e5bedfe39aa213b1c41018efe1c2162e1a4012454a42d.tres" id="unknown"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/8da1780ddb048fa1c9c1890c8a1c738617270914c0840a668b1edfa45319daf6.tres" id="page"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/bccf86e0699ba96a9534aa0000e3a101f129b115f77f81f9ee84e8417c94f7a3.tres" id="close"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0c14619b5b48ccc4bdd7ad376971934372ce0cda760c740f50edd4102bf5692e.tres" id="link_cell"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f73ce60f0efc86300a694dde4bfd2d2652eff2ea5c44509364bd6d2c9f855e19.tres" id="link_ring"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/8efa0b638c92883ce24c8a4caccbc523e09313b3dbc8ed1e4472c536009902e4.tres" id="link_pointer"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c5bd198565764baaec70244998790717c040972459fbd22f78ca7f69f76a3f99.tres" id="link_ball"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/27df26f92dea57ab36bff71731bfdbc89e91a56c9df2b3ffe8c11c37c270a643.tres" id="link_unknown"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/SpiritBook/official_spirit_book.gd" id="spirit_book"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+[ext_resource type="Script" path="res://Scripts/official_pet_preview.gd" id="preview"]
+[ext_resource type="PackedScene" path="res://Scenes/GafPlayer.tscn" id="gaf_player"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
+[ext_resource type="Shader" path="res://Assets/Shaders/h5_sprite_gray.gdshader" id="gray"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/da2183e6e84336424fb487e7103f8d187cf59c70ca9d469b7574f9d11bc45135.tres" id="title_03"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a003e348e39a604338ef86cad08f846e040d263b6cfd494a176032f99db57b59.tres" id="title_10"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/062ee2cbaab4d586a0cc41f14690790dbaa1a44c93dd0522f1b9cb9055738080.tres" id="title_11"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c92ee3bef13cfc94a06cd8e80d1a7b44fcdfd842427a6f5112f966a949b51bc4.tres" id="title_12"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="ShaderMaterial" id="gray_LinkMain0"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkMain1"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkMain2"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkMain3"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkMain4"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkBranch00"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkBranch01"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkBranch02"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkBranch03"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkBranch10"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkBranch11"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkBranch12"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkBranch13"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkBranch20"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkBranch21"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkBranch22"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="gray_LinkBranch23"]
+shader = ExtResource("gray")
+shader_parameter/grayscale = false
+
+[sub_resource type="FontVariation" id="pager_face"]
+base_font = ExtResource("font")
+spacing_glyph = 3
+
+[node name="OfficialSpiritBook" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+visible = false
+z_index = 440
+mouse_filter = 0
+script = ExtResource("spirit_book")
+
+[node name="Book" type="Control" parent="."]
+layout_mode = 0
+offset_left = 255.8
+offset_top = 55.5
+offset_right = 1065.8
+offset_bottom = 581.5
+scale = Vector2(1.5, 1.5)
+mouse_filter = 2
+
+[node name="Page" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 810
+offset_bottom = 526
+texture = ExtResource("page")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Title03" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 148
+offset_top = 11
+offset_right = 324
+offset_bottom = 67
+texture = ExtResource("title_03")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Title10" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 148
+offset_top = 11
+offset_right = 324
+offset_bottom = 67
+texture = ExtResource("title_10")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Title11" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 148
+offset_top = 11
+offset_right = 324
+offset_bottom = 67
+texture = ExtResource("title_11")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Title12" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 148
+offset_top = 11
+offset_right = 324
+offset_bottom = 67
+texture = ExtResource("title_12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="TabRail" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = -84.4
+offset_top = 66.9
+offset_right = 34.04
+offset_bottom = 268.06
+texture = ExtResource("rail")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="TabSelected03" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = -95.6
+offset_top = 67.3
+offset_right = 49.9
+offset_bottom = 126.95
+texture = ExtResource("tab")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="TabSelected10" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = -95.6
+offset_top = 114.47
+offset_right = 49.9
+offset_bottom = 174.12
+texture = ExtResource("tab")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="TabSelected11" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = -95.6
+offset_top = 161.64
+offset_right = 49.9
+offset_bottom = 221.29
+texture = ExtResource("tab")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="TabSelected12" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = -95.6
+offset_top = 208.81
+offset_right = 49.9
+offset_bottom = 268.46
+texture = ExtResource("tab")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="TabLabel03" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = -47.1
+offset_top = 80
+offset_right = 40.9
+offset_bottom = 110
+text = "近期新宠"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="TabLabel10" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = -47.1
+offset_top = 127.17
+offset_right = 40.9
+offset_bottom = 157.17
+text = "宠物大全"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+visible = false
+
+[node name="TabLabel11" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = -47.1
+offset_top = 174.34
+offset_right = 40.9
+offset_bottom = 204.34
+text = "外观大全"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+visible = false
+
+[node name="TabLabel12" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = -47.1
+offset_top = 221.51
+offset_right = 40.9
+offset_bottom = 251.51
+text = "破茧大全"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+visible = false
+
+[node name="TabHit03" type="TextureButton" parent="Book"]
+layout_mode = 0
+offset_left = -95.6
+offset_top = 67.3
+offset_right = 49.9
+offset_bottom = 114.47
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button")
+
+[node name="ButtonContent" type="Control" parent="Book/TabHit03"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 145.5
+offset_bottom = 47.17
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Book/TabHit03/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 145.5
+offset_bottom = 47.17
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="TabHit10" type="TextureButton" parent="Book"]
+layout_mode = 0
+offset_left = -95.6
+offset_top = 114.47
+offset_right = 49.9
+offset_bottom = 161.64
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button")
+
+[node name="ButtonContent" type="Control" parent="Book/TabHit10"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 145.5
+offset_bottom = 47.17
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Book/TabHit10/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 145.5
+offset_bottom = 47.17
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="TabHit11" type="TextureButton" parent="Book"]
+layout_mode = 0
+offset_left = -95.6
+offset_top = 161.64
+offset_right = 49.9
+offset_bottom = 208.81
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button")
+
+[node name="ButtonContent" type="Control" parent="Book/TabHit11"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 145.5
+offset_bottom = 47.17
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Book/TabHit11/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 145.5
+offset_bottom = 47.17
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="TabHit12" type="TextureButton" parent="Book"]
+layout_mode = 0
+offset_left = -95.6
+offset_top = 208.81
+offset_right = 49.9
+offset_bottom = 255.98
+ignore_texture_size = true
+stretch_mode = 0
+hit_uses_full_rect = true
+hover_scale = 1.0
+script = ExtResource("button")
+
+[node name="ButtonContent" type="Control" parent="Book/TabHit12"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 145.5
+offset_bottom = 47.17
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Book/TabHit12/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 145.5
+offset_bottom = 47.17
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="OwnerInfo" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 79.3
+offset_top = 71.3
+offset_right = 373.5
+offset_bottom = 113.094
+texture = ExtResource("owner")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Card00" parent="Book" instance=ExtResource("card_scene")]
+layout_mode = 1
+offset_left = 71.95
+offset_top = 120.8
+offset_right = 174.45
+offset_bottom = 214.2
+
+[node name="Name" parent="Book/Card00" index="5"]
+text = "皇冠菠萝狮"
+
+[node name="Card01" parent="Book" instance=ExtResource("card_scene")]
+layout_mode = 1
+offset_left = 182.75
+offset_top = 120.8
+offset_right = 285.25
+offset_bottom = 214.2
+
+[node name="Name" parent="Book/Card01" index="5"]
+text = "圣萌王者·金冕"
+
+[node name="Card02" parent="Book" instance=ExtResource("card_scene")]
+layout_mode = 1
+offset_left = 293.55
+offset_top = 120.8
+offset_right = 396.05
+offset_bottom = 214.2
+
+[node name="Name" parent="Book/Card02" index="5"]
+text = "穆利特·绯果"
+
+[node name="Card10" parent="Book" instance=ExtResource("card_scene")]
+layout_mode = 1
+offset_left = 71.95
+offset_top = 221.3
+offset_right = 174.45
+offset_bottom = 314.7
+
+[node name="Name" parent="Book/Card10" index="5"]
+text = "调香彩彩"
+
+[node name="Card11" parent="Book" instance=ExtResource("card_scene")]
+layout_mode = 1
+offset_left = 182.75
+offset_top = 221.3
+offset_right = 285.25
+offset_bottom = 314.7
+
+[node name="Name" parent="Book/Card11" index="5"]
+text = "丰絮蒲公英"
+
+[node name="Card12" parent="Book" instance=ExtResource("card_scene")]
+layout_mode = 1
+offset_left = 293.55
+offset_top = 221.3
+offset_right = 396.05
+offset_bottom = 314.7
+
+[node name="Name" parent="Book/Card12" index="5"]
+text = "柯瑞珊"
+
+[node name="Card20" parent="Book" instance=ExtResource("card_scene")]
+layout_mode = 1
+offset_left = 71.95
+offset_top = 321.8
+offset_right = 174.45
+offset_bottom = 415.2
+
+[node name="Name" parent="Book/Card20" index="5"]
+text = "姝绒"
+
+[node name="Card21" parent="Book" instance=ExtResource("card_scene")]
+layout_mode = 1
+offset_left = 182.75
+offset_top = 321.8
+offset_right = 285.25
+offset_bottom = 415.2
+
+[node name="Name" parent="Book/Card21" index="5"]
+text = "量角桃懒"
+
+[node name="Card22" parent="Book" instance=ExtResource("card_scene")]
+layout_mode = 1
+offset_left = 293.55
+offset_top = 321.8
+offset_right = 396.05
+offset_bottom = 415.2
+
+[node name="Name" parent="Book/Card22" index="5"]
+text = "玄光锦瑶·昭愿"
+
+[node name="Pager" type="Control" parent="Book"]
+layout_mode = 0
+offset_left = 177.4
+offset_top = 416.7
+offset_right = 282.3
+offset_bottom = 441.4
+mouse_filter = 2
+
+[node name="Plate" type="TextureRect" parent="Book/Pager"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104.9
+offset_bottom = 24.7
+texture = ExtResource("pager")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Prev" type="TextureButton" parent="Book/Pager"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 25
+offset_bottom = 24.7
+texture_normal = ExtResource("pager_prev")
+texture_hover = ExtResource("pager_prev_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+hover_scale = 1.0
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Book/Pager/Prev"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 25
+offset_bottom = 24.7
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Book/Pager/Prev/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 25
+offset_bottom = 24.7
+texture = ExtResource("pager_prev")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Next" type="TextureButton" parent="Book/Pager"]
+layout_mode = 0
+offset_left = 80
+offset_top = 0
+offset_right = 105
+offset_bottom = 24.7
+texture_normal = ExtResource("pager_next")
+texture_hover = ExtResource("pager_next_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+hover_scale = 1.0
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover")
+
+[node name="ButtonContent" type="Control" parent="Book/Pager/Next"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 25
+offset_bottom = 24.7
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Book/Pager/Next/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 25
+offset_bottom = 24.7
+texture = ExtResource("pager_next")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="DetailPanel" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 409.5
+offset_top = 17.2
+offset_right = 766
+offset_bottom = 430.3
+texture = ExtResource("detail")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="DetailRadar" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 601.5
+offset_top = 70.2
+offset_right = 700.5
+offset_bottom = 157.2
+texture = ExtResource("radar")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="DetailRadarPolygon" type="Polygon2D" parent="Book/DetailRadar"]
+position = Vector2(49.5, 43.5)
+color = Color(1, 0, 0, 0.4)
+polygon = PackedVector2Array()
+
+[node name="DetailRadarOutline" type="Line2D" parent="Book/DetailRadar"]
+position = Vector2(49.5, 43.5)
+width = 2
+default_color = Color(0.819608, 0.172549, 0, 1)
+closed = true
+joint_mode = 2
+points = PackedVector2Array()
+
+[node name="DetailUnfind" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 437.5
+offset_top = 64.87
+offset_right = 541.17
+offset_bottom = 159.87
+texture = ExtResource("unfind")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="DetailPortrait" type="Node2D" parent="Book"]
+position = Vector2(489.335, 159.87)
+script = ExtResource("preview")
+
+[node name="PetAnimation" parent="Book/DetailPortrait" instance=ExtResource("gaf_player")]
+
+[node name="UploadDeadline" type="Timer" parent="Book/DetailPortrait"]
+one_shot = true
+wait_time = 60.0
+
+[node name="DetailStorage" type="TextureButton" parent="Book"]
+layout_mode = 0
+offset_left = 537.5
+offset_top = 141.2
+offset_right = 570.5
+offset_bottom = 179.2
+texture_normal = ExtResource("storage")
+texture_hover = ExtResource("storage_over")
+texture_pressed = ExtResource("storage_down")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+hover_scale = 1.0
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_hover", "texture_pressed")
+
+[node name="ButtonContent" type="Control" parent="Book/DetailStorage"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 33
+offset_bottom = 38
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Book/DetailStorage/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 33
+offset_bottom = 38
+texture = ExtResource("storage")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="DetailNoEvolve" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 485.17
+offset_top = 331.87
+offset_right = 682.83
+offset_bottom = 365.2
+texture = ExtResource("noevolve")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="DetailAllUnknown" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 627.17
+offset_top = 416.53
+offset_right = 739.17
+offset_bottom = 428.86
+texture = ExtResource("allunknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PropertyIcon0" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 416.84
+offset_top = 36.2
+offset_right = 437.17
+offset_bottom = 56.2
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="PropertyIcon1" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 565.17
+offset_top = 36.2
+offset_right = 585.5
+offset_bottom = 56.2
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="PropertyIcon2" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 587.83
+offset_top = 36.2
+offset_right = 608.16
+offset_bottom = 56.2
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="LinkField" type="Control" parent="Book"]
+layout_mode = 0
+offset_left = 433.25
+offset_top = 262.95
+offset_right = 763.25
+offset_bottom = 522.95
+scale = Vector2(0.9407, 0.9406)
+mouse_filter = 2
+
+[node name="LinkMain0" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = -25
+offset_top = 100
+offset_right = -25
+offset_bottom = 100
+mouse_filter = 2
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkMain0"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkMain0"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkMain0")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkMain0"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkMain0"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkMain1" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 65
+offset_top = 100
+offset_right = 65
+offset_bottom = 100
+mouse_filter = 2
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkMain1"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkMain1"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkMain1"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkMain1")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkMain1"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkMain1"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkMain2" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 155
+offset_top = 100
+offset_right = 155
+offset_bottom = 100
+mouse_filter = 2
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkMain2"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkMain2"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkMain2"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkMain2")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkMain2"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkMain2"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkMain3" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 245
+offset_top = 100
+offset_right = 245
+offset_bottom = 100
+mouse_filter = 2
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkMain3"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkMain3"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkMain3"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkMain3")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkMain3"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkMain3"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkMain4" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 335
+offset_top = 100
+offset_right = 335
+offset_bottom = 100
+mouse_filter = 2
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkMain4"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkMain4"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkMain4"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkMain4")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkMain4"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkMain4"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkBranch00" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 65
+offset_top = 35
+offset_right = 65
+offset_bottom = 35
+mouse_filter = 2
+visible = false
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkBranch00"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkBranch00"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkBranch00"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkBranch00")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch00"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkBranch00"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkBranch01" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 155
+offset_top = 35
+offset_right = 155
+offset_bottom = 35
+mouse_filter = 2
+visible = false
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkBranch01"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkBranch01"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkBranch01"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkBranch01")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch01"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkBranch01"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkBranch02" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 245
+offset_top = 35
+offset_right = 245
+offset_bottom = 35
+mouse_filter = 2
+visible = false
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkBranch02"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkBranch02"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkBranch02"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkBranch02")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch02"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkBranch02"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkBranch03" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 335
+offset_top = 35
+offset_right = 335
+offset_bottom = 35
+mouse_filter = 2
+visible = false
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkBranch03"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkBranch03"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkBranch03"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkBranch03")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch03"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkBranch03"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkBranch10" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 65
+offset_top = 100
+offset_right = 65
+offset_bottom = 100
+mouse_filter = 2
+visible = false
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkBranch10"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkBranch10"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkBranch10"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkBranch10")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch10"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkBranch10"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkBranch11" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 155
+offset_top = 100
+offset_right = 155
+offset_bottom = 100
+mouse_filter = 2
+visible = false
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkBranch11"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkBranch11"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkBranch11"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkBranch11")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch11"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkBranch11"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkBranch12" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 245
+offset_top = 100
+offset_right = 245
+offset_bottom = 100
+mouse_filter = 2
+visible = false
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkBranch12"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkBranch12"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkBranch12"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkBranch12")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch12"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkBranch12"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkBranch13" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 335
+offset_top = 100
+offset_right = 335
+offset_bottom = 100
+mouse_filter = 2
+visible = false
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkBranch13"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkBranch13"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkBranch13"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkBranch13")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch13"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkBranch13"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkBranch20" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 65
+offset_top = 165
+offset_right = 65
+offset_bottom = 165
+mouse_filter = 2
+visible = false
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkBranch20"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkBranch20"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkBranch20"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkBranch20")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch20"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkBranch20"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkBranch21" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 155
+offset_top = 165
+offset_right = 155
+offset_bottom = 165
+mouse_filter = 2
+visible = false
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkBranch21"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkBranch21"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkBranch21"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkBranch21")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch21"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkBranch21"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkBranch22" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 245
+offset_top = 165
+offset_right = 245
+offset_bottom = 165
+mouse_filter = 2
+visible = false
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkBranch22"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkBranch22"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkBranch22"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkBranch22")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch22"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkBranch22"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkBranch23" type="Control" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = 335
+offset_top = 165
+offset_right = 335
+offset_bottom = 165
+mouse_filter = 2
+visible = false
+
+[node name="Pointer" type="TextureRect" parent="Book/LinkField/LinkBranch23"]
+layout_mode = 0
+offset_left = -40
+offset_top = -10
+offset_right = -28.9
+offset_bottom = 2.1
+texture = ExtResource("link_pointer")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Plate" type="TextureRect" parent="Book/LinkField/LinkBranch23"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_cell")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Book/LinkField/LinkBranch23"]
+layout_mode = 0
+offset_left = -27
+offset_top = -42
+offset_right = 27
+offset_bottom = 14
+script = ExtResource("remote")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("gray_LinkBranch23")
+
+[node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch23"]
+layout_mode = 0
+offset_left = -42
+offset_top = -51.7
+offset_right = 48
+offset_bottom = 56.3
+texture = ExtResource("link_unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ball" type="TextureRect" parent="Book/LinkField/LinkBranch23"]
+layout_mode = 0
+offset_left = 4.2
+offset_top = 9.3
+offset_right = 20
+offset_bottom = 25.5
+texture = ExtResource("link_ball")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LinkConnector" type="Line2D" parent="Book/LinkField"]
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+width = 3
+default_color = Color(0.937255, 0.541176, 0.321569, 1)
+points = PackedVector2Array()
+visible = false
+
+[node name="LinkSelected" type="TextureRect" parent="Book/LinkField"]
+layout_mode = 0
+offset_left = -31.5
+offset_top = -44.8
+offset_right = 31.5
+offset_bottom = 18.5
+texture = ExtResource("link_ring")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="UnseenPortrait" type="TextureRect" parent="Book"]
+layout_mode = 0
+offset_left = 552.8
+offset_top = 317.7
+offset_right = 615.3
+offset_bottom = 376.4
+texture = ExtResource("unknown")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Value0" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 168
+offset_top = 68
+offset_right = 358
+offset_bottom = 88
+text = "雅各布"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.552941, 0.239216, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Value1" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 168
+offset_top = 95
+offset_right = 358
+offset_bottom = 115
+text = "0/11"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.552941, 0.239216, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Value2" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 191.4
+offset_top = 421.2
+offset_right = 264.65
+offset_bottom = 437.2
+text = "1/2"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = SubResource("pager_face")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.968627, 0.898039, 1)
+theme_override_colors/font_shadow_color = Color(0.301961, 0.121569, 0.062745, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/shadow_outline_size = 1
+mouse_filter = 2
+
+[node name="Value3" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 439.1
+offset_top = 40.5
+offset_right = 679.1
+offset_bottom = 58.5
+text = "3441 皇冠菠萝狮"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.552941, 0.239216, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Value4" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 583.5
+offset_top = 59
+offset_right = 631.5
+offset_bottom = 75
+text = "物攻"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.552941, 0.239216, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Value5" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 668.5
+offset_top = 59
+offset_right = 716.5
+offset_bottom = 75
+text = "魔攻"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.552941, 0.239216, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Value6" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 555
+offset_top = 107
+offset_right = 603
+offset_bottom = 123
+text = "物防"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.552941, 0.239216, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Value7" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 699
+offset_top = 107
+offset_right = 747
+offset_bottom = 123
+text = "魔防"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.552941, 0.239216, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Value8" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 584.5
+offset_top = 153
+offset_right = 632.5
+offset_bottom = 169
+text = "速度"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.552941, 0.239216, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Value9" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 668.5
+offset_top = 153
+offset_right = 716.5
+offset_bottom = 169
+text = "精力"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.552941, 0.239216, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Value10" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 448.6
+offset_top = 164
+offset_right = 492.6
+offset_bottom = 180
+text = "——m"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.552941, 0.239216, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Value11" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 496
+offset_top = 164
+offset_right = 544
+offset_bottom = 180
+text = "——kg"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.552941, 0.239216, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Value12" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 514
+offset_top = 233
+offset_right = 764
+offset_bottom = 251
+text = "参与“丰收水果连线”活动获得"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.552941, 0.239216, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Value13" type="Label" parent="Book"]
+layout_mode = 0
+offset_left = 483.95
+offset_top = 179.95
+offset_right = 733.95
+offset_bottom = 231.95
+text = ""
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.552941, 0.239216, 0.047059, 1)
+mouse_filter = 2
+
+[node name="Close" type="TextureButton" parent="Book"]
+layout_mode = 0
+offset_left = 734
+offset_top = 7
+offset_right = 798
+offset_bottom = 71
+texture_normal = ExtResource("close")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+hover_scale = 1.12
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
+[node name="ButtonContent" type="Control" parent="Book/Close"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 64
+offset_bottom = 64
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Book/Close/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 64
+offset_bottom = 64
+texture = ExtResource("close")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Feedback" parent="Book/TabHit03" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Book/TabHit10" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Book/TabHit11" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Book/TabHit12" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Book/Pager/Prev" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Book/Pager/Next" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Book/DetailStorage" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Book/Close" instance=ExtResource("button_feedback")]

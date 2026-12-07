@@ -1,0 +1,2510 @@
+[gd_scene load_steps=35 format=3]
+[ext_resource type="Script" path="res://Scripts/Bag/talent_refresh_assistant_panel.gd" id="panel"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
+[ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button_script"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Shop/button.png" id="plate"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Shop/button-over.png" id="plate_over"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-filter-atlas.png" id="filter_atlas"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/DFPHaiBaoW12.ttf" id="display_font"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2ae894126f01fec5dd04b107aac720785dddaf5846f79d6daad008eabef2a668.tres" id="guoer"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7844f5fb58dd441fbb412307ebf0b950aef39ee55529112ccfb8dc47a9bfa29c.tres" id="happy"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialCommonAlert.tscn" id="satisfied_dialog"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/127d8f592cb82f01c50ea6e23403fda76038c452ed5cab0f077c3523ebafebf6.tres" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="atlas_1"]
+
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_0")
+region = Rect2(563, 2502, 880, 571)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("atlas_1")
+region = Rect2(998, 416, 86, 85)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1516, 662, 39, 30)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("atlas_1")
+region = Rect2(95, 704, 127, 22)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_4"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1559, 662, 133, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_5"]
+atlas = ExtResource("atlas_1")
+region = Rect2(288, 428, 80, 80)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="field_texture"]
+atlas = ExtResource("filter_atlas")
+region = Rect2(840, 2, 184, 50)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="blue_texture"]
+atlas = ExtResource("atlas_1")
+region = Rect2(864, 662, 261, 31)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="field"]
+texture = SubResource("blue_texture")
+texture_margin_left = 12
+texture_margin_top = 10
+texture_margin_right = 12
+texture_margin_bottom = 10
+content_margin_left = 10
+content_margin_top = 3
+content_margin_right = 10
+content_margin_bottom = 3
+modulate_color = Color(2.6, 1.7, 1.1, 1)
+
+[sub_resource type="StyleBoxTexture" id="field_focus"]
+texture = SubResource("blue_texture")
+texture_margin_left = 12
+texture_margin_top = 10
+texture_margin_right = 12
+texture_margin_bottom = 10
+content_margin_left = 10
+content_margin_top = 3
+content_margin_right = 10
+content_margin_bottom = 3
+modulate_color = Color(2.3, 1.6, 1.1, 1)
+
+[sub_resource type="StyleBoxTexture" id="chosen"]
+texture = ExtResource("plate")
+texture_margin_left = 0
+texture_margin_top = 0
+texture_margin_right = 0
+texture_margin_bottom = 0
+content_margin_left = 0
+content_margin_top = 0
+content_margin_right = 0
+content_margin_bottom = 0
+resource_local_to_scene = true
+
+[sub_resource type="StyleBoxTexture" id="log"]
+texture = SubResource("field_texture")
+texture_margin_left = 22
+texture_margin_top = 18
+texture_margin_right = 22
+texture_margin_bottom = 18
+content_margin_left = 10
+content_margin_top = 3
+content_margin_right = 10
+content_margin_bottom = 3
+
+[sub_resource type="StyleBoxTexture" id="track"]
+texture = SubResource("blue_texture")
+texture_margin_left = 12
+texture_margin_top = 4
+texture_margin_right = 12
+texture_margin_bottom = 4
+content_margin_left = 0
+content_margin_top = 0
+content_margin_right = 0
+content_margin_bottom = 0
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="AtlasTexture" id="frame_6"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1696, 662, 33, 28)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_7"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1403, 662, 31, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_8"]
+atlas = ExtResource("atlas_1")
+region = Rect2(722, 662, 31, 34)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_9"]
+atlas = ExtResource("atlas_1")
+region = Rect2(792, 662, 31, 33)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_10"]
+atlas = ExtResource("atlas_1")
+region = Rect2(338, 662, 31, 35)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_11"]
+atlas = ExtResource("atlas_1")
+region = Rect2(1744, 606, 30, 40)
+filter_clip = true
+
+[node name="BagTalentRefreshAssistantPanel" type="Control"]
+layout_mode = 3
+offset_right = 1600
+offset_bottom = 900
+script = ExtResource("panel")
+visible = false
+z_index = 300
+mouse_filter = 2
+
+[node name="Blocker" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+color = Color(0, 0, 0, 0.35)
+mouse_filter = 0
+mouse_force_pass_scroll_events = false
+
+[node name="Background" type="NinePatchRect" parent="."]
+layout_mode = 0
+offset_left = 280
+offset_top = 96
+offset_right = 1320
+offset_bottom = 834
+texture = SubResource("frame_0")
+patch_margin_left = 28
+patch_margin_top = 92
+patch_margin_right = 28
+patch_margin_bottom = 78
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 590
+offset_top = 115
+offset_right = 1010
+offset_bottom = 181
+text = "天赋培养"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("display_font")
+theme_override_colors/font_outline_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/outline_size = 6
+
+[node name="Close" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1250
+offset_top = 78
+offset_right = 1336
+offset_bottom = 163
+texture_normal = SubResource("frame_1")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Close"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 85
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Close/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86
+offset_bottom = 85
+texture = SubResource("frame_1")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="PetFrame" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 312
+offset_top = 195
+offset_right = 404
+offset_bottom = 287
+texture = SubResource("frame_5")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="PetIcon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 312
+offset_top = 195
+offset_right = 404
+offset_bottom = 287
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="PetName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 420
+offset_top = 194
+offset_right = 645
+offset_bottom = 230
+text = ""
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="PetMeta" type="Label" parent="."]
+layout_mode = 0
+offset_left = 420
+offset_top = 230
+offset_right = 645
+offset_bottom = 258
+text = ""
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.85, 0, 0.19, 1)
+
+[node name="PetHealth" type="TextureProgressBar" parent="."]
+layout_mode = 0
+offset_left = 420
+offset_top = 266
+offset_right = 614
+offset_bottom = 292
+texture_under = SubResource("frame_4")
+texture_progress = SubResource("frame_3")
+nine_patch_stretch = true
+stretch_margin_left = 8
+stretch_margin_right = 8
+max_value = 1.0
+step = 0.001
+mouse_filter = 2
+
+[node name="PetHp" type="Label" parent="."]
+layout_mode = 0
+offset_left = 420
+offset_top = 266
+offset_right = 614
+offset_bottom = 292
+text = ""
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.588235, 0.176471, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="ItemLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 312
+offset_top = 310
+offset_right = 622
+offset_bottom = 340
+text = "刷新道具"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="ItemGuoer" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 312
+offset_top = 348
+offset_right = 462
+offset_bottom = 420
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+tooltip_text = "果儿糖"
+
+[node name="ButtonContent" type="Control" parent="ItemGuoer"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 72
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="ItemGuoer/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 72
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ItemGuoer/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 72
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Chosen" type="Panel" parent="ItemGuoer/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 72
+theme_override_styles/panel = SubResource("chosen")
+mouse_filter = 2
+visible = false
+
+[node name="Icon" type="TextureRect" parent="ItemGuoer/ButtonContent"]
+layout_mode = 0
+offset_left = 22
+offset_top = 16
+offset_right = 62
+offset_bottom = 56
+texture = ExtResource("guoer")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Count" type="Label" parent="ItemGuoer/ButtonContent"]
+layout_mode = 0
+offset_left = 68
+offset_top = 14
+offset_right = 144
+offset_bottom = 58
+text = "0"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+text_overrun_behavior = 4
+
+[node name="ItemHappy" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 478
+offset_top = 348
+offset_right = 628
+offset_bottom = 420
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+tooltip_text = "开心豆"
+
+[node name="ButtonContent" type="Control" parent="ItemHappy"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 72
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="ItemHappy/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 72
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="ItemHappy/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 72
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Chosen" type="Panel" parent="ItemHappy/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 72
+theme_override_styles/panel = SubResource("chosen")
+mouse_filter = 2
+visible = false
+
+[node name="Icon" type="TextureRect" parent="ItemHappy/ButtonContent"]
+layout_mode = 0
+offset_left = 22
+offset_top = 16
+offset_right = 62
+offset_bottom = 56
+texture = ExtResource("happy")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Count" type="Label" parent="ItemHappy/ButtonContent"]
+layout_mode = 0
+offset_left = 68
+offset_top = 14
+offset_right = 144
+offset_bottom = 58
+text = "0"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 21
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+text_overrun_behavior = 4
+
+[node name="AlgorithmLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 312
+offset_top = 452
+offset_right = 622
+offset_bottom = 482
+text = "刷新方式"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="AlgorithmRange" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 312
+offset_top = 490
+offset_right = 462
+offset_bottom = 538
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="AlgorithmRange"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 48
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="AlgorithmRange/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 48
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="AlgorithmRange/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 48
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Chosen" type="Panel" parent="AlgorithmRange/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 48
+theme_override_styles/panel = SubResource("chosen")
+mouse_filter = 2
+visible = false
+
+[node name="Caption" type="Label" parent="AlgorithmRange/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 48
+text = "范围命中"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="AlgorithmExpected" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 478
+offset_top = 490
+offset_right = 628
+offset_bottom = 538
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="AlgorithmExpected"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 48
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="AlgorithmExpected/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 48
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="AlgorithmExpected/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 48
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Chosen" type="Panel" parent="AlgorithmExpected/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 48
+theme_override_styles/panel = SubResource("chosen")
+mouse_filter = 2
+visible = false
+
+[node name="Caption" type="Label" parent="AlgorithmExpected/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 48
+text = "期望最优"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="AttemptsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 312
+offset_top = 556
+offset_right = 622
+offset_bottom = 586
+text = "最大次数"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="AttemptsInput" type="LineEdit" parent="."]
+layout_mode = 0
+offset_left = 312
+offset_top = 594
+offset_right = 462
+offset_bottom = 638
+text = "0"
+alignment = 1
+max_length = 3
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 25
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="AttemptsHint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 478
+offset_top = 594
+offset_right = 628
+offset_bottom = 638
+text = "1 ~ 999"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.2, 0.38, 0.62, 1)
+
+[node name="MarginRow" type="Control" parent="."]
+layout_mode = 0
+offset_left = 684
+offset_top = 614
+offset_right = 1274
+offset_bottom = 658
+mouse_filter = 2
+
+[node name="MarginLabel" type="Label" parent="MarginRow"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 240
+offset_bottom = 42
+text = "期望余量 · 越高越保守"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="MarginSlider" type="HSlider" parent="MarginRow"]
+layout_mode = 0
+offset_left = 246
+offset_top = 6
+offset_right = 520
+offset_bottom = 36
+max_value = 32
+step = 1
+value = 8
+theme_override_styles/slider = SubResource("track")
+theme_override_styles/grabber_area = SubResource("empty")
+theme_override_styles/grabber_area_highlight = SubResource("empty")
+theme_override_icons/grabber = SubResource("frame_2")
+theme_override_icons/grabber_highlight = SubResource("frame_2")
+
+[node name="MarginValue" type="Label" parent="MarginRow"]
+layout_mode = 0
+offset_left = 528
+offset_top = 6
+offset_right = 590
+offset_bottom = 36
+text = "8"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="RangeHint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 312
+offset_top = 642
+offset_right = 628
+offset_bottom = 666
+text = "每次刷新消耗 1 个所选道具"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.2, 0.38, 0.62, 1)
+
+[node name="HeaderBacking" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 676
+offset_top = 194
+offset_right = 1284
+offset_bottom = 234
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Headers" type="Control" parent="."]
+layout_mode = 0
+offset_left = 676
+offset_top = 194
+offset_right = 1284
+offset_bottom = 234
+mouse_filter = 2
+
+[node name="HeaderName" type="Label" parent="Headers"]
+layout_mode = 0
+offset_left = 8
+offset_top = 0
+offset_right = 152
+offset_bottom = 40
+text = "天赋"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="HeaderCurrent" type="Label" parent="Headers"]
+layout_mode = 0
+offset_left = 170
+offset_top = 0
+offset_right = 262
+offset_bottom = 40
+text = "当前"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="HeaderMin" type="Label" parent="Headers"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 40
+text = "最小"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="HeaderTilde" type="Label" parent="Headers"]
+layout_mode = 0
+offset_left = 402
+offset_top = 0
+offset_right = 426
+offset_bottom = 40
+text = "~"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="HeaderMax" type="Label" parent="Headers"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 40
+text = "最大"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="HeaderDirection" type="Label" parent="Headers"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 40
+text = "方向"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="HeaderWeight" type="Label" parent="Headers"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 40
+text = "评分"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Row0" type="Control" parent="."]
+layout_mode = 0
+offset_left = 676
+offset_top = 244
+offset_right = 1284
+offset_bottom = 288
+mouse_filter = 2
+
+[node name="StatIcon" type="TextureRect" parent="Row0"]
+layout_mode = 0
+offset_left = 8
+offset_top = 4
+offset_right = 42
+offset_bottom = 38
+texture = SubResource("frame_6")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="StatName" type="Label" parent="Row0"]
+layout_mode = 0
+offset_left = 52
+offset_top = 0
+offset_right = 152
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Current" type="Label" parent="Row0"]
+layout_mode = 0
+offset_left = 170
+offset_top = 0
+offset_right = 262
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.85, 0, 0.19, 1)
+
+[node name="Min" type="LineEdit" parent="Row0"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 42
+text = "0"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="Tilde" type="Label" parent="Row0"]
+layout_mode = 0
+offset_left = 402
+offset_top = 0
+offset_right = 426
+offset_bottom = 42
+text = "~"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Max" type="LineEdit" parent="Row0"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 42
+text = "31"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="Direction" type="TextureButton" parent="Row0"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 42
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Row0/Direction"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Row0/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Row0/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Row0/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+text = "高"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Weight" type="TextureButton" parent="Row0"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 42
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Row0/Weight"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Row0/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Row0/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Row0/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+text = "2"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Row1" type="Control" parent="."]
+layout_mode = 0
+offset_left = 676
+offset_top = 298
+offset_right = 1284
+offset_bottom = 342
+mouse_filter = 2
+
+[node name="StatIcon" type="TextureRect" parent="Row1"]
+layout_mode = 0
+offset_left = 8
+offset_top = 4
+offset_right = 42
+offset_bottom = 38
+texture = SubResource("frame_7")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="StatName" type="Label" parent="Row1"]
+layout_mode = 0
+offset_left = 52
+offset_top = 0
+offset_right = 152
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Current" type="Label" parent="Row1"]
+layout_mode = 0
+offset_left = 170
+offset_top = 0
+offset_right = 262
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.85, 0, 0.19, 1)
+
+[node name="Min" type="LineEdit" parent="Row1"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 42
+text = "0"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="Tilde" type="Label" parent="Row1"]
+layout_mode = 0
+offset_left = 402
+offset_top = 0
+offset_right = 426
+offset_bottom = 42
+text = "~"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Max" type="LineEdit" parent="Row1"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 42
+text = "31"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="Direction" type="TextureButton" parent="Row1"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 42
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Row1/Direction"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Row1/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Row1/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Row1/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+text = "高"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Weight" type="TextureButton" parent="Row1"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 42
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Row1/Weight"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Row1/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Row1/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Row1/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+text = "2"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Row2" type="Control" parent="."]
+layout_mode = 0
+offset_left = 676
+offset_top = 352
+offset_right = 1284
+offset_bottom = 396
+mouse_filter = 2
+
+[node name="StatIcon" type="TextureRect" parent="Row2"]
+layout_mode = 0
+offset_left = 8
+offset_top = 4
+offset_right = 42
+offset_bottom = 38
+texture = SubResource("frame_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="StatName" type="Label" parent="Row2"]
+layout_mode = 0
+offset_left = 52
+offset_top = 0
+offset_right = 152
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Current" type="Label" parent="Row2"]
+layout_mode = 0
+offset_left = 170
+offset_top = 0
+offset_right = 262
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.85, 0, 0.19, 1)
+
+[node name="Min" type="LineEdit" parent="Row2"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 42
+text = "0"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="Tilde" type="Label" parent="Row2"]
+layout_mode = 0
+offset_left = 402
+offset_top = 0
+offset_right = 426
+offset_bottom = 42
+text = "~"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Max" type="LineEdit" parent="Row2"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 42
+text = "31"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="Direction" type="TextureButton" parent="Row2"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 42
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Row2/Direction"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Row2/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Row2/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Row2/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+text = "高"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Weight" type="TextureButton" parent="Row2"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 42
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Row2/Weight"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Row2/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Row2/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Row2/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+text = "2"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Row3" type="Control" parent="."]
+layout_mode = 0
+offset_left = 676
+offset_top = 406
+offset_right = 1284
+offset_bottom = 450
+mouse_filter = 2
+
+[node name="StatIcon" type="TextureRect" parent="Row3"]
+layout_mode = 0
+offset_left = 8
+offset_top = 4
+offset_right = 42
+offset_bottom = 38
+texture = SubResource("frame_9")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="StatName" type="Label" parent="Row3"]
+layout_mode = 0
+offset_left = 52
+offset_top = 0
+offset_right = 152
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Current" type="Label" parent="Row3"]
+layout_mode = 0
+offset_left = 170
+offset_top = 0
+offset_right = 262
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.85, 0, 0.19, 1)
+
+[node name="Min" type="LineEdit" parent="Row3"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 42
+text = "0"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="Tilde" type="Label" parent="Row3"]
+layout_mode = 0
+offset_left = 402
+offset_top = 0
+offset_right = 426
+offset_bottom = 42
+text = "~"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Max" type="LineEdit" parent="Row3"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 42
+text = "31"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="Direction" type="TextureButton" parent="Row3"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 42
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Row3/Direction"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Row3/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Row3/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Row3/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+text = "高"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Weight" type="TextureButton" parent="Row3"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 42
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Row3/Weight"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Row3/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Row3/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Row3/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+text = "2"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Row4" type="Control" parent="."]
+layout_mode = 0
+offset_left = 676
+offset_top = 460
+offset_right = 1284
+offset_bottom = 504
+mouse_filter = 2
+
+[node name="StatIcon" type="TextureRect" parent="Row4"]
+layout_mode = 0
+offset_left = 8
+offset_top = 4
+offset_right = 42
+offset_bottom = 38
+texture = SubResource("frame_10")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="StatName" type="Label" parent="Row4"]
+layout_mode = 0
+offset_left = 52
+offset_top = 0
+offset_right = 152
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Current" type="Label" parent="Row4"]
+layout_mode = 0
+offset_left = 170
+offset_top = 0
+offset_right = 262
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.85, 0, 0.19, 1)
+
+[node name="Min" type="LineEdit" parent="Row4"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 42
+text = "0"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="Tilde" type="Label" parent="Row4"]
+layout_mode = 0
+offset_left = 402
+offset_top = 0
+offset_right = 426
+offset_bottom = 42
+text = "~"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Max" type="LineEdit" parent="Row4"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 42
+text = "31"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="Direction" type="TextureButton" parent="Row4"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 42
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Row4/Direction"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Row4/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Row4/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Row4/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+text = "高"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Weight" type="TextureButton" parent="Row4"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 42
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Row4/Weight"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Row4/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Row4/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Row4/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+text = "2"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Row5" type="Control" parent="."]
+layout_mode = 0
+offset_left = 676
+offset_top = 514
+offset_right = 1284
+offset_bottom = 558
+mouse_filter = 2
+
+[node name="StatIcon" type="TextureRect" parent="Row5"]
+layout_mode = 0
+offset_left = 8
+offset_top = 4
+offset_right = 42
+offset_bottom = 38
+texture = SubResource("frame_11")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="StatName" type="Label" parent="Row5"]
+layout_mode = 0
+offset_left = 52
+offset_top = 0
+offset_right = 152
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Current" type="Label" parent="Row5"]
+layout_mode = 0
+offset_left = 170
+offset_top = 0
+offset_right = 262
+offset_bottom = 44
+text = ""
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0.85, 0, 0.19, 1)
+
+[node name="Min" type="LineEdit" parent="Row5"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 42
+text = "0"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="Tilde" type="Label" parent="Row5"]
+layout_mode = 0
+offset_left = 402
+offset_top = 0
+offset_right = 426
+offset_bottom = 42
+text = "~"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Max" type="LineEdit" parent="Row5"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 42
+text = "31"
+alignment = 1
+max_length = 2
+caret_blink = true
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+theme_override_styles/read_only = SubResource("field")
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 23
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+theme_override_colors/font_uneditable_color = Color(0.2, 0.38, 0.62, 1)
+theme_override_colors/caret_color = Color(0, 0.32, 0.7, 1)
+theme_override_constants/minimum_character_width = 1
+
+[node name="Direction" type="TextureButton" parent="Row5"]
+layout_mode = 0
+offset_left = 292
+offset_top = 0
+offset_right = 396
+offset_bottom = 42
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Row5/Direction"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Row5/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Row5/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Row5/Direction/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+text = "高"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Weight" type="TextureButton" parent="Row5"]
+layout_mode = 0
+offset_left = 438
+offset_top = 0
+offset_right = 542
+offset_bottom = 42
+texture_normal = null
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Row5/Weight"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+mouse_filter = 2
+
+[node name="Backing" type="Panel" parent="Row5/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+theme_override_styles/panel = SubResource("field")
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Row5/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+texture = null
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Row5/Weight/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 42
+text = "2"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="TargetHint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 684
+offset_top = 572
+offset_right = 1274
+offset_bottom = 610
+text = ""
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.2, 0.38, 0.62, 1)
+
+[node name="LogPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 312
+offset_top = 670
+offset_right = 1284
+offset_bottom = 754
+theme_override_styles/panel = SubResource("log")
+mouse_filter = 2
+
+[node name="LogTitle" type="Label" parent="."]
+layout_mode = 0
+offset_left = 328
+offset_top = 672
+offset_right = 488
+offset_bottom = 700
+text = "刷新记录"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Log" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 328
+offset_top = 704
+offset_right = 1268
+offset_bottom = 748
+text = "[color=#386aa6]暂无刷新记录[/color]"
+bbcode_enabled = true
+scroll_active = true
+scroll_following = true
+selection_enabled = false
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 17
+theme_override_colors/default_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Cancel" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 312
+offset_top = 768
+offset_right = 432
+offset_bottom = 816
+texture_normal = ExtResource("plate")
+texture_hover = ExtResource("plate_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Cancel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 120
+offset_bottom = 48
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Cancel/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 120
+offset_bottom = 48
+texture = ExtResource("plate")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Cancel/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 120
+offset_bottom = 48
+text = "取消"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+
+[node name="Status" type="Label" parent="."]
+layout_mode = 0
+offset_left = 462
+offset_top = 762
+offset_right = 1054
+offset_bottom = 808
+text = ""
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0, 0.32, 0.7, 1)
+
+[node name="Start" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1080
+offset_top = 764
+offset_right = 1284
+offset_bottom = 820
+texture_normal = ExtResource("plate")
+texture_hover = ExtResource("plate_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+
+[node name="ButtonContent" type="Control" parent="Start"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 204
+offset_bottom = 56
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Start/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 204
+offset_bottom = 56
+texture = ExtResource("plate")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Start/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 204
+offset_bottom = 56
+text = "开始刷新"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+
+[node name="Stop" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1080
+offset_top = 764
+offset_right = 1284
+offset_bottom = 820
+texture_normal = ExtResource("plate")
+texture_hover = ExtResource("plate_over")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button_script")
+hit_uses_full_rect = true
+press_scale = 0.96
+hover_scale = 1.02
+visible = false
+
+[node name="ButtonContent" type="Control" parent="Stop"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 204
+offset_bottom = 56
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Stop/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 204
+offset_bottom = 56
+texture = ExtResource("plate")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+stretch_mode = 0
+
+[node name="Caption" type="Label" parent="Stop/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 204
+offset_bottom = 56
+text = "停止刷新"
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.588235, 0.176471, 0, 1)
+
+[node name="Footnote" type="Label" parent="."]
+layout_mode = 0
+offset_left = 462
+offset_top = 804
+offset_right = 1054
+offset_bottom = 824
+text = "关闭窗口会先停止当前刷新"
+mouse_filter = 2
+horizontal_alignment = 0
+vertical_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.2, 0.38, 0.62, 1)
+
+[node name="SatisfiedConfirmation" parent="." instance=ExtResource("satisfied_dialog")]
+layout_mode = 0
+
+[node name="Okay" parent="SatisfiedConfirmation" index="2"]
+focus_mode = 2
+focus_next = NodePath("../Cancel")
+focus_previous = NodePath("../Cancel")
+focus_neighbor_left = NodePath("../Cancel")
+focus_neighbor_right = NodePath("../Cancel")
+focus_neighbor_top = NodePath("../Cancel")
+focus_neighbor_bottom = NodePath("../Cancel")
+
+[node name="Cancel" parent="SatisfiedConfirmation" index="3"]
+focus_mode = 2
+focus_next = NodePath("../Okay")
+focus_previous = NodePath("../Okay")
+focus_neighbor_left = NodePath("../Okay")
+focus_neighbor_right = NodePath("../Okay")
+focus_neighbor_top = NodePath("../Okay")
+focus_neighbor_bottom = NodePath("../Okay")
+
+[node name="RetryTimer" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+
+[node name="Feedback" parent="Close" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ItemGuoer" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="ItemHappy" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="AlgorithmRange" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="AlgorithmExpected" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Row0/Direction" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Row0/Weight" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Row1/Direction" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Row1/Weight" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Row2/Direction" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Row2/Weight" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Row3/Direction" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Row3/Weight" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Row4/Direction" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Row4/Weight" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Row5/Direction" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Row5/Weight" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Cancel" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Start" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Stop" instance=ExtResource("button_feedback")]
