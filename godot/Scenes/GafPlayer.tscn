@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/GafCompositingRenderer.tscn" id="renderer"]
+
+[sub_resource type="Animation" id="hit_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:hit_flash_strength")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
+
+[sub_resource type="Animation" id="hit_flash"]
+resource_name = "hit_flash"
+length = 0.18
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:hit_flash_strength")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.035, 0.10, 0.18), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": [0.0, 0.82, 0.2, 0.0]}
+
+[sub_resource type="AnimationLibrary" id="hit_library"]
+_data = {&"RESET": SubResource("hit_reset"), &"hit_flash": SubResource("hit_flash")}
+
+[node name="GafPlayer" type="RocoEdgeGafPlayer"]
+
+[node name="GafRenderer" parent="." instance=ExtResource("renderer")]
+
+[node name="HitFlash" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("hit_library")}

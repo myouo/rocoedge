@@ -1,0 +1,14 @@
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = 4.7
+reloadable = false
+
+[libraries]
+linux.debug.x86_64 = "res://bin/linux/librocoedge_godot_gaf.so"
+linux.release.x86_64 = "res://bin/linux/librocoedge_godot_gaf.so"
+windows.debug.x86_64 = "res://bin/windows/rocoedge_godot_gaf.dll"
+windows.release.x86_64 = "res://bin/windows/rocoedge_godot_gaf.dll"
+macos.debug = "res://bin/macos/librocoedge_godot_gaf.dylib"
+macos.release = "res://bin/macos/librocoedge_godot_gaf.dylib"
+android.debug.arm64 = "res://bin/android/librocoedge_godot_gaf.so"
+android.release.arm64 = "res://bin/android/librocoedge_godot_gaf.so"

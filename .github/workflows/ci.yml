@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust-and-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Check workspace
+        run: cargo check --workspace --all-targets
+      - name: Run Rust unit & synthetic integration tests
+        run: cargo test --workspace
+      - name: Run SWF->GAF driver tests
+        run: python3 -m unittest discover -s crates/roco-swf-bake/tests -p 'test_*.py' -v

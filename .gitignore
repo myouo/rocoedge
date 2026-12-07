@@ -1,0 +1,7 @@
+/target/
+godot/.godot/
+godot/bin/
+out/
+.DS_Store
+__pycache__/
+*.pyc

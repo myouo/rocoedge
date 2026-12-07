@@ -1,0 +1,21 @@
+[package]
+name = "rocoedge-godot-gaf"
+version = "0.1.0"
+description = "Godot 4 GDExtension for GAF 5 playback, multi-pass composition rendering, and bounded media uploads"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "rocoedge_godot_gaf"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+crc32fast = "1"
+godot = { version = "0.5.5", features = ["api-4-7", "lazy-function-tables"] }
+rocoedge-gaf = { path = "../rocoedge-gaf" }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }

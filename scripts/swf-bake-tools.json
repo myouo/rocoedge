@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "ffdec": {
+    "version": "26.3.0",
+    "archiveUrl": "https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version26.3.0/ffdec_26.3.0.zip",
+    "archiveSha256": "35f4930eb7c380afe66f2117f90b006deac0631473ad7500bb39c78f68645ecd",
+    "launcherSha256": "1587e60b2ec2c0e4f5721fd5f2aaaf2379f6d416569de99054b5c5d1e9ba841c",
+    "librarySha256": "232d5738aac20a16f2cb39318003b014c08c1ccd24266f70103e6f19d54a9321"
+  },
+  "resvg": {
+    "version": "0.48.1",
+    "platform": "linux-x86_64",
+    "archiveUrl": "https://github.com/linebender/resvg/releases/download/v0.48.1/resvg-linux-x86_64.tar.gz",
+    "archiveSha256": "fa8c26495a187e592c501db15bf9e8a9fdc051d4b2b336b39703d5b59f912b9d",
+    "binarySha256": "8d1dbe4d8e56d3d052668afc69d9d93fba7b723b06f1d3425f29418da9a816af"
+  }
+}

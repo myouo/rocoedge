@@ -1,0 +1,15 @@
+; Minimal Godot 4 project for RocoEdge Tier-1 GAF & UI infrastructure components.
+config_version=5
+
+[application]
+config/name="RocoEdge GAF & Core"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[debug]
+gdscript/warnings/untyped_declaration=2
+gdscript/warnings/inferred_declaration=0
+gdscript/warnings/unsafe_property_access=1
+gdscript/warnings/unsafe_method_access=1
+gdscript/warnings/unsafe_cast=1
+gdscript/warnings/unsafe_call_argument=1
+gdscript/warnings/inference_on_variant=2
