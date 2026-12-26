@@ -59,6 +59,15 @@ func close() -> void:
 	visible = false
 
 
+## Handle Android Back inside the window: peel an internal common alert or
+## sub-dialog before the shell unmounts the entire window.
+func back() -> bool:
+	var alert := get_node_or_null("Confirm") as RocoEdgeOfficialCommonAlert
+	if alert != null and alert.back():
+		return true
+	return false
+
+
 ## The close button's own path out: hide, then tell the shell. A hidden window has no pointer over
 ## its button, so the guard covers re-entrancy rather than a second caller.
 func _dismiss() -> void:

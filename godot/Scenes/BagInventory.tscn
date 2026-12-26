@@ -3945,7 +3945,7 @@ layout_mode = 0
 offset_left = 1357.5
 offset_top = 200.5
 offset_right = 1466.5
-offset_bottom = 386.5
+offset_bottom = 355.5
 visible = false
 z_index = 80
 mouse_filter = 0
@@ -4024,7 +4024,7 @@ offset_left = 4
 offset_top = 0
 offset_right = 105
 offset_bottom = 31
-text = "史诗"
+text = "命中"
 horizontal_alignment = 1
 vertical_alignment = 1
 mouse_filter = 2
@@ -4065,7 +4065,7 @@ offset_left = 4
 offset_top = 0
 offset_right = 105
 offset_bottom = 31
-text = "精良"
+text = "闪避"
 horizontal_alignment = 1
 vertical_alignment = 1
 mouse_filter = 2
@@ -4106,7 +4106,7 @@ offset_left = 4
 offset_top = 0
 offset_right = 105
 offset_bottom = 31
-text = "稀有"
+text = "暴击"
 horizontal_alignment = 1
 vertical_alignment = 1
 mouse_filter = 2
@@ -4147,48 +4147,7 @@ offset_left = 4
 offset_top = 0
 offset_right = 105
 offset_bottom = 31
-text = "普通"
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("font")
-theme_override_font_sizes/font_size = 21
-theme_override_colors/font_color = Color(0.22, 0.15, 0.32, 1.0)
-
-[node name="EquipmentQualityOption5" type="TextureButton" parent="EquipmentQualityMenu"]
-layout_mode = 0
-offset_left = 0
-offset_top = 155
-offset_right = 109
-offset_bottom = 186
-texture_normal = SubResource("frame_15")
-texture_disabled = SubResource("frame_15")
-ignore_texture_size = true
-stretch_mode = 0
-script = ExtResource("button")
-dim_when_disabled = false
-
-[node name="ButtonContent" type="Control" parent="EquipmentQualityMenu/EquipmentQualityOption5"]
-layout_mode = 0
-mouse_filter = 2
-
-[node name="Artwork" type="TextureRect" parent="EquipmentQualityMenu/EquipmentQualityOption5/ButtonContent"]
-layout_mode = 0
-offset_left = 0
-offset_top = 0
-offset_right = 109
-offset_bottom = 31
-texture = SubResource("frame_15")
-expand_mode = 1
-mouse_filter = 2
-
-[node name="EquipmentQualityLabel5" type="Label" parent="EquipmentQualityMenu/EquipmentQualityOption5/ButtonContent"]
-layout_mode = 0
-offset_left = 4
-offset_top = 0
-offset_right = 105
-offset_bottom = 31
-text = "属性筛选"
+text = "抗暴"
 horizontal_alignment = 1
 vertical_alignment = 1
 mouse_filter = 2
@@ -4944,8 +4903,6 @@ theme_override_colors/font_color = Color(1.0, 1.0, 1.0, 1.0)
 [node name="Feedback" parent="EquipmentQualityMenu/EquipmentQualityOption3" instance=ExtResource("button_feedback")]
 
 [node name="Feedback" parent="EquipmentQualityMenu/EquipmentQualityOption4" instance=ExtResource("button_feedback")]
-
-[node name="Feedback" parent="EquipmentQualityMenu/EquipmentQualityOption5" instance=ExtResource("button_feedback")]
 
 [node name="Feedback" parent="EquipmentQuickEquip" instance=ExtResource("button_feedback")]
 

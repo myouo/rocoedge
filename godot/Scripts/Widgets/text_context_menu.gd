@@ -30,6 +30,7 @@ static func is_open_in_window(window: Window) -> bool:
 
 
 func _ready() -> void:
+	RocoEdgeTextSampling.enable_window_popups(self)
 	_binding.connect_to(_menu, &"id_pressed", _on_action)
 	_binding.connect_to(_menu, &"popup_hide", _on_menu_hidden)
 	for type: String in ["LineEdit", "TextEdit", "RichTextLabel", "SpinBox"]:

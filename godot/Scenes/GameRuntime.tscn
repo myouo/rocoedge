@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://Scripts/game/game_runtime.gd" id="runtime"]
 [ext_resource type="Script" path="res://Scripts/Core/view_slot.gd" id="view_slot"]
+
+[ext_resource type="Script" path="res://Scripts/game/battle_entry_warmup.gd" id="battle_warmup"]
 
 [node name="GameRuntime" type="Node"]
 script = ExtResource("runtime")
@@ -35,3 +37,22 @@ mouse_filter = 2
 script = ExtResource("view_slot")
 scene_path = "res://Scenes/BattleEntryCover.tscn"
 mounted_name = "BattleEntry"
+
+[node name="BattleWarmup" type="Node" parent="."]
+script = ExtResource("battle_warmup")
+
+[node name="NextStep" type="Timer" parent="BattleWarmup"]
+wait_time = 0.05
+one_shot = true
+
+[node name="Shaders" type="Control" parent="BattleWarmup"]
+layout_mode = 3
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/GafShaderWarmup.tscn"
+
+[node name="Numbers" type="Control" parent="BattleWarmup"]
+layout_mode = 3
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/CombatNumberWarmup.tscn"

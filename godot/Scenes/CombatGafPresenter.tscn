@@ -99,73 +99,73 @@ script = ExtResource("resources")
 process_mode = 3
 ignore_time_scale = true
 one_shot = true
-wait_time = 35
+wait_time = 65
 
 [node name="RequestTimers" type="Node" parent="Resources"]
 
 [node name="Request0" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request1" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request2" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request3" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request4" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request5" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request6" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request7" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request8" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request9" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request10" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request11" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request12" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request13" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request14" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="Request15" type="Timer" parent="Resources/RequestTimers"]
 one_shot = true
-wait_time = 30.0
+wait_time = 60.0
 
 [node name="TextureTimers" type="Node" parent="Resources"]
 

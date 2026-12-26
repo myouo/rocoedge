@@ -20,7 +20,10 @@ var _animation := ""
 func _ready() -> void:
 	if not resized.is_connected(_layout):
 		resized.connect(_layout)
+	if not visibility_changed.is_connected(_sync_playback):
+		visibility_changed.connect(_sync_playback)
 	_layout()
+	_sync_playback()
 
 
 func set_badge(value: int) -> void:
@@ -45,8 +48,15 @@ func _select(asset_key: String, animation: String, tooltip: String) -> void:
 	_animation = animation
 	visible = _playback.has_animation(animation)
 	tooltip_text = tooltip if visible else ""
-	if visible:
-		_playback.play(animation)
+	_sync_playback()
+
+
+func _sync_playback() -> void:
+	if not is_node_ready():
+		return
+	if is_visible_in_tree() and not _animation.is_empty() and _playback.has_animation(_animation):
+		if not _playback.is_playing() or _playback.current_animation != _animation:
+			_playback.play(_animation)
 	else:
 		_playback.stop()
 

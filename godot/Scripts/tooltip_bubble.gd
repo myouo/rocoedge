@@ -89,6 +89,8 @@ func show_tip(anchor: Control, markup: String, maximum_width := 248.0, maximum_h
 		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	size.x = minf(width, _safe_rect().size.x - 16.0)
 	_scroll.scroll_vertical = 0
+	oversampling_with_scale = CanvasItem.OVERSAMPLING_WITH_SCALE_ENABLED
+	description.oversampling_with_scale = CanvasItem.OVERSAMPLING_WITH_SCALE_ENABLED
 	visible = true
 	_queue_fit()
 

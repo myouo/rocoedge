@@ -57,13 +57,6 @@ const PICK_NOTE := "请先选择要购买的物品~"
 ## The alert's title. The window's own plate carries no title line.
 const WINDOW_TITLE := "洛克贝集市"
 
-## Which loader a card's icon goes through, off `RocoEdgeMarketItem`. Unlike the diamond shop
-## there is no 炫装 fork on this leg: 6 and 7 travel through the plain item loader.
-const ICON_SPIRIT_IDOL := RocoEdgeMarketRoutes.ICON_SPIRIT_IDOL
-const ICON_ITEM := RocoEdgeMarketRoutes.ICON_ITEM
-const ICON_EQUIPMENT := RocoEdgeMarketRoutes.ICON_EQUIPMENT
-const ICON_FURNITURE := RocoEdgeMarketRoutes.ICON_FURNITURE
-
 ## The scene's typed projection: six cards, two suit bays, the confirm sheet, the top bar, the
 ## category column, the sub-bars, the pager and the purchase dialog.
 var _view: RocoEdgeOfficialMarketSceneBindings
@@ -392,7 +385,7 @@ func _confirm_single(view: RocoEdgeCatalogMarketEntryCard, count: int) -> void:
 	if _coin < total:
 		_tell(COIN_NOTE)
 		return
-	if view.presentation().hot >= 3 and not _is_vip():
+	if view.presentation().vip_exclusive and not _is_vip():
 		_tell(VIP_NOTE)
 		return
 	_ask("是否确认消耗%d洛克贝购买？" % total, func() -> void: _send_items(view, count))
@@ -417,7 +410,7 @@ func _buy_sure() -> void:
 	if _coin < total:
 		_tell(COIN_NOTE)
 		return
-	if view.presentation().hot >= 3 and not _is_vip():
+	if view.presentation().vip_exclusive and not _is_vip():
 		_tell(VIP_NOTE)
 		return
 	_ask("是否确认消耗%d洛克贝购买？" % total, func() -> void: _send_items(view, count))
@@ -474,7 +467,7 @@ func _parts_sure() -> void:
 	if _coin < total:
 		_tell(COIN_NOTE)
 		return
-	if view.presentation().hot >= 3 and not _is_vip():
+	if view.presentation().vip_exclusive and not _is_vip():
 		_tell(VIP_NOTE)
 		return
 	var components := _chosen_positions()
@@ -510,12 +503,6 @@ func _turn(step: int) -> void:
 
 
 # --- nodes ------------------------------------------------------------------
-
-## The base's image binding paints what the asset port returns through this hook; the table
-## itself is a route, so the presenter and the bind-time pass resolve a card's icon the same way.
-func _icon_key(icon_kind: int, icon_id: int) -> RocoEdgeResourceKey:
-	return RocoEdgeMarketRoutes.icon_key(icon_kind, icon_id)
-
 
 ## The base pages the open sheet without knowing its element type; these two give it the count
 ## and the one way to drop the list.

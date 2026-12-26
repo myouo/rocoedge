@@ -36,7 +36,7 @@ func bind(host: Variant) -> void:
 
 func apply_preference(preference: RocoEdgeCombatMusicPreference) -> void:
 	_preference = preference
-	if _directive == null or not bool(_is_visible.call()):
+	if _directive == null or not _is_visible.is_valid() or not bool(_is_visible.call()):
 		if _is_muted() and _player != null:
 			_player.stop()
 			_player.stream = null
@@ -46,7 +46,7 @@ func apply_preference(preference: RocoEdgeCombatMusicPreference) -> void:
 
 
 func sync(directive: RocoEdgeCombatMusicDirective) -> void:
-	if not bool(_is_visible.call()) or directive == null:
+	if not _is_visible.is_valid() or not bool(_is_visible.call()) or directive == null:
 		retire_current()
 		return
 	if _same_directive(_directive, directive):
@@ -90,7 +90,7 @@ func _apply_directive(directive: RocoEdgeCombatMusicDirective) -> void:
 		_retire_owner(directive.owner())
 		_request_result = null
 		if _diagnostics != null:
-			_diagnostics.write(RocoEdgeCombatDiagnostics.Level.WARN, "combat_music_directive_unsupported", "kind=%d" % kind)
+			_diagnostics.write(RocoEdgeRuntimeLogLevel.WARN, "combat_music_directive_unsupported", "kind=%d" % kind)
 		return
 	var cue: RocoEdgeCombatMusicCue = directive.cue()
 	if cue == null:
@@ -98,7 +98,7 @@ func _apply_directive(directive: RocoEdgeCombatMusicDirective) -> void:
 		_retire_owner(directive.owner())
 		_request_result = null
 		if _diagnostics != null:
-			_diagnostics.write(RocoEdgeCombatDiagnostics.Level.WARN, "combat_music_directive_missing_cue", "play directive had no cue")
+			_diagnostics.write(RocoEdgeRuntimeLogLevel.WARN, "combat_music_directive_missing_cue", "play directive had no cue")
 		return
 	if _host == null or _request_result != null:
 		return
@@ -106,14 +106,14 @@ func _apply_directive(directive: RocoEdgeCombatMusicDirective) -> void:
 	_request_result = request_result
 	if request_result == null:
 		if _diagnostics != null:
-			_diagnostics.write(RocoEdgeCombatDiagnostics.Level.WARN, "combat_music_request_missing_result", "request returned no typed result")
+			_diagnostics.write(RocoEdgeRuntimeLogLevel.WARN, "combat_music_request_missing_result", "request returned no typed result")
 		return
 	if request_result.status() in [RocoEdgeCombatMusicRequestResult.ACCEPTED, RocoEdgeCombatMusicRequestResult.ALREADY_ACCEPTED]:
 		if request_result.request_id() == null and _diagnostics != null:
-			_diagnostics.write(RocoEdgeCombatDiagnostics.Level.ERROR, "combat_music_request_missing_id", "accepted request had no id")
+			_diagnostics.write(RocoEdgeRuntimeLogLevel.ERROR, "combat_music_request_missing_id", "accepted request had no id")
 		return
 	if request_result.status() == RocoEdgeCombatMusicRequestResult.UNSUPPORTED and _diagnostics != null:
-		_diagnostics.write(RocoEdgeCombatDiagnostics.Level.WARN, "combat_music_request_unsupported", "cue=%d" % cue.kind())
+		_diagnostics.write(RocoEdgeRuntimeLogLevel.WARN, "combat_music_request_unsupported", "cue=%d" % cue.kind())
 
 
 func _stop_player() -> void:
@@ -147,7 +147,7 @@ func on_ready(
 	cue: RocoEdgeCombatMusicCue,
 	stream: AudioStreamMP3,
 ) -> void:
-	if not bool(_is_visible.call()):
+	if not _is_visible.is_valid() or not bool(_is_visible.call()):
 		retire_current()
 		_retire_owner(owner)
 		return
@@ -165,8 +165,9 @@ func on_ready(
 	if expected_cue == null or not _directive.owner().same_owner(owner) or expected_cue.kind() != cue.kind():
 		return
 	_playing_custom = false
-	_player.stream = stream
-	_player.play()
+	if _player != null:
+		_player.stream = stream
+		_player.play()
 
 
 func on_failed(
@@ -184,7 +185,7 @@ func on_failed(
 	if expected_cue == null or not _directive.owner().same_owner(owner) or expected_cue.kind() != cue.kind():
 		return
 	if _diagnostics != null:
-		_diagnostics.write(RocoEdgeCombatDiagnostics.Level.WARN, "combat_music_load_failed", "code=%s message=%s" % [error.code(), error.message()])
+		_diagnostics.write(RocoEdgeRuntimeLogLevel.WARN, "combat_music_load_failed", "code=%s message=%s" % [error.code(), error.message()])
 
 
 func _same_directive(left: RocoEdgeCombatMusicDirective, right: RocoEdgeCombatMusicDirective) -> bool:

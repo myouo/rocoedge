@@ -174,8 +174,9 @@ func _render_slot(slot: RocoEdgeMailSceneBindings.Slot,
 	slot.node.visible = true
 	var attach_type := attach.attach_type
 	# `icon_id` rather than `item_id`: a 装备 attachment packs an owned piece into its id, and the
-	# host unpacks the definition the picture resolves through.
-	var keyed := _key_icon(slot.icon, attach_type, attach.icon_id)
+	# host unpacks the definition the picture resolves through. The type sits above those bits.
+	var equipment_type := (attach.item_id >> 20) & 7 if attach_type == ATTACH_SPIRITEQUIP else 0
+	var keyed := _key_icon(slot.icon, attach_type, attach.icon_id, equipment_type)
 	slot.icon.visible = keyed
 	var count := attach.count
 	if slot.num != null:
@@ -200,14 +201,14 @@ func _render_slot(slot: RocoEdgeMailSceneBindings.Slot,
 ## 家具 and 装扮 resolve through tables only the client carries, and their slots keep the plate
 ## and the count line. The type decides a loader, which is this window's own -- what `icon_id`
 ## hands over is the id that loader takes.
-func _key_icon(icon: RocoEdgeOfficialRemoteImage, attach_type: int, icon_id: int) -> bool:
+func _key_icon(icon: RocoEdgeOfficialRemoteImage, attach_type: int, icon_id: int,
+		equipment_type: int) -> bool:
 	match attach_type:
 		ATTACH_SPIRITS:
 			icon.load_spirit_icon(icon_id)
 		ATTACH_SPIRITEQUIP:
-			# The id is already the definition: the host unpacks it out of the packed instance,
-			# which is where the three fields and their bit widths are written down.
-			icon.load_equipment_icon(icon_id)
+			# The id is already the definition; the type was unpacked beside it.
+			icon.load_equipment_icon(equipment_type, icon_id)
 		ATTACH_MONEY, ATTACH_DIAMOND, ATTACH_PROPS, ATTACH_EXP:
 			icon.load_key(RocoEdgeResourceKey.item_icon(icon_id))
 		_:

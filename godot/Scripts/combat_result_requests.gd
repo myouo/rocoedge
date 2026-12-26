@@ -29,7 +29,7 @@ func unbind() -> void:
 
 func present(
 	prompt: RocoEdgeCombatResultPrompt,
-	mode: int,
+	mode: RocoEdgeCombatResultPresentation,
 	view: RocoEdgeCombatReadView
 ) -> bool:
 	if prompt == null or _panel == null:

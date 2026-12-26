@@ -14,7 +14,7 @@ var _spirit_id := 0
 var _player: RocoEdgeGafPlayer = null
 var _uploading_bundle: RocoEdgeGafBundle
 var _upload: RocoEdgeMediaUpload
-var _upload_generation := 0
+var _upload_wakeup := Callable()
 @onready var _upload_deadline: Timer = $UploadDeadline
 enum Placement { BAG, STORAGE, SPIRIT_BOOK, SUIT_BAY, FIX_TEMPER }
 var _placement := Placement.BAG
@@ -101,6 +101,8 @@ func bind(runtime_host: Variant, catalog: RocoEdgeOfficialCatalog) -> void:
 	_cache_key = ""
 	_dedicated_idle = false
 	_preview_idle = false
+	_bundles.clear()
+	_bundle_use.clear()
 	_catalog = catalog
 	_request_id = 0
 	_waiting_for_capacity = false
@@ -150,12 +152,13 @@ func show_pet(spirit_id: int) -> void:
 			_create_player(fixture.bytes, fixture.textures)
 		return
 	var cached: RocoEdgeGafBundle = _cached_bundle(_cache_key)
-	if cached != null:
-		_touch_bundle(_cache_key)
-		if _display_bundle(cached):
-			return
+	if cached != null and cached.texture_upload_status() == RocoEdgeGafBundle.TEXTURES_FAILED:
 		_erase_cached_bundle(_cache_key)
 		_bundle_use.erase(_cache_key)
+	elif cached != null:
+		_touch_bundle(_cache_key)
+		_display_bundle(cached)
+		return
 	_waiting_for_capacity = true
 	_resume_resource_intent()
 
@@ -168,19 +171,25 @@ func _resume_resource_intent() -> void:
 	if _request_id > 0:
 		accepted = _host.cache_gaf_pet_preview_bundle(_request_id, _spirit_id)
 	if not accepted:
+		_waiting_for_capacity = _request_id > 0 and not _host.can_schedule_gaf_bundle()
 		_request_id = 0
-		load_failed.emit("宠物预览资源请求失败")
+		if not _waiting_for_capacity: load_failed.emit("宠物预览资源请求失败")
 
 func _on_bundle_ready(request_id: int, _model_path: String, bundle: RocoEdgeGafBundle) -> void:
-	if request_id != _request_id: return
+	if request_id <= 0 or request_id != _request_id: return
 	_request_id = 0
+	if bundle.texture_upload_status() == RocoEdgeGafBundle.TEXTURES_FAILED:
+		_reject_upload(bundle)
+		return
 	if not is_visible_in_tree():
 		if bundle.pixel_count() <= MAX_CACHED_PREVIEW_PIXELS:
 			if not _shared_cache(): _pending_bundle = bundle
 			_store_bundle(_cache_key, bundle)
 		return
-	if _display_bundle(bundle):
-		_store_bundle(_cache_key, bundle)
+	# A synchronous upload or bind failure can notify a listener that clears
+	# or retargets this slot. Never publish the old bundle after that callback.
+	_store_bundle(_cache_key, bundle)
+	_display_bundle(bundle)
 
 
 func _show_pending_bundle() -> void:
@@ -202,59 +211,90 @@ func _show_pending_bundle() -> void:
 	_display_bundle(bundle)
 
 
-func _display_bundle(bundle: RocoEdgeGafBundle) -> bool:
+func _display_bundle(bundle: RocoEdgeGafBundle) -> void:
 	_clear_player()
 	# A warm binding performs no upload and must not wait behind this frame's
 	# spent budget or another consumer's pending priority.
 	if bundle.texture_upload_status() == RocoEdgeGafBundle.TEXTURES_READY:
 		_bind_prepared_bundle(bundle)
-		return true
+		return
 	_uploading_bundle = bundle
 	_upload = _host.open_media_upload(RocoEdgeMediaUpload.INTERACTIVE)
 	_upload_deadline.start(60.0)
-	_prepare_preview_bundle(bundle, _upload_generation, _cache_key)
-	return true
+	_prepare_preview_bundle()
 
 
-func _prepare_preview_bundle(bundle: RocoEdgeGafBundle, generation: int, key: String) -> void:
-	while generation == _upload_generation and is_inside_tree():
-		if not is_visible_in_tree():
-			_uploading_bundle = null
-			if _upload != null:
-				_upload.release()
-				_upload = null
-			_upload_deadline.stop()
-			if not _shared_cache():
-				_pending_bundle = bundle
+func _release_upload() -> void:
+	if _upload_wakeup.is_valid() and is_inside_tree():
+		var frame := get_tree().process_frame
+		if frame.is_connected(_upload_wakeup):
+			frame.disconnect(_upload_wakeup)
+	_upload_wakeup = Callable()
+	if _upload != null: _upload.release()
+	_upload = null
+	_uploading_bundle = null
+	if _upload_deadline != null: _upload_deadline.stop()
+
+
+func _prepare_preview_bundle() -> void:
+	var bundle := _uploading_bundle
+	if bundle == null: return
+	if not is_visible_in_tree():
+		_release_upload()
+		if not _shared_cache():
+			_pending_bundle = bundle
+		return
+	# Another consumer can settle a shared upload while this one waits behind
+	# a required battle upload, or the bundle may already be ready when a
+	# minimized/0-FPS window resumes. Check terminal status before the deadline.
+	match bundle.texture_upload_status():
+		RocoEdgeGafBundle.TEXTURES_FAILED:
+			_reject_upload(bundle)
 			return
-		if _upload_deadline.is_stopped():
-			_clear_player()
-			load_failed.emit("宠物预览纹理准备超时")
+		RocoEdgeGafBundle.TEXTURES_READY:
+			_release_upload()
+			_bind_prepared_bundle(bundle)
 			return
-		while true:
-			if not _upload.admit(Engine.get_process_frames(), bundle.next_atlas_byte_size()): break
-			var status := bundle.upload_next_atlas()
-			if status == RocoEdgeGafBundle.TEXTURES_FAILED:
-				var message := str(bundle.texture_upload_error())
-				_clear_player()
-				_erase_cached_bundle(key)
-				_bundle_use.erase(key)
-				load_failed.emit("宠物预览纹理准备失败：%s" % message)
-				return
-			if status == RocoEdgeGafBundle.TEXTURES_READY:
-				_uploading_bundle = null
-				_upload.release()
-				_upload = null
-				_upload_deadline.stop()
-				_bind_prepared_bundle(bundle)
-				return
-		await get_tree().process_frame
-	if generation == _upload_generation:
-		_uploading_bundle = null
-		if _upload != null:
-			_upload.release()
-			_upload = null
-		_upload_deadline.stop()
+	if _upload_deadline.is_stopped():
+		_clear_player()
+		load_failed.emit("宠物预览纹理准备超时")
+		return
+	var progressed := false
+	while _upload.admit(Engine.get_process_frames(), bundle.next_atlas_byte_size()):
+		var status := bundle.upload_next_atlas()
+		if status == RocoEdgeGafBundle.TEXTURES_FAILED:
+			_reject_upload(bundle)
+			return
+		if status == RocoEdgeGafBundle.TEXTURES_READY:
+			_release_upload()
+			_bind_prepared_bundle(bundle)
+			return
+		progressed = true
+	if progressed:
+		# Restarting the deadline tracks stalled progress rather than penalizing
+		# a window whose frame cadence is currently throttled.
+		_upload_deadline.start(60.0)
+	# Retire this exact wake-up on hide/rebind. A blocked preview must not
+	# retain its bundle in a suspended coroutine after its owner has changed.
+	_upload_wakeup = _resume_preview_upload.bind(_upload.get_instance_id())
+	get_tree().process_frame.connect(_upload_wakeup, CONNECT_ONE_SHOT)
+
+
+func _reject_upload(bundle: RocoEdgeGafBundle) -> void:
+	var message := str(bundle.texture_upload_error())
+	_clear_player()
+	# The native cache already drops an unusable entry on lookup. Never
+	# evict a newer successful replacement for this same pet.
+	if _cached_bundle(_cache_key) == bundle:
+		_erase_cached_bundle(_cache_key)
+		_bundle_use.erase(_cache_key)
+	load_failed.emit("宠物预览纹理准备失败：%s" % message)
+
+
+func _resume_preview_upload(upload_id: int) -> void:
+	if _upload == null or _upload.get_instance_id() != upload_id: return
+	_upload_wakeup = Callable()
+	_prepare_preview_bundle()
 
 
 func _bind_prepared_bundle(bundle: RocoEdgeGafBundle) -> void:
@@ -272,6 +312,8 @@ func _bind_prepared_bundle(bundle: RocoEdgeGafBundle) -> void:
 		_on_initialized(true, "", player)
 	else:
 		_clear_player()
+		_erase_cached_bundle(_cache_key)
+		_bundle_use.erase(_cache_key)
 		load_failed.emit("宠物预览播放器拒绝资源")
 
 
@@ -315,7 +357,7 @@ func _store_bundle(key: String, bundle: RocoEdgeGafBundle) -> void:
 
 
 func _on_bundle_failed(request_id: int, _model_path: String, error: RocoEdgeRuntimeError) -> void:
-	if request_id == _request_id:
+	if request_id > 0 and request_id == _request_id:
 		_request_id = 0
 		load_failed.emit("宠物预览加载失败：%s" % error.message())
 
@@ -345,6 +387,8 @@ func _on_initialized(success: bool, error: String, player: RocoEdgeGafPlayer) ->
 		_apply_player_placement(player)
 	if not player.play_loop("PREVIEW_IDLE" if _dedicated_idle else "IDLE"):
 		_clear_player()
+		_erase_cached_bundle(_cache_key)
+		_bundle_use.erase(_cache_key)
 		load_failed.emit("宠物预览缺少待机动画")
 
 
@@ -407,14 +451,10 @@ func clear_pose() -> void:
 
 
 func _clear_player() -> void:
-	_upload_generation += 1
-	if _upload != null: _upload.release()
-	_upload = null
-	_uploading_bundle = null
+	_release_upload()
 	_portrait_frames = 0
 	_portrait_sampled = false
 	set_process(false)
-	if _upload_deadline != null: _upload_deadline.stop()
 	if _player != null and is_instance_valid(_player):
 		_player.modulate.a = 1.0
 		_player.stop()

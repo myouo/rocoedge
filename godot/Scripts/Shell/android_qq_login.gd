@@ -53,7 +53,7 @@ func start() -> void:
 		_dialog.set_android_quick_login_status("登录服务尚未就绪，请稍后重试。")
 		return
 	var route := _dialog.route()
-	if not bool(_plugin.call(&"start_qq_quick_login", route.client, route.distribution)):
+	if not bool(_plugin.call(&"start_qq_quick_login", RocoEdgeAuthRoute.client_wire(route), RocoEdgeAuthRoute.distribution_wire(route))):
 		_dialog.set_android_quick_login_status("无法启动手机 QQ 登录，请稍后重试。")
 		return
 	_dialog.set_android_quick_login_pending(true)
@@ -117,7 +117,7 @@ func consume_callback() -> bool:
 	if callback is AndroidQqCallback.Completed:
 		var completed := callback as AndroidQqCallback.Completed
 		_dialog.set_android_quick_login_status("已收到手机 QQ 授权，正在登录…")
-		if not bool(_host.login_with_qq_oauth_code(completed.code, completed.client_wire(), completed.distribution_wire())):
+		if not bool(_host.login_with_qq_oauth_code(completed.code, completed.route)):
 			_dialog.set_android_quick_login_status("手机 QQ 授权成功，但暂时无法完成登录，请重试。")
 	elif callback is AndroidQqCallback.Failure:
 		var failure := callback as AndroidQqCallback.Failure

@@ -12,6 +12,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0
+oversampling_with_scale = 2
 script = ExtResource("script")
 
 [node name="Canvas" type="Control" parent="."]

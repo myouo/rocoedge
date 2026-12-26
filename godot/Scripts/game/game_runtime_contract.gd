@@ -72,14 +72,28 @@ func on_host_state_changed(_phase: int) -> void:
 	pass
 
 
-func on_application_paused() -> void:
+func set_warmup_suspended(_suspended: bool) -> void:
 	pass
 
 
 ## The window is closing. Stop presenting new session state while the host
-## publishes its terminal phases; teardown-owned cleanup still runs.
-func begin_quit() -> void:
+## publishes its terminal phases; teardown-owned cleanup still runs. The budget
+## bounds the in-flight inspector preload and defaults to the module's window.
+func begin_quit(_drain_budget_msec: int = 8000) -> void:
 	pass
+
+
+## Restore presentation updates if an update-restart shutdown failed.
+func cancel_quit() -> void:
+	pass
+
+
+## Advance the teardown cleanup that cannot run inside `_exit_tree` without
+## parking the main thread, and report whether it has settled. The root keeps
+## one frame loop alive after the host stops until this returns true or its own
+## bounded window expires.
+func quit_cleanup_ready() -> bool:
+	return true
 
 
 func set_overlay_input_blocked(_blocked: bool) -> void:
@@ -105,6 +119,12 @@ func set_priority_context(
 	pass
 
 
+## A shell-owned modal (the free-PvP invitation) changed visibility. Re-apply the
+## current surface's shell visibility without waiting for a new surface plan.
+func refresh_shell_visibility() -> void:
+	pass
+
+
 func back() -> bool:
 	return false
 
@@ -127,6 +147,14 @@ func request_recording(_id: String) -> void:
 
 func request_local_recordings() -> void:
 	pass
+
+
+func request_open_local_file(_path: String) -> void:
+	pass
+
+
+func is_combat_active() -> bool:
+	return false
 
 
 ## Leave a retained disconnected battle (and any pet page) for the shell

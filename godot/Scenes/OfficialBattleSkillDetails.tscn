@@ -413,6 +413,51 @@ stretch_mode = 5
 mouse_filter = 2
 script = ExtResource("remote_image")
 
+[node name="ControlTags" type="HBoxContainer" parent="SkillCell0/ButtonContent"]
+layout_mode = 0
+visible = false
+offset_left = 148.0
+offset_top = 8.0
+offset_right = 232.0
+offset_bottom = 28.0
+alignment = 2
+theme_override_constants/separation = 3
+mouse_filter = 2
+
+[node name="GuardIcon" type="TextureRect" parent="SkillCell0/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Icon0" type="TextureRect" parent="SkillCell0/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Icon1" type="TextureRect" parent="SkillCell0/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MoreBadge" type="Label" parent="SkillCell0/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+mouse_filter = 2
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.996078, 0.941176, 0.541176, 1)
+theme_override_colors/font_outline_color = Color(0.0588235, 0.0862745, 0.117647, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+
 [node name="Skill0Name" type="Label" parent="SkillCell0/ButtonContent"]
 layout_mode = 0
 offset_left = 71.5
@@ -787,6 +832,51 @@ expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 script = ExtResource("remote_image")
+
+[node name="ControlTags" type="HBoxContainer" parent="SkillCell1/ButtonContent"]
+layout_mode = 0
+visible = false
+offset_left = 148.0
+offset_top = 8.0
+offset_right = 232.0
+offset_bottom = 28.0
+alignment = 2
+theme_override_constants/separation = 3
+mouse_filter = 2
+
+[node name="GuardIcon" type="TextureRect" parent="SkillCell1/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Icon0" type="TextureRect" parent="SkillCell1/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Icon1" type="TextureRect" parent="SkillCell1/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MoreBadge" type="Label" parent="SkillCell1/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+mouse_filter = 2
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.996078, 0.941176, 0.541176, 1)
+theme_override_colors/font_outline_color = Color(0.0588235, 0.0862745, 0.117647, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
 
 [node name="Skill1Name" type="Label" parent="SkillCell1/ButtonContent"]
 layout_mode = 0
@@ -1163,6 +1253,51 @@ stretch_mode = 5
 mouse_filter = 2
 script = ExtResource("remote_image")
 
+[node name="ControlTags" type="HBoxContainer" parent="SkillCell2/ButtonContent"]
+layout_mode = 0
+visible = false
+offset_left = 148.0
+offset_top = 8.0
+offset_right = 232.0
+offset_bottom = 28.0
+alignment = 2
+theme_override_constants/separation = 3
+mouse_filter = 2
+
+[node name="GuardIcon" type="TextureRect" parent="SkillCell2/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Icon0" type="TextureRect" parent="SkillCell2/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Icon1" type="TextureRect" parent="SkillCell2/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MoreBadge" type="Label" parent="SkillCell2/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+mouse_filter = 2
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.996078, 0.941176, 0.541176, 1)
+theme_override_colors/font_outline_color = Color(0.0588235, 0.0862745, 0.117647, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+
 [node name="Skill2Name" type="Label" parent="SkillCell2/ButtonContent"]
 layout_mode = 0
 offset_left = 71.5
@@ -1537,6 +1672,51 @@ expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
 script = ExtResource("remote_image")
+
+[node name="ControlTags" type="HBoxContainer" parent="SkillCell3/ButtonContent"]
+layout_mode = 0
+visible = false
+offset_left = 148.0
+offset_top = 8.0
+offset_right = 232.0
+offset_bottom = 28.0
+alignment = 2
+theme_override_constants/separation = 3
+mouse_filter = 2
+
+[node name="GuardIcon" type="TextureRect" parent="SkillCell3/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Icon0" type="TextureRect" parent="SkillCell3/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Icon1" type="TextureRect" parent="SkillCell3/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+custom_minimum_size = Vector2(18, 18)
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MoreBadge" type="Label" parent="SkillCell3/ButtonContent/ControlTags"]
+layout_mode = 2
+visible = false
+mouse_filter = 2
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.996078, 0.941176, 0.541176, 1)
+theme_override_colors/font_outline_color = Color(0.0588235, 0.0862745, 0.117647, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
 
 [node name="Skill3Name" type="Label" parent="SkillCell3/ButtonContent"]
 layout_mode = 0

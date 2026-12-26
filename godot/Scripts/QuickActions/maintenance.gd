@@ -128,30 +128,6 @@ func potion_selection_valid(index: int) -> bool:
 	return index >= 0 and index <= _hp_potions.size() and not (_hp_potion_overflow and index != 0)
 
 
-func potion_ready(index: int, pair: bool) -> bool:
-	return index <= 0 or (index <= _hp_potions.size() and _hp_potions[index - 1].count() >= (2 if pair else 1))
-
-
-func living_count() -> int:
-	return _pets.filter(func(pet: RocoEdgeQuickPet) -> bool: return pet.hp() > 0).size()
-
-
-func target_ready() -> bool:
-	return _selected_pet != null and _selected_pet.hp() > 0
-
-
-func pair_ready(pair: bool) -> bool:
-	return not pair or (_selected_second_pet != null and _selected_second_pet.hp() > 0 and not RocoEdgeQuickActionsRules.same_pet(_selected_pet, _selected_second_pet))
-
-
-## Both selected targets already at zero use the backend's completed-target path.
-func hp_targets_already_zero(pair: bool) -> bool:
-	return _selected_pet != null and _selected_pet.hp() == 0 and (not pair or (_selected_second_pet != null and _selected_second_pet.hp() == 0 and not RocoEdgeQuickActionsRules.same_pet(_selected_pet, _selected_second_pet)))
-
-
-func targets_ready(pair: bool) -> bool:
-	return hp_targets_already_zero(pair) or (target_ready() and pair_ready(pair))
-
 ## Desktop HP selection is an ordered, account-local set; no target is persisted.
 func hp_targets() -> Array[RocoEdgeQuickPet]: return _hp_targets.duplicate()
 func hp_selected(pet: RocoEdgeQuickPet) -> bool:
@@ -165,11 +141,3 @@ func toggle_hp_target(index: int) -> void:
 			return
 	_hp_targets.append(pet)
 func clear_hp_targets() -> void: _hp_targets.clear()
-func multi_hp_problem(potion_index: int) -> String:
-	if _hp_targets.is_empty(): return "请选择需要压血的宠物"
-	if not potion_selection_valid(potion_index) or _remembered_potion_missing: return "请选择可用药剂，或关闭压后用药"
-	if potion_index > 0 and _hp_potions[potion_index-1].count() < _hp_targets.size(): return "药剂库存不足，每只目标需要 1 瓶"
-	var fighting := _hp_targets.any(func(pet: RocoEdgeQuickPet) -> bool: return pet.hp() > 0)
-	if fighting and not _pets.any(func(pet: RocoEdgeQuickPet) -> bool: return pet.hp() > 0 and not hp_selected(pet)):
-		return "请保留一只存活宠物用于逃跑"
-	return ""

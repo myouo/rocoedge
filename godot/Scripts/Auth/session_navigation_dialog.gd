@@ -106,7 +106,7 @@ static func has_live_battle(host: Variant) -> bool:
 	# Only the host's online combat projection is authoritative. A replay's
 	# stage, inspector, playback phase or an automation busy flag is not a fight.
 	var snapshot: RocoEdgeCombatReadSnapshot = host.combat_snapshot()
-	return snapshot != null and RocoEdgeCombatClient.phase_is_active(snapshot.status().phase().kind())
+	return snapshot != null and snapshot.status().phase().is_active()
 
 static func submit(host: Variant, action: Action) -> bool:
 	if host == null: return false

@@ -103,6 +103,7 @@ var connector: Line2D
 var selected_ring: TextureRect
 var pager: Pager
 var detail: Detail
+var detail_storage: RocoEdgeOfficialTextureButton
 
 
 static func bind(root: Control, suffixes: PackedStringArray) -> RocoEdgeSpiritBookSceneBindings:
@@ -149,6 +150,7 @@ static func bind(root: Control, suffixes: PackedStringArray) -> RocoEdgeSpiritBo
 	view.detail.all_unknown = root.get_node("Book/DetailAllUnknown") as CanvasItem
 	view.detail.unseen_portrait = root.get_node("Book/UnseenPortrait") as CanvasItem
 	view.detail.unfind = root.get_node("Book/DetailUnfind") as CanvasItem
+	view.detail_storage = root.get_node_or_null("Book/DetailStorage") as RocoEdgeOfficialTextureButton
 	view._bind_chain(root)
 	return view
 

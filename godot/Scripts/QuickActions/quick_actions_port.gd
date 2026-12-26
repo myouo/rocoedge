@@ -14,11 +14,11 @@ signal combat_state_changed
 signal tool_preferences_changed
 signal quick_actions_changed
 signal quick_actions_invalidated
-signal quick_action_failed(code: String, message: String)
+signal quick_action_failed(error: RocoEdgeRuntimeError)
 signal quick_action_completed(message: String)
 signal session_command_failed(id: int, operation: int, error: RocoEdgeRuntimeError)
 signal control_settings_changed(settings: RocoEdgeControlSettings)
-signal control_settings_failed(message: String)
+signal control_settings_failed(error: RocoEdgeRuntimeError)
 
 
 ## The asset surface the background picker, remote preview and authored facets bind to.
@@ -118,8 +118,8 @@ func quick_actions_store_all() -> bool:
 	return false
 
 
-func quick_actions_recover_all() -> bool:
-	return false
+func quick_actions_recover_all() -> RocoEdgeRequestAdmission:
+	return null
 
 
 func set_quick_actions_height(_height: float) -> bool:

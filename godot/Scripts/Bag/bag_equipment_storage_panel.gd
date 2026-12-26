@@ -86,8 +86,8 @@ func open() -> void:
 	_page = 0
 	_selected = null
 	_view.menu.visible = false
-	_refresh_storage()
 	_render()
+	_refresh_storage()
 
 
 func close() -> void:
@@ -125,12 +125,21 @@ func _stored_busy() -> bool:
 
 
 func _stored_error() -> String:
-	return str(_host.pet_last_error()) if _host != null else ""
+	if _host == null:
+		return ""
+	if _host.has_method("has_pet_failure") and _host.has_method("pet_failure_operation"):
+		if not bool(_host.has_pet_failure()) or not RocoEdgeRequestOperation.is_equipment(int(_host.pet_failure_operation())):
+			return ""
+	return str(_host.pet_last_error())
 
 
 func _filter_pressed(index: int) -> void:
 	if index == SLOT_FILTERS:
-		_view.quality_menu.position = Vector2i(1357, 215)
+		var anchor := _view.quality_filter
+		var anchor_rect := anchor.get_global_rect()
+		var screen_pos := anchor.get_screen_position()
+		var scale_y := get_viewport().get_final_transform().get_scale().y
+		_view.quality_menu.position = Vector2i(int(roundf(screen_pos.x)), int(roundf(screen_pos.y + anchor_rect.size.y * scale_y)))
 		_view.quality_menu.popup()
 		return
 	_slot_filter = index

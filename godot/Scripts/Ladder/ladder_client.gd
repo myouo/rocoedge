@@ -4,8 +4,6 @@ class_name RocoEdgeLadderClient
 ## Thin presentation adapter for the runtime-owned ladder state.
 ## It submits RuntimeCommands and never stores ladder responses locally.
 
-enum Phase { IDLE, QUERYING, READY, MATCHING, CANCELLING, ENTERING, FAULTED }
-
 signal changed
 signal exchange_refreshed
 ## A shop read the runtime asked for but the host refused at submission time. It has no
@@ -13,6 +11,10 @@ signal exchange_refreshed
 signal exchange_refresh_failed(message: String)
 signal score_preview_ready(badge_count: int, score: int, convertible_count: int)
 signal request_failed(failure: RocoEdgeLadderFailure)
+## A successful `ladder_season_reward?cmd=0` reply. The array holds the typed
+## `RocoEdgeLadderSeasonRewardClaimItem` values; empty is valid because the grant
+## is also mailed.
+signal season_reward_claimed(rewards: Array[RocoEdgeLadderSeasonRewardClaimItem])
 ## History copy replies travel through this client too: the panels no longer read the
 ## runtime host's lineup commands or `session_command_failed` directly.
 signal lineup_copy_finished(success: bool, message: String)
@@ -32,6 +34,8 @@ func bind(runtime_host: Variant) -> void:
 		_binding.connect_to(_host, &"ladder_request_failed", _on_request_failed, CONNECT_DEFERRED)
 		_binding.connect_to(_host, &"ladder_score_exchange_ready", _on_score_preview)
 		_binding.connect_to(_host, &"ladder_exchange_shop_ready", _on_exchange_refreshed)
+		if _host.has_signal("ladder_season_reward_claimed"):
+			_binding.connect_to(_host, &"ladder_season_reward_claimed", _on_season_reward_claimed)
 		if _host.has_signal("recording_lineup_finished"):
 			_binding.connect_to(_host, &"recording_lineup_finished", _on_lineup_finished, CONNECT_DEFERRED)
 		if _host.has_signal("session_command_failed"):
@@ -55,9 +59,9 @@ func snapshot() -> RocoEdgeLadderSnapshot:
 	return _host.ladder_snapshot() if _host != null else null
 
 
-func phase() -> Phase:
+func phase() -> int:
 	var state := snapshot()
-	return state.phase as Phase if state != null else Phase.IDLE
+	return int(state.phase) if state != null else RocoEdgeLadderPhase.IDLE
 
 
 func refresh() -> bool:
@@ -73,6 +77,11 @@ func query_rank() -> bool:
 func query_rewards() -> bool:
 	if not RocoEdgeHostBinding.require_host(_host, self, "query_rewards"): return false
 	return _host.ladder_query_rewards()
+
+
+func claim_season_reward() -> bool:
+	if not RocoEdgeHostBinding.require_host(_host, self, "claim_season_reward"): return false
+	return _host.ladder_claim_season_reward()
 
 
 func start_match(fight_type := 0) -> bool:
@@ -95,7 +104,7 @@ func query_exchange_shop() -> bool:
 	return _host.ladder_exchange_query_shop()
 
 
-func exchange_item(category: RocoEdgeOfficialLadderPanels.ExchangeCategory, server_index: int) -> bool:
+func exchange_item(category: int, server_index: int) -> bool:
 	if not RocoEdgeHostBinding.require_host(_host, self, "exchange_item"): return false
 	return _host.ladder_exchange_item(int(category), server_index)
 
@@ -142,6 +151,10 @@ func _on_score_preview(preview: RocoEdgeLadderScoreExchangePreview) -> void:
 func _on_exchange_refreshed() -> void:
 	exchange_refreshed.emit()
 	changed.emit()
+
+
+func _on_season_reward_claimed(rewards: Array[RocoEdgeLadderSeasonRewardClaimItem]) -> void:
+	if _host != null: season_reward_claimed.emit(rewards)
 
 
 func _on_request_failed(failure: RocoEdgeLadderFailure) -> void:

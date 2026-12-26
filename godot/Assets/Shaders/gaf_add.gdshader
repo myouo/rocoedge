@@ -64,7 +64,6 @@ void fragment() {
  // and partial-alpha backdrops, rather than assuming an opaque battle screen.
  vec4 base = texture(source_backdrop, SCREEN_UV);
  vec4 src = clamp(COLOR, vec4(0.0), vec4(1.0));
- vec3 base_rgb = base.a > 0.0 ? base.rgb / base.a : vec3(0.0);
  vec3 premultiplied = src.rgb * src.a + base.rgb;
  COLOR = vec4(premultiplied, src.a + base.a * (1.0 - src.a));
 }

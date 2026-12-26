@@ -20,6 +20,8 @@ var _page := 0
 var _load_state := LoadState.COLD
 var _request := Request.NONE
 var _read_waiting := false
+var _read_waiting_reload := false
+var _account_identity := 0
 var _failure_serial := 0
 var _delete_library: RocoEdgePreparationLibrary
 var _delete_preset: RocoEdgeStatePreset
@@ -75,12 +77,37 @@ func set_appearance(value: Theme, dark: bool) -> void:
 	$DeleteConfirmation/Backdrop.theme = value
 
 func set_battle_preparation(view: RocoEdgeDesktopBattlePreparation) -> void:
+	if _battle_preparation != null and is_instance_valid(_battle_preparation):
+		_disconnect_battle_preparation(_battle_preparation)
 	_battle_preparation = view
-	view.preset_selected.connect(_choose_automatic_preset)
-	view.page_changed.connect(_turn_automatic_page)
-	view.mode_changed.connect(_set_automatic_mode)
-	view.apply_requested.connect(_apply_automatic)
-	view.read_requested.connect(_read.bind(true))
+	if view == null:
+		return
+	_connect_view_signal(view, &"preset_selected", _choose_automatic_preset)
+	_connect_view_signal(view, &"page_changed", _turn_automatic_page)
+	_connect_view_signal(view, &"mode_changed", _set_automatic_mode)
+	_connect_view_signal(view, &"apply_requested", _apply_automatic)
+	_connect_view_signal(view, &"read_requested", _on_automatic_read_requested)
+
+
+func _disconnect_battle_preparation(view: RocoEdgeDesktopBattlePreparation) -> void:
+	_disconnect_view_signal(view, &"preset_selected", _choose_automatic_preset)
+	_disconnect_view_signal(view, &"page_changed", _turn_automatic_page)
+	_disconnect_view_signal(view, &"mode_changed", _set_automatic_mode)
+	_disconnect_view_signal(view, &"apply_requested", _apply_automatic)
+	_disconnect_view_signal(view, &"read_requested", _on_automatic_read_requested)
+
+
+func _connect_view_signal(view: RocoEdgeDesktopBattlePreparation, signal_name: StringName, callback: Callable) -> void:
+	if not view.is_connected(signal_name, callback):
+		view.connect(signal_name, callback)
+
+func _disconnect_view_signal(view: RocoEdgeDesktopBattlePreparation, signal_name: StringName, callback: Callable) -> void:
+	if view.is_connected(signal_name, callback):
+		view.disconnect(signal_name, callback)
+
+
+func _on_automatic_read_requested() -> void:
+	_read(true)
 
 func _exit_tree() -> void:
 	_layout_binding.disconnect_all()
@@ -91,6 +118,7 @@ func bind(host: Variant) -> void:
 	reset_state()
 	if host == null: return
 	if not host.has_method("preparation_read"): return
+	_account_identity = _current_account_identity()
 	_binding.connect_to(host,&"preparation_changed",_on_changed)
 	_binding.connect_to(host,&"preparation_saved",_on_saved)
 	_binding.connect_to(host,&"preparation_failed",_on_failed)
@@ -120,6 +148,8 @@ func reset_state() -> void:
 	_load_state = LoadState.COLD
 	_request = Request.NONE
 	_read_waiting = false
+	_read_waiting_reload = false
+	_account_identity = 0
 	_delete_library = null
 	_delete_preset = null
 	if is_node_ready(): refresh()
@@ -143,7 +173,8 @@ func refresh() -> void:
 			var preset := _presets[index]
 			# An unusable name anchor greys the entry but keeps it selectable so
 			# the user can still edit it back to a slot or another pet.
-			button.show_choice(StringName("%s:%d" % [preset.id(),_library.get_instance_id()]),preset.display_name(),"%d 条规则" % preset.rules().size(),preset.id() == _selected_id,not issues.has(preset.id()),true)
+			var library_id := _library.get_instance_id() if _library != null else 0
+			button.show_choice(StringName("%s:%d" % [preset.id(),library_id]),preset.display_name(),"%d 条规则" % preset.rules().size(),preset.id() == _selected_id,not issues.has(preset.id()),true)
 	(%Page as Label).text = "%d / %d" % [_page+1,pages]
 	(%Previous as Button).disabled = _page == 0
 	(%Next as Button).disabled = _page+1 >= pages
@@ -234,11 +265,26 @@ func _ensure_read() -> void:
 	if _load_state == LoadState.COLD: _read(false)
 
 
+func _current_account_identity() -> int:
+	if _host == null: return 0
+	if _host.has_method("account_authenticated") and not bool(_host.account_authenticated()):
+		return 0
+	return int(_host.account_uin()) if _host.has_method("account_uin") else 0
+
+
 ## The library and its settings are one local document shared by every account,
 ## so an account transition keeps them. Only the unsaved editor draft is retired:
 ## its pet anchors belong to the outgoing roster. In-flight work is dropped and
 ## re-issued because the host may reject the previous account's reply.
 func _on_account_changed() -> void:
+	if _host != null and _host.has_method("account_uin") and _host.has_method("account_authenticated"):
+		var identity := _current_account_identity()
+		if identity == _account_identity:
+			if not bool(_host.account_session_online()) and _request == Request.EXECUTE:
+				_request = Request.NONE
+			refresh()
+			return
+		_account_identity = identity
 	reset_for_account_change()
 
 
@@ -249,6 +295,7 @@ func reset_for_account_change() -> void:
 	if is_node_ready(): _editor.reset_state()
 	_request = Request.NONE
 	_read_waiting = false
+	_read_waiting_reload = false
 	_automatic_dirty = false
 	# The cached judgment belongs to the outgoing account's roster.
 	_name_issues_cache.clear()
@@ -260,7 +307,9 @@ func reset_for_account_change() -> void:
 	refresh()
 
 func _resume_read() -> void:
-	if _read_waiting and _load_state == LoadState.COLD: _ensure_read()
+	if not _read_waiting or _request != Request.NONE: return
+	if not (is_visible_in_tree() or (_battle_preparation != null and _battle_preparation.is_visible_in_tree())): return
+	_read(_read_waiting_reload)
 
 func _read(reload: bool) -> void:
 	if _host == null or _request != Request.NONE: return
@@ -268,8 +317,11 @@ func _read(reload: bool) -> void:
 		_request = Request.READ
 		_load_state = LoadState.LOADING
 		_read_waiting = false
+		_read_waiting_reload = false
 		if _editor.visible: _editor.set_busy(true,"正在读取配置…")
-	else: _read_waiting = true
+	else:
+		_read_waiting = true
+		_read_waiting_reload = _read_waiting_reload or reload
 
 func _on_changed() -> void:
 	if _host == null: return
@@ -331,9 +383,15 @@ func _request_delete() -> void:
 	modal_changed.emit()
 	($DeleteConfirmation/Frame/Actions/Cancel as Button).grab_focus()
 func _delete() -> void:
+	var library := _delete_library
+	var preset := _delete_preset
+	_delete_library = null
+	_delete_preset = null
 	_close_delete()
-	if _host != null and _delete_library != null and _delete_preset != null:
-		if _host.preparation_delete(_delete_library,_delete_preset): _request = Request.DELETE
+	if _host != null and library != null and preset != null:
+		var failure_before := _failure_serial
+		if _host.preparation_delete(library,preset): _request = Request.DELETE
+		elif _failure_serial == failure_before: feedback_changed.emit("暂时无法删除预设，请等待当前操作结束后重试")
 ## Execute the saved revision immediately; the application resolves the current roster.
 func _run() -> void:
 	var selected := _selected()
@@ -343,9 +401,12 @@ func _run() -> void:
 		feedback_changed.emit(issue)
 		refresh()
 		return
+	var failure_before := _failure_serial
 	if _host.preparation_run(_library,selected):
 		_request = Request.EXECUTE
 		refresh()
+	elif _failure_serial == failure_before:
+		feedback_changed.emit("暂时无法执行预设，请等待当前操作结束后重试")
 func _choose_automatic_preset(index: int) -> void:
 	var position := _automatic_page*4+index
 	if position < 0 or position >= _presets.size(): return

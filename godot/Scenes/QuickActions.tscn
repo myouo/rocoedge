@@ -26,18 +26,19 @@ script = ExtResource("script")
 mobile_light_theme = ExtResource("theme")
 mobile_dark_theme = ExtResource("dark_theme")
 
-[node name="Shield" type="Control" parent="."]
+[node name="Shield" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 0
 visible = false
+color = Color(0.03, 0.06, 0.11, 0.42)
 
 [node name="Entry" type="Button" parent="."]
 layout_mode = 0
-offset_right = 80.0
-offset_bottom = 64.0
+offset_right = 44.0
+offset_bottom = 44.0
 toggle_mode = true
 theme_override_styles/normal = SubResource("icon_only")
 theme_override_styles/hover = SubResource("icon_only")
@@ -51,8 +52,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 6.0
-offset_right = -6.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
 mouse_filter = 2
 texture = ExtResource("brand")
 expand_mode = 1
@@ -60,8 +63,8 @@ stretch_mode = 5
 
 [node name="Menu" type="PanelContainer" parent="."]
 layout_mode = 0
-offset_right = 448.0
-offset_bottom = 560.0
+offset_right = 440.0
+offset_bottom = 420.0
 visible = false
 
 [node name="Content" type="VBoxContainer" parent="Menu"]
@@ -94,15 +97,23 @@ layout_mode = 2
 layout_mode = 0
 offset_right = 448.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 text = "RuntimeLogs"
+mouse_filter = 1
+
+[node name="LocalReplay" type="Button" parent="Menu/Content/Scroll/Actions"]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 64.0
+custom_minimum_size = Vector2(0, 36)
+text = "本机回放"
 mouse_filter = 1
 
 [node name="BattleBackground" type="Button" parent="Menu/Content/Scroll/Actions"]
 layout_mode = 0
 offset_right = 448.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 text = "BattleBackground"
 mouse_filter = 1
 
@@ -110,7 +121,7 @@ mouse_filter = 1
 layout_mode = 0
 offset_right = 448.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 text = "BattleMusic"
 mouse_filter = 1
 
@@ -118,7 +129,7 @@ mouse_filter = 1
 layout_mode = 0
 offset_right = 448.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 text = "Theatre"
 mouse_filter = 1
 
@@ -126,7 +137,7 @@ mouse_filter = 1
 layout_mode = 0
 offset_right = 448.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 text = "RecoverAll"
 mouse_filter = 1
 
@@ -134,7 +145,7 @@ mouse_filter = 1
 layout_mode = 0
 offset_right = 448.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 text = "CancelMaintenance"
 mouse_filter = 1
 
@@ -142,7 +153,7 @@ mouse_filter = 1
 layout_mode = 0
 offset_right = 448.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 text = "一键入库"
 mouse_filter = 1
 tooltip_text = "将当前背包的全部宠物移入仓库"
@@ -151,7 +162,7 @@ tooltip_text = "将当前背包的全部宠物移入仓库"
 layout_mode = 0
 offset_right = 448.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 text = "CombatMusicMute"
 mouse_filter = 1
 toggle_mode = true
@@ -308,7 +319,7 @@ max_value = 0.0
 layout_mode = 0
 offset_right = 448.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 text = "MapRow/Go"
 mouse_filter = 1
 
@@ -316,7 +327,7 @@ mouse_filter = 1
 layout_mode = 0
 offset_right = 448.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 text = "SessionActions/SwitchServer"
 mouse_filter = 1
 
@@ -324,7 +335,7 @@ mouse_filter = 1
 layout_mode = 0
 offset_right = 448.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 text = "SessionActions/Relogin"
 mouse_filter = 1
 
@@ -332,7 +343,7 @@ mouse_filter = 1
 layout_mode = 0
 offset_right = 448.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 text = "MaintenanceActions/Hp"
 mouse_filter = 1
 
@@ -340,7 +351,7 @@ mouse_filter = 1
 layout_mode = 0
 offset_right = 448.0
 offset_bottom = 64.0
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 36)
 text = "MaintenanceActions/Pp"
 mouse_filter = 1
 

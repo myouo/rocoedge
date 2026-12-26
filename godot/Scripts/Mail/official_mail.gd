@@ -96,6 +96,7 @@ func bind(port: RocoEdgeMailPort) -> void:
 	if _port != null:
 		_port.inbox_ready.disconnect(_on_inbox_ready)
 		_port.detail_ready.disconnect(_on_detail_ready)
+		_port.detail_failed.disconnect(_on_detail_failed)
 		_port.claimed.disconnect(_on_claimed)
 		_port.deleted.disconnect(_on_deleted)
 		_port.detach()
@@ -106,6 +107,7 @@ func bind(port: RocoEdgeMailPort) -> void:
 	if port != null:
 		port.inbox_ready.connect(_on_inbox_ready)
 		port.detail_ready.connect(_on_detail_ready)
+		port.detail_failed.connect(_on_detail_failed)
 		port.claimed.connect(_on_claimed)
 		port.deleted.connect(_on_deleted)
 	_reset()
@@ -490,15 +492,26 @@ func _on_detail_ready(result: RocoEdgeMailRecords.Detail) -> void:
 		_flush_detail_request()
 
 
-## One claim reply, and it is about the whole mail: the host collects 一键领取's per-attachment
-## answers and folds them into this one record, so the line below is the batch's first refusal --
-## naming the attachment that failed rather than the last one the request happened to walk -- and
-## `deleted` is the mail's own verdict rather than one attachment's.
+func _on_detail_failed() -> void:
+	var asked := _asked_id
+	_asked_id = NO_MAIL
+	if asked != NO_MAIL and _wanted_id != asked and _wanted_id != NO_MAIL:
+		_flush_detail_request()
+	else:
+		_wanted_id = _open_id
+	_render_list()
+
+
+## One claim reply, and it is about the whole mail: the host forwards the shared runtime's
+## typed per-attachment results and unknown-outcome failures without folding them. The line
+## below follows the same policy as the Desktop client -- unknown-outcome failure first, then
+## the first rejected attachment -- and `deleted` is the mail's own verdict.
 func _on_claimed(outcome: RocoEdgeMailRecords.Claim) -> void:
 	if outcome == null:
 		return
-	if not outcome.failure_message.is_empty():
-		notice_requested.emit(outcome.failure_message)
+	var failure := outcome.first_failure_message()
+	if not failure.is_empty():
+		notice_requested.emit(failure)
 	if outcome.deleted:
 		# `deleted` is the client's own verdict that the mail went with the last of its
 		# attachments, so the row retires here instead of being read back one round trip later.

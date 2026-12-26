@@ -18,18 +18,15 @@ const RECHECK_SECONDS := 300
 const PLAY_TIERS := 9
 
 
-## `ActivityAPI.timeFormat(...).timeStr`, and its omission rule is the whole of it: 天 is dropped
-## when it is zero, 时 is dropped when 天 and 时 are both zero, 分 is dropped only when 时 was dropped
-## and 分 is zero, and 秒 is always written. So the same zero reads `0秒` here and `0时0分0秒` in the
-## authored string, which is why `_render` only calls this once a reply has landed.
+## Format online duration down to minutes (no seconds displayed): 天 is dropped
+## when zero, 时 is dropped when 天 and 时 are both zero, and 分 is always written.
 static func format_duration(seconds: int) -> String:
 	var days := seconds / 86400
 	var hours := seconds % 86400 / 3600
 	var minutes := seconds % 3600 / 60
 	var day_text := "" if days <= 0 else "%d天" % days
 	var hour_text := "" if days <= 0 and hours <= 0 else "%d时" % hours
-	var minute_text := "" if hour_text == "" and minutes <= 0 else "%d分" % minutes
-	return day_text + hour_text + minute_text + "%d秒" % (seconds % 60)
+	return day_text + hour_text + "%d分" % minutes
 
 
 ## Which of `playMc`'s nine tier animations the receipt names, or 0 for one that names none. It is

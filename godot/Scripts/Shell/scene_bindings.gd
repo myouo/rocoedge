@@ -19,13 +19,16 @@ var auth_dialog: RocoEdgeOfficialAuthDialog
 # overlay's own `@onready` lookups could never find.
 var ladder_failure: RocoEdgeLadderFailurePanel
 var ladder_notice: RocoEdgeOfficialStorageExchangePanel
-var ladder_panels: RocoEdgeOfficialLadderPanels
-var series_panels: RocoEdgeOfficialSeriesPanels
+var ladder_panels_slot: RocoEdgeViewSlot
+var ladder_panels: RocoEdgeOfficialLadderPanels = null
+var series_panels_slot: RocoEdgeViewSlot
+var series_panels: RocoEdgeOfficialSeriesPanels = null
 var versus_menu: RocoEdgeOfficialVersusMenu
 var free_pvp_arena: RocoEdgeOfficialFreePvpArena
 var free_pvp_invite: RocoEdgeOfficialFreePvpInvite
 var free_pvp_waiting: RocoEdgeOfficialFreePvpWaiting
-var system_panel: RocoEdgeOfficialSystemPanel
+var system_panel_slot: RocoEdgeViewSlot
+var system_panel: RocoEdgeOfficialSystemPanel = null
 var problem_feedback: RocoEdgeDiagnosticDialog
 var updater: RocoEdgeUpdaterPanel
 var server_loading: RocoEdgeOfficialServerLoading
@@ -69,13 +72,15 @@ static func bind(root: Control) -> RocoEdgeOfficialShellSceneBindings:
 	view.auth_dialog = view.canvas.get_node("OfficialAuthDialog") as RocoEdgeOfficialAuthDialog
 	view.ladder_failure = view.canvas.get_node("LadderFailure") as RocoEdgeLadderFailurePanel
 	view.ladder_notice = view.canvas.get_node("LadderNotice") as RocoEdgeOfficialStorageExchangePanel
-	view.ladder_panels = view.canvas.get_node("LadderPanels") as RocoEdgeOfficialLadderPanels
-	view.series_panels = view.canvas.get_node("SeriesPanels") as RocoEdgeOfficialSeriesPanels
+	view.ladder_panels_slot = view.canvas.get_node("LadderPanels") as RocoEdgeViewSlot
+	view.series_panels_slot = view.canvas.get_node("SeriesPanels") as RocoEdgeViewSlot
 	view.versus_menu = view.canvas.get_node("VersusMenu") as RocoEdgeOfficialVersusMenu
 	view.free_pvp_arena = view.canvas.get_node("FreePvpArena") as RocoEdgeOfficialFreePvpArena
-	view.free_pvp_invite = view.canvas.get_node("FreePvpInvite") as RocoEdgeOfficialFreePvpInvite
+	# The invitation is authored on the shell root, above the canvas: the canvas
+	# hides with the shell surface, while this modal must still reach bag/storage.
+	view.free_pvp_invite = root.get_node("FreePvpInvite") as RocoEdgeOfficialFreePvpInvite
 	view.free_pvp_waiting = view.canvas.get_node("FreePvpWaiting") as RocoEdgeOfficialFreePvpWaiting
-	view.system_panel = view.canvas.get_node("SystemPanel") as RocoEdgeOfficialSystemPanel
+	view.system_panel_slot = view.canvas.get_node("SystemPanel") as RocoEdgeViewSlot
 	view.spirit_book_slot = view.canvas.get_node("SpiritBook") as RocoEdgeViewSlot
 	view.mail_slot = view.canvas.get_node("Mail") as RocoEdgeViewSlot
 	view.shop_slot = view.canvas.get_node("Shop") as RocoEdgeViewSlot

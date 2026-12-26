@@ -14,6 +14,11 @@ const CHEVRON_UP: Texture2D = preload("res://Assets/UI/CombatInspector/Desktop/c
 
 @export var item_ids: PackedInt32Array = PackedInt32Array()
 
+@export var disabled_items: PackedInt32Array = PackedInt32Array():
+	set(value):
+		disabled_items = value
+		_sync_items()
+
 @export var selected := 0:
 	set(value):
 		if items.is_empty():
@@ -58,9 +63,13 @@ func _ready() -> void:
 
 
 func select(index: int) -> void:
-	if index < 0 or index >= items.size():
+	if index < 0 or index >= items.size() or is_item_disabled(index):
 		return
 	selected = index
+
+
+func is_item_disabled(index: int) -> bool:
+	return disabled_items.has(index)
 
 
 func get_item_id(index: int) -> int:
@@ -128,9 +137,24 @@ func close_menu() -> void:
 		_chevron.texture = CHEVRON_DOWN
 
 
+func _effective_z_index() -> int:
+	var total := 0
+	var current: Node = self
+	while current != null:
+		if current is CanvasItem:
+			var item := current as CanvasItem
+			total += item.z_index
+			if not item.z_as_relative:
+				break
+		current = current.get_parent()
+	return total
+
+
 func _place_menu() -> void:
 	if not _open or not is_inside_tree():
 		return
+	_menu.z_as_relative = false
+	_menu.z_index = maxi(60, _effective_z_index() + 20)
 	var xform := get_global_transform_with_canvas()
 	var scale_vec := xform.get_scale()
 	var origin := xform.origin
@@ -154,11 +178,17 @@ func _place_menu() -> void:
 			pos_y = above_y
 		else:
 			pos_y = maxf(8.0, viewport_size.y - menu_h - 8.0)
-	_menu.position = Vector2(pos_x, pos_y)
+	var vp := get_viewport()
+	if vp != null:
+		var vp_xform := vp.get_final_transform()
+		var snapped_phys := (vp_xform * Vector2(pos_x, pos_y)).round()
+		_menu.position = vp_xform.affine_inverse() * snapped_phys
+	else:
+		_menu.position = Vector2(roundf(pos_x), roundf(pos_y))
 
 
 func _choose(index: int) -> void:
-	if disabled or index < 0 or index >= items.size():
+	if disabled or index < 0 or index >= items.size() or is_item_disabled(index):
 		return
 	selected = index
 	close_menu()
@@ -173,8 +203,12 @@ func _sync_items() -> void:
 		var shown := idx < items.size()
 		button.visible = shown
 		if shown:
+			var item_disabled := is_item_disabled(idx)
+			button.disabled = item_disabled
+			button.mouse_default_cursor_shape = Control.CURSOR_ARROW if item_disabled else Control.CURSOR_POINTING_HAND
 			var label := button.get_node("Padding/Row/Text") as Label
 			label.text = items[idx]
+			label.modulate = Color(1, 1, 1, 0.45 if item_disabled else 1.0)
 
 
 func _sync_selection() -> void:

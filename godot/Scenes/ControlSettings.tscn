@@ -13,6 +13,7 @@ offset_bottom = 651.0
 visible = false
 z_index = 0
 mouse_filter = 2
+oversampling_with_scale = 2
 theme = ExtResource("theme")
 script = ExtResource("script")
 

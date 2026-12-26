@@ -8,10 +8,12 @@ signal replay_seek_requested(position: int)
 
 const Document = preload("res://Scripts/combat_log_document.gd")
 const View = Document.View
+const LogLayout = preload("res://Scripts/combat_log_layout.gd")
 @export var palette: Theme
 
 class Cursor extends RefCounted:
 	var offset := 0.0
+	var inset := 0.0
 	var follow_latest := true
 	var section_index := 0
 	var seen_entries := 0
@@ -27,6 +29,7 @@ class ViewState extends RefCounted:
 var _battle_state := ViewState.new(null, Cursor.new())
 var _diagnostic_state := ViewState.new(null, Cursor.new())
 var _preview_cache := Document.PreviewCache.new()
+var _installed: RocoEdgeCombatLogDocument
 var _view := View.BATTLE
 var _restore_generation := 0
 var _restoring := false
@@ -36,7 +39,9 @@ var _compact_preview: RocoEdgeCombatLogDocument.CompactPreview
 var _overview_section: RocoEdgeCombatLogDisplaySection
 var _overview_palette: Theme
 
-@onready var _body: RichTextLabel = $Layout/Content/Document
+@onready var _layout := LogLayout.new($Layout/Content/Document, $Layout/Content/Excerpt)
+var _body: RichTextLabel:
+	get: return _layout.active()
 @onready var _empty: Label = $Layout/Content/Empty
 @onready var _battle: Button = $Layout/Views/Battle
 @onready var _diagnostic: Button = $Layout/Views/Diagnostic
@@ -58,6 +63,7 @@ func _state(view: View) -> ViewState:
 
 
 func _clear_documents() -> void:
+	_installed = null
 	_battle_state.document = null
 	_diagnostic_state.document = null
 
@@ -69,9 +75,12 @@ func _ready() -> void:
 	_next.pressed.connect(_step.bind(1))
 	_latest.pressed.connect(jump_to_latest)
 	_copy.pressed.connect(_copy_current_section)
-	_body.get_v_scroll_bar().value_changed.connect(_on_scroll)
-	_body.resized.connect(_schedule_restore)
-	_body.meta_clicked.connect(_on_meta_clicked)
+	for label: RichTextLabel in [_layout.full, _layout.excerpt]:
+		label.get_v_scroll_bar().value_changed.connect(_on_scroll.bind(label))
+		label.resized.connect(_on_label_resized.bind(label))
+		label.meta_clicked.connect(_on_meta_clicked)
+	_layout.excerpt.gui_input.connect(_retry_handoff.unbind(1))
+	_layout.excerpt.focus_exited.connect(_retry_handoff)
 	visibility_changed.connect(_on_visibility)
 	clear()
 
@@ -115,20 +124,15 @@ func _ensure_document(view: View) -> RocoEdgeCombatLogDocument:
 	var state := _state(view)
 	if state.document != null and state.document.source_book() == _book:
 		return state.document
-	var rounds := PackedInt32Array()
-	if _replay_frame != null and _book != null:
-		for section: RocoEdgeCombatLogDisplaySection in _book.sections():
-			var round_number := section.round().value() if section.round() != null else 0
-			if _replay_frame.round_target(round_number) != null: rounds.append(round_number)
-	state.document = Document.extend(state.document, _book, palette, view, rounds)
+	state.document = Document.extend(state.document, _book, palette, view, _replay_frame, _preview_cache)
 	return state.document
 
 
 func _retire_full_document_view() -> void:
 	if not is_node_ready(): return
 	_restoring = true
-	_body.deselect()
-	if not _body.text.is_empty(): _body.text = ""
+	_cancel_layout()
+	_layout.clear()
 	_overview.hide()
 	_overview_section = null
 	_overview_palette = null
@@ -144,15 +148,29 @@ func _remember_scroll_anchor(retire_pending_navigation: bool = false) -> void:
 	# displayed scroll position. Book replacement keeps that intent; hide retires
 	# the deferred movement and anchors back to the still-visible document.
 	if _restoring and not retire_pending_navigation: return
-	var document := _state(_view).document
 	var cursor := _state(_view).cursor
 	var value := _body.get_v_scroll_bar().value
 	cursor.offset = value
 	if not retire_pending_navigation: return
-	cursor.section_index = 0
-	for index in range(document.sections.size()):
-		if _body.get_paragraph_offset(document.sections[index].paragraph) > value + 8.0: break
-		cursor.section_index = index
+	cursor.section_index = _section_at_offset(value)
+	cursor.inset = value - _section_offset(cursor.section_index)
+
+
+func _section_offset(index: int) -> float:
+	if index < _layout.first or index >= _layout.limit: return 0.0
+	return _body.get_paragraph_offset(index - _layout.first)
+
+
+func _section_at_offset(value: float) -> int:
+	var low := _layout.first
+	var high := _layout.limit
+	while low < high:
+		var middle := (low + high) >> 1
+		if _section_offset(middle) <= value + 8.0:
+			low = middle + 1
+		else:
+			high = middle
+	return maxi(_layout.first, low - 1)
 
 
 func populated() -> bool:
@@ -180,6 +198,7 @@ func _select_view(view: View) -> void:
 
 func _render() -> void:
 	if not is_node_ready() or not is_visible_in_tree(): return
+	var previous := _state(_view).document
 	var document := _ensure_document(_view)
 	var cursor := _state(_view).cursor
 	_restoring = true
@@ -188,15 +207,65 @@ func _render() -> void:
 	_render_statistics()
 	_empty.visible = document.entry_count == 0 and document.sections.is_empty()
 	_empty.text = "等待战斗日志" if _view == View.BATTLE else "暂无诊断日志"
-	_body.visible = not _empty.visible
-	# A bounded blank tail lets even the last heading align with the top. It is
-	# excluded from follow-latest calculations, so following never shows blanks.
-	var text := document.bbcode + "\n".repeat(24)
-	if _body.text != text: _body.text = text
-	cursor.section_index = clampi(cursor.section_index, 0, maxi(0, document.sections.size() - 1))
-	if cursor.follow_latest: cursor.section_index = maxi(0, document.sections.size() - 1)
+	var last := maxi(0, document.sections.size() - 1)
+	cursor.section_index = last if cursor.follow_latest else clampi(cursor.section_index, 0, last)
 	if cursor.follow_latest: cursor.seen_entries = document.entry_count
+	if _installed != document:
+		_layout.install(document, previous == _installed and _installed != null, cursor.section_index)
+		_installed = document
+		if _layout.pending: _schedule_layout()
+		else: _cancel_layout()
+		if not cursor.follow_latest:
+			cursor.offset = _section_offset(cursor.section_index) + cursor.inset
 	_update_navigation()
+	_schedule_restore()
+
+
+func _on_label_resized(label: RichTextLabel) -> void:
+	if label == _body: _schedule_restore()
+
+
+func _retry_handoff() -> void:
+	if _layout.selection_held and is_visible_in_tree(): _schedule_layout()
+
+
+func _schedule_layout() -> void:
+	var tree := get_tree()
+	if not tree.process_frame.is_connected(_advance_layout):
+		tree.process_frame.connect(_advance_layout, CONNECT_ONE_SHOT)
+
+
+func _cancel_layout() -> void:
+	if is_inside_tree() and get_tree().process_frame.is_connected(_advance_layout):
+		get_tree().process_frame.disconnect(_advance_layout)
+
+
+func _exit_tree() -> void:
+	_restore_generation += 1
+	_cancel_layout()
+	_retire_full_document_view()
+
+
+func _advance_layout() -> void:
+	if not is_visible_in_tree() or not _layout.pending or _installed == null: return
+	var cursor := _state(_view).cursor
+	var was_restoring := _restoring
+	_restoring = true
+	_layout.advance(_installed)
+	if _layout.pending:
+		_restoring = was_restoring
+		if _layout.selection_held: return
+		_schedule_layout()
+		# The reader can move beyond either edge while the history is built.
+		if not cursor.follow_latest and not was_restoring and _body.get_selection_from() < 0 and (
+				(cursor.section_index == _layout.first and _layout.first > 0)
+				or (cursor.section_index == _layout.limit - 1 and _layout.limit < _installed.sections.size())):
+			_restoring = true
+			_layout.show_window(_installed, cursor.section_index)
+		else:
+			return
+	if not cursor.follow_latest:
+		cursor.offset = _section_offset(cursor.section_index) + cursor.inset
 	_schedule_restore()
 
 
@@ -258,20 +327,23 @@ func _finish_restore(generation: int) -> void:
 func _latest_offset() -> float:
 	var document := _state(_view).document
 	if document.sections.is_empty(): return 0.0
-	return maxf(0.0, _body.get_paragraph_offset(document.end_paragraph) - _body.size.y)
+	var end := document.end_paragraph - _layout.first
+	if _layout.limit < document.sections.size(): end = _layout.limit - _layout.first
+	return maxf(0.0, _body.get_paragraph_offset(end) - _body.size.y)
 
 
-func _on_scroll(value: float) -> void:
-	if _restoring or _state(_view).document == null: return
-	var cursor := _state(_view).cursor
+func _on_scroll(value: float, label: RichTextLabel) -> void:
+	if _restoring or label != _body or _state(_view).document == null: return
+	var state := _state(_view)
+	var cursor := state.cursor
 	cursor.offset = value
-	cursor.follow_latest = value >= _latest_offset() - 8.0
-	if cursor.follow_latest: cursor.seen_entries = _state(_view).document.entry_count
-	var sections := _state(_view).document.sections
-	cursor.section_index = 0
-	for index in range(sections.size()):
-		if _body.get_paragraph_offset(sections[index].paragraph) > value + 8.0: break
-		cursor.section_index = index
+	var follow := _layout.limit == state.document.sections.size() and value >= _latest_offset() - 8.0
+	var section := _section_at_offset(value)
+	cursor.inset = value - _section_offset(section)
+	if cursor.follow_latest == follow and cursor.section_index == section: return
+	cursor.follow_latest = follow
+	if follow: cursor.seen_entries = state.document.entry_count
+	cursor.section_index = section
 	_update_navigation()
 
 
@@ -282,7 +354,11 @@ func _step(delta: int) -> void:
 	var cursor := _state(_view).cursor
 	cursor.section_index = clampi(cursor.section_index + delta, 0, sections.size() - 1)
 	cursor.follow_latest = false
-	cursor.offset = _body.get_paragraph_offset(sections[cursor.section_index].paragraph)
+	cursor.inset = 0.0
+	if cursor.section_index < _layout.first or cursor.section_index >= _layout.limit:
+		_restoring = true
+		_layout.show_window(_installed, cursor.section_index)
+	cursor.offset = _section_offset(cursor.section_index)
 	_schedule_restore()
 	_update_navigation()
 
@@ -292,6 +368,9 @@ func jump_to_latest() -> void:
 	_state(_view).cursor.follow_latest = true
 	_state(_view).cursor.section_index = maxi(0, _state(_view).document.sections.size() - 1)
 	_state(_view).cursor.seen_entries = _state(_view).document.entry_count
+	if _layout.pending and _layout.limit < _installed.sections.size():
+		_restoring = true
+		_layout.show_window(_installed, _state(_view).cursor.section_index)
 	_schedule_restore()
 	_update_navigation()
 

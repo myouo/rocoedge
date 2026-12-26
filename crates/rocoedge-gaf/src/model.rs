@@ -1022,19 +1022,23 @@ impl GafModel {
 
   /// Crop an exclusively owned projection without copying its frame/state buffers.
   pub fn into_cropped_atlas_regions(mut self) -> GafResult<(Self, BTreeMap<u32, GafAtlasRegion>)> {
-    // 先按图集聚合包围盒。
-    let mut extents: BTreeMap<u32, (f32, f32, f32, f32)> = BTreeMap::new();
+    // 先按图集聚合包围盒。使用 f64 避免大坐标 + 尺寸在 f32 下向下舍入 1 ULP。
+    let mut extents: BTreeMap<u32, (f64, f64, f64, f64)> = BTreeMap::new();
     for element in self.elements.values() {
+      let ox = f64::from(element.origin.x);
+      let oy = f64::from(element.origin.y);
+      let rx = ox + f64::from(element.size.x);
+      let ry = oy + f64::from(element.size.y);
       let entry = extents.entry(element.atlas).or_insert((
-        f32::INFINITY,
-        f32::INFINITY,
-        f32::NEG_INFINITY,
-        f32::NEG_INFINITY,
+        f64::INFINITY,
+        f64::INFINITY,
+        f64::NEG_INFINITY,
+        f64::NEG_INFINITY,
       ));
-      entry.0 = entry.0.min(element.origin.x);
-      entry.1 = entry.1.min(element.origin.y);
-      entry.2 = entry.2.max(element.origin.x + element.size.x);
-      entry.3 = entry.3.max(element.origin.y + element.size.y);
+      entry.0 = entry.0.min(ox);
+      entry.1 = entry.1.min(oy);
+      entry.2 = entry.2.max(rx);
+      entry.3 = entry.3.max(ry);
     }
 
     let mut bounds = BTreeMap::new();
@@ -1059,10 +1063,12 @@ impl GafModel {
       if region.x < 0 || region.y < 0 || region.width <= 0 || region.height <= 0 {
         return Err(GafError::invalid("Invalid preview atlas region."));
       }
-      element.origin = Vec2::new(
-        element.origin.x - region.x as f32,
-        element.origin.y - region.y as f32,
-      );
+      let ox = (f64::from(element.origin.x) - f64::from(region.x)) as f32;
+      let oy = (f64::from(element.origin.y) - f64::from(region.y)) as f32;
+      let (ox, sw) = clamp_element_axis_to_limit(ox, element.size.x, region.width as u32)?;
+      let (oy, sh) = clamp_element_axis_to_limit(oy, element.size.y, region.height as u32)?;
+      element.origin = Vec2::new(ox, oy);
+      element.size = Vec2::new(sw, sh);
     }
     // Preserve the existing cropped projection's diagnostic/parser state.
     self.notices.clear();
@@ -1091,6 +1097,98 @@ impl GafModel {
       element.scale *= factor;
     }
     Ok(self)
+  }
+
+  /// Rescale an exclusively owned model for target integer atlas dimensions,
+  /// clamping any sub-pixel IEEE-754 `f32` rounding overshoot so every element's
+  /// `(origin, size)` stays strictly enclosed inside `[0, width] × [0, height]`
+  /// in both `f32` and `f64` arithmetic.
+  pub fn into_atlas_pixel_scale_bounded(
+    self,
+    factor: f32,
+    target_dims: &BTreeMap<u32, (u32, u32)>,
+  ) -> GafResult<Self> {
+    let mut scaled = self.into_atlas_pixel_scale(factor)?;
+    for element in scaled.elements.values_mut() {
+      let Some(&(width, height)) = target_dims.get(&element.atlas) else {
+        return Err(GafError::invalid(format!(
+          "Missing scaled atlas {} dimensions for element {}.",
+          element.atlas, element.id
+        )));
+      };
+      let (ox, sw) = clamp_element_axis_to_limit(element.origin.x, element.size.x, width)?;
+      let (oy, sh) = clamp_element_axis_to_limit(element.origin.y, element.size.y, height)?;
+      element.origin = Vec2::new(ox, oy);
+      element.size = Vec2::new(sw, sh);
+    }
+    Ok(scaled)
+  }
+
+  /// Verify that every element matches the renderer's exact `Rect2::encloses`
+  /// and geometry invariants against the prepared atlas dimensions.
+  pub fn validate_atlas_element_bounds(
+    &self,
+    atlas_dims: &BTreeMap<u32, (u32, u32)>,
+  ) -> GafResult<()> {
+    for element in self.elements.values() {
+      let Some(&(width, height)) = atlas_dims.get(&element.atlas) else {
+        return Err(GafError::invalid(format!(
+          "GAF element {} references missing atlas {}.",
+          element.id, element.atlas
+        )));
+      };
+      if width == 0 || height == 0 {
+        return Err(GafError::invalid(format!(
+          "GAF atlas {} has zero dimensions ({width}x{height}) for element {}.",
+          element.atlas, element.id
+        )));
+      }
+      if !element.scale.is_finite()
+        || element.scale <= 0.0
+        || !(1.0 / element.scale).is_finite()
+        || element.scale9.is_some()
+        || !element.origin.x.is_finite()
+        || !element.origin.y.is_finite()
+        || !element.size.x.is_finite()
+        || !element.size.y.is_finite()
+        || !element.pivot.x.is_finite()
+        || !element.pivot.y.is_finite()
+        || element.size.x <= 0.0
+        || element.size.y <= 0.0
+      {
+        return Err(GafError::invalid(format!(
+          "GAF element {} has unsupported geometry (atlas={}, origin=({},{}), size=({},{}), scale={}, scale9={}).",
+          element.id,
+          element.atlas,
+          element.origin.x,
+          element.origin.y,
+          element.size.x,
+          element.size.y,
+          element.scale,
+          element.scale9.is_some(),
+        )));
+      }
+      let end_x = element.origin.x + element.size.x;
+      let end_y = element.origin.y + element.size.y;
+      if element.origin.x < 0.0
+        || element.origin.y < 0.0
+        || end_x > width as f32
+        || end_y > height as f32
+      {
+        return Err(GafError::invalid(format!(
+          "GAF element {} exceeds atlas {} bounds ({width}x{height}): origin=({:.6},{:.6}), size=({:.6},{:.6}), end=({:.6},{:.6}).",
+          element.id,
+          element.atlas,
+          element.origin.x,
+          element.origin.y,
+          element.size.x,
+          element.size.y,
+          end_x,
+          end_y,
+        )));
+      }
+    }
+    Ok(())
   }
 
   /// Rebind prepared textures without changing element geometry or playback.
@@ -1968,4 +2066,56 @@ fn optional_flag(value: &Value, key: &str) -> GafResult<bool> {
     None => Ok(false),
     Some(_) => flag(value, key),
   }
+}
+
+/// Maximum sub-pixel rounding overshoot tolerated when clamping scaled/cropped
+/// element coordinates back inside integer atlas dimensions. Genuine out-of-bounds
+/// geometry (e.g. an element sticking out by pixels) still fails validation.
+const MAX_SUBPIXEL_CLAMP_OVERSHOOT: f64 = 1e-2;
+
+/// Clamp tiny IEEE-754 `f32` rounding overshoot on a single axis so both
+/// `origin + size <= limit as f32` (matching Godot `Rect2::encloses`) and
+/// `f64::from(origin) + f64::from(size) <= f64::from(limit)` (matching integer
+/// slice-rect calculation) hold without silently accepting genuine out-of-bounds
+/// geometry.
+fn clamp_element_axis_to_limit(origin: f32, size: f32, limit: u32) -> GafResult<(f32, f32)> {
+  if !origin.is_finite() || !size.is_finite() || size <= 0.0 || limit == 0 || origin < 0.0 {
+    return Err(GafError::invalid(format!(
+      "Invalid GAF element axis bounds (origin={origin}, size={size}, limit={limit})."
+    )));
+  }
+  let origin = if origin == 0.0 { 0.0 } else { origin };
+  let limit_f = limit as f32;
+  let limit_d = f64::from(limit);
+  if origin + size <= limit_f && f64::from(origin) + f64::from(size) <= limit_d {
+    return Ok((origin, size));
+  }
+  let overshoot = (f64::from(origin) + f64::from(size)) - limit_d;
+  if overshoot > MAX_SUBPIXEL_CLAMP_OVERSHOOT {
+    return Err(GafError::invalid(format!(
+      "GAF element exceeds atlas limit {limit} by {overshoot:.6}px (origin={origin}, size={size})."
+    )));
+  }
+  let mut adjusted_origin = (limit_f - size).min(origin).max(0.0);
+  while adjusted_origin > 0.0
+    && (adjusted_origin + size > limit_f || f64::from(adjusted_origin) + f64::from(size) > limit_d)
+  {
+    adjusted_origin = f32::from_bits(adjusted_origin.to_bits().saturating_sub(1));
+  }
+  let mut adjusted_size = size;
+  while adjusted_size > 0.0
+    && (adjusted_origin + adjusted_size > limit_f
+      || f64::from(adjusted_origin) + f64::from(adjusted_size) > limit_d)
+  {
+    adjusted_size = f32::from_bits(adjusted_size.to_bits().saturating_sub(1));
+  }
+  if adjusted_size <= 0.0
+    || adjusted_origin + adjusted_size > limit_f
+    || f64::from(adjusted_origin) + f64::from(adjusted_size) > limit_d
+  {
+    return Err(GafError::invalid(format!(
+      "Unable to clamp GAF element within atlas limit {limit} (origin={origin}, size={size})."
+    )));
+  }
+  Ok((adjusted_origin, adjusted_size))
 }

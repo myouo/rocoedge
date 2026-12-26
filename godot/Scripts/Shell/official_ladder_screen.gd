@@ -4,33 +4,48 @@ class_name RocoEdgeOfficialLadderScreen
 ## The ladder page: the season record, rank badge, team-cost meter and the six authored
 ## lineup slots. The team cards are this scene's own nodes, so their record type lives here.
 
+const MIN_LADDER_LEVEL := 100
+const LEVEL_INVALID_COLOR := Color(1.0, 0.0, 0.0, 1.0)
+const WORDS_UNDER_LEVEL := "需要六只100级以上宠物方可参与！"
+const WORDS_SPIRIT_BAN := "禁用的宠物不能上阵！"
+const WORDS_SPIRIT_REPEAT := "相同的宠物不能一起上阵！"
+
 class TeamCard:
 	var node: Control
 	var icon: RocoEdgeOfficialRemoteImage
+	var invalid: TextureRect
 	var cost: Label
 	var cost_badge: Control
 	var level: Label
+	var level_normal_color: Color
 
 	func _init(
 		card_node: Control,
 		card_icon: RocoEdgeOfficialRemoteImage,
+		card_invalid: TextureRect,
 		card_cost: Label,
 		card_cost_badge: Control,
-		card_level: Label
+		card_level: Label,
+		card_level_normal_color: Color
 	) -> void:
 		node = card_node
 		icon = card_icon
+		invalid = card_invalid
 		cost = card_cost
 		cost_badge = card_cost_badge
 		level = card_level
+		level_normal_color = card_level_normal_color
 
 	static func from_root(root: Control) -> TeamCard:
+		var card_level := root.get_node("TeamLevel") as Label
 		return TeamCard.new(
 			root,
 			root.get_node("TeamPetIcon") as RocoEdgeOfficialRemoteImage,
+			root.get_node("TeamInvalid") as TextureRect,
 			root.get_node("TeamCost") as Label,
 			root.get_node("TeamCostBadge"),
-			root.get_node("TeamLevel") as Label
+			card_level,
+			card_level.get_theme_color("font_color")
 		)
 
 var _rank_icon: TextureRect
@@ -90,12 +105,12 @@ func _render_ladder(snapshot: RocoEdgeOfficialShellSnapshot) -> void:
 	_set_label("Battles", str(ladder.season) if ladder != null else "—")
 	_set_label("Score", str(ladder.score) if ladder != null else "—")
 	_set_label("Wins", "%d/%d" % [ladder.wins, ladder.battles] if ladder != null else "—")
-	_set_label("Remaining", "%d/10" % ladder.remaining if ladder != null else "—")
+	_set_label("Remaining", "%d/%d" % [ladder.remaining, RocoEdgeLadderStatus.DAILY_PLAY_LIMIT] if ladder != null else "—")
 	if ladder == null:
 		return
 	_status.position = Vector2(460, 860)
 	_status.size = Vector2(700, 30)
-	_status.visible = snapshot.ladder.phase != RocoEdgeLadderClient.Phase.READY
+	_status.visible = snapshot.ladder.phase != RocoEdgeLadderPhase.READY
 	var rank := int(ladder.rank)
 	if _rank_title != null:
 		RocoEdgeOfficialLadderLabel.assign(_rank_title, str(RocoEdgeLadderStatus.rank_name(rank)) if rank > 0 else str(_rank_title.get_meta("unranked_text")))
@@ -105,6 +120,12 @@ func _render_ladder(snapshot: RocoEdgeOfficialShellSnapshot) -> void:
 		_rank_playback.seek(0, true)
 		_rank_playback.pause()
 	var team: Array[RocoEdgeLadderSpirit] = ladder.lineup
+	var spirit_counts: Dictionary[int, int] = {}
+	for index in range(mini(_team_cards.size(), team.size())):
+		var entry: RocoEdgeLadderSpirit = team[index]
+		if entry != null and int(entry.spirit_id) > 0:
+			var entry_id := int(entry.spirit_id)
+			spirit_counts[entry_id] = int(spirit_counts.get(entry_id, 0)) + 1
 	# The slots the scene authors are what the total is counted over; which of the entries in
 	# them cost anything is the host's rule.
 	var total_cost := int(ladder.team_cost(_team_cards.size()))
@@ -119,13 +140,36 @@ func _render_ladder(snapshot: RocoEdgeOfficialShellSnapshot) -> void:
 		card.level.visible = occupied
 		if not occupied:
 			card.icon.show_local(null)
+			card.invalid.visible = false
+			card.node.tooltip_text = ""
 			card.cost.text = ""
 			card.level.text = ""
+			card.level.add_theme_color_override("font_color", card.level_normal_color)
 			continue
+		var spirit_id := int(pet.spirit_id)
+		var level := int(pet.level)
 		var cost := int(pet.cost)
 		RocoEdgeOfficialLadderLabel.assign(card.cost, str(cost))
-		RocoEdgeOfficialLadderLabel.assign(card.level, "lv.%d" % int(pet.level))
-		card.icon.load_key(RocoEdgeResourceKey.spirit_icon(RocoEdgeResourceKey.spirit_visual_id(int(pet.spirit_id), int(pet.skin_id))))
+		RocoEdgeOfficialLadderLabel.assign(card.level, "lv.%d" % level)
+		card.icon.load_key(RocoEdgeResourceKey.spirit_icon(RocoEdgeResourceKey.spirit_visual_id(spirit_id, int(pet.skin_id))))
+		# Official SpiritItem.data + CtlList02.updateView priority:
+		# under-level (< 100, red level text) -> weekly banned -> repeated in lineup.
+		if level < MIN_LADDER_LEVEL:
+			card.invalid.visible = true
+			card.node.tooltip_text = WORDS_UNDER_LEVEL
+			card.level.add_theme_color_override("font_color", LEVEL_INVALID_COLOR)
+		elif ladder.banned_spirit_ids.has(spirit_id):
+			card.invalid.visible = true
+			card.node.tooltip_text = WORDS_SPIRIT_BAN
+			card.level.add_theme_color_override("font_color", card.level_normal_color)
+		elif int(spirit_counts.get(spirit_id, 0)) > 1:
+			card.invalid.visible = true
+			card.node.tooltip_text = WORDS_SPIRIT_REPEAT
+			card.level.add_theme_color_override("font_color", card.level_normal_color)
+		else:
+			card.invalid.visible = false
+			card.node.tooltip_text = ""
+			card.level.add_theme_color_override("font_color", card.level_normal_color)
 	var ceiling := float(RocoEdgeLadderStatus.MAX_TEAM_COST)
 	if _cost_text != null:
 		RocoEdgeOfficialLadderLabel.assign(_cost_text, "%d/%d" % [total_cost, RocoEdgeLadderStatus.MAX_TEAM_COST])

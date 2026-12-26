@@ -2,42 +2,15 @@ extends RefCounted
 class_name RocoEdgeBagTalentRefreshRules
 
 
-## The talent-refresh page's arithmetic, without a node or a host. The assistant panel
-## owns the batch; this file owns the item presets, the UI/host stat order, the range
-## check and the expected-value threshold table the RocoAI page computes.
+## The talent-refresh page's form records and thin wrappers over the shared
+## rules. Item presets, defaults, limits, weight steps, stop margin and the
+## expected-value thresholds are owned by the native/shared layer; this file
+## only keeps the page's stat labels, UI stop-rule modes and editable rows.
 
 const STAT_LABELS_UI := ["精力", "攻击", "防御", "魔攻", "魔抗", "速度"]
-const WEIGHT_STEPS := [8, 6, 4, 2, 1, 0]
-const DEFAULT_MAX_ATTEMPTS := 99
-const MAX_ATTEMPTS_LIMIT := 999
-const DEFAULT_STOP_MARGIN := 8
 
-## The two refresh items the page offers. The key is the page's own identity; the
-## item id is the host boundary value.
-enum ItemKey { GUOER, HAPPY }
 ## The page's two stop rules.
 enum Algorithm { RANGE, EXPECTED_VALUE }
-
-
-class ItemPreset:
-	var key: int
-	var label: String
-	var item_id: int
-	var minimum: int
-	var maximum: int
-
-	func _init(
-		preset_key: int,
-		preset_label: String,
-		preset_item_id: int,
-		preset_minimum: int,
-		preset_maximum: int
-	) -> void:
-		key = preset_key
-		label = preset_label
-		item_id = preset_item_id
-		minimum = preset_minimum
-		maximum = preset_maximum
 
 
 class TalentRange:
@@ -45,7 +18,7 @@ class TalentRange:
 	var minimum: int
 	var maximum: int
 
-	func _init(value := 0, low := 0, high := 31) -> void:
+	func _init(value: int, low: int, high: int) -> void:
 		current = value
 		minimum = low
 		maximum = high
@@ -55,24 +28,52 @@ class TalentPreference:
 	var direction: int
 	var weight: int
 
-	func _init(preferred_direction := 1, preferred_weight := 2) -> void:
-		direction = -1 if preferred_direction < 0 else 1
+	func _init(preferred_direction: int, preferred_weight: int) -> void:
+		direction = preferred_direction
 		weight = preferred_weight
 
 
-static func item_presets() -> Array[ItemPreset]:
-	return [
-		ItemPreset.new(ItemKey.GUOER, "果儿糖", 17367045, 0, 31),
-		ItemPreset.new(ItemKey.HAPPY, "开心豆", 17367044, 10, 31),
-	]
+static func item_presets() -> Array[RocoEdgeTalentRefreshPreset]:
+	var presets: Array[RocoEdgeTalentRefreshPreset] = []
+	for preset: RocoEdgeTalentRefreshPreset in RocoEdgeTalentRefreshRules.presets():
+		presets.append(preset)
+	return presets
 
 
-## Returns null for a key outside [`ItemKey`]; callers must not guess a preset.
-static func item_preset(key: int) -> ItemPreset:
-	for preset in item_presets():
-		if preset.key == key:
+## Returns null for an unknown item kind; callers must not guess a preset.
+static func item_preset(key: int) -> RocoEdgeTalentRefreshPreset:
+	for preset: RocoEdgeTalentRefreshPreset in item_presets():
+		if int(preset.kind) == key:
 			return preset
 	return null
+
+
+static func default_max_attempts() -> int:
+	return RocoEdgeTalentRefreshRules.default_max_attempts()
+
+
+static func max_attempts_limit() -> int:
+	return RocoEdgeTalentRefreshRules.max_attempts_limit()
+
+
+static func default_stop_margin() -> int:
+	return RocoEdgeTalentRefreshRules.default_stop_margin()
+
+
+static func stop_margin_cap() -> int:
+	return RocoEdgeTalentRefreshRules.stop_margin_cap()
+
+
+static func attempts_valid(value: int) -> bool:
+	return RocoEdgeTalentRefreshRules.attempts_valid(value)
+
+
+static func default_attempts_for_stock(stock: int) -> RocoEdgeTalentRefreshIntResult:
+	return RocoEdgeTalentRefreshRules.default_attempts_for_stock(stock)
+
+
+static func weight_steps() -> PackedInt32Array:
+	return RocoEdgeTalentRefreshRules.weight_steps()
 
 
 static func current_talents(pet: RocoEdgeSpirit) -> PackedInt32Array:
@@ -98,44 +99,36 @@ static func page_talents(talents: RocoEdgeSpiritTalents) -> PackedInt32Array:
 ## as `current`. The RocoAI page would clamp those current values into the window;
 ## keeping the real value is deliberate so a pet below an item's floor is not
 ## reported complete.
-static func ranges_for(preset: ItemPreset, current: PackedInt32Array) -> Array[TalentRange]:
+static func ranges_for(preset: RocoEdgeTalentRefreshPreset,
+		current: PackedInt32Array) -> Array[TalentRange]:
 	var ranges: Array[TalentRange] = []
 	for index in range(6):
-		var value := current[index] if index < current.size() else preset.minimum
-		ranges.append(TalentRange.new(value, preset.minimum, preset.maximum))
+		var value := current[index] if index < current.size() else int(preset.minimum)
+		ranges.append(TalentRange.new(value, int(preset.minimum), int(preset.maximum)))
 	return ranges
 
 
 static func default_preferences() -> Array[TalentPreference]:
 	var preferences: Array[TalentPreference] = []
+	var direction: int = RocoEdgeTalentRefreshRules.default_preference_direction()
+	var weight: int = RocoEdgeTalentRefreshRules.default_preference_weight()
 	for _index in range(6):
-		preferences.append(TalentPreference.new(1, 2))
+		preferences.append(TalentPreference.new(direction, weight))
 	return preferences
 
 
-static func in_range(values: PackedInt32Array, ranges: Array[TalentRange]) -> bool:
-	if values.size() < ranges.size() or ranges.is_empty():
-		return false
-	for index in range(ranges.size()):
-		if values[index] < ranges[index].minimum or values[index] > ranges[index].maximum:
-			return false
-	return true
-
-
-## The columns the shared domain arithmetic consumes. A missing preference keeps the
-## page's default direction and weight; the native rule still rejects unknown weights.
+## The columns the shared domain arithmetic consumes. The caller's rows are
+## passed unchanged; a missing or extra row is rejected by the native rule.
 static func _preference_directions(preferences: Array[TalentPreference]) -> PackedInt32Array:
 	var directions := PackedInt32Array()
-	for index in range(6):
-		var preference := preferences[index] if index < preferences.size() else TalentPreference.new()
+	for preference: TalentPreference in preferences:
 		directions.append(preference.direction)
 	return directions
 
 
 static func _preference_weights(preferences: Array[TalentPreference]) -> PackedInt32Array:
 	var weights := PackedInt32Array()
-	for index in range(6):
-		var preference := preferences[index] if index < preferences.size() else TalentPreference.new()
+	for preference: TalentPreference in preferences:
 		weights.append(preference.weight)
 	return weights
 
@@ -145,7 +138,7 @@ static func utility(
 	preferences: Array[TalentPreference],
 	minimum: int,
 	maximum: int
-) -> int:
+) -> RocoEdgeTalentRefreshIntResult:
 	return RocoEdgeTalentRefreshMath.new().utility(
 		values,
 		_preference_directions(preferences),
@@ -157,7 +150,10 @@ static func utility(
 
 ## The stop margin the page calls `effectiveStopMargin`: the signed preference
 ## weights' average scales the raw margin, and the result is truncated to an int.
-static func effective_margin(margin: int, preferences: Array[TalentPreference]) -> int:
+static func effective_margin(
+	margin: int,
+	preferences: Array[TalentPreference]
+) -> RocoEdgeTalentRefreshIntResult:
 	return RocoEdgeTalentRefreshMath.new().effective_margin(
 		margin,
 		_preference_directions(preferences),
@@ -173,10 +169,7 @@ static func expected_thresholds(
 	minimum: int,
 	maximum: int,
 	preferences: Array[TalentPreference]
-) -> PackedInt64Array:
-	max_attempts = clampi(max_attempts, 1, MAX_ATTEMPTS_LIMIT)
-	if maximum < minimum:
-		maximum = minimum
+) -> RocoEdgeTalentRefreshThresholdResult:
 	return RocoEdgeTalentRefreshMath.new().expected_thresholds(
 		max_attempts,
 		minimum,
@@ -186,6 +179,5 @@ static func expected_thresholds(
 	)
 
 
-static func next_weight(weight: int) -> int:
-	var index := WEIGHT_STEPS.find(weight)
-	return WEIGHT_STEPS[(index + 1) % WEIGHT_STEPS.size()] if index >= 0 else 2
+static func next_weight(weight: int) -> RocoEdgeTalentRefreshIntResult:
+	return RocoEdgeTalentRefreshRules.next_weight(weight)

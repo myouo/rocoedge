@@ -1,4 +1,4 @@
-[gd_scene load_steps=99 format=3]
+[gd_scene load_steps=91 format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/GafPlayer.tscn" id="gaf_player"]
 [ext_resource type="Script" path="res://Scripts/Bag/official_bag.gd" id="1_bag"]
@@ -19,19 +19,11 @@
 [ext_resource type="Script" path="res://Scripts/official_pet_preview.gd" id="14_preview"]
 [ext_resource type="PackedScene" path="res://Scenes/BagInventory.tscn" id="15_inventory"]
 [ext_resource type="PackedScene" path="res://Scenes/BagDialogs.tscn" id="16_dialogs"]
-[ext_resource type="PackedScene" path="res://Scenes/BagEquipmentStoragePanel.tscn" id="17_storage"]
-[ext_resource type="PackedScene" path="res://Scenes/BagEquipmentFilterPanel.tscn" id="18_filter"]
 [ext_resource type="PackedScene" path="res://Scenes/BagTalentRefreshResultPanel.tscn" id="19_talent"]
-[ext_resource type="PackedScene" path="res://Scenes/BagTrainingPanel.tscn" id="20_training"]
-[ext_resource type="PackedScene" path="res://Scenes/OfficialSkillStonePanel.tscn" id="21_skill_stone"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/b41245fa66085e3b4a7319be4d710ba1e59fdd3ad82e1ee431dfac2a4f78eeb3.tres" id="22_recovery_bg"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/21ccd0484c8ca9c8304e7d4e936cd603397b63f9b19cc8a4fa8e4c9165892c9c.tres" id="23_recovery_check"]
 [ext_resource type="PackedScene" path="res://Scenes/OfficialAutoRecoveryTooltip.tscn" id="auto_recovery_tooltip"]
-[ext_resource type="PackedScene" path="res://Scenes/OfficialGuardianPet.tscn" id="24_guardian"]
-[ext_resource type="PackedScene" path="res://Scenes/BagTalentRefreshAssistantPanel.tscn" id="25_talent_assistant"]
-[ext_resource type="PackedScene" path="res://Scenes/BagParadiseCultivationPanel.tscn" id="26_paradise"]
-[ext_resource type="PackedScene" path="res://Scenes/BagIntimacyAllocationPanel.tscn" id="27_intimacy"]
-[ext_resource type="PackedScene" path="res://Scenes/OfficialFixTemper.tscn" id="28_fix_temper"]
+[ext_resource type="Script" path="res://Scripts/Core/view_slot.gd" id="view_slot"]
 
 [ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
 
@@ -2360,25 +2352,103 @@ mouse_filter = 2
 
 [node name="BagDialogs" parent="OfficialBagCanvas" instance=ExtResource("16_dialogs")]
 
-[node name="EquipmentStoragePanel" parent="OfficialBagCanvas" instance=ExtResource("17_storage")]
+[node name="EquipmentStoragePanel" type="Control" parent="OfficialBagCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/BagEquipmentStoragePanel.tscn"
+mounted_name = "EquipmentStorageView"
 
 [node name="TalentRefreshResultPanel" parent="OfficialBagCanvas" instance=ExtResource("19_talent")]
 
-[node name="EquipmentAttributeFilter" parent="OfficialBagCanvas" instance=ExtResource("18_filter")]
+[node name="TalentRefreshAssistantPanel" type="Control" parent="OfficialBagCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/BagTalentRefreshAssistantPanel.tscn"
+mounted_name = "TalentRefreshAssistantView"
 
-[node name="TalentRefreshAssistantPanel" parent="OfficialBagCanvas" instance=ExtResource("25_talent_assistant")]
+[node name="BagTrainingPanel" type="Control" parent="OfficialBagCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/BagTrainingPanel.tscn"
+mounted_name = "BagTrainingView"
 
-[node name="BagTrainingPanel" parent="OfficialBagCanvas" instance=ExtResource("20_training")]
+[node name="SkillStonePanel" type="Control" parent="OfficialBagCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialSkillStonePanel.tscn"
+mounted_name = "SkillStoneView"
 
-[node name="SkillStonePanel" parent="OfficialBagCanvas" instance=ExtResource("21_skill_stone")]
+[node name="BagParadiseCultivationPanel" type="Control" parent="OfficialBagCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/BagParadiseCultivationPanel.tscn"
+mounted_name = "BagParadiseCultivationView"
 
-[node name="BagParadiseCultivationPanel" parent="OfficialBagCanvas" instance=ExtResource("26_paradise")]
+[node name="BagIntimacyAllocationPanel" type="Control" parent="OfficialBagCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/BagIntimacyAllocationPanel.tscn"
+mounted_name = "BagIntimacyAllocationView"
 
-[node name="BagIntimacyAllocationPanel" parent="OfficialBagCanvas" instance=ExtResource("27_intimacy")]
+[node name="GuardianPet" type="Control" parent="OfficialBagCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialGuardianPet.tscn"
+mounted_name = "GuardianPetView"
 
-[node name="GuardianPet" parent="OfficialBagCanvas" instance=ExtResource("24_guardian")]
-
-[node name="FixTemper" parent="OfficialBagCanvas" instance=ExtResource("28_fix_temper")]
+[node name="FixTemper" type="Control" parent="OfficialBagCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialFixTemper.tscn"
+mounted_name = "FixTemperView"
 
 [node name="Feedback" parent="OfficialBagCanvas/Artwork/closeButton" instance=ExtResource("button_feedback")]
 

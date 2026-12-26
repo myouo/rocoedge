@@ -50,14 +50,40 @@ func _apply_page(snapshot: RocoEdgeOfficialShellSnapshot) -> void:
 	_refresh_server_id_confirm()
 
 
+func _paging_result(snapshot: RocoEdgeOfficialShellSnapshot) -> RocoEdgeServerDirectoryPagingResult:
+	return RocoEdgeServerDirectoryPaging.compute(
+		snapshot.directory.page_begin,
+		snapshot.directory.total_rooms,
+		_server_pages.size()
+	)
+
+
+func _paging(snapshot: RocoEdgeOfficialShellSnapshot) -> RocoEdgeServerDirectoryPaging:
+	return _paging_result(snapshot).paging()
+
+
 func _render_server_navigation(snapshot: RocoEdgeOfficialShellSnapshot) -> void:
-	var begin := snapshot.directory.page_begin
-	var first := 1 if begin < 251 else 251
-	var total := snapshot.directory.total_rooms
-	var pages := maxi(1, ceili(float(total) / 8.0))
-	var current := 1 + (begin - first) / 8
-	var page_slots := _server_pages.size()
-	var page_window := clampi(current - page_slots / 2, 1, maxi(1, pages - page_slots + 1))
+	var result: RocoEdgeServerDirectoryPagingResult = _paging_result(snapshot)
+	var paging: RocoEdgeServerDirectoryPaging = result.paging()
+	if paging == null:
+		var failure: RocoEdgeRuntimeError = result.failure()
+		var detail := RocoEdgeRuntimeErrorText.detail(failure)
+		var warning_detail := detail if not detail.is_empty() else "invalid paging input"
+		push_warning("rocoedge: server directory paging rejected: %s" % warning_detail)
+		_status.text = "服务器目录参数无效，请稍后重试。"
+		if not detail.is_empty():
+			_status.text = "服务器目录参数无效：%s，请稍后重试。" % detail
+		_status.show()
+		for binding: String in ["First", "Previous", "Next", "Last"]:
+			var button: BaseButton = _find_binding(binding)
+			button.visible = false
+		for page_button: Button in _server_pages:
+			page_button.visible = false
+			page_button.disabled = true
+		return
+	var pages := int(paging.page_count())
+	var current := int(paging.page_number())
+	var page_window := int(paging.page_window_start())
 	var rooms := snapshot.directory.rooms
 	var capacity := int(get_meta("directory_capacity"))
 	var overflow := rooms.size() > capacity
@@ -66,7 +92,7 @@ func _render_server_navigation(snapshot: RocoEdgeOfficialShellSnapshot) -> void:
 		_status.show()
 	for binding: String in ["First", "Previous", "Next", "Last"]:
 		var button: BaseButton = _find_binding(binding)
-		button.visible = current > 1 if binding in ["First", "Previous"] else current < pages
+		button.visible = bool(paging.has_previous_page()) if binding in ["First", "Previous"] else bool(paging.has_next_page())
 	for index in range(_server_pages.size()):
 		var button := _server_pages[index]
 		var number := page_window + index
@@ -136,7 +162,7 @@ func server_id_value() -> int:
 	var text := _server_id_input.text.strip_edges()
 	if text.is_empty() or not text.is_valid_int(): return 0
 	var value := text.to_int()
-	return value if value >= 1 and value <= 300 else 0
+	return value if RocoEdgeServerDirectoryPaging.room_id_valid(value) else 0
 
 
 func set_server_id_error(message: String) -> void:
@@ -172,12 +198,9 @@ func _render_room_part(item: RocoEdgeOfficialShellScreen.Item, snapshot: RocoEdg
 	var room: RocoEdgeOfficialServerRoom = rooms[slot] if slot >= 0 and slot < rooms.size() else null
 	var node: Control = item.node
 	if item.part == "Stars":
-		var stars := room.crowding_stars if room != null else 0
-		node.visible = stars > 0
-		if stars > 0 and node is TextureRect and not _star_frames.is_empty():
-			var population := room.population
-			var capacity := room.capacity
-			var frame_index := 5 if capacity > 0 and population >= capacity else clampi(stars - 1, 0, _star_frames.size() - 1)
+		var frame_index := _crowding_frame(room.crowding if room != null else RocoEdgeServerRoomCrowding.UNKNOWN)
+		node.visible = frame_index >= 0
+		if frame_index >= 0 and node is TextureRect and frame_index < _star_frames.size():
 			node.texture = _star_frames[frame_index]
 			node.size = node.texture.get_size()
 		return
@@ -186,6 +209,20 @@ func _render_room_part(item: RocoEdgeOfficialShellScreen.Item, snapshot: RocoEdg
 	var selected_part := item.part == "Selected"
 	var recommended_part := item.part == "Recommend"
 	node.visible = room != null and ((room_id == selected) if selected_part else (snapshot.directory.recommendation_id > 0 and room_id == snapshot.directory.recommendation_id) if recommended_part else true)
+
+
+func _crowding_frame(crowding: int) -> int:
+	match crowding:
+		RocoEdgeServerRoomCrowding.UNKNOWN: return -1
+		RocoEdgeServerRoomCrowding.ONE_STAR: return 0
+		RocoEdgeServerRoomCrowding.TWO_STARS: return 1
+		RocoEdgeServerRoomCrowding.THREE_STARS: return 2
+		RocoEdgeServerRoomCrowding.FOUR_STARS: return 3
+		RocoEdgeServerRoomCrowding.FIVE_STARS: return 4
+		RocoEdgeServerRoomCrowding.FULL: return 5
+		_:
+			push_warning("rocoedge: unknown server crowding value %d" % crowding)
+			return -1
 
 
 func _render_room_button(node: Control, binding: String, snapshot: RocoEdgeOfficialShellSnapshot) -> void:
@@ -212,14 +249,15 @@ func _binding_disabled(binding: String, snapshot: RocoEdgeOfficialShellSnapshot)
 		"ServerSearch": return snapshot.busy
 		"ServerIdConfirm": return busy or server_id_value() <= 0
 		"ServerIdCancel": return false
-		"First", "Last", "Recommend": return busy
-		"Previous": return busy or snapshot.directory.page_begin <= 1
+		"First", "Last":
+			return busy or _paging(snapshot) == null
+		"Recommend": return busy
+		"Previous":
+			var previous_paging: RocoEdgeServerDirectoryPaging = _paging(snapshot)
+			return busy or previous_paging == null or not bool(previous_paging.previous_enabled())
 		"Next":
-			var begin := snapshot.directory.page_begin
-			if begin < 251:
-				return busy or snapshot.directory.total_rooms <= 0
-			var total := snapshot.directory.total_rooms
-			return busy or total <= 0 or begin + 8 >= 251 + total
+			var next_paging: RocoEdgeServerDirectoryPaging = _paging(snapshot)
+			return busy or next_paging == null or not bool(next_paging.next_enabled())
 	return super._binding_disabled(binding, snapshot)
 
 

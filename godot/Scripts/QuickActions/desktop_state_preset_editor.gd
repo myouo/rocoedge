@@ -115,7 +115,7 @@ func _fit() -> void:
 		var area := _mobile_viewport if _mobile_viewport.has_area() else Rect2(Vector2.ZERO,viewport)
 		var logical := area.size/_mobile_scale
 		frame.scale = Vector2.ONE*_mobile_scale
-		frame.size = Vector2(minf(logical.x*0.94,720.0),minf(logical.y*0.94,760.0))
+		frame.size = Vector2(minf(logical.x*0.94,620.0),minf(logical.y*0.94,560.0))
 		frame.position = area.position+(area.size-frame.size*_mobile_scale)/2.0
 		var layout := frame.get_node("Layouts/Landscape" if logical.x>logical.y else "Layouts/Portrait") as Control
 		for path: String in ["NameRow","NameRow/Caption","NameRow/Required","NameRow/Name","NameRow/Appearance","Body/SavedRules","Body/EditorColumn","Footer"]:
@@ -139,8 +139,8 @@ func set_appearance(value: Theme, dark: bool) -> void:
 	$Frame/NameRow/Appearance.text = "切为亮色" if dark else "切为深色"
 
 func configure(pets: Array[RocoEdgeQuickPet], potions: Array[RocoEdgeQuickHpPotion], catalog: RocoEdgeOfficialCatalog) -> void:
-	_pets = pets
-	_potions = potions
+	_pets.assign(pets)
+	_potions.assign(potions)
 	_catalog = catalog
 	if visible: _refresh()
 
@@ -494,6 +494,7 @@ func _turn_potions(delta: int) -> void:
 func _step(delta: int) -> void:
 	_pp_value = clampi(_pp_value+delta,0,255)
 	_number.text = str(_pp_value)
+	_dirty = true
 func _edit_pp(value: String) -> void:
 	if _rendering: return
 	if value.is_valid_int() and int(value) >= 0 and int(value) <= 255: _pp_value = int(value)

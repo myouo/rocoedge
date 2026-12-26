@@ -3,6 +3,12 @@ class_name RocoEdgeCombatHudDetails
 signal visual_progress
 signal round_progress(round_number: int, presentation_serial: int, phase: int)
 
+const BuffRows = preload("res://Scripts/combat_buff_rows.gd")
+
+## Flash PlayerInfoUI draws buff icons at 20 px inside the 960×560 design
+## stage; the 1600×900 H5 canvas uses the same uniform 900/560 screen size.
+const H5_BUFF_ICON_SIZE := 20.0 * 900.0 / 560.0
+
 enum RoundProgress { TRANSITION_FINISHED, RESET }
 
 ## Bind application combat facts to the authored current-H5 HUD nodes.
@@ -14,40 +20,6 @@ const REMOTE_SOURCES := [39, 51, 74, 75, 76, 78, 80, 81, 82, 84, 97, 98, 104, 10
 # dormant/unawakened bloodline badge (matching SpiritInformationBar.setTalent).
 const BLOODLINE_FALLBACK_ICON: Texture2D = preload("res://Assets/Official/Bag/talent-0.png")
 const DORMANT_BLOODLINE_ICON_ID := 201
-# H5 CombatImage.buffIdToIconId and SCombatResultState.baseBuffArr.
-const BUFF_ICONS := {
-	"sleep": preload("res://Assets/Official/CombatIcons/ICON_101.png"),
-	"paralysis": preload("res://Assets/Official/CombatIcons/ICON_102.png"),
-	"burn": preload("res://Assets/Official/CombatIcons/ICON_103.png"),
-	"frozen": preload("res://Assets/Official/CombatIcons/ICON_104.png"),
-	"poison": preload("res://Assets/Official/CombatIcons/ICON_105.png"),
-	"toxic": preload("res://Assets/Official/CombatIcons/ICON_106.png"),
-	"confusion": preload("res://Assets/Official/CombatIcons/ICON_107.png"),
-	"fear": preload("res://Assets/Official/CombatIcons/ICON_108.png"),
-	"leech_seed": preload("res://Assets/Official/CombatIcons/ICON_109.png"),
-	"curse": preload("res://Assets/Official/CombatIcons/ICON_110.png"),
-	"bewilder": preload("res://Assets/Official/CombatIcons/ICON_111.png"),
-	"nightmare": preload("res://Assets/Official/CombatIcons/ICON_112.png"),
-	"bind": preload("res://Assets/Official/CombatIcons/ICON_113.png"),
-	"pa": preload("res://Assets/Official/CombatIcons/ICON_199.png"),
-	"pd": preload("res://Assets/Official/CombatIcons/ICON_198.png"),
-	"ma": preload("res://Assets/Official/CombatIcons/ICON_197.png"),
-	"md": preload("res://Assets/Official/CombatIcons/ICON_196.png"),
-	"ve": preload("res://Assets/Official/CombatIcons/ICON_195.png"),
-	"sp": preload("res://Assets/Official/CombatIcons/ICON_194.png"),
-	"dp": preload("res://Assets/Official/CombatIcons/ICON_193.png"),
-	"crit": preload("res://Assets/Official/CombatIcons/ICON_192.png"),
-	"shield": preload("res://Assets/Official/CombatIcons/ICON_114.png"),
-	"recovery_down": preload("res://Assets/Official/CombatIcons/ICON_115.png"),
-	"locked": preload("res://Assets/Official/CombatIcons/ICON_116.png"),
-	"immunity": preload("res://Assets/Official/CombatIcons/ICON_117.png"),
-	"negative_immunity": preload("res://Assets/Official/CombatIcons/ICON_118.png"),
-	"pp_cost": preload("res://Assets/Official/CombatIcons/ICON_119.png"),
-	"expel_immunity": preload("res://Assets/Official/CombatIcons/ICON_120.png"),
-	"recovery_up": preload("res://Assets/Official/CombatIcons/ICON_121.png"),
-
-}
-
 class HpBarMotion:
 	var immediate: RocoEdgeAnimatedValue
 	var lag: RocoEdgeAnimatedValue
@@ -84,11 +56,35 @@ class BuffSignature:
 @onready var _hover: RocoEdgeCombatHover = $HoverController
 @onready var _own_role: RocoEdgeOfficialRolePreview = $H5_99_avatarMc/RoleClip/OwnRolePreview
 @onready var _rival_role: RocoEdgeOfficialRolePreview = $H5_106_avatarMc/RoleClip/RivalRolePreview
+@onready var _own_name: Label = $H5_99_avatarMc/PlayerName
+@onready var _rival_name: Label = $H5_106_avatarMc/PlayerName
+@onready var _own_rating: Label = $H5_99_avatarMc/RatingBadge
+@onready var _rival_rating: Label = $H5_106_avatarMc/RatingBadge
+
+@onready var _own_marks: RocoEdgeCombatMarkStrip = $OwnBattleMarks
+@onready var _rival_marks: RocoEdgeCombatMarkStrip = $RivalBattleMarks
 
 @onready var _property_tip_host: Control = $H5_92_propertTip
-@onready var _property_tips: Control = $H5_92_propertTip/PropertyTips
+@onready var _property_tips_slot: RocoEdgeViewSlot = $H5_92_propertTip/PropertyTipsSlot
+var _property_tips: Control = null
+
+const HUD_GROUP_COUNT := 8
+
+static func _hud_group_sources(group_id: int) -> PackedInt32Array:
+	match group_id:
+		0: return PackedInt32Array([99])
+		1: return PackedInt32Array([106])
+		2: return PackedInt32Array([157])
+		3: return PackedInt32Array([161])
+		4: return PackedInt32Array([20, 62, 63, 66, 107, 169, 170])
+		5: return PackedInt32Array([8, 9, 12, 28, 29, 30, 31, 32, 86, 87, 146, 147, 148])
+		_: return PackedInt32Array()
 
 var _nodes: Dictionary[int, Control] = {}
+var _authored_positions: Dictionary[int, Vector2] = {}
+var _own_marks_authored_pos := Vector2.ZERO
+var _rival_marks_authored_pos := Vector2.ZERO
+var _hud_prefs: RocoEdgeBattleHudPreferences = null
 var _hp_bar_targets: Dictionary[String, float] = {}
 var _hp_bar_actors: Dictionary[String, String] = {}
 var _hp_bar_motion: Dictionary[String, HpBarMotion] = {}
@@ -98,6 +94,10 @@ var _status_text := ""
 var _phase_text := ""
 var _buff_signatures: Dictionary[int, BuffSignature] = {}
 var _withdrawn_buff_sides: Dictionary[int, bool] = {}
+var _own_marks_data: Array[RocoEdgeCombatReadMark] = []
+var _rival_marks_data: Array[RocoEdgeCombatReadMark] = []
+var _own_guard_tracker := RocoEdgeCombatSkillHeuristics.GuardSideTracker.new()
+var _rival_guard_tracker := RocoEdgeCombatSkillHeuristics.GuardSideTracker.new()
 var _shown_round := 0
 var _shown_round_serial := -1
 var _round_transition_complete := false
@@ -113,15 +113,38 @@ var _capture_rate_initialized := false
 func _ready() -> void:
 	for node in find_children("*", "Control", true, false):
 		if node is Control and node.has_meta("source_node"):
-			_nodes[int(node.get_meta("source_node"))] = node
-	(get_node("OfficialRoundTransition") as AnimationPlayer).animation_finished.connect(_on_round_transition_finished)
+			var sid := int(node.get_meta("source_node"))
+			_nodes[sid] = node
+			_authored_positions[sid] = node.position
+	_own_marks_authored_pos = _own_marks.position
+	_rival_marks_authored_pos = _rival_marks.position
+	for strip: RocoEdgeCombatMarkStrip in [_own_marks, _rival_marks]:
+		strip.add_theme_constant_override("h_separation", 0)
+		strip.add_theme_constant_override("v_separation", 6)
+		strip.apply_display_preferences(RocoEdgeCombatMarkStrip.DisplayMode.TEXT_ONLY, PackedStringArray())
+	var round_transition := get_node_or_null("OfficialRoundTransition") as AnimationPlayer
+	if round_transition != null:
+		round_transition.animation_finished.connect(_on_round_transition_finished)
+	else:
+		push_error("CombatHud scene is missing OfficialRoundTransition AnimationPlayer")
 	for side: String in ["MyHp", "RivalHp"]:
 		for speed: String in ["Immediate", "Lag"]:
-			(get_node(side + speed) as RocoEdgeAnimatedValue).finished.connect(visual_progress.emit)
-	(source_node(32, "Hit") as Button).pressed.connect(_toggle_combat_log)
-	(source_node(87, "Hit") as Button).pressed.connect(_toggle_combat_log)
+			var animated := get_node_or_null(side + speed) as RocoEdgeAnimatedValue
+			if animated != null:
+				animated.finished.connect(visual_progress.emit)
+			else:
+				push_error("CombatHud scene is missing animated value node: %s%s" % [side, speed])
+	for log_hit_id: int in [32, 87]:
+		var log_hit := source_node(log_hit_id, "Hit") as Button
+		if log_hit != null:
+			log_hit.pressed.connect(_toggle_combat_log)
+		else:
+			push_error("CombatHud scene is missing combat log hit node: %d" % log_hit_id)
 	for source_id: int in [97, 98, 104, 105]:
 		var icon := source_node(source_id) as Control
+		if icon == null:
+			push_error("CombatHud scene is missing property icon node: %d" % source_id)
+			continue
 		icon.mouse_filter = Control.MOUSE_FILTER_STOP
 		icon.mouse_entered.connect(_show_property_tip.bind(source_id))
 		icon.mouse_exited.connect(_hide_property_tip.bind(source_id))
@@ -160,6 +183,10 @@ func reset() -> void:
 	show_countdown(null)
 	show_weather(null)
 	_withdrawn_buff_sides.clear()
+	_own_marks_data.clear()
+	_rival_marks_data.clear()
+	_own_guard_tracker.reset()
+	_rival_guard_tracker.reset()
 	for source_id: int in [74, 75, 76, 77, 78, 80, 81, 82, 83, 84, 118, 119, 120, 121, 132, 133, 134, 135]:
 		var slot_node := source_node(source_id) as Control
 		if slot_node != null:
@@ -172,7 +199,7 @@ func reset() -> void:
 				icon.visible = false
 			icon.show_local(null)
 	var no_active: RocoEdgeCombatReadView.ActiveSpirit = null
-	var no_display := RocoEdgeCombatReadView.SideDisplay.empty()
+	var no_display: RocoEdgeCombatReadView.SideDisplay = null
 	show_buffs(no_active, no_active, no_display, no_display)
 	_apply_combat_log_visibility()
 
@@ -231,6 +258,117 @@ func clear_role_previews() -> void:
 	_rival_role.clear()
 	_own_role.get_parent().tooltip_text = ""
 	_rival_role.get_parent().tooltip_text = ""
+	for badge: Label in [_own_name, _rival_name, _own_rating, _rival_rating]:
+		badge.text = ""
+		badge.tooltip_text = ""
+		badge.visible = false
+
+
+func _hud_show(flag: StringName) -> bool:
+	if _hud_prefs == null:
+		return true
+	match flag:
+		&"avatars": return _hud_prefs.show_player_avatars()
+		&"names": return _hud_prefs.show_player_names()
+		&"ratings": return _hud_prefs.show_player_ratings()
+		&"capture_stars": return _hud_prefs.show_capture_stars()
+		&"intimacy": return _hud_prefs.show_intimacy()
+		&"equipment": return _hud_prefs.show_equipment()
+		&"summary": return _hud_prefs.show_combat_summary()
+		&"buffs": return _hud_prefs.show_buffs()
+		&"weather": return _hud_prefs.show_weather()
+		&"battle_marks": return _hud_prefs.show_battle_marks()
+		&"skill_control_badges": return _hud_prefs.show_skill_control_badges()
+		&"guard_countdown": return _hud_prefs.show_guard_countdown()
+		&"stage_numeric_badges": return _hud_prefs.show_stage_numeric_badges()
+		&"shield_bubble": return _hud_prefs.show_shield_bubble()
+		_: return true
+
+
+func mark_strip(own: bool) -> RocoEdgeCombatMarkStrip:
+	return _own_marks if own else _rival_marks
+
+
+func group_rect(group_id: int) -> Rect2:
+	if group_id == 6:
+		return Rect2(_own_marks.position, Vector2(maxf(_own_marks.size.x, 180.0), maxf(_own_marks.size.y, 120.0)))
+	if group_id == 7:
+		return Rect2(_rival_marks.position, Vector2(maxf(_rival_marks.size.x, 180.0), maxf(_rival_marks.size.y, 120.0)))
+	var has_bounds := false
+	var bounds := Rect2()
+	for sid: int in _hud_group_sources(group_id):
+		var node := _nodes.get(sid) as Control
+		if node == null:
+			continue
+		var r := Rect2(node.position, Vector2(maxf(node.size.x, 48.0), maxf(node.size.y, 48.0)))
+		if not has_bounds:
+			bounds = r
+			has_bounds = true
+		else:
+			bounds = bounds.merge(r)
+	return bounds
+
+
+func apply_hud_preferences(prefs: RocoEdgeBattleHudPreferences) -> void:
+	_hud_prefs = prefs
+	for group_id: int in range(HUD_GROUP_COUNT):
+		var delta := Vector2(prefs.offset(group_id)) if prefs != null else Vector2.ZERO
+		if group_id == 6:
+			_own_marks.position = _own_marks_authored_pos + delta
+			continue
+		if group_id == 7:
+			_rival_marks.position = _rival_marks_authored_pos + delta
+			continue
+		for sid: int in _hud_group_sources(group_id):
+			var node := _nodes.get(sid) as Control
+			if node != null and _authored_positions.has(sid):
+				node.position = _authored_positions[sid] + delta
+	_apply_avatar_chrome_visibility()
+	_apply_combat_log_visibility()
+	_buff_signatures.clear()
+	_apply_battle_marks_visibility()
+	for sid: int in [157, 161]:
+		var loader := source_node(sid) as Control
+		if loader != null:
+			loader.visible = _hud_show(&"buffs") and _buff_signatures.has(sid) and not _buff_signatures[sid]._rows.is_empty()
+	_apply_battle_marks_visibility()
+	if not _hud_show(&"weather"):
+		for sid: int in [63, 66, 169, 170]:
+			var wnode := source_node(sid) as Control
+			if wnode != null: wnode.visible = false
+
+
+func _apply_avatar_chrome_visibility() -> void:
+	var show_avatars := _hud_show(&"avatars")
+	for parent_path: String in ["H5_99_avatarMc", "H5_106_avatarMc"]:
+		var artwork := get_node_or_null(parent_path + "/Artwork") as CanvasItem
+		if artwork != null: artwork.visible = show_avatars
+		var clip := get_node_or_null(parent_path + "/RoleClip") as CanvasItem
+		if clip != null: clip.visible = show_avatars
+	if not _hud_show(&"names"):
+		_own_name.visible = false
+		_rival_name.visible = false
+	if not _hud_show(&"ratings"):
+		_own_rating.visible = false
+		_rival_rating.visible = false
+
+
+func show_player_rating(own: bool, rating: RocoEdgeObservedPlayerRating, prefer_peak := false) -> void:
+	var badge := _own_rating if own else _rival_rating
+	if rating == null:
+		badge.text = ""
+		badge.tooltip_text = ""
+		badge.visible = false
+		return
+	var text := rating.badge_text(prefer_peak)
+	if text.is_empty():
+		badge.text = ""
+		badge.tooltip_text = ""
+		badge.visible = false
+		return
+	badge.text = text
+	badge.tooltip_text = rating.tooltip_text()
+	badge.visible = _hud_show(&"ratings")
 
 
 func show_role_preview(own: bool, detail: RocoEdgeRoleDetail) -> void:
@@ -269,6 +407,7 @@ func actor_entered(my_side: bool) -> void:
 	# Clear the authored slots before binding the incoming pet, including when
 	# its authoritative state list is empty. Cache absence is not a cleared UI.
 	_clear_buff_flow(source_id)
+	_clear_battle_marks(my_side)
 
 
 func actor_withdrawn(my_side: bool) -> void:
@@ -276,6 +415,15 @@ func actor_withdrawn(my_side: bool) -> void:
 	_withdrawn_buff_sides[source_id] = true
 	retire_hover()
 	_clear_buff_flow(source_id)
+	_clear_battle_marks(my_side)
+
+
+func _clear_battle_marks(my_side: bool) -> void:
+	var stored := _own_marks_data if my_side else _rival_marks_data
+	stored.clear()
+	var strip := _own_marks if my_side else _rival_marks
+	var empty_marks: Array[RocoEdgeCombatReadMark] = []
+	strip.show_marks(empty_marks)
 
 
 func _clear_buff_flow(source_id: int) -> void:
@@ -390,6 +538,15 @@ func _retire_hidden_hover() -> void:
 		retire_hover()
 
 
+func _ensure_property_tips() -> Control:
+	if _property_tips != null:
+		return _property_tips
+	if _property_tips_slot == null:
+		return null
+	_property_tips = _property_tips_slot.ensure_mounted() as Control
+	return _property_tips
+
+
 func _show_property_tip(source_id: int) -> void:
 	if not _input_context().battle_controls():
 		_hide_property_tip()
@@ -399,9 +556,13 @@ func _show_property_tip(source_id: int) -> void:
 	if property_id < 1 or property_id > 21:
 		_hide_property_tip()
 		return
+	var tips := _ensure_property_tips()
+	if tips == null:
+		_hide_property_tip()
+		return
 	var position_x := 111.5 if source_id == 97 else 155.5 if source_id == 98 else 943.5 if source_id == 104 else 899.5
 	_property_tip_host.position = Vector2(position_x, 43.5)
-	_property_tip_host.visible = _property_tips.show_property(property_id)
+	_property_tip_host.visible = tips.show_property(property_id)
 	_hovered_property_source = source_id if _property_tip_host.visible else -1
 
 
@@ -409,7 +570,8 @@ func _hide_property_tip(source_id := -1) -> void:
 	if source_id >= 0 and source_id != _hovered_property_source:
 		return
 	_hovered_property_source = -1
-	_property_tips.hide_property()
+	if _property_tips != null:
+		_property_tips.hide_property()
 	_property_tip_host.visible = false
 
 
@@ -419,6 +581,9 @@ func _on_property_input(event: InputEvent, source_id: int) -> void:
 			_show_property_tip(source_id)
 		else:
 			_hide_property_tip(source_id)
+	elif event is InputEventMouseMotion and (event as InputEventMouseMotion).button_mask == 0:
+		if _hovered_property_source != source_id:
+			_show_property_tip(source_id)
 
 
 func show_side(
@@ -428,9 +593,7 @@ func show_side(
 	show_capture_probability := true
 ) -> void:
 	var has_side := side != null
-	var display: RocoEdgeCombatReadView.SideDisplay = (
-		side.display if side != null else RocoEdgeCombatReadView.SideDisplay.empty()
-	)
+	var display: RocoEdgeCombatReadView.SideDisplay = side.display if side != null else null
 	# These active H5 decorations are outside playerInfo in the prefab. Keep
 	# their authored art with the corresponding side instead of leaving them
 	# hidden in the static projection.
@@ -438,9 +601,15 @@ func show_side(
 		var decoration := source_node(source_id) as Control
 		if decoration != null:
 			decoration.visible = has_side
+	var player_name := _own_name if my_side else _rival_name
+	var nickname := side.nickname.strip_edges() if side != null else ""
+	player_name.text = nickname
+	player_name.tooltip_text = nickname
+	player_name.visible = has_side and not nickname.is_empty() and _hud_show(&"names")
+	_apply_avatar_chrome_visibility()
 	var capture_stars := source_node(110 if my_side else 111) as Control
 	if capture_stars != null:
-		capture_stars.visible = has_side and show_capture_probability
+		capture_stars.visible = has_side and show_capture_probability and _hud_show(&"capture_stars")
 	var level_art := source_node(116 if my_side else 114) as Control
 	if level_art != null:
 		level_art.visible = active != null
@@ -465,14 +634,15 @@ func show_side(
 			var state_art := marker.get_node_or_null("State%d" % frame_index) as CanvasItem
 			if state_art != null:
 				state_art.visible = state_index == frame_index
+	var show_intimacy := _hud_show(&"intimacy")
 	var intimacy: RocoEdgeCombatReadView.Intimacy = active.spirit.intimacy if active != null else null
 	var intimacy_icon := source_node(21 if my_side else 23) as Control
 	var intimacy_value := source_node(64 if my_side else 65) as Control
 	if intimacy_icon != null:
-		intimacy_icon.visible = active != null
+		intimacy_icon.visible = active != null and show_intimacy
 		var frame := 0
 		if intimacy != null:
-			match intimacy.kind:
+			match intimacy.kind.kind():
 				RocoEdgeCombatHistoryIntimacy.FRIENDLY: frame = 1
 				RocoEdgeCombatHistoryIntimacy.CLOSE: frame = 2
 				RocoEdgeCombatHistoryIntimacy.INSEPARABLE: frame = 3
@@ -483,18 +653,29 @@ func show_side(
 			var state_art := intimacy_icon.get_node_or_null("State%d" % frame_index) as CanvasItem
 			if state_art != null:
 				state_art.visible = frame == frame_index
+	var show_intimacy_value := false
+	var intimacy_value_text := ""
+	if intimacy is RocoEdgeCombatReadView.IntimacyProgress:
+		var progress := intimacy as RocoEdgeCombatReadView.IntimacyProgress
+		var closeness := clampi(progress.closeness, 0, 100)
+		if closeness > 0:
+			show_intimacy_value = true
+			intimacy_value_text = str(closeness)
+	elif intimacy is RocoEdgeCombatReadView.IntimacyUnknown:
+		var unknown := intimacy as RocoEdgeCombatReadView.IntimacyUnknown
+		if unknown.affiliation == 0:
+			var closeness := mini(unknown.closeness, 100)
+			if closeness > 0:
+				show_intimacy_value = true
+				intimacy_value_text = str(closeness)
 	if intimacy_value != null:
-		intimacy_value.visible = intimacy is RocoEdgeCombatReadView.IntimacyProgress
 		var value_label := intimacy_value.get_node_or_null("Text") as Label
 		if value_label != null:
-			var closeness := 0
-			if intimacy is RocoEdgeCombatReadView.IntimacyProgress:
-				closeness = (intimacy as RocoEdgeCombatReadView.IntimacyProgress).closeness
-			elif intimacy is RocoEdgeCombatReadView.IntimacyUnknown:
-				closeness = (intimacy as RocoEdgeCombatReadView.IntimacyUnknown).closeness
-			value_label.text = str(closeness) if intimacy != null else ""
+			value_label.text = intimacy_value_text
 	_hover.set_intimacy(166 if my_side else 168, intimacy)
-	(source_node(166 if my_side else 168) as Control).visible = active != null
+	(source_node(166 if my_side else 168) as Control).visible = active != null and show_intimacy
+	if intimacy_value != null:
+		intimacy_value.visible = active != null and show_intimacy and show_intimacy_value
 	var head := source_node(39 if my_side else 51) as Control
 	if head != null:
 		head.visible = active != null
@@ -527,6 +708,7 @@ func show_side(
 		else:
 			_property_ids.erase(source_id)
 			_hide_property_tip(source_id)
+	var show_equipment := _hud_show(&"equipment")
 	var equipments: Array[RocoEdgeCombatReadView.Equipment] = []
 	if active != null:
 		equipments = active.spirit.equipments
@@ -535,23 +717,25 @@ func show_side(
 		if equipment_node == null:
 			continue
 		var equipment: RocoEdgeCombatReadView.Equipment = equipments[slot] if slot < equipments.size() else null
-		equipment_node.visible = active != null
+		equipment_node.visible = active != null and show_equipment
 		var equipment_icon := equipment_node.get_node("RemoteIcon") as RocoEdgeOfficialRemoteImage
 		var has_equipment := active != null and equipment != null and equipment.equipment_id > 0
-		equipment_icon.visible = has_equipment
+		equipment_icon.visible = has_equipment and show_equipment
 		equipment_node.tooltip_text = ""
 		if has_equipment:
-			equipment_icon.load_key(RocoEdgeResourceKey.equipment_icon(equipment.equipment_id))
+			equipment_icon.load_key(RocoEdgeResourceKey.equipment_icon(equipment.equipment_type, equipment.equipment_id))
 		else:
 			equipment_icon.show_local(null)
 		var equipment_bg := source_node((118 if my_side else 132) + slot) as Control
 		if equipment_bg != null:
-			equipment_bg.visible = active != null and not has_equipment
+			equipment_bg.visible = active != null and show_equipment and not has_equipment
 		_hover.set_equipment((74 if my_side else 80) + slot, equipment, slot)
 	var guard := source_node(77 if my_side else 83) as Control
-	var guardian := display.guardian_pet
+	var guardian: RocoEdgeCombatReadView.GuardianStats = (
+		display.guardian_pet if display != null else null
+	)
 	if guard != null:
-		guard.visible = active != null
+		guard.visible = active != null and show_equipment
 		(source_node(121 if my_side else 135) as Control).visible = guard.visible
 		guard.tooltip_text = ""
 		_hover.set_guardian(77 if my_side else 83, guardian)
@@ -560,7 +744,7 @@ func show_side(
 		active.spirit.bloodline if active != null else null
 	)
 	if bloodline != null:
-		bloodline.visible = active != null
+		bloodline.visible = active != null and show_equipment
 		var bloodline_icon := bloodline.get_node("RemoteIcon") as RocoEdgeOfficialRemoteImage
 		var has_bloodline := active != null and bloodline_value != null and bloodline_value.id > 0
 		bloodline_icon.visible = active != null
@@ -652,7 +836,8 @@ func _set_hp_fill(bar: Control, ratio: float, my_side: bool) -> void:
 
 
 func show_weather(weather: RocoEdgeCombatReadView.Weather) -> void:
-	if weather == null or weather.effect == RocoEdgeCombatHistoryFieldEffect.NONE \
+	if weather == null or weather.effect == null \
+			or weather.effect.kind() == RocoEdgeCombatHistoryFieldEffect.NONE \
 			or weather.remaining == null or weather.remaining.value <= 0:
 		_render_weather(false, 0, 0, "", "")
 		return
@@ -662,10 +847,11 @@ func show_weather(weather: RocoEdgeCombatReadView.Weather) -> void:
 
 
 func _render_weather(active: bool, asset_id: int, count: int, name: String, description: String) -> void:
+	var weather_enabled := _hud_show(&"weather")
 	var loader := source_node(169) as Control
-	var display_asset: int = asset_id if active else 0
+	var display_asset: int = asset_id if (active and weather_enabled) else 0
 	if loader != null:
-		loader.visible = not (display_asset in [0, 21, 100])
+		loader.visible = weather_enabled and not (display_asset in [0, 21, 100])
 	var visible_asset := display_asset if loader != null and loader.visible else 0
 	if _shown_weather_asset != visible_asset:
 		if _weather_player != null:
@@ -677,8 +863,10 @@ func _render_weather(active: bool, asset_id: int, count: int, name: String, desc
 			var player := loader.get_node_or_null("WeatherSlots/Weather%d" % visible_asset) as RocoEdgeOfficialWeatherAnimation
 			if player == null:
 				push_error("官方天气场景缺少动画槽位：%d" % visible_asset)
+				_shown_weather_asset = visible_asset
 			elif not player.play_loop("Normal"):
 				push_error("官方天气动画拒绝 Normal：%d" % visible_asset)
+				_shown_weather_asset = visible_asset
 			else:
 				player.show()
 				_weather_player = player
@@ -731,54 +919,51 @@ func show_buffs(
 	hud: RocoEdgeCombatPlaybackHud = null
 ) -> void:
 	# Field protections precede abnormal states; property stages remain last.
-	var my_visible := _buffs_visible(hud.my()) if hud != null else not _withdrawn_buff_sides.has(157)
-	var rival_visible := _buffs_visible(hud.rival()) if hud != null else not _withdrawn_buff_sides.has(161)
-	var my_inventory: RocoEdgeCombatPlaybackAggregateBuffInventory = _aggregate_buffs(hud.my()) if hud != null else null
-	var rival_inventory: RocoEdgeCombatPlaybackAggregateBuffInventory = _aggregate_buffs(hud.rival()) if hud != null else null
-	var my_fields_visible := my_inventory == null or my_inventory.fields()
-	var rival_fields_visible := rival_inventory == null or rival_inventory.fields()
-	var my_stages_visible := my_inventory == null or my_inventory.property_stages()
-	var rival_stages_visible := rival_inventory == null or rival_inventory.property_stages()
-	var my_rows: Array[RocoEdgeCombatReadView.BuffRow] = []
-	if my_inventory == null:
-		if my_visible:
-			my_rows.append_array(_field_effects(my_display))
-			my_rows.append_array(_active_battle_effects(my_active))
-	else:
-		if my_fields_visible:
-			my_rows.append_array(_field_effects(my_display))
-		if my_visible:
-			my_rows.append_array(_abnormal_effects(my_active))
-		if my_stages_visible:
-			my_rows.append_array(_property_stage_effects(my_active))
-	var rival_rows: Array[RocoEdgeCombatReadView.BuffRow] = []
-	if rival_inventory == null:
-		if rival_visible:
-			rival_rows.append_array(_field_effects(rival_display))
-			rival_rows.append_array(_active_battle_effects(rival_active))
-	else:
-		if rival_fields_visible:
-			rival_rows.append_array(_field_effects(rival_display))
-		if rival_visible:
-			rival_rows.append_array(_abnormal_effects(rival_active))
-		if rival_stages_visible:
-			rival_rows.append_array(_property_stage_effects(rival_active))
+	var show_buffs := _hud_show(&"buffs")
+	var show_numeric := _hud_show(&"stage_numeric_badges")
+	var show_guard := _hud_show(&"guard_countdown")
+	var my_present := _buffs_visible(hud.my()) if hud != null else not _withdrawn_buff_sides.has(157)
+	var rival_present := _buffs_visible(hud.rival()) if hud != null else not _withdrawn_buff_sides.has(161)
+	var my_guard_left := _own_guard_tracker.observe(_shown_round, my_active, my_display)
+	var rival_guard_left := _rival_guard_tracker.observe(_shown_round, rival_active, rival_display)
+	var my_rows := BuffRows.side_rows(
+		my_active, my_display, hud.my() if hud != null else null,
+		_withdrawn_buff_sides.has(157), show_buffs, show_numeric, my_guard_left, show_guard
+	)
+	var rival_rows := BuffRows.side_rows(
+		rival_active, rival_display, hud.rival() if hud != null else null,
+		_withdrawn_buff_sides.has(161), show_buffs, show_numeric, rival_guard_left, show_guard
+	)
 	_render_buff_flow(157, my_rows)
 	_render_buff_flow(161, rival_rows)
-	_show_marks(157, my_active, not my_rows.is_empty())
-	_show_marks(161, rival_active, not rival_rows.is_empty())
+	_show_marks(true, my_active if my_present else null)
+	_show_marks(false, rival_active if rival_present else null)
 
 
-func _show_marks(source_id: int, active: RocoEdgeCombatReadView.ActiveSpirit, has_buffs: bool) -> void:
-	var loader := source_node(source_id) as Control
-	if loader == null:
-		return
-	var strip := loader.get_node("BuffRows/Marks") as RocoEdgeCombatMarkStrip
-	var marks: Array[RocoEdgeCombatReadMark] = []
+func _apply_battle_marks_visibility() -> void:
+	var hidden := _hud_prefs.hidden_mark_ids() if _hud_prefs != null else PackedStringArray()
+	_own_marks.apply_display_preferences(RocoEdgeCombatMarkStrip.DisplayMode.TEXT_ONLY, hidden)
+	_rival_marks.apply_display_preferences(RocoEdgeCombatMarkStrip.DisplayMode.TEXT_ONLY, hidden)
+	if _hud_show(&"battle_marks"):
+		_own_marks.show_marks(_own_marks_data)
+		_rival_marks.show_marks(_rival_marks_data)
+	else:
+		var empty_marks: Array[RocoEdgeCombatReadMark] = []
+		_own_marks.show_marks(empty_marks)
+		_rival_marks.show_marks(empty_marks)
+
+
+func _show_marks(own: bool, active: RocoEdgeCombatReadView.ActiveSpirit) -> void:
+	var stored := _own_marks_data if own else _rival_marks_data
+	stored.clear()
 	if active != null:
-		marks.assign(active.spirit.marks)
-	strip.show_marks(marks)
-	loader.visible = has_buffs or strip.visible
+		stored.assign(active.spirit.marks)
+	var strip := _own_marks if own else _rival_marks
+	if _hud_show(&"battle_marks"):
+		strip.show_marks(stored)
+	else:
+		var empty_marks: Array[RocoEdgeCombatReadMark] = []
+		strip.show_marks(empty_marks)
 
 
 func _buffs_visible(slot: RocoEdgeCombatPlaybackHudSlot) -> bool:
@@ -786,145 +971,11 @@ func _buffs_visible(slot: RocoEdgeCombatPlaybackHudSlot) -> bool:
 	return bound != null and bound.buffs().kind() == RocoEdgeCombatPlaybackHudBuffs.VISIBLE
 
 
-func _aggregate_buffs(
-	slot: RocoEdgeCombatPlaybackHudSlot
-) -> RocoEdgeCombatPlaybackAggregateBuffInventory:
-	var bound := slot.bound_payload()
-	return bound.aggregate_buffs() if bound != null else null
-
-
-func _active_battle_effects(
-	active: RocoEdgeCombatReadView.ActiveSpirit
-) -> Array[RocoEdgeCombatReadView.BuffRow]:
-	var effects := _abnormal_effects(active)
-	effects.append_array(_property_stage_effects(active))
-	return effects
-
-
-func _abnormal_effects(
-	active: RocoEdgeCombatReadView.ActiveSpirit
-) -> Array[RocoEdgeCombatReadView.BuffRow]:
-	var effects: Array[RocoEdgeCombatReadView.BuffRow] = []
-	if active == null:
-		return effects
-	# The shared read snapshot retains the server's recorded states after defeat so the
-	# inspector can show them. The live HUD does not draw status icons on a departed
-	# actor; playback's own inventory also suppresses additions applied by a lethal hit.
-	if active.spirit.current_hp <= 0:
-		return effects
-	for state: RocoEdgeCombatReadView.AbnormalState in active.abnormal_states:
-		var state_name := state.name.strip_edges()
-		var icon := _abnormal_icon(state.kind)
-		if not state_name.is_empty() and not icon.is_empty():
-			effects.append(RocoEdgeCombatReadView.BuffRow.new(state_name, icon, state_name))
-	return effects
-
-
-## The native abnormal kind selects the official icon; the icon key is only a
-## display handle for this HUD's own texture table.
-static func _abnormal_icon(kind: int) -> String:
-	match kind:
-		RocoEdgeCombatHistoryAbnormalState.SLEEP: return "sleep"
-		RocoEdgeCombatHistoryAbnormalState.PARALYSIS: return "paralysis"
-		RocoEdgeCombatHistoryAbnormalState.BURN: return "burn"
-		RocoEdgeCombatHistoryAbnormalState.FROZEN: return "frozen"
-		RocoEdgeCombatHistoryAbnormalState.POISON: return "poison"
-		RocoEdgeCombatHistoryAbnormalState.TOXIC: return "toxic"
-		RocoEdgeCombatHistoryAbnormalState.CONFUSION: return "confusion"
-		RocoEdgeCombatHistoryAbnormalState.FEAR: return "fear"
-		RocoEdgeCombatHistoryAbnormalState.LEECH_SEED: return "leech_seed"
-		RocoEdgeCombatHistoryAbnormalState.CURSE: return "curse"
-		RocoEdgeCombatHistoryAbnormalState.BEWILDER: return "bewilder"
-		RocoEdgeCombatHistoryAbnormalState.NIGHTMARE: return "nightmare"
-		RocoEdgeCombatHistoryAbnormalState.BIND: return "bind"
-	push_error("Unknown combat abnormal state: %d" % kind)
-	return ""
-
-
-func _property_stage_effects(
-	active: RocoEdgeCombatReadView.ActiveSpirit
-) -> Array[RocoEdgeCombatReadView.BuffRow]:
-	var effects: Array[RocoEdgeCombatReadView.BuffRow] = []
-	if active == null:
-		return effects
-	var stages := active.spirit.property_stages
-	if stages != null:
-		_append_stage_effect(effects, "物攻", "pa", stages.pa)
-		_append_stage_effect(effects, "物防", "pd", stages.pd)
-		_append_stage_effect(effects, "魔攻", "ma", stages.ma)
-		_append_stage_effect(effects, "魔防", "md", stages.md)
-		_append_stage_effect(effects, "速度", "ve", stages.ve)
-		_append_stage_effect(effects, "命中", "sp", stages.sp)
-		_append_stage_effect(effects, "回避", "dp", stages.dp)
-		# H5 uses 1 as neutral critical state; only 2 represents a boost.
-		if stages.crit >= 2:
-			effects.append(RocoEdgeCombatReadView.BuffRow.new(
-				"暴击+1", "crit", "宠物的暴击值强化到2级"
-			))
-	return effects
-
-
-func _append_stage_effect(
-	effects: Array[RocoEdgeCombatReadView.BuffRow],
-	label: String,
-	icon: String,
-	value: int
-) -> void:
-	if value == 0:
-		return
-	effects.append(RocoEdgeCombatReadView.BuffRow.new(
-		"%s%s%d" % [label, "+" if value > 0 else "", value],
-		icon,
-		"宠物的%s值%s到%d级" % [label, "强化" if value > 0 else "削弱", value]
-	))
-
-
 func _field_effects(
-	display: RocoEdgeCombatReadView.SideDisplay
+	display: RocoEdgeCombatReadView.SideDisplay,
+	guard_rounds_left: int = -1
 ) -> Array[RocoEdgeCombatReadView.BuffRow]:
-	var result: Array[RocoEdgeCombatReadView.BuffRow] = []
-	if display == null:
-		return result
-	if display.shield_value > 0:
-		result.append(RocoEdgeCombatReadView.BuffRow.new(
-			"护盾值：%d" % display.shield_value, "shield", "护盾值：%d" % display.shield_value
-		))
-	if display.recovery_effect_percent > 0:
-		result.append(RocoEdgeCombatReadView.BuffRow.new(
-			"精力回复效果：%d%%" % display.recovery_effect_percent,
-			"recovery_up" if display.recovery_effect_percent >= 100 else "recovery_down",
-			"精力回复效果：%d%%" % display.recovery_effect_percent
-		))
-	var locked := display.locked_enhances
-	if not locked.is_empty():
-		var labels := PackedStringArray()
-		var names: Dictionary[String, String] = {
-			"physical_attack": "物攻", "physical_defense": "物防", "magic_attack": "魔攻",
-			"magic_defense": "魔防", "speed": "速度", "accuracy": "命中",
-			"evasion": "闪避", "critical": "暴击",
-		}
-		for value: String in locked:
-			labels.append(str(names.get(value, value)))
-		var label := "锁定强化" if locked.size() == 8 else "锁定强化：" + "、".join(labels)
-		result.append(RocoEdgeCombatReadView.BuffRow.new(label, "locked", label))
-	for status: RocoEdgeCombatReadView.FieldStatus in display.field_statuses:
-		var icon := _field_status_icon(status.kind)
-		if not icon.is_empty():
-			result.append(RocoEdgeCombatReadView.BuffRow.new(status.name, icon, status.name))
-	return result
-
-
-## The native field-status kind selects the official icon; the icon key is only a
-## display handle for this HUD's own texture table.
-static func _field_status_icon(kind: int) -> String:
-	match kind:
-		RocoEdgeCombatReadFieldStatusKind.ALL_ABNORMAL_IMMUNITY: return "immunity"
-		RocoEdgeCombatReadFieldStatusKind.ABNORMAL_IMMUNITY: return "immunity"
-		RocoEdgeCombatReadFieldStatusKind.NEGATIVE_ENHANCE_IMMUNITY: return "negative_immunity"
-		RocoEdgeCombatReadFieldStatusKind.PP_DOUBLE_COST: return "pp_cost"
-		RocoEdgeCombatReadFieldStatusKind.EXPEL_IMMUNITY: return "expel_immunity"
-	push_error("Unknown combat field status: %d" % kind)
-	return ""
+	return BuffRows.field_effects(display, guard_rounds_left, _hud_show(&"guard_countdown"))
 
 
 func _render_buff_flow(
@@ -939,6 +990,7 @@ func _render_buff_flow(
 	var rows: Array[RocoEdgeCombatReadView.BuffRow] = []
 	rows.assign(value)
 	if _buff_signatures.has(source_id) and _buff_signatures[source_id].same_content(rows):
+		loader.visible = _hud_show(&"buffs") and not rows.is_empty()
 		return
 	_buff_signatures[source_id] = BuffSignature.new(rows)
 	var slots := flow.get_children()
@@ -951,7 +1003,7 @@ func _render_buff_flow(
 		if row_name.is_empty():
 			continue
 		var icon_key := row.icon
-		if not BUFF_ICONS.has(icon_key):
+		if not BuffRows.BUFF_ICONS.has(icon_key):
 			push_error("Unknown combat buff icon: %s" % icon_key)
 			continue
 		if shown >= slots.size():
@@ -961,13 +1013,52 @@ func _render_buff_flow(
 		shown += 1
 		badge.set_meta("buff_icon", icon_key)
 		badge.show()
-		badge.texture = BUFF_ICONS[icon_key]
-		badge.custom_minimum_size = badge.texture.get_size() * 1.2
+		var shield_bubble := badge.get_node_or_null("ShieldBubble") as PanelContainer
+		var corner_badge := badge.get_node_or_null("CornerBadge") as PanelContainer
+		var use_shield_bubble := (
+			icon_key == "shield"
+			and row.shield_value > 0
+			and _hud_show(&"shield_bubble")
+			and shield_bubble != null
+		)
+		badge.texture = BuffRows.BUFF_ICONS[icon_key]
+		badge.custom_minimum_size = Vector2(H5_BUFF_ICON_SIZE, H5_BUFF_ICON_SIZE)
+		if use_shield_bubble:
+			var shield_text := str(row.shield_value)
+			shield_bubble.show()
+			var shield_label := shield_bubble.get_node_or_null("Value") as Label
+			if shield_label != null:
+				shield_label.text = shield_text
+				var shield_font_px := 14 if shield_text.length() <= 2 else (12 if shield_text.length() == 3 else 10)
+				shield_label.add_theme_font_size_override("font_size", shield_font_px)
+		elif shield_bubble != null:
+			shield_bubble.hide()
 		badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		badge.mouse_filter = Control.MOUSE_FILTER_PASS
+		if corner_badge != null:
+			if not use_shield_bubble and not row.badge_text.is_empty():
+				_apply_corner_badge(corner_badge, row.badge_text, row.badge_tone)
+				corner_badge.show()
+			else:
+				corner_badge.hide()
 		_hover.bind_buff(badge, row.description if not row.description.is_empty() else row_name)
-		loader.visible = true
+	loader.visible = _hud_show(&"buffs") and shown > 0
+
+
+func _apply_corner_badge(corner_badge: PanelContainer, text: String, tone: int) -> void:
+	var style_holder_name := (
+		"BuffBadgeStyleNeg"
+		if tone == RocoEdgeCombatReadView.BuffRow.BadgeTone.NEGATIVE
+		else "BuffBadgeStylePos"
+	)
+	var holder := get_node_or_null(style_holder_name) as PanelContainer
+	if holder != null:
+		corner_badge.add_theme_stylebox_override("panel", holder.get_theme_stylebox("panel"))
+	var label := corner_badge.get_node_or_null("Text") as Label
+	if label != null:
+		label.text = text
+		label.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
 
 
 var _log_preview_bbcode := ""
@@ -997,12 +1088,13 @@ func _toggle_combat_log() -> void:
 
 func _apply_combat_log_visibility() -> void:
 	var populated := _log_view.populated()
+	var show_summary := _hud_show(&"summary")
 	_refresh_prompt()
 	var expand_btn := source_node(32) as Control
-	if expand_btn != null: expand_btn.visible = populated and not _log_expanded
+	if expand_btn != null: expand_btn.visible = populated and show_summary and not _log_expanded
 	for source_id: int in [86, 146]:
 		var compact := source_node(source_id) as Control
-		if compact != null: compact.visible = populated
+		if compact != null: compact.visible = populated and show_summary
 	for source_id: int in [87, 149]:
 		var expanded := source_node(source_id) as Control
 		if expanded != null: expanded.visible = populated and _log_expanded

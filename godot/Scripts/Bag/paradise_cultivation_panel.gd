@@ -3,12 +3,13 @@ class_name RocoEdgeBagParadiseCultivationPanel
 
 ## The bag's 乐园 window: the RocoAI Paradise cultivation page over one selected pet.
 ##
-## The shared backend already owns prepare/run/status/cancel; this panel owns the
+## The shared backend already owns prepare/run/status/cancel and pushes live
+## cultivation snapshots over the runtime notification stream; this panel owns the
 ## page -- target relationship, plan mode, the three switches, the five stat
-## goals, the cultivation log, the achieved-target replacement confirmation and
-## the 1s progress poll. `official_bag` forwards the host's typed Paradise results
-## and failures here, because the same failure signal also carries every other pet
-## command whose status line must stay put.
+## goals, the cultivation log, and the achieved-target replacement confirmation.
+## `official_bag` forwards the host's typed Paradise results and failures here,
+## because the same failure signal also carries every other pet command whose
+## status line must stay put.
 ##
 ## The panel never subscribes to host signals itself, and it never cancels on
 ## `bind(null)`: a logout unmounts the node, so there is no one left to report a
@@ -102,6 +103,9 @@ var _start_note := ""
 var _log_lines: Array[String] = []
 var _last_event_key := ""
 var _request_ids: Dictionary[int, int] = {}
+var _active_run_id := 0
+var _finished_run_id := 0
+var _stale_run_barrier := false
 var _rendering := false
 var _failed_reads: Array[int] = []
 
@@ -111,7 +115,6 @@ func _ready() -> void:
 	_view.close.pressed.connect(close)
 	_view.cancel.pressed.connect(close)
 	_view.retry.pressed.connect(_retry_reads)
-	_view.status_timer.timeout.connect(_on_status_timeout)
 	_view.prepare_timer.timeout.connect(_on_prepare_timeout)
 	for choice in _view.targets:
 		choice.button.pressed.connect(_on_target_pressed.bind(choice.value))
@@ -216,42 +219,48 @@ func start() -> void:
 	if not RULES.is_target(_target) or not RULES.is_mode(_mode):
 		_set_status("请选择有效的目标关系与培养方式。")
 		return
-	if _partial and RULES.partial_cannot_replace(_intimacy, _target):
-		_set_status("部分培养不能替换已有的亲密关系，请先取消部分培养。")
+	var decision := RULES.relationship_decision(
+		_intimacy, _target, _forget, _partial, _is_target_achieved())
+	var partial_rejection: RocoEdgeParadisePartialRejection = decision.partial_rejection()
+	if partial_rejection != null:
+		_set_status(str(partial_rejection.message()))
 		return
 	# An achieved target is not a refusal: the page asks before forgetting it. The
 	# replacement preparation supplies the recommended goal, so the fields may still
-	# be at their empty defaults when the user decides to continue.
+	# be at their empty defaults when the user decides to continue; if the user
+	# edited them manually, validate and capture that goal before confirming.
 	if _is_target_achieved():
-		if _partial:
-			_set_status("部分培养不能替换已达成的关系，请先取消部分培养。")
-			_render()
-			return
+		if _stat_dirty:
+			var achieved_values := _stat_values()
+			var achieved_validation := RULES.stat_goal_validation(_stat_goal)
+			if not achieved_validation.is_valid():
+				_show_stat_goal_notice(achieved_validation)
+				return
+			var achieved_goal := RULES.StatGoal.from_values(achieved_values)
+			if achieved_goal == null:
+				_set_status(str(achieved_validation.message()))
+				return
+			_stat_goal = achieved_goal
 		_show_achieved_confirmation()
 		return
-	var values := _stat_values()
-	if not RULES.stat_goal_valid(values):
-		_show_stat_goal_notice(values)
+	var validation := RULES.stat_goal_validation(_stat_goal)
+	if not validation.is_valid():
+		_show_stat_goal_notice(validation)
 		return
 	# Keep `_stat_dirty` as the fields left it: a goal the user typed must survive the
 	# preparation that Start requests, while an untouched page may still take the
 	# recommendation the server sends back with it.
+	var values := _stat_values()
 	var goal := RULES.StatGoal.from_values(values)
 	if goal == null:
-		_set_status("五维目标无法解析，请重新填写。")
+		_set_status(str(validation.message()))
 		return
 	_stat_goal = goal
-	_should_forget = RULES.should_forget(_intimacy, _target, _forget, _partial)
+	_should_forget = decision.should_forget()
 	if _should_forget:
 		_show_replacement_confirmation()
 		return
-	_start_note = ""
-	if (
-		not _partial and not _forget and _intimacy != null
-		and _intimacy.relationship == null and int(_intimacy.closeness) > 0
-		and int(_intimacy.closeness) < 100
-	):
-		_start_note = "当前亲密值不足 100，服务端暂不允许遗忘，将跳过遗忘步骤。"
+	_start_note = str(decision.skip_forget_notice())
 	_begin_start()
 
 
@@ -343,6 +352,14 @@ func take_run_result(id: int, result: Variant) -> bool:
 		return false
 	if result == null:
 		return true
+	var run_id := _result_run_id(result)
+	if run_id > 0:
+		if run_id <= _finished_run_id:
+			return true
+		if _active_run_id != 0 and run_id < _active_run_id:
+			return true
+		_finished_run_id = maxi(_finished_run_id, run_id)
+	_active_run_id = 0
 	_running = false
 	_attach_running = false
 	_stop_requested = false
@@ -409,47 +426,114 @@ func _apply_relationship(relationship: Variant) -> String:
 
 
 func take_status(id: int, status: Variant) -> bool:
-	if not _claim(RocoEdgeRequestOperation.PARADISE_STATUS, id):
+	if id == 0:
+		if _view == null or (not visible and not has_active_run()):
+			return false
+		_failed_reads.erase(RocoEdgeRequestOperation.PARADISE_STATUS)
+	elif not _claim(RocoEdgeRequestOperation.PARADISE_STATUS, id):
 		return false
 	if status == null or _view == null:
 		return true
 	var phase := int(status.phase())
-	var event: Variant = null
 	if phase == RocoEdgeParadiseStatus.RUNNING:
-		event = status.running().latest_event()
-	elif phase == RocoEdgeParadiseStatus.FAILED:
-		event = status.failed().latest_event()
-	elif phase == RocoEdgeParadiseStatus.INACTIVE:
-		var inactive: Variant = status.inactive()
-		match int(inactive.reason()):
-			RocoEdgeParadiseInactiveStatus.COMPLETED:
-				event = inactive.completed().latest_event()
-			RocoEdgeParadiseInactiveStatus.CANCELLED:
-				event = inactive.cancelled().latest_event()
-	if event != null:
-		_process_event(event)
-	if phase == RocoEdgeParadiseStatus.RUNNING:
+		var running: Variant = status.running()
+		if running == null:
+			return true
+		var run_id := _status_run_id(status)
+		if run_id > 0:
+			if run_id <= _finished_run_id:
+				return true
+			if _active_run_id != 0 and run_id < _active_run_id:
+				return true
+		if id == 0 and _stale_run_barrier:
+			return true
+		if id > 0:
+			_stale_run_barrier = false
+		if run_id > 0:
+			if _active_run_id != 0 and run_id != _active_run_id:
+				_last_event_key = ""
+				_log_lines.clear()
+				_view.log.text = LOG_HINT
+			_active_run_id = run_id
 		# A run started by an earlier window has no ticket here; the first running
-		# status is what attaches this window to it.
+		# status is what attaches this window to it. Live updates arrive as Rust
+		# pushes (`id == 0`), so the local poll timer stays stopped.
 		if not _running:
 			_attach_running = true
-		if event == null:
+		var running_event: Variant = running.latest_event()
+		if running_event != null:
+			_process_event(running_event)
+		else:
 			_set_status("培养进行中…")
-		_start_status_timer()
 		_render()
 		return true
-	if not has_active_run():
-		return true
 	if phase == RocoEdgeParadiseStatus.INACTIVE:
-		if _attach_running:
-			_finish_attached(status)
+		var inactive: Variant = status.inactive()
+		if inactive == null:
+			return true
+		var inactive_reason := int(inactive.reason())
+		if inactive_reason == RocoEdgeParadiseInactiveStatus.NEVER_STARTED:
+			return true
+		var inactive_event: Variant = null
+		if inactive_reason == RocoEdgeParadiseInactiveStatus.COMPLETED:
+			var completed: Variant = inactive.completed()
+			if completed == null:
+				return true
+			inactive_event = completed.latest_event()
+		elif inactive_reason == RocoEdgeParadiseInactiveStatus.CANCELLED:
+			var cancelled: Variant = inactive.cancelled()
+			if cancelled == null:
+				return true
+			inactive_event = cancelled.latest_event()
 		else:
-			# The run's own result is authoritative; keep the poll alive until it lands.
-			_start_status_timer()
+			return true
+		var run_id := _status_run_id(status)
+		if run_id > 0:
+			if run_id <= _finished_run_id:
+				return true
+			if _active_run_id != 0 and run_id < _active_run_id:
+				return true
+		if not has_active_run():
+			if run_id > 0:
+				_finished_run_id = maxi(_finished_run_id, run_id)
+			return true
+		if _attach_running:
+			if run_id > 0 and _active_run_id != 0 and run_id != _active_run_id:
+				return true
+			if run_id > 0:
+				_finished_run_id = maxi(_finished_run_id, run_id)
+			_active_run_id = 0
+			if inactive_event != null:
+				_process_event(inactive_event)
+			_finish_attached(status)
+		elif inactive_event != null:
+			_process_event(inactive_event)
 		return true
 	if phase == RocoEdgeParadiseStatus.FAILED:
-		_set_status("培养失败：%s" % _status_error(status.failed()))
+		var failed: Variant = status.failed()
+		if failed == null:
+			return true
+		var failed_run_id := _status_run_id(status)
+		if failed_run_id > 0:
+			if failed_run_id <= _finished_run_id:
+				return true
+			if _active_run_id != 0 and failed_run_id < _active_run_id:
+				return true
+		if not has_active_run():
+			if failed_run_id > 0:
+				_finished_run_id = maxi(_finished_run_id, failed_run_id)
+			return true
+		if _attach_running and failed_run_id > 0 and _active_run_id != 0 and failed_run_id != _active_run_id:
+			return true
+		if failed_run_id > 0:
+			_finished_run_id = maxi(_finished_run_id, failed_run_id)
+		_active_run_id = 0
+		var failed_event: Variant = failed.latest_event()
+		if failed_event != null:
+			_process_event(failed_event)
+		_set_status("培养失败：%s" % _status_error(failed))
 		_apply_status_failure()
+		return true
 	return true
 
 
@@ -528,6 +612,7 @@ func _apply_status_failure() -> void:
 	_view.status_timer.stop()
 	_running = false
 	_attach_running = false
+	_active_run_id = 0
 	_stop_requested = false
 	_closed_while_running = false
 	_pending_replace = false
@@ -545,6 +630,8 @@ func _apply_run_failure(code: String, message: String) -> void:
 	_running = false
 	_attach_running = false
 	_stop_requested = false
+	_active_run_id = 0
+	_stale_run_barrier = true
 	_should_forget = false
 	_replace_achieved = false
 	_start_note = ""
@@ -576,16 +663,12 @@ func _begin_start() -> void:
 func _submit_run() -> void:
 	if _host == null or _view == null or has_active_run():
 		return
-	if not RULES.stat_goal_valid(_stat_goal.values()):
-		_set_status("五维目标无效，请调整后再试。")
+	var goal := RULES.native_stat_goal(_stat_goal)
+	var validation := goal.validation()
+	if not validation.is_valid():
+		_set_status(str(validation.message()))
 		_render()
 		return
-	var goal := RocoEdgeParadiseStatGoal.new()
-	goal.hp = _stat_goal.hp
-	goal.physical_attack = _stat_goal.physical_attack
-	goal.magic_attack = _stat_goal.magic_attack
-	goal.physical_defense = _stat_goal.physical_defense
-	goal.magic_defense = _stat_goal.magic_defense
 	var run_mode := RULES.run_mode_key(RULES.run_mode(_partial))
 	var purchase_missing := RULES.material_supply(_partial, _purchase) == "purchase_missing"
 	var replace_achieved := _replace_achieved
@@ -613,6 +696,8 @@ func _submit_run() -> void:
 	_attach_running = false
 	_stop_requested = false
 	_closed_while_running = false
+	_active_run_id = 0
+	_stale_run_barrier = false
 	_pending_replace = false
 	_last_event_key = ""
 	_log_lines.clear()
@@ -621,14 +706,15 @@ func _submit_run() -> void:
 		_append_log(_start_note)
 		_start_note = ""
 	_set_status("培养进行中…")
-	_view.status_timer.start()
 	_render()
 	activity_changed.emit()
 
 
 func _finish_attached(status: Variant) -> void:
 	_attach_running = false
+	_active_run_id = 0
 	_view.status_timer.stop()
+	_request_ids.erase(RocoEdgeRequestOperation.PARADISE_STATUS)
 	_preparation = null
 	var closed := _closed_while_running
 	_closed_while_running = false
@@ -701,6 +787,9 @@ func _request_prepare(start_after := false) -> void:
 	var id := _ticket_id(ticket)
 	if id == 0:
 		_start_after_prepare = false
+		_pending_replace = false
+		_replace_achieved = false
+		_should_forget = false
 		_read_admission_failed(RocoEdgeRequestOperation.PARADISE_PREPARE, "无法生成培养方案，请检查连接后重试。")
 		return
 	_request_ids[RocoEdgeRequestOperation.PARADISE_PREPARE] = id
@@ -733,18 +822,28 @@ func _on_prepare_timeout() -> void:
 	_request_prepare()
 
 
-func _on_status_timeout() -> void:
-	if _view == null or _host == null or not has_active_run():
-		return
-	if int(_request_ids.get(RocoEdgeRequestOperation.PARADISE_STATUS, 0)) != 0:
-		_view.status_timer.start()
-		return
-	var ticket: Variant = _host.pet_paradise_cultivation_status()
-	var id := _ticket_id(ticket)
-	if id == 0:
-		_set_status("无法读取培养进度，已停止轮询。")
-		return
-	_request_ids[RocoEdgeRequestOperation.PARADISE_STATUS] = id
+func on_session_disconnected() -> void:
+	var was_active := has_active_run() or _start_after_prepare or not _request_ids.is_empty()
+	_running = false
+	_attach_running = false
+	_stop_requested = false
+	_closed_while_running = false
+	_start_after_prepare = false
+	_pending_replace = false
+	_replace_achieved = false
+	_should_forget = false
+	_request_ids.clear()
+	_active_run_id = 0
+	_finished_run_id = 0
+	_stale_run_barrier = false
+	if _view != null:
+		_view.status_timer.stop()
+		_view.prepare_timer.stop()
+	_close_replacement_confirmation()
+	if was_active:
+		_set_status("会话已断开，请重新连接后重试。")
+		_render()
+		activity_changed.emit()
 
 
 func _on_target_pressed(key: int) -> void:
@@ -838,7 +937,7 @@ func _step_stat(index: int, amount: int) -> void:
 		return
 	var input := _view.stat_inputs[index]
 	var value := int(input.text) if input.text.is_valid_int() else 0
-	input.text = str(clampi(value + amount, 0, RULES.STAT_MAX))
+	input.text = str(RocoEdgeParadisePolicy.step_stat(value, amount))
 	_on_stat_changed(input.text, index)
 
 
@@ -892,14 +991,12 @@ func _show_replacement_confirmation() -> void:
 ## name the rule instead of silently redistributing points; the player then fixes
 ## the allocation by hand. This is an acknowledgement, not a confirmation: it sets
 ## none of the replacement flags, so Okay only closes it.
-func _show_stat_goal_notice(values: PackedInt32Array) -> void:
+func _show_stat_goal_notice(validation: RocoEdgeParadiseStatGoalValidation) -> void:
 	if _view == null or not visible:
 		return
-	var message := "每项只能填 0、10 或 20。\n五项合计必须为 50。"
-	if values.size() == RULES.STAT_KEYS.size() and RULES.total(values) >= 0:
-		message = "每项只能填 0、10 或 20。\n五项合计必须为 50，当前为 %d。" % RULES.total(values)
+	var message := str(validation.message())
 	_view.replace_confirmation.open_message("无法开始培养", message)
-	_set_status("五维目标合计需要为 50，请调整后再开始培养。")
+	_set_status(message)
 	_render()
 	(_view.replace_confirmation.get_node("Okay") as BaseButton).grab_focus()
 
@@ -935,6 +1032,18 @@ func _on_cancel_replace() -> void:
 	_set_status("已取消替换。")
 	_render()
 	_view.start.grab_focus()
+
+func _status_run_id(status: Variant) -> int:
+	if not bool(status.has_run_id()):
+		return 0
+	return int(status.run_id())
+
+
+func _result_run_id(result: Variant) -> int:
+	if result == null or not result.has_method("run_id"):
+		return 0
+	return int(result.run_id())
+
 
 func _process_event(event: Variant) -> void:
 	var key := _event_key(event)
@@ -1057,9 +1166,11 @@ func _render() -> void:
 		var raw := _view.stat_inputs[index].text.strip_edges()
 		var value := int(raw) if raw.is_valid_int() else -1
 		RocoEdgeOfficialTextureButton.set_disabled_state(
-			_view.stat_less[index], busy or not _stat_dirty or value <= 0)
+			_view.stat_less[index], busy or not _stat_dirty or value <= RocoEdgeParadisePolicy.STAT_MIN)
 		RocoEdgeOfficialTextureButton.set_disabled_state(
-			_view.stat_more[index], busy or not _stat_dirty or value < 0 or value >= RULES.STAT_MAX)
+			_view.stat_more[index],
+			busy or not _stat_dirty or value <= RocoEdgeParadisePolicy.STAT_MIN
+				or value >= RocoEdgeParadisePolicy.STAT_MAX)
 	for checkbox: CheckBox in [_view.adopt, _view.purchase, _view.forget, _view.partial]:
 		(checkbox.get_node("CheckMark") as TextureRect).visible = checkbox.button_pressed
 	_view.retry.visible = not _failed_reads.is_empty() and not _view.replace_confirmation.visible
@@ -1089,14 +1200,10 @@ func _is_target_achieved() -> bool:
 func _update_total() -> void:
 	if _view == null:
 		return
-	var values := _stat_values()
-	var total := 0
-	for value in values:
-		if value < 0:
-			_view.stat_total.text = "合计 — / 50"
-			return
-		total += value
-	_view.stat_total.text = "合计 %d / 50" % total
+	var validation := RULES.stat_goal_validation(_stat_goal)
+	_view.stat_total.text = "合计 %d / %d" % [
+		int(validation.total()), RocoEdgeParadisePolicy.STAT_TOTAL,
+	]
 
 
 func _stat_values() -> PackedInt32Array:
@@ -1151,11 +1258,11 @@ func _needs_materials() -> bool:
 func _progress_text(progress: Variant) -> String:
 	return "%s %d / %d，%s %d / %d，%s %d / %d" % [
 		RULES.section_label("food"), int(progress.food()),
-		RULES.SECTION_MAX,
+		RocoEdgeParadisePolicy.SECTION_MAX,
 		RULES.section_label("health"), int(progress.health()),
-		RULES.SECTION_MAX,
+		RocoEdgeParadisePolicy.SECTION_MAX,
 		RULES.section_label("activity"), int(progress.activity()),
-		RULES.SECTION_MAX,
+		RocoEdgeParadisePolicy.SECTION_MAX,
 	]
 
 
@@ -1215,11 +1322,6 @@ func _ticket_id(ticket: Variant) -> int:
 	return 0 if ticket == null else int(ticket.request_id())
 
 
-func _start_status_timer() -> void:
-	if _view != null and has_active_run() and _view.status_timer.is_stopped():
-		_view.status_timer.start()
-
-
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not visible:
 		return
@@ -1246,6 +1348,7 @@ func _reset_view() -> void:
 	_failed_reads.clear()
 	_running = false
 	_attach_running = false
+	_active_run_id = 0
 	_stop_requested = false
 	_closed_while_running = false
 	_pending_replace = false
@@ -1285,6 +1388,9 @@ func _reset_view() -> void:
 
 func _silently_reset() -> void:
 	_reset_view()
+	_active_run_id = 0
+	_finished_run_id = 0
+	_stale_run_barrier = false
 	if _view != null:
 		_view.pet_icon.bind(null)
 

@@ -8,9 +8,6 @@ class_name RocoEdgeGiftDailyLoginPresenter
 
 const NEXT_PREFIX := "距离下期重置还有"
 const NEXT_SUFFIX := "天"
-## `dayType == 1` is the only value that puts the 节假日 panel away; the comparison is the
-## client's own polarity and not a holiday test.
-const HOLIDAY_DAY_TYPE := 1
 
 var _view: RocoEdgeGiftDailyLoginSceneBindings
 
@@ -51,7 +48,7 @@ func render(board: RocoEdgeGiftDailyLoginRecords.Board) -> void:
 	if board.answered:
 		_view.show_frame(_view.sign, RocoEdgeGiftDailyLoginSceneBindings.SIGN_DONE
 			if board.today_claimed else RocoEdgeGiftDailyLoginSceneBindings.SIGN_READY)
-		_view.holiday.visible = board.day_type != HOLIDAY_DAY_TYPE
+		_view.holiday.visible = board.holiday
 		_view.day.text = "%d天" % board.days
 		_view.next.text = NEXT_PREFIX + str(board.next_days) + NEXT_SUFFIX
 		_view.retip(_view.today_tip, "共%d件道具" % board.today_count)

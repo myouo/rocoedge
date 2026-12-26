@@ -231,6 +231,7 @@ fn region_runs(
   timeline: &Timeline,
   morphs: &BTreeSet<u32>,
   texts: &BTreeSet<u32>,
+  precompose_source_blends: bool,
   context: &BakeContext<'_>,
 ) -> Result<Vec<RegionRun>> {
   let mut runs: Vec<RegionRun> = Vec::new();
@@ -245,6 +246,8 @@ fn region_runs(
       .collect();
     let mut ranges: Vec<(i32, i32)> = Vec::new();
     let mut masked = false;
+    let mut alpha_blend = false;
+    let mut source_blend = false;
     for (mask_depth, mask_end, mask_object) in &masks {
       let animated = timeline
         .objects
@@ -271,6 +274,11 @@ fn region_runs(
         }
       }
       if state.alpha_blend {
+        alpha_blend = true;
+        ranges.push((1, state.depth));
+      }
+      if precompose_source_blends && state.source_blend.is_some() {
+        source_blend = true;
         ranges.push((1, state.depth));
       }
     }
@@ -290,6 +298,26 @@ fn region_runs(
     }) {
       start_depth = 1;
     }
+    if precompose_source_blends && !masked && !alpha_blend {
+      if let Some(max_named) = frame
+        .states
+        .values()
+        .filter(|state| {
+          state.depth >= start_depth
+            && state.depth <= end_depth
+            && timeline
+              .objects
+              .get(&state.object)
+              .is_some_and(|object| object.name.is_some())
+        })
+        .map(|state| state.depth)
+        .max()
+      {
+        if max_named < end_depth {
+          start_depth = max_named + 1;
+        }
+      }
+    }
     if frame.states.values().any(|state| {
       state.depth >= start_depth
         && state.depth <= end_depth
@@ -306,6 +334,10 @@ fn region_runs(
     }
     let reason = if masked {
       SamplingReason::MaskedRange
+    } else if alpha_blend {
+      SamplingReason::AlphaBlend
+    } else if source_blend {
+      SamplingReason::SourceBlend
     } else {
       SamplingReason::AlphaBlend
     };
@@ -455,6 +487,7 @@ pub(crate) fn lower(
   morphs: &BTreeSet<u32>,
   texts: &BTreeSet<u32>,
   timeline_tags: &BTreeMap<u32, &Node>,
+  precompose_source_blends: bool,
   context: &BakeContext<'_>,
 ) -> Result<(Vec<Node>, Vec<SamplingRecord>)> {
   let mut extras = Vec::new();
@@ -476,7 +509,7 @@ pub(crate) fn lower(
     if !timeline_tags.contains_key(&timeline_id) {
       continue;
     }
-    let runs = region_runs(timeline, morphs, texts, context)?;
+    let runs = region_runs(timeline, morphs, texts, precompose_source_blends, context)?;
     let Some(tags) = timeline_tags.get(&timeline_id).copied() else {
       continue;
     };

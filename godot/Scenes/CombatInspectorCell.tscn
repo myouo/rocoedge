@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://Scripts/combat_inspector_cell.gd" id="script"]
 [ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="image"]
@@ -6,15 +6,29 @@
 [ext_resource type="Theme" path="res://Themes/CombatInspectorDesktop.tres" id="theme"]
 [ext_resource type="Shader" path="res://Assets/Shaders/combat_inspector_cell_state.gdshader" id="state_shader"]
 [ext_resource type="Shader" path="res://Assets/Shaders/combat_inspector_pp_bar.gdshader" id="pp_bar_shader"]
+[ext_resource type="Shader" path="res://Assets/Shaders/combat_inspector_healer_border.gdshader" id="healer_border_shader"]
+[ext_resource type="Shader" path="res://Assets/Shaders/combat_inspector_healer_avatar.gdshader" id="healer_avatar_shader"]
+[ext_resource type="Texture2D" path="res://Assets/UI/CombatInspector/Desktop/shield.svg" id="shield_icon"]
 
 [sub_resource type="ShaderMaterial" id="cell_state"]
 resource_local_to_scene = true
 shader = ExtResource("state_shader")
 
-[sub_resource type="ShaderMaterial" id="bloodline_state"]
+[sub_resource type="ShaderMaterial" id="healer_border_material"]
 resource_local_to_scene = true
-shader = ExtResource("state_shader")
-shader_parameter/corner_radius = 0.31
+shader = ExtResource("healer_border_shader")
+
+[sub_resource type="ShaderMaterial" id="healer_avatar_material_0"]
+resource_local_to_scene = true
+shader = ExtResource("healer_avatar_shader")
+
+[sub_resource type="ShaderMaterial" id="healer_avatar_material_1"]
+resource_local_to_scene = true
+shader = ExtResource("healer_avatar_shader")
+
+[sub_resource type="ShaderMaterial" id="healer_avatar_material_2"]
+resource_local_to_scene = true
+shader = ExtResource("healer_avatar_shader")
 
 [sub_resource type="ShaderMaterial" id="pp_bar_material_0"]
 resource_local_to_scene = true
@@ -32,38 +46,6 @@ shader = ExtResource("pp_bar_shader")
 resource_local_to_scene = true
 shader = ExtResource("pp_bar_shader")
 
-[sub_resource type="ShaderMaterial" id="ability_state_0"]
-resource_local_to_scene = true
-shader = ExtResource("state_shader")
-
-[sub_resource type="ShaderMaterial" id="ability_state_1"]
-resource_local_to_scene = true
-shader = ExtResource("state_shader")
-
-[sub_resource type="ShaderMaterial" id="ability_state_2"]
-resource_local_to_scene = true
-shader = ExtResource("state_shader")
-
-[sub_resource type="ShaderMaterial" id="ability_state_3"]
-resource_local_to_scene = true
-shader = ExtResource("state_shader")
-
-[sub_resource type="ShaderMaterial" id="ability_state_4"]
-resource_local_to_scene = true
-shader = ExtResource("state_shader")
-
-[sub_resource type="ShaderMaterial" id="ability_state_5"]
-resource_local_to_scene = true
-shader = ExtResource("state_shader")
-
-[sub_resource type="ShaderMaterial" id="ability_state_6"]
-resource_local_to_scene = true
-shader = ExtResource("state_shader")
-
-[sub_resource type="ShaderMaterial" id="ability_state_7"]
-resource_local_to_scene = true
-shader = ExtResource("state_shader")
-
 [node name="CombatInspectorCell" type="Panel"]
 layout_mode = 3
 custom_minimum_size = Vector2(284, 240)
@@ -75,7 +57,7 @@ theme = ExtResource("theme")
 theme_type_variation = &"InspectorCell"
 metadata/position = 1
 material = SubResource("cell_state")
-oversampling_with_scale = 1
+oversampling_with_scale = 2
 script = ExtResource("script")
 
 [node name="Content" type="Control" parent="."]
@@ -110,10 +92,10 @@ script = ExtResource("image")
 
 [node name="Name" type="RichTextLabel" parent="Content"]
 layout_mode = 0
-offset_left = 131
-offset_top = 15
-offset_right = 495
-offset_bottom = 61
+offset_left = 129
+offset_top = 10
+offset_right = 501
+offset_bottom = 62
 mouse_filter = 2
 mouse_filter = 1
 theme_type_variation = &"InspectorCellName"
@@ -121,7 +103,7 @@ bbcode_enabled = true
 scroll_active = false
 autowrap_mode = 0
 fit_content = false
-theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/normal_font_size = 34
 text = "未获取"
 
 [node name="Bloodline" type="Panel" parent="Content/Portrait"]
@@ -146,7 +128,6 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("image")
-material = SubResource("bloodline_state")
 
 [node name="BloodlineHover" type="Control" parent="Content/Portrait"]
 layout_mode = 0
@@ -223,33 +204,68 @@ script = ExtResource("image")
 
 [node name="Hp" type="ProgressBar" parent="Content"]
 layout_mode = 0
-offset_left = 18
-offset_top = 119
-offset_right = 392
-offset_bottom = 151
+offset_left = 16
+offset_top = 117
+offset_right = 394
+offset_bottom = 152
 mouse_filter = 2
 show_percentage = false
 
 [node name="HpText" type="Label" parent="Content"]
 layout_mode = 0
-offset_left = 18
-offset_top = 119
-offset_right = 392
-offset_bottom = 151
+offset_left = 16
+offset_top = 117
+offset_right = 394
+offset_bottom = 152
 mouse_filter = 2
 text = "—/—"
 vertical_alignment = 1
 text_overrun_behavior = 3
 horizontal_alignment = 1
 theme_type_variation = &"InspectorHpValue"
-theme_override_font_sizes/font_size = 27
+theme_override_font_sizes/font_size = 30
+
+[node name="Shield" type="Panel" parent="Content"]
+layout_mode = 0
+offset_left = 288
+offset_top = 117
+offset_right = 394
+offset_bottom = 152
+visible = false
+mouse_filter = 1
+theme_type_variation = &"InspectorShield"
+
+[node name="Icon" type="TextureRect" parent="Content/Shield"]
+layout_mode = 0
+offset_left = 8
+offset_top = 7
+offset_right = 29
+offset_bottom = 28
+mouse_filter = 2
+texture = ExtResource("shield_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Value" type="Label" parent="Content/Shield"]
+layout_mode = 0
+offset_left = 30
+offset_top = 0
+offset_right = 100
+offset_bottom = 35
+mouse_filter = 2
+text = ""
+vertical_alignment = 1
+text_overrun_behavior = 3
+horizontal_alignment = 1
+theme_type_variation = &"InspectorShieldValue"
+theme_override_font_sizes/font_size = 28
 
 [node name="Pp" type="Panel" parent="Content"]
 layout_mode = 0
-offset_left = 403
-offset_top = 119
-offset_right = 495
-offset_bottom = 151
+offset_left = 402
+offset_top = 117
+offset_right = 499
+offset_bottom = 152
 mouse_filter = 2
 theme_type_variation = &"InspectorPp"
 tooltip_text = "四个技能的剩余 PP 总比例"
@@ -258,42 +274,42 @@ tooltip_text = "四个技能的剩余 PP 总比例"
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 92
-offset_bottom = 32
+offset_right = 97
+offset_bottom = 35
 mouse_filter = 2
 text = "—"
 vertical_alignment = 1
 text_overrun_behavior = 3
 horizontal_alignment = 1
 theme_type_variation = &"InspectorPpValue"
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 31
 
 [node name="SkillsBlock" type="Panel" parent="Content"]
 layout_mode = 0
-offset_left = 18
-offset_top = 163
-offset_right = 313
-offset_bottom = 424
+offset_left = 12
+offset_top = 158
+offset_right = 319
+offset_bottom = 426
 mouse_filter = 2
 visible = false
 theme_type_variation = &"InspectorCellBlock"
 
 [node name="MarksBlock" type="Panel" parent="Content"]
 layout_mode = 0
-offset_left = 322
-offset_top = 163
-offset_right = 495
-offset_bottom = 290
+offset_left = 326
+offset_top = 158
+offset_right = 503
+offset_bottom = 289
 mouse_filter = 2
 visible = false
 theme_type_variation = &"InspectorCellBlock"
 
 [node name="BuffsBlock" type="Panel" parent="Content"]
 layout_mode = 0
-offset_left = 322
-offset_top = 297
-offset_right = 495
-offset_bottom = 424
+offset_left = 326
+offset_top = 295
+offset_right = 503
+offset_bottom = 426
 mouse_filter = 2
 visible = false
 theme_type_variation = &"InspectorCellBlock"
@@ -587,7 +603,6 @@ offset_bottom = 40
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-material = SubResource("ability_state_0")
 
 [node name="Value" type="Label" parent="Content/Buffs/Ability/Pa"]
 layout_mode = 0
@@ -621,7 +636,6 @@ offset_bottom = 40
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-material = SubResource("ability_state_1")
 
 [node name="Value" type="Label" parent="Content/Buffs/Ability/Pd"]
 layout_mode = 0
@@ -655,7 +669,6 @@ offset_bottom = 40
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-material = SubResource("ability_state_2")
 
 [node name="Value" type="Label" parent="Content/Buffs/Ability/Ma"]
 layout_mode = 0
@@ -689,7 +702,6 @@ offset_bottom = 40
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-material = SubResource("ability_state_3")
 
 [node name="Value" type="Label" parent="Content/Buffs/Ability/Md"]
 layout_mode = 0
@@ -723,7 +735,6 @@ offset_bottom = 40
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-material = SubResource("ability_state_4")
 
 [node name="Value" type="Label" parent="Content/Buffs/Ability/Ve"]
 layout_mode = 0
@@ -757,7 +768,6 @@ offset_bottom = 40
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-material = SubResource("ability_state_5")
 
 [node name="Value" type="Label" parent="Content/Buffs/Ability/Sp"]
 layout_mode = 0
@@ -791,7 +801,6 @@ offset_bottom = 40
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-material = SubResource("ability_state_6")
 
 [node name="Value" type="Label" parent="Content/Buffs/Ability/Dp"]
 layout_mode = 0
@@ -825,7 +834,6 @@ offset_bottom = 40
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-material = SubResource("ability_state_7")
 
 [node name="Value" type="Label" parent="Content/Buffs/Ability/Crit"]
 layout_mode = 0
@@ -883,7 +891,86 @@ mouse_filter = 1
 [node name="Mark7" parent="Content/Marks" index="7"]
 mouse_filter = 1
 
+[node name="Mark8" parent="Content/Marks" index="8"]
+mouse_filter = 1
+
 [editable path="Content/Marks"]
+
+[node name="HealerBorder" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+visible = false
+color = Color(1, 1, 1, 1)
+material = SubResource("healer_border_material")
+
+[node name="HealerBadges" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -95.0
+offset_top = 3.0
+offset_right = -3.0
+offset_bottom = 39.0
+grow_horizontal = 0
+visible = false
+mouse_filter = 1
+
+[node name="Avatar0" type="TextureRect" parent="HealerBadges"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -36.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 36.0
+grow_horizontal = 0
+mouse_filter = 2
+visible = false
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("healer_avatar_material_0")
+script = ExtResource("image")
+
+[node name="Avatar1" type="TextureRect" parent="HealerBadges"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_top = 0.0
+offset_right = -28.0
+offset_bottom = 36.0
+grow_horizontal = 0
+mouse_filter = 2
+visible = false
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("healer_avatar_material_1")
+script = ExtResource("image")
+
+[node name="Avatar2" type="TextureRect" parent="HealerBadges"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -92.0
+offset_top = 0.0
+offset_right = -56.0
+offset_bottom = 36.0
+grow_horizontal = 0
+mouse_filter = 2
+visible = false
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("healer_avatar_material_2")
+script = ExtResource("image")
 
 [node name="CellLayouts" type="Control" parent="."]
 layout_mode = 0
@@ -907,6 +994,10 @@ metadata/tile_size = Vector2(234, 60)
 metadata/name_rect = Rect2(18, 0, 132, 60)
 metadata/pp_rect = Rect2(152, 0, 70, 60)
 metadata/pp_bar_rect = Rect2(8, 6, 218, 48)
+metadata/small_text_rect = Rect2(4, 0, 226, 60)
+metadata/small_name_px = 11
+metadata/small_pp_px = 10
+metadata/small_gap_px = 2
 
 [node name="Buffs" type="Control" parent="CellLayouts/TwoColumn"]
 layout_mode = 0
@@ -932,6 +1023,8 @@ mouse_filter = 2
 metadata/h_separation = 4
 metadata/v_separation = 2
 metadata/icon_size = 52.0
+metadata/dense_icon_size = 49.0
+metadata/dense_at = 9
 
 [node name="SingleColumn" type="Control" parent="CellLayouts"]
 layout_mode = 0
@@ -939,44 +1032,54 @@ mouse_filter = 2
 
 [node name="Skills" type="Control" parent="CellLayouts/SingleColumn"]
 layout_mode = 0
-offset_left = 26
-offset_top = 170
-offset_right = 305
-offset_bottom = 417
+offset_left = 18
+offset_top = 163
+offset_right = 313
+offset_bottom = 421
 mouse_filter = 2
 metadata/columns = 1
-metadata/v_separation = 5
-metadata/tile_size = Vector2(279, 58)
-metadata/name_rect = Rect2(10, 0, 185, 58)
-metadata/pp_rect = Rect2(199, 0, 70, 58)
-metadata/pp_bar_rect = Rect2(8, 5, 263, 48)
+metadata/v_separation = 3
+metadata/tile_size = Vector2(295, 62)
+metadata/name_rect = Rect2(8, 0, 200, 62)
+metadata/pp_rect = Rect2(210, 0, 80, 62)
+metadata/pp_bar_rect = Rect2(6, 4, 283, 54)
+metadata/small_text_rect = Rect2(4, 0, 287, 62)
+metadata/small_name_px = 12
+metadata/small_pp_px = 11
+metadata/small_gap_px = 2
+metadata/name_font_size = 38
+metadata/name_min_font_size = 24
+metadata/pp_font_size = 32
+metadata/pp_min_font_size = 20
 
 [node name="Buffs" type="Control" parent="CellLayouts/SingleColumn"]
 layout_mode = 0
-offset_left = 327
-offset_top = 302
-offset_right = 490
-offset_bottom = 419
+offset_left = 331
+offset_top = 301
+offset_right = 498
+offset_bottom = 420
 mouse_filter = 2
 metadata/reverse_fill = true
 metadata/h_separation = 5
 metadata/v_separation = 5
-metadata/item_size = Vector2(50, 34)
+metadata/item_size = Vector2(52, 35)
 metadata/icon_size = 32
-metadata/value_font_size = 24
+metadata/value_font_size = 26
 
 [node name="Marks" type="Control" parent="CellLayouts/SingleColumn"]
 layout_mode = 0
-offset_left = 327
-offset_top = 169
-offset_right = 490
-offset_bottom = 284
+offset_left = 331
+offset_top = 164
+offset_right = 498
+offset_bottom = 283
 mouse_filter = 2
 metadata/h_separation = 3
 metadata/v_separation = 6
 metadata/icon_size = 52.0
 metadata/dense_icon_size = 38.0
 metadata/dense_at = 7
+metadata/compact_icon_size = 34.0
+metadata/compact_at = 9
 
 [node name="TwoColumnMobile" type="Control" parent="CellLayouts"]
 layout_mode = 0
@@ -1024,6 +1127,8 @@ mouse_filter = 2
 metadata/h_separation = 4
 metadata/v_separation = 2
 metadata/icon_size = 52.0
+metadata/dense_icon_size = 49.0
+metadata/dense_at = 9
 
 [node name="SingleColumnMobile" type="Control" parent="CellLayouts"]
 layout_mode = 0
@@ -1073,3 +1178,5 @@ metadata/v_separation = 6
 metadata/icon_size = 52.0
 metadata/dense_icon_size = 38.0
 metadata/dense_at = 7
+metadata/compact_icon_size = 34.0
+metadata/compact_at = 9

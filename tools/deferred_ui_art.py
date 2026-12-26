@@ -1,6 +1,5 @@
 """Keep archived PNG pixels out of PackedScene loading; nodes remain scene-owned."""
 from pathlib import Path
-import gzip
 import hashlib
 import re
 import struct
@@ -8,11 +7,18 @@ import json
 import os
 import shutil
 import tempfile
-import io
+import zlib
+from concurrent.futures import ThreadPoolExecutor
 from functools import cache
 
 ROOT = Path(__file__).resolve().parents[1]
-PROFILE = "godot-4.8-imported-rgba8-webp-v1"
+PROFILE = "godot-4.8-imported-gpu-compressed-v4"
+RUIT_MAGIC = b"RUIT"
+RUIT_VERSION = 2
+RUIT_HEADER_LEN = 24
+RUIT_FORMAT_BPTC = 1
+RUIT_FORMAT_ASTC = 2
+RUIT_FLAG_HAS_ALPHA_MASK = 1
 RESOURCE = re.compile(r'^\[ext_resource type="Texture2D"[^\n]*path="(res://Assets/(?:Official|UI/GamePanels)/[^"\n]+\.png)"[^\n]*id="([^"\n]+)"\]$', re.M)
 REF = re.compile(r'(ExtResource|SubResource)\("([^"\n]+)"\)')
 
@@ -43,107 +49,168 @@ def prepared_manifest():
     return json.loads(path.read_text()) if path.exists() else {"profile": PROFILE, "images": {}}
 
 
+def pad4(value):
+    return (value + 3) & ~3
+
+
+def encode_ruit(format_id, width, height, raw_blocks, alpha_mask):
+    expected_len = pad4(width) * pad4(height)
+    expected_mask_len = (width * height + 7) // 8
+    if len(raw_blocks) != expected_len:
+        raise ValueError(f"GPU block buffer size {len(raw_blocks)} != expected {expected_len}")
+    if len(alpha_mask) != expected_mask_len:
+        raise ValueError(f"Alpha mask size {len(alpha_mask)} != expected {expected_mask_len}")
+    comp_blocks = zlib.compress(raw_blocks, level=9)
+    comp_mask = zlib.compress(alpha_mask, level=9)
+    header = struct.pack(
+        "<4sBBHIIII",
+        RUIT_MAGIC,
+        RUIT_VERSION,
+        format_id,
+        RUIT_FLAG_HAS_ALPHA_MASK,
+        width,
+        height,
+        expected_len,
+        len(comp_blocks),
+    )
+    payload = header + comp_blocks + comp_mask
+    if len(payload) > 16 * 1024 * 1024:
+        raise ValueError("Prepared RUIT payload exceeds native 16 MiB bound")
+    return payload
+
+
+def decode_ruit(payload, expected_format, expected_size):
+    if len(payload) <= RUIT_HEADER_LEN or len(payload) > 16 * 1024 * 1024:
+        raise ValueError("Invalid RUIT payload size")
+    magic, version, format_id, flags, width, height, expected_len, comp_blocks_len = struct.unpack(
+        "<4sBBHIIII", payload[:RUIT_HEADER_LEN]
+    )
+    if magic != RUIT_MAGIC or version != RUIT_VERSION or format_id != expected_format or flags != RUIT_FLAG_HAS_ALPHA_MASK:
+        raise ValueError("Invalid RUIT header")
+    if (width, height) != expected_size or expected_len != pad4(width) * pad4(height):
+        raise ValueError("RUIT dimensions/length mismatch")
+    blocks_end = RUIT_HEADER_LEN + comp_blocks_len
+    if blocks_end >= len(payload):
+        raise ValueError("RUIT compressed block length out of bounds")
+    raw = zlib.decompress(payload[RUIT_HEADER_LEN:blocks_end])
+    if len(raw) != expected_len:
+        raise ValueError("RUIT decompressed block length mismatch")
+    mask = zlib.decompress(payload[blocks_end:])
+    if len(mask) != (width * height + 7) // 8:
+        raise ValueError("RUIT decompressed alpha mask length mismatch")
+    return raw, mask
+
+
 @cache
 def check_payload(digest, source):
     prepared = prepared_manifest()
     metadata = prepared.get("images", {}).get(digest)
-    payload = ROOT / "Assets/DeferredUI" / f"{digest}.webp.gzip"
-    if prepared.get("profile") != PROFILE or metadata is None or metadata["import_sha256"] != import_signature(source) or not payload.exists():
+    bc7_path = ROOT / "Assets/DeferredUI" / f"{digest}.uibc7"
+    astc_path = ROOT / "Assets/DeferredUI" / f"{digest}.uiastc"
+    if (prepared.get("profile") != PROFILE or metadata is None
+            or metadata["import_sha256"] != import_signature(source)
+            or not bc7_path.exists() or not astc_path.exists()):
         raise SystemExit(f"Deferred UI preparation is stale: {source}; run deferred_ui_art.py with GODOT_BIN")
-    if (metadata["width"], metadata["height"]) != source_size(source):
-        # A stale engine import can leave the payload at the previous size while
-        # import parameters are unchanged, so parameter freshness is not enough.
+    size = source_size(source)
+    if (metadata["width"], metadata["height"]) != size:
         raise SystemExit(
             f"Deferred UI payload {metadata['width']}x{metadata['height']} does not match "
-            f"{source} {source_size(source)[0]}x{source_size(source)[1]}; reimport and regenerate with GODOT_BIN"
+            f"{source} {size[0]}x{size[1]}; reimport and regenerate with GODOT_BIN"
         )
-    webp = gzip.decompress(payload.read_bytes())
-    if hashlib.sha256(webp).hexdigest() != metadata["webp_sha256"]:
-        raise SystemExit(f"Deferred UI pixels are stale: {source}")
+    bc7_raw, bc7_mask = decode_ruit(bc7_path.read_bytes(), RUIT_FORMAT_BPTC, size)
+    astc_raw, astc_mask = decode_ruit(astc_path.read_bytes(), RUIT_FORMAT_ASTC, size)
+    if (hashlib.sha256(bc7_raw).hexdigest() != metadata["bc7_sha256"]
+            or hashlib.sha256(astc_raw).hexdigest() != metadata["astc_sha256"]
+            or hashlib.sha256(bc7_mask).hexdigest() != metadata["alpha_sha256"]
+            or hashlib.sha256(astc_mask).hexdigest() != metadata["alpha_sha256"]):
+        raise SystemExit(f"Deferred UI GPU blocks or alpha mask are stale: {source}")
 
 
-def lossless_webp(png, metadata):
-    # Godot's imported PNG is the authority, not the archived source PNG.
-    # exact=True retains RGB under zero alpha; libwebp otherwise discards it.
-    from PIL import Image
-    with Image.open(io.BytesIO(png)) as source:
-        image = source.convert("RGBA")
-        if image.size != (metadata["width"], metadata["height"]) or hashlib.sha256(image.tobytes()).hexdigest() != metadata["pixels_sha256"]:
-            raise ValueError("Imported UI pixels do not match their preparation provenance")
-        output = io.BytesIO()
-        image.save(output, format="WEBP", lossless=True, exact=True, method=4)
-        webp = output.getvalue()
-        with Image.open(io.BytesIO(webp)) as decoded:
-            if decoded.size != image.size or decoded.convert("RGBA").tobytes() != image.tobytes():
-                raise ValueError("Lossless WebP changed imported UI pixels")
-    if len(webp) > 16 * 1024 * 1024:
-        raise ValueError("Prepared UI WebP exceeds native bounds")
-    return webp
+def _run_godot_shard(godot, shard_items, directory):
+    from check_godot_scripts import run_check
+    config = directory / "sources.json"
+    config.write_text(json.dumps(dict(shard_items)), encoding="utf-8")
+    result = run_check([godot, "--headless", "--path", str(ROOT), "--script",
+                        "res://Tools/prepare_deferred_ui_art.gd", "--", str(config), str(directory)],
+                       os.environ.copy(), timeout=600)
+    log = result.stdout + result.stderr
+    if result.returncode or "DEFERRED_UI_PIXELS_OK" not in log or "ERROR:" in log:
+        raise SystemExit(log)
+    rows = json.loads((directory / "pixels.json").read_text())
+    out = {}
+    for digest, aliases in shard_items:
+        row = rows[digest]
+        size = source_size(aliases[0])
+        if (row["width"], row["height"]) != size:
+            raise SystemExit(
+                f"Imported pixels for {aliases[0]} are {row['width']}x{row['height']}, "
+                f"but its PNG is {size[0]}x{size[1]}; "
+                "reimport the source before preparing deferred UI images"
+            )
+        bc7_raw = (directory / f"{digest}.bc7.raw").read_bytes()
+        astc_raw = (directory / f"{digest}.astc.raw").read_bytes()
+        alpha_raw = (directory / f"{digest}.alpha.raw").read_bytes()
+        (ROOT / "Assets/DeferredUI" / f"{digest}.uibc7").write_bytes(
+            encode_ruit(RUIT_FORMAT_BPTC, size[0], size[1], bc7_raw, alpha_raw)
+        )
+        (ROOT / "Assets/DeferredUI" / f"{digest}.uiastc").write_bytes(
+            encode_ruit(RUIT_FORMAT_ASTC, size[0], size[1], astc_raw, alpha_raw)
+        )
+        out[digest] = {
+            **row,
+            "bc7_sha256": hashlib.sha256(bc7_raw).hexdigest(),
+            "astc_sha256": hashlib.sha256(astc_raw).hexdigest(),
+            "alpha_sha256": hashlib.sha256(alpha_raw).hexdigest(),
+            "import_sha256": import_signature(aliases[0]),
+        }
+    return out
 
 
 def prepare_payloads(sources):
-    from check_godot_scripts import run_check
     metadata = prepared_manifest()
     previous = metadata.get("images", {}) if metadata.get("profile") == PROFILE else {}
     images = {}
-    pending = {}
+    pending = []
     for digest, aliases in sources.items():
         signatures = {import_signature(source) for source in aliases}
         if len(signatures) != 1:
             raise SystemExit(f"Identical PNGs have conflicting import policies: {aliases}")
         signature = signatures.pop()
         entry = previous.get(digest)
-        payload = ROOT / "Assets/DeferredUI" / f"{digest}.webp.gzip"
+        bc7_path = ROOT / "Assets/DeferredUI" / f"{digest}.uibc7"
+        astc_path = ROOT / "Assets/DeferredUI" / f"{digest}.uiastc"
         size = source_size(aliases[0])
         if (entry is not None and entry["import_sha256"] == signature
-                and (entry["width"], entry["height"]) == size and payload.exists()
-                and hashlib.sha256(gzip.decompress(payload.read_bytes())).hexdigest() == entry["webp_sha256"]):
-            images[digest] = entry
-        else:
-            # Codec-only migration may reuse a verified imported-pixel snapshot.
-            # Stale imports still go through the pinned Godot importer below.
-            old = metadata.get("images", {}).get(digest)
-            old_path = ROOT / "Assets/DeferredUI" / f"{digest}.png.gzip"
-            if (metadata.get("profile") == "godot-4.7.2-imported-rgba8-v1" and old is not None
-                    and old["import_sha256"] == signature and (old["width"], old["height"]) == size
-                    and old_path.exists()):
-                with gzip.open(old_path, "rb") as stream:
-                    png = stream.read(16 * 1024 * 1024 + 1)
-                if len(png) <= 16 * 1024 * 1024 and hashlib.sha256(png).hexdigest() == old["png_sha256"]:
-                    webp = lossless_webp(png, old)
-                    images[digest] = {key: value for key, value in old.items() if key != "png_sha256"}
-                    images[digest]["webp_sha256"] = hashlib.sha256(webp).hexdigest()
-                    payload.write_bytes(gzip.compress(webp, mtime=0))
+                and (entry["width"], entry["height"]) == size
+                and bc7_path.exists() and astc_path.exists()):
+            try:
+                bc7_raw, bc7_mask = decode_ruit(bc7_path.read_bytes(), RUIT_FORMAT_BPTC, size)
+                astc_raw, astc_mask = decode_ruit(astc_path.read_bytes(), RUIT_FORMAT_ASTC, size)
+                if (hashlib.sha256(bc7_raw).hexdigest() == entry["bc7_sha256"]
+                        and hashlib.sha256(astc_raw).hexdigest() == entry["astc_sha256"]
+                        and hashlib.sha256(bc7_mask).hexdigest() == entry["alpha_sha256"]
+                        and hashlib.sha256(astc_mask).hexdigest() == entry["alpha_sha256"]):
+                    images[digest] = entry
                     continue
-            pending[digest] = aliases
+            except ValueError:
+                pass
+        pending.append((digest, aliases))
     if pending:
         godot = os.environ.get("GODOT_BIN") or shutil.which("godot")
         if not godot:
-            raise SystemExit("GODOT_BIN is required to prepare imported UI pixels")
+            raise SystemExit("GODOT_BIN is required to prepare GPU-compressed UI textures")
+        workers = min(max(1, (os.cpu_count() or 4)), len(pending), 8)
+        shards = [pending[i::workers] for i in range(workers)]
         with tempfile.TemporaryDirectory(prefix="rocoedge-ui-art-") as temporary:
-            directory = Path(temporary)
-            config = directory / "sources.json"
-            config.write_text(json.dumps(pending), encoding="utf-8")
-            result = run_check([godot, "--headless", "--path", str(ROOT), "--script",
-                                "res://Tools/prepare_deferred_ui_art.gd", "--", str(config), str(directory)],
-                               os.environ.copy(), timeout=180)
-            log = result.stdout + result.stderr
-            if result.returncode or "DEFERRED_UI_PIXELS_OK" not in log or "ERROR:" in log:
-                raise SystemExit(log)
-            rows = json.loads((directory / "pixels.json").read_text())
-            for digest, aliases in pending.items():
-                row = rows[digest]
-                if (row["width"], row["height"]) != source_size(aliases[0]):
-                    raise SystemExit(
-                        f"Imported pixels for {aliases[0]} are {row['width']}x{row['height']}, "
-                        f"but its PNG is {source_size(aliases[0])[0]}x{source_size(aliases[0])[1]}; "
-                        "reimport the source before preparing deferred UI images"
-                    )
-                png = (directory / f"{digest}.png").read_bytes()
-                webp = lossless_webp(png, rows[digest])
-                images[digest] = {**rows[digest], "webp_sha256": hashlib.sha256(webp).hexdigest(),
-                                  "import_sha256": import_signature(aliases[0])}
-                (ROOT / "Assets/DeferredUI" / f"{digest}.webp.gzip").write_bytes(gzip.compress(webp, mtime=0))
+            root_tmp = Path(temporary)
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                futures = []
+                for idx, shard in enumerate(shards):
+                    sdir = root_tmp / f"shard-{idx}"
+                    sdir.mkdir()
+                    futures.append(pool.submit(_run_godot_shard, godot, shard, sdir))
+                for fut in futures:
+                    images.update(fut.result())
     path = ROOT / "Assets/DeferredUI/prepared.json"
     path.write_text(json.dumps({"profile": PROFILE, "images": images}, sort_keys=True, indent=2) + "\n", encoding="utf-8", newline="\n")
     prepared_manifest.cache_clear()
@@ -156,6 +223,9 @@ def protected_sources():
     # Themes also keep their ordinary imported textures until their own binding port exists.
     protected = set()
     for path in sorted((ROOT / "Themes").rglob("*.tres")):
+        # `OfficialSeries.tres` is excluded from every export preset and unused in production.
+        if path.name == "OfficialSeries.tres":
+            continue
         protected.update(source for source, _ in RESOURCE.findall(path.read_text(encoding="utf-8")))
     manifest = ROOT / "Assets/DeferredUI/sources.json"
     aliases = json.loads(manifest.read_text()) if manifest.exists() else {}
@@ -214,7 +284,7 @@ region = Rect2(0, 0, {width}, {height})
 resource_local_to_scene = true
 script = ExtResource("script")
 diffuse_texture = SubResource("size")
-source = "res://Assets/DeferredUI/{digest}.webp.gzip"
+source = "res://Assets/DeferredUI/{digest}"
 source_size = Vector2i({width}, {height})
 '''
     if check:
@@ -333,7 +403,7 @@ if __name__ == "__main__":
     for digest, aliases in sources.items():
         for source in aliases:
             check_payload(digest, source)
-    expected_files = {name for digest in used for name in (f"{digest}.tres", f"{digest}.webp.gzip", f"{digest}.tres.uid")}
+    expected_files = {name for digest in used for name in (f"{digest}.tres", f"{digest}.uibc7", f"{digest}.uiastc", f"{digest}.tres.uid")}
     for path in (ROOT / "Assets/DeferredUI").iterdir():
         if path.name in ("sources.json", "prepared.json", "retired-imports.json"):
             continue

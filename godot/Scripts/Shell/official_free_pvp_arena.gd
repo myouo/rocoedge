@@ -10,23 +10,38 @@ const PAGE_SIZE := 6
 var _players: Array[RocoEdgeFreePvpPlayer] = []
 var _page := 0
 var _busy := false
+var _polling_enabled := false
 @onready var _presence_timer: Timer = $PresenceRefreshTimer
 
 func _ready() -> void:
 	$Back.pressed.connect(func() -> void: back_requested.emit())
 	$Refresh.pressed.connect(func() -> void: refresh_requested.emit())
 	_presence_timer.timeout.connect(func() -> void: snapshot_requested.emit())
+	visibility_changed.connect(_sync_polling)
 	$Previous.pressed.connect(func() -> void: _set_page(_page - 1))
 	$Next.pressed.connect(func() -> void: _set_page(_page + 1))
 	for index in range(PAGE_SIZE):
 		var row := get_node("PlayerRow%d" % index)
 		row.get_node("Pk").pressed.connect(_challenge_row.bind(index))
 	_render()
+	_sync_polling()
 
 func set_polling(enabled: bool) -> void:
-	if enabled and _presence_timer.is_stopped():
-		_presence_timer.start()
-	elif not enabled and not _presence_timer.is_stopped():
+	_polling_enabled = enabled
+	_sync_polling()
+
+func _sync_polling() -> void:
+	if not is_node_ready():
+		return
+	if _polling_enabled and is_visible_in_tree():
+		if _presence_timer.is_stopped():
+			_presence_timer.start()
+	elif not _presence_timer.is_stopped():
+		_presence_timer.stop()
+
+func _exit_tree() -> void:
+	_polling_enabled = false
+	if is_instance_valid(_presence_timer) and not _presence_timer.is_stopped():
 		_presence_timer.stop()
 
 func show_waiting() -> void:

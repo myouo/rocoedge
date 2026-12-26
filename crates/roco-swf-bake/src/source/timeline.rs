@@ -143,9 +143,9 @@ pub(super) fn compile(
             value.isolated_layer = blend == 2;
             value.source_blend = None;
             value.alpha_blend = false;
-          } else if blend == 11 {
-            // Blend 11 is Flash's alpha blend. It has no GAF source-blend
-            // counterpart and modulates the backdrop, so the contextual
+          } else if blend == 11 || (blend == 12 && policy == FilterPolicy::Contextual) {
+            // Blends 11 (alpha) and 12 (erase) have no GAF source-blend
+            // counterpart and modulate the backdrop, so the contextual
             // region sampler precomposes the whole display list. The
             // compiled placement stays a normal state until that pass runs.
             value.isolated_layer = false;

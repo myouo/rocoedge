@@ -35,24 +35,25 @@ class Row:
 
 ## Everything one read says, and the flag that says whether a read has landed at all. `next_days`
 ## is a number the reply carries, not a countdown this side runs -- there is no timer on this
-## window. `day_type` is compared against 1 alone; the reply's `showFlag` and `hasDailyGift` are
-## not kept, because the client only ever asks them about the auto-close rule this port drops.
+## window. `holiday` is the resolved day-kind presentation from the host; the reply's `showFlag`
+## and `hasDailyGift` are not kept, because the client only ever asks them about the auto-close rule
+## this port drops.
 class Board:
 	var answered := false
 	var today_claimed := false
 	var days := 0
 	var next_days := 0
-	var day_type := 0
+	var holiday := false
 	var today_count := 0
 	var rows: Array[Row] = []
 
 	## The host payload is duck-typed by the checks, which model it as RefCounted.
-	static func from_reply(status: RefCounted) -> Board:
+	static func from_reply(status: RefCounted, is_holiday: bool) -> Board:
 		var board := Board.new()
 		board.today_claimed = bool(status.today_claimed())
 		board.days = int(status.cumulative_login_days())
 		board.next_days = int(status.next_reset_days())
-		board.day_type = int(status.day_type())
+		board.holiday = is_holiday
 		board.today_count = int(status.today_reward_count())
 		# dynamic: the status payload is the duck-typed host seam (native DTO or check fixture).
 		var rewards: Variant = status.cumulative_rewards()

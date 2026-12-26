@@ -56,6 +56,11 @@ func bind(host: Variant, catalog: RocoEdgeOfficialCatalog) -> void:
 	_binding.disconnect_all()
 	_host = host
 	_catalog = catalog
+	_pet = null
+	_selected = -1
+	_page = 0
+	_key = ""
+	_query_failed = false
 	for cell in _cells: cell.icon.bind(host)
 	if _host != null:
 		_binding.connect_to(_host, &"pet_skin_ready", _on_options, CONNECT_DEFERRED)

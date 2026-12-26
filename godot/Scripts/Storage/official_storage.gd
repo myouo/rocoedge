@@ -170,6 +170,13 @@ func _clear_storage_details() -> void:
 		_port.pet_clear_storage_details()
 
 
+func _invalidate_storage_mode_details(mode: int) -> void:
+	if _storage_mode != mode:
+		return
+	_clear_storage_details()
+	_detail_requested_identity = null
+
+
 func _normal_extra_capacity() -> int:
 	return int(_port.pet_storage_extra_capacity()) if _port != null else 0
 
@@ -191,9 +198,18 @@ func _abandoned_base_capacity() -> int:
 
 
 ## 扩容标价。`vip_tier` 选看哪条阶梯，与买家是不是 VIP 无关：报价面板把两条阶梯的价格
-## 都摆出来，玩家实际付的是自己那条。
-func _expansion_price(count: int, vip_tier: bool) -> int:
-	return int(_port.pet_storage_expansion_price(count, vip_tier)) if _port != null else 0
+## 都摆出来，玩家实际付的是自己那条。非法输入由宿主返回结构化错误，窗口显式报错而不伪造报价。
+func _expansion_price(count: int, vip_tier: bool) -> RocoEdgeStorageExpansionIntResult:
+	return _port.pet_storage_expansion_price(count, vip_tier) if _port != null else null
+
+
+func _expansion_max_count(available_capacity: int) -> RocoEdgeStorageExpansionIntResult:
+	return _port.pet_storage_expansion_max_count(available_capacity) if _port != null else null
+
+
+func _expansion_count_allowed(
+		count: int, available_capacity: int) -> RocoEdgeStorageExpansionBoolResult:
+	return _port.pet_storage_expansion_count_allowed(count, available_capacity) if _port != null else null
 
 
 func _abandoned_extra_capacity() -> int:
@@ -441,6 +457,8 @@ func suspend() -> void:
 	# The current shelf ID remains the source intent. Runtime compositions are
 	# recreated from that source on resume instead of being pinned by hidden cells.
 	_skin.clear_composed()
+	if _view.search_status.preview != null:
+		_view.search_status.preview.clear_pose()
 	_view.detail.talent_exit.stop()
 	_view.detail.talent_tooltip.hide()
 	_cancel_skin_catalog_request()
@@ -502,6 +520,7 @@ func _build() -> void:
 		Callable(self, "_current_capacity"),
 		func() -> int: return _current_spirits().size(),
 		Callable(self, "_expansion_price"),
+		func(available: int) -> RocoEdgeStorageExpansionIntResult: return _expansion_max_count(available),
 		Callable(self, "_storage_session_is_vip")
 	)
 	_skin = RocoEdgeOfficialStorageSkinPresenter.new(
@@ -523,7 +542,7 @@ func _build() -> void:
 	_bind_more_panel()
 	_bind_expansion_panel()
 	_status = _view.search_status.status
-	_view.search_status.search.text_changed.connect(func(_value: String) -> void: _page = 0; _filter.mark_dirty(); _render())
+	_view.search_status.search.text_changed.connect(func(_value: String) -> void: _page = 0; _filter.mark_dirty(); _schedule_render())
 	_view.search_status.preview.configure_placement(RocoEdgeOfficialPetPreview.Placement.STORAGE)
 	_view.search_status.preview.load_failed.connect(_on_preview_failed)
 
@@ -628,6 +647,9 @@ func _hit(node_name: String, action: Callable) -> RocoEdgeOfficialTextureButton:
 	# The scene authors every hit surface; the view only gives it its action. The button
 	# class keeps `dim_when_disabled` on for its own screens, storage never dims a band.
 	var button := _canvas.find_child(node_name, true, false) as RocoEdgeOfficialTextureButton
+	if button == null:
+		push_error("OfficialStorage scene is missing RocoEdgeOfficialTextureButton node: %s" % node_name)
+		return null
 	button.dim_when_disabled = false
 	button.pressed.connect(action)
 	return button
@@ -798,6 +820,9 @@ func _render_more_static(species_id: int) -> void:
 
 func _render_expansion() -> void:
 	_expansion_presenter.render()
+	var error := _expansion_presenter.error_text()
+	if not error.is_empty():
+		_status.text = error
 
 
 func _open_expansion() -> void:
@@ -813,13 +838,19 @@ func _open_expansion() -> void:
 	_view.expansion.count.text = "1"
 	_view.expansion.panel.visible = true
 	_render_expansion()
+	if not _expansion_presenter.error_text().is_empty():
+		return
 	_request(RocoEdgeRequestOperation.STORAGE_EXPANSION_QUOTE, _port.pet_query_storage_expansion if _port != null else Callable())
 
 
 func _change_expansion_count(direction: int) -> void:
 	var count_field := _view.expansion.count
 	var current := int(count_field.text) if count_field.text.is_valid_int() else 1
-	count_field.text = str(clampi(current + direction, 1, _expansion_presenter.maximum()))
+	var maximum := _expansion_presenter.maximum()
+	if maximum <= 0:
+		_render_expansion()
+		return
+	count_field.text = str(clampi(current + direction, 1, maximum))
 	_render_expansion()
 
 
@@ -828,7 +859,15 @@ func _confirm_expansion() -> void:
 		return
 	var count_field := _view.expansion.count
 	var count := int(count_field.text) if count_field.text.is_valid_int() else 0
-	if count < 1 or count > _expansion_presenter.maximum():
+	var available := _normal_extra_capacity_limit() - _normal_extra_capacity()
+	var allowed := _expansion_count_allowed(count, available)
+	if allowed == null:
+		_status.text = "仓库扩容规则不可用。"
+		return
+	if allowed.has_error():
+		_status.text = str(allowed.error().message())
+		return
+	if not bool(allowed.value()):
 		return
 	_request(RocoEdgeRequestOperation.STORAGE_EXPANSION_PURCHASE, _port.pet_purchase_storage_expansion.bind(count))
 
@@ -875,8 +914,8 @@ func _render() -> void:
 	_more_presenter.render_panel()
 	_view.actions.take.tooltip_text = ["取回背包", "领回普通仓库", "从云仓取回"][_storage_mode]
 	_view.actions.release.visible = _storage_mode == 0
-	_view.actions.expand.visible = _storage_mode != 1
-	_view.actions.capacity_tips.visible = _storage_mode != 1
+	_view.actions.expand.visible = _storage_mode == 0
+	_view.actions.capacity_tips.visible = _storage_mode == 0
 	for index in range(_view.actions.tab_buttons.size()):
 		RocoEdgeOfficialTextureButton.set_disabled_state(_view.actions.tab_buttons[index], index == _storage_mode)
 	var error_text := _storage_error()
@@ -1237,7 +1276,18 @@ func _storage_spirit_has_equipment(spirit: RocoEdgeOfficialStorageRoster.Row, sl
 func _storage_spirit_group_ids(spirit_id: int) -> PackedInt32Array:
 	if _port == null:
 		return PackedInt32Array()
-	return _port.pet_definition(spirit_id).group()
+	var definition: RocoEdgePetDefinition = _port.pet_definition(spirit_id)
+	if definition == null:
+		return PackedInt32Array()
+	if int(definition.status()) != RocoEdgePetDefinition.FOUND:
+		push_warning("storage: pet %d definition unavailable for group filter" % spirit_id)
+		return PackedInt32Array()
+	var raw_groups: Variant = definition.group()
+	if not (raw_groups is PackedInt32Array):
+		push_warning("storage: pet %d definition has no group list" % spirit_id)
+		return PackedInt32Array()
+	var groups: PackedInt32Array = raw_groups
+	return groups
 
 
 ## 身高（毫米）/体重（克），排序用；`-INF` = 宿主没有这一栏的数，排到最后。
@@ -1350,8 +1400,7 @@ func _report_start_failure() -> void:
 
 
 func _on_pet_storage_ready(_id: int, _extra_capacity: int, _extra_capacity_limit: int, _complete: bool, _spirits: Array[RocoEdgeStorageSpirit]) -> void:
-	_clear_storage_details()
-	_detail_requested_identity = null
+	_invalidate_storage_mode_details(0)
 	_filter.mark_dirty()
 	_schedule_render()
 
@@ -1400,8 +1449,7 @@ func _on_pet_abandoned_storage_ready(
 	_id: int, extra_capacity: int, _extra_capacity_limit: int, _complete: bool,
 	spirits: Array[RocoEdgeStorageSpirit]
 ) -> void:
-	_clear_storage_details()
-	_detail_requested_identity = null
+	_invalidate_storage_mode_details(1)
 	_filter.mark_dirty()
 	_schedule_render()
 
@@ -1411,8 +1459,7 @@ func _on_pet_cloud_storage_ready(
 	current_count: int, _daily_retrieved: int, _discount_available: bool,
 	spirits: Array[RocoEdgeCloudStorageSpirit]
 ) -> void:
-	_clear_storage_details()
-	_detail_requested_identity = null
+	_invalidate_storage_mode_details(2)
 	_filter.mark_dirty()
 	_schedule_render()
 
@@ -1449,11 +1496,10 @@ func _on_pet_storage_move_ready(_id: int, exchange_required: bool, spirits: Arra
 
 
 func _on_pet_storage_release_ready(_id: int, _spirit_id: int, _caught_time: int) -> void:
+	# Release is only submitted from normal storage; refresh its source and the bag
+	# independently of whichever tab is active when the reply arrives.
 	_refresh_bag_after_storage_change()
-	if _storage_mode == 0:
-		_request(RocoEdgeRequestOperation.STORAGE, _port.pet_refresh_storage)
-	else:
-		_request(RocoEdgeRequestOperation.ABANDONED_STORAGE, _port.pet_refresh_abandoned_storage)
+	_request(RocoEdgeRequestOperation.STORAGE, _port.pet_refresh_storage)
 
 
 func _on_pet_command_completed(_id: int, operation: int) -> void:

@@ -106,9 +106,11 @@ func _view_entry(entry: RocoEdgeMarketItem) -> RocoEdgeCatalogMarketEntryCard:
 	for component: RocoEdgeMarketComponent in entry.components():
 		components.append(_view_component(component))
 	return RocoEdgeCatalogMarketEntryCard.create(
-		_shown(String(entry.name()), String(entry.tips()), int(entry.icon_kind()),
+		_shown(String(entry.name()), String(entry.tips()), entry.icon_key(),
 			int(entry.id()), int(entry.begin_time()), int(entry.end_time()),
-			int(entry.hot_flag())),
+			int(entry.promotion_badge_frame()), bool(entry.promotion_vip_exclusive()),
+			bool(entry.promotion_limited_time()), bool(entry.promotion_show_price()),
+			bool(entry.promotion_supported()), int(entry.promotion_unsupported_flag())),
 		RocoEdgeCatalogPricing.create(
 			RocoEdgeCatalogPrice.from_projection(entry.catalog_price()),
 			EntryCeiling.new(entry)),
@@ -118,14 +120,17 @@ func _view_entry(entry: RocoEdgeMarketItem) -> RocoEdgeCatalogMarketEntryCard:
 
 func _view_component(component: RocoEdgeMarketComponent) -> RocoEdgeCatalogMarketComponentCard:
 	return RocoEdgeCatalogMarketComponentCard.create(
-		_shown(String(component.name()), "", int(component.icon_kind()),
-			int(component.id()), 0, 0, 0),
+		_shown(String(component.name()), "", component.icon_key(),
+			int(component.id()), 0, 0, 0, false, false, true, true, 0),
 		RocoEdgeCatalogPricing.create(
 			RocoEdgeCatalogPrice.from_projection(component.catalog_price()),
 			RocoEdgeCatalogCeiling.one()))
 
 
-static func _shown(card_name: String, card_tips: String, loader: int, id: int,
-		begin_time: int, end_time: int, hot_flag: int) -> RocoEdgeCatalogPresentation:
-	return RocoEdgeCatalogPresentation.new(card_name, card_tips, loader, id, begin_time,
-		end_time, hot_flag)
+static func _shown(card_name: String, card_tips: String, key: RocoEdgeResourceKey, id: int,
+		begin_time: int, end_time: int, badge_frame: int, vip_exclusive: bool,
+		limited_time: bool, show_price: bool, promotion_supported: bool,
+		unsupported_hot_flag: int) -> RocoEdgeCatalogPresentation:
+	return RocoEdgeCatalogPresentation.new(card_name, card_tips, key, id, begin_time,
+		end_time, badge_frame, vip_exclusive, limited_time, show_price,
+		promotion_supported, unsupported_hot_flag)

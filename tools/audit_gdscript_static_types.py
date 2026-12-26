@@ -30,7 +30,6 @@ ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = ROOT / "heads/roco_edge/Scripts"
 TESTS = ROOT / "heads/roco_edge/Tests"
 SHOWCASES = ROOT / "heads/roco_edge/Tools/Showcases"
-EXPERIMENTS = ROOT / "heads/roco_edge/Experiments"
 
 BARE = r"(?:Array|Dictionary)"
 BARE_ONLY = rf"{BARE}\b(?!\s*\[)"
@@ -230,7 +229,7 @@ def main() -> int:
     if arguments.scope in ("scripts", "all"):
         roots.append(SCRIPTS)
     if arguments.scope in ("tests", "all"):
-        roots.extend([TESTS, SHOWCASES, EXPERIMENTS])
+        roots.extend([TESTS, SHOWCASES])
 
     failures = 0
     variant_count = 0

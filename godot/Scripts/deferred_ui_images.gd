@@ -6,6 +6,9 @@ class_name RocoEdgeDeferredUiImages
 signal failed(message: String)
 enum Phase { QUEUED, PREPARING, READY, FAILED }
 const MAX_ACTIVE := 6
+## During an OS pressure interval, allow only one visible image to occupy
+## preparation or upload. Already admitted work drains without replay.
+const PRESSURE_ACTIVE := 1
 
 class Entry:
 	var source: String
@@ -35,6 +38,10 @@ class Observer:
 		if owner != null:
 			owner._visibility(self)
 
+	func disconnect_owner() -> void:
+		if is_instance_valid(item) and item.visibility_changed.is_connected(changed):
+			item.visibility_changed.disconnect(changed)
+
 class AnimationObserver extends Observer:
 	var player: AnimationPlayer
 	func _init(owner: CanvasItem, driver: AnimationPlayer, image_owner: WeakRef) -> void:
@@ -46,6 +53,13 @@ class AnimationObserver extends Observer:
 		var owner := manager.get_ref() as RocoEdgeDeferredUiImages
 		if owner != null:
 			owner._refresh_animation(self)
+
+	func disconnect_owner() -> void:
+		super.disconnect_owner()
+		if not is_instance_valid(player): return
+		player.current_animation_changed.disconnect(animation_changed)
+		player.animation_libraries_updated.disconnect(libraries_changed)
+		player.animation_list_changed.disconnect(libraries_changed)
 
 class Branch:
 	var item: CanvasItem
@@ -63,12 +77,28 @@ var _entries: Dictionary[String, Entry] = {}
 var _queued: Dictionary[String, Entry] = {}
 var _requests: Dictionary[int, Entry] = {}
 var _observers: Array[Observer] = []
-var _branches: Array[Branch] = []
+# Explicit attachment of a pooled or lazy child can precede the wake of
+# its hidden parent. Use stable instance IDs so a child freed before its
+# parent detaches never has to be assigned to a typed Node loop variable.
+var _observed_nodes: Dictionary[int, bool] = {}
+var _dynamic_observers: Dictionary[int, Observer] = {}
+var _branches: Dictionary[int, Branch] = {}
 var _uploads: Array[Entry] = []
-var _binding := RocoEdgeHostBinding.new()
+var _binding := preload("res://Scripts/media_result_binding.gd").new()
 var _stopped := true
+var _active_limit := MAX_ACTIVE
 var _suppress_pump := false
 var _epoch := 0
+
+func _init() -> void:
+	_binding.discarded.connect(_image_result_discarded)
+
+
+func _image_result_discarded(id: int) -> void:
+	if _stopped or not _requests.has(id): return
+	_retire(_requests[id])
+	_pump()
+
 
 func bind(root: Node, host: Variant) -> void:
 	unbind()
@@ -85,25 +115,68 @@ func bind(root: Node, host: Variant) -> void:
 
 ## Observe a lazily mounted subtree after initial root binding.
 func attach_subtree(subtree: Node) -> void:
-	if _stopped or subtree == null or not is_instance_valid(subtree):
-		return
+	if _stopped or not is_instance_valid(subtree): return
 	_bind_subtree(subtree)
 	_pump()
+
+## Track a dynamically swapped Texture2D on an authored CanvasItem (for example
+## a badge or element icon copied from a hidden scene Frames library). Retains
+## the new deferred texture while visible, releases any replaced one, and cleans
+## up automatically when the subtree detaches.
+func sync_node_texture(item: CanvasItem, texture: Texture2D) -> void:
+	if _stopped or not is_instance_valid(item):
+		return
+	var textures: Array[RocoEdgeDeferredUiTexture] = []
+	_collect_textures(texture, textures)
+	var id := item.get_instance_id()
+	var existing: Observer = _dynamic_observers.get(id)
+	if existing == null and not textures.is_empty():
+		# Reuse the authored single-texture observer instead of subscribing the
+		# same CanvasItem twice when a runtime swap follows initial binding.
+		for observer: Observer in _observers:
+			if observer.item == item and observer.textures.size() == 1:
+				existing = observer
+				_dynamic_observers[id] = observer
+				break
+	if existing != null:
+		if textures == existing.textures:
+			return
+		if existing.active:
+			for next_tex: RocoEdgeDeferredUiTexture in textures:
+				if not existing.textures.has(next_tex):
+					_retain_texture(next_tex)
+			for prev_tex: RocoEdgeDeferredUiTexture in existing.textures:
+				if not textures.has(prev_tex):
+					_release_texture(prev_tex)
+		existing.textures = textures
+		_pump()
+		return
+	if textures.is_empty():
+		return
+	var observer := Observer.new(item, textures, weakref(self))
+	_observers.append(observer)
+	_dynamic_observers[id] = observer
+	item.visibility_changed.connect(observer.changed)
+	_visibility(observer)
 
 ## Release all branch/observer subscriptions and texture leases owned by a
 ## lazily unmounted subtree so no dangling observers or pinned assets remain.
 func detach_subtree(subtree: Node) -> void:
-	if subtree == null:
-		return
-	var retained_branches: Array[Branch] = []
-	for branch in _branches:
-		var matches := not is_instance_valid(branch.item) or branch.item == subtree or subtree.is_ancestor_of(branch.item)
-		if matches:
+	if not is_instance_valid(subtree): return
+	for id: int in _observed_nodes.keys():
+		var node := instance_from_id(id) as Node
+		if not is_instance_valid(node) or node == subtree or subtree.is_ancestor_of(node):
+			_observed_nodes.erase(id)
+	for id: int in _dynamic_observers.keys():
+		var node := instance_from_id(id) as Node
+		if not is_instance_valid(node) or node == subtree or subtree.is_ancestor_of(node):
+			_dynamic_observers.erase(id)
+	for id: int in _branches.keys():
+		var branch := _branches[id]
+		if not is_instance_valid(branch.item) or branch.item == subtree or subtree.is_ancestor_of(branch.item):
+			_branches.erase(id)
 			if is_instance_valid(branch.item) and branch.item.visibility_changed.is_connected(branch.changed):
 				branch.item.visibility_changed.disconnect(branch.changed)
-		else:
-			retained_branches.append(branch)
-	_branches = retained_branches
 	var retained_observers: Array[Observer] = []
 	for observer in _observers:
 		var matches := not is_instance_valid(observer.item) or observer.item == subtree or subtree.is_ancestor_of(observer.item)
@@ -112,15 +185,7 @@ func detach_subtree(subtree: Node) -> void:
 				observer.active = false
 				for texture in observer.textures:
 					_release_texture(texture)
-			if observer is AnimationObserver and is_instance_valid(observer.player):
-				if observer.player.current_animation_changed.is_connected(observer.animation_changed):
-					observer.player.current_animation_changed.disconnect(observer.animation_changed)
-				if observer.player.animation_libraries_updated.is_connected(observer.libraries_changed):
-					observer.player.animation_libraries_updated.disconnect(observer.libraries_changed)
-				if observer.player.animation_list_changed.is_connected(observer.libraries_changed):
-					observer.player.animation_list_changed.disconnect(observer.libraries_changed)
-			if is_instance_valid(observer.item) and observer.item.visibility_changed.is_connected(observer.changed):
-				observer.item.visibility_changed.disconnect(observer.changed)
+			observer.disconnect_owner()
 		else:
 			retained_observers.append(observer)
 	_observers = retained_observers
@@ -131,15 +196,21 @@ func _bind_subtree(root: Node) -> void:
 	_suppress_pump = true
 	var nodes: Array[Node] = [root]
 	while not nodes.is_empty():
+		if not is_instance_valid(nodes.back()):
+			nodes.pop_back()
+			continue
 		var node: Node = nodes.pop_back()
+		if node.is_queued_for_deletion(): continue
+		var id := node.get_instance_id()
 		if node is CanvasItem and not node.is_visible_in_tree():
-			if node.has_meta(&"deferred_ui_properties") or node.get_child_count() > 0:
+			if _branches.has(id): continue
+			if node.get_child_count() > 0 or (node.has_meta(&"deferred_ui_properties") and not _observed_nodes.has(id)):
 				var branch := Branch.new(node, weakref(self))
-				_branches.append(branch)
+				_branches[id] = branch
 				node.visibility_changed.connect(branch.changed)
 			continue
 		nodes.append_array(node.get_children())
-		if not node.has_meta(&"deferred_ui_properties"):
+		if not node.has_meta(&"deferred_ui_properties") or _observed_nodes.has(id):
 			continue
 		var item := node as CanvasItem
 		var parent := node.get_parent()
@@ -148,8 +219,11 @@ func _bind_subtree(root: Node) -> void:
 			parent = parent.get_parent()
 		if item == null:
 			continue
-		var textures: Array[RocoEdgeDeferredUiTexture] = []
+		_observed_nodes[id] = true
 		var properties: PackedStringArray = node.get_meta(&"deferred_ui_properties")
+		if _dynamic_observers.has(id) and properties.size() == 1 and properties[0] == "texture":
+			continue
+		var textures: Array[RocoEdgeDeferredUiTexture] = []
 		for property in properties:
 			if property == "libraries" and node is AnimationPlayer:
 				# `libraries` is a serialized field, not a readable Godot property.
@@ -174,8 +248,7 @@ func _bind_subtree(root: Node) -> void:
 	_suppress_pump = prev_suppress
 
 func _refresh_animation(observer: AnimationObserver) -> void:
-	if _stopped:
-		return
+	if _stopped: return
 	var textures: Array[RocoEdgeDeferredUiTexture] = []
 	# assigned_animation also covers a paused or stopped movie's retained pose.
 	var selected := observer.player.assigned_animation
@@ -194,10 +267,9 @@ func _refresh_animation(observer: AnimationObserver) -> void:
 	_pump()
 
 func _wake_branch(branch: Branch) -> void:
-	if _stopped or not branch.item.is_visible_in_tree():
-		return
+	if _stopped or not branch.item.is_visible_in_tree(): return
 	branch.item.visibility_changed.disconnect(branch.changed)
-	_branches.erase(branch)
+	_branches.erase(branch.item.get_instance_id())
 	_bind_subtree(branch.item)
 	_pump()
 
@@ -225,8 +297,7 @@ func _collect_textures(value: Variant, textures: Array[RocoEdgeDeferredUiTexture
 			_collect_textures(child, textures)
 
 func _visibility(observer: Observer) -> void:
-	if _stopped:
-		return
+	if _stopped: return
 	var active := observer.item.is_visible_in_tree()
 	if observer.active == active:
 		return
@@ -282,16 +353,24 @@ func _account_changed() -> void:
 		return
 	_epoch = epoch
 	# Guarded host callbacks from the old epoch are intentionally discarded.
-	# Retire their request claims and resume the current immutable public art.
+	# Retire only in-flight request claims whose replies were dropped; READY
+	# bundled UI textures are immutable public art and survive account changes.
 	for entry: Entry in _entries.values():
-		_retire(entry)
+		if entry.phase == Phase.PREPARING:
+			_retire(entry)
 	_pump()
+
+func set_memory_pressure(constrained: bool) -> void:
+	_active_limit = PRESSURE_ACTIVE if constrained else MAX_ACTIVE
+	if not constrained:
+		_pump()
+
 
 func _pump() -> void:
 	if _stopped or _suppress_pump or _queued.is_empty() or _host == null or _host.phase() != RocoEdgeHostPhase.READY:
 		return
 	for entry: Entry in _queued.values():
-		if _requests.size() + _uploads.size() >= MAX_ACTIVE:
+		if _requests.size() + _uploads.size() >= _active_limit:
 			return
 		if entry.phase != Phase.QUEUED or not entry.has_users():
 			_queued.erase(entry.source)
@@ -301,13 +380,18 @@ func _pump() -> void:
 		entry.request_id = int(_host.allocate_asset_request_id())
 		entry.phase = Phase.PREPARING
 		_queued.erase(entry.source)
+		if entry.request_id <= 0:
+			_fail(entry, "界面图片请求编号无效")
+			continue
 		_requests[entry.request_id] = entry
 		if not _host.prepare_bundled_ui_image(entry.request_id, entry.source, entry.size.x, entry.size.y):
 			_requests.erase(entry.request_id)
 			entry.request_id = 0
-			entry.phase = Phase.QUEUED
-			_queued[entry.source] = entry
-			return
+			if not _host.can_schedule_asset_image():
+				entry.phase = Phase.QUEUED
+				_queued[entry.source] = entry
+				return
+			_fail(entry, "界面图片准备请求未能启动")
 
 func _ready_image(request_id: int, prepared: RocoEdgePreparedImage) -> void:
 	if not _requests.has(request_id):
@@ -418,7 +502,7 @@ func is_subtree_ready(subtree: Node) -> bool:
 	if phase != RocoEdgeHostPhase.READY:
 		return false
 	for observer in _observers:
-		if not observer.active:
+		if not observer.active or not is_instance_valid(observer.item):
 			continue
 		if observer.item != subtree and not subtree.is_ancestor_of(observer.item):
 			continue
@@ -441,20 +525,13 @@ func retry_failed() -> void:
 
 func unbind() -> void:
 	_stopped = true
+	_active_limit = MAX_ACTIVE
 	_binding.disconnect_all()
-	for branch in _branches:
+	for branch: Branch in _branches.values():
 		if is_instance_valid(branch.item) and branch.item.visibility_changed.is_connected(branch.changed):
 			branch.item.visibility_changed.disconnect(branch.changed)
 	for observer in _observers:
-		if observer is AnimationObserver and is_instance_valid(observer.player):
-			if observer.player.current_animation_changed.is_connected(observer.animation_changed):
-				observer.player.current_animation_changed.disconnect(observer.animation_changed)
-			if observer.player.animation_libraries_updated.is_connected(observer.libraries_changed):
-				observer.player.animation_libraries_updated.disconnect(observer.libraries_changed)
-			if observer.player.animation_list_changed.is_connected(observer.libraries_changed):
-				observer.player.animation_list_changed.disconnect(observer.libraries_changed)
-		if is_instance_valid(observer.item) and observer.item.visibility_changed.is_connected(observer.changed):
-			observer.item.visibility_changed.disconnect(observer.changed)
+		observer.disconnect_owner()
 	for entry: Entry in _entries.values():
 		_retire(entry)
 	_entries.clear()
@@ -462,5 +539,7 @@ func unbind() -> void:
 	_requests.clear()
 	_uploads.clear()
 	_observers.clear()
+	_dynamic_observers.clear()
 	_branches.clear()
+	_observed_nodes.clear()
 	_host = null

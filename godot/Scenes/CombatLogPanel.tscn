@@ -164,6 +164,23 @@ selection_enabled = true
 context_menu_enabled = false
 mouse_filter = 0
 
+[node name="Excerpt" type="RichTextLabel" parent="Layout/Content"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("palette")
+theme_override_constants/line_separation = 3
+meta_underlined = false
+bbcode_enabled = true
+focus_mode = 2
+selection_enabled = true
+context_menu_enabled = false
+mouse_filter = 0
+
 [node name="Empty" type="Label" parent="Layout/Content"]
 layout_mode = 1
 anchors_preset = 15

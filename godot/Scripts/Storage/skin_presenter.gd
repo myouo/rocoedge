@@ -92,6 +92,8 @@ func bind_layers() -> void:
 	layers.background.load_finished.connect(update_visibility)
 	layers.shelf.load_finished.connect(update_visibility)
 	layers.decoration.load_finished.connect(update_visibility)
+	for layer: RocoEdgeOfficialRemoteImage in [layers.background, layers.shelf, layers.decoration]:
+		layer.load_failed.connect(update_visibility.unbind(1))
 	layers.cell_source.load_finished.connect(apply_cell_source)
 	layers.cell_frame_source.load_finished.connect(_apply_cell_textures, CONNECT_DEFERRED)
 	layers.cell_name_source.load_finished.connect(_apply_cell_textures, CONNECT_DEFERRED)
@@ -293,7 +295,7 @@ func apply_visuals() -> void:
 		cell.skin_name.show_local(null)
 	if ids.shelf > 0:
 		layers.cell_source.load_key(RocoEdgeResourceKey.storage_skin_image("cell", ids.shelf, false))
-		if layers.cell_source.texture != null:
+		if layers.cell_source.has_loaded_artwork():
 			apply_cell_source()
 	else:
 		layers.cell_source.show_local(null)
@@ -308,26 +310,26 @@ func apply_visuals() -> void:
 
 func apply_cell_source() -> void:
 	var layers := _view.skin_layers
-	if _ids.shelf <= 0 or layers.cell_source.texture == null:
+	if _ids.shelf <= 0 or not layers.cell_source.has_loaded_artwork():
 		return
 	# The two composers own the crop, the scale into the slot and the shared ImageTexture;
 	# the view only hands the decoded download over and hands the result to the cells.
-	layers.cell_frame_source.show_composed(layers.cell_source.texture)
-	layers.cell_name_source.show_composed(layers.cell_source.texture)
+	layers.cell_frame_source.show_composed_from(layers.cell_source)
+	layers.cell_name_source.show_composed_from(layers.cell_source)
 	_apply_cell_textures()
 
 
 func update_visibility() -> void:
 	var layers := _view.skin_layers
 	var detail := _view.detail
-	var background_ready: bool = _ids.background > 0 and layers.background.texture != null
+	var background_ready: bool = _ids.background > 0 and layers.background.has_loaded_artwork()
 	layers.background.visible = background_ready
 	layers.background_base.visible = not background_ready
-	var shelf_ready: bool = _ids.shelf > 0 and layers.shelf.texture != null
+	var shelf_ready: bool = _ids.shelf > 0 and layers.shelf.has_loaded_artwork()
 	layers.shelf.visible = shelf_ready
 	layers.shelf_base.visible = not shelf_ready
 	layers.shelf_tabs.visible = shelf_ready
-	var decoration_ready: bool = _ids.decoration > 0 and layers.decoration.texture != null
+	var decoration_ready: bool = _ids.decoration > 0 and layers.decoration.has_loaded_artwork()
 	layers.decoration.visible = decoration_ready
 	for artwork in layers.decoration_base:
 		artwork.visible = not decoration_ready
@@ -370,7 +372,8 @@ func set_active_ids(value: RocoEdgeStorageSkinIds) -> void:
 
 func _apply_cell_textures() -> void:
 	var layers := _view.skin_layers
-	if _ids.shelf <= 0 or not layers.cell_frame_source.has_composed_source(layers.cell_source.texture) or not layers.cell_name_source.has_composed_source(layers.cell_source.texture): return
+	if _ids.shelf <= 0 or not layers.cell_source.has_loaded_artwork(): return
+	if not layers.cell_frame_source.has_composed_source(layers.cell_source.texture) or not layers.cell_name_source.has_composed_source(layers.cell_source.texture): return
 	var frame := layers.cell_frame_source.texture
 	var name_background := layers.cell_name_source.texture
 	for index in range(_view.grid.cells.size()):

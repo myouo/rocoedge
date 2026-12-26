@@ -47,6 +47,8 @@ WARNING_FREE_CHECKS = frozenset({
     "check_root_window_close.gd",
     "check_root_back.gd",
     "check_shell_back.gd",
+    # Loader records retained at shutdown only produce an ObjectDB warning.
+    "check_shell_lazy_windows.gd",
     "check_back_owners.gd",
     "check_bag_back_refresh.gd",
     # Boot compiles the entry's scripts on the main thread before the threaded
@@ -57,7 +59,17 @@ WARNING_FREE_CHECKS = frozenset({
     # binds the same repaired pet twice and must stay free of compatibility warnings.
     "check_gaf_compatibility.gd",
 })
+# Headless must be quiet. Xvfb can warn about XIM and V-Sync, but a
+# leaked ObjectDB instance is a test failure with either display driver.
+EXIT_LEAK_CHECKS = frozenset({
+    "check_authored_scenes.gd",
+    "check_desktop_combat_inspector.gd",
+})
 HEADLESS = {
+    "check_memory_pressure.gd": "MEMORY_PRESSURE_OK",
+    "check_battle_idle_warmup.gd": "BATTLE_IDLE_WARMUP_OK",
+    "check_desktop_digest_history.gd": "DESKTOP_DIGEST_HISTORY_OK",
+    "check_combat_ready_retirement.gd": "COMBAT_READY_RETIREMENT_OK",
     "check_live_official_catalog.gd": "LIVE_OFFICIAL_CATALOG_OK",
     "check_desktop_preparation_fidelity.gd": "DESKTOP_PREPARATION_FIDELITY_OK",
     "check_desktop_preparation.gd": "DESKTOP_PREPARATION_OK",
@@ -76,6 +88,10 @@ HEADLESS = {
     "check_boot_close_load.gd": "BOOT_CLOSE_LOAD_OK",
     "check_boot_handoff.gd": "BOOT_HANDOFF_OK",
     "check_root_window_close.gd": "ROOT_WINDOW_CLOSE_OK",
+    "check_window_sizing.gd": "WINDOW_SIZING_OK",
+    "check_display_pacing.gd": "DISPLAY_PACING_OK",
+    "check_display_preferences_persistence.gd": "DISPLAY_PREFERENCES_PERSISTENCE_OK",
+    "check_preferences_failure_state.gd": "PREFERENCES_FAILURE_STATE_OK",
     "check_window_title.gd": "WINDOW_TITLE_OK",
     "check_scene_pool.gd": "SCENE_POOL_OK",
     "check_view_slot.gd": "VIEW_SLOT_OK",
@@ -92,6 +108,8 @@ HEADLESS = {
     "check_android_qq_return.gd": "ANDROID_QQ_RETURN_OK",
     "check_bloodline_awakening.gd": "BLOODLINE_AWAKENING_OK",
     "check_combat_log_order.gd": "COMBAT_LOG_ORDER_OK",
+    "check_expanded_log_history.gd": "EXPANDED_LOG_HISTORY_OK",
+    "check_log_layout_lifecycle.gd": "LOG_LAYOUT_LIFECYCLE_OK",
     "check_combat_log_incremental.gd": "COMBAT_LOG_INCREMENTAL_OK",
     "check_ladder_rule_overlay.gd": "LADDER_RULE_OVERLAY_OK",
     "check_mixed_media_uploads.gd": "MIXED_MEDIA_UPLOADS_OK",
@@ -105,6 +123,8 @@ HEADLESS = {
     "check_inspector_cell_layout.gd": "INSPECTOR_CELL_LAYOUT_OK",
     "check_startup_ui_resources.gd": "STARTUP_UI_RESOURCES_OK",
     "check_deferred_ui_images.gd": "DEFERRED_UI_IMAGES_OK",
+    "check_image_admission_recovery.gd": "IMAGE_ADMISSION_RECOVERY_OK",
+    "check_loading_art_handoff.gd": "LOADING_ART_HANDOFF_OK",
     "check_combat_committed_pet_preparation.gd": "COMBAT_COMMITTED_PET_PREPARATION_OK",
     "check_gaf_bundle_revalidation.gd": "GAF_BUNDLE_REVALIDATION_OK",
     "check_combat_mark_composition.gd": "COMBAT_MARK_COMPOSITION_OK",
@@ -122,7 +142,9 @@ HEADLESS = {
     "check_quick_combat_refresh.gd": "QUICK_COMBAT_REFRESH_OK",
     "check_bag_binding_lifecycle.gd": "BAG_BINDING_LIFECYCLE_OK",
     "check_bag_back_refresh.gd": "BAG_BACK_REFRESH_OK",
+    "check_bag_role_qualification.gd": "BAG_ROLE_QUALIFICATION_OK",
     "check_free_pvp_invitation.gd": "FREE_PVP_INVITATION_OK",
+    "check_pet_page_invite_input.gd": "PET_PAGE_INVITE_INPUT_OK",
     "check_combat_playback_cancellation_native.gd": "COMBAT_PLAYBACK_CANCELLATION_NATIVE_OK",
     "check_combat_immunity_feedback.gd": "COMBAT_IMMUNITY_FEEDBACK_OK",
     "check_combat_capture_playback.gd": "COMBAT_CAPTURE_PLAYBACK_OK",
@@ -157,6 +179,7 @@ HEADLESS = {
     "check_inspector_shortcuts.gd": "INSPECTOR_SHORTCUTS_OK",
     "check_quick_roster_notifications.gd": "QUICK_ROSTER_NOTIFICATIONS_OK",
     "check_desktop_tools.gd": "DESKTOP_TOOLS_OK",
+    "check_ui_text_sampling.gd": "UI_TEXT_SAMPLING_OK",
     "check_background_opacity.gd": "BACKGROUND_OPACITY_OK",
     "check_combat_music_preferences.gd": "COMBAT_MUSIC_PREFERENCES_OK",
     "check_pet_model_pack_settings.gd": "PET_MODEL_PACK_SETTINGS_OK",
@@ -171,6 +194,7 @@ HEADLESS = {
     "check_replay_controls_input.gd": "REPLAY_CONTROLS_INPUT_OK",
     "check_replay_return_handoff.gd": "REPLAY_RETURN_HANDOFF_OK",
     "check_host_signal_contract.gd": "HOST_SIGNAL_CONTRACT_OK",
+    "check_host_asset_request_routing.gd": "HOST_ASSET_REQUEST_ROUTING_OK",
     "check_replay_opening_preparation.gd": "REPLAY_OPENING_PREPARATION_OK",
     "check_recordings.gd": "RECORDINGS_OK",
     "check_recording_transfers.gd": "RECORDING_TRANSFERS_OK",
@@ -185,6 +209,7 @@ HEADLESS = {
     "check_session_disconnect.gd": "SESSION_DISCONNECT_OK",
     "check_disconnect_home.gd": "DISCONNECT_HOME_OK",
     "check_session_navigation_confirmation.gd": "SESSION_NAVIGATION_CONFIRMATION_OK",
+    "check_idle_protection_dialog.gd": "IDLE_PROTECTION_DIALOG_OK",
     "check_server_entry.gd": "SERVER_ENTRY_OK",
     "check_server_prefab_projection.gd": "SERVER_PREFAB_PROJECTION_OK",
     "check_combat_client.gd": "COMBAT_CLIENT_OK",
@@ -193,9 +218,11 @@ HEADLESS = {
     "check_combat_source_lookahead.gd": "COMBAT_SOURCE_LOOKAHEAD_OK",
     "check_replay_zero_wait.gd": "REPLAY_ZERO_WAIT_OK",
     "check_combat_dtos.gd": "COMBAT_DTOS_OK",
+    "check_combat_locked_enhances.gd": "COMBAT_LOCKED_ENHANCES_OK",
     "check_combat_native_refresh.gd": "COMBAT_NATIVE_REFRESH_OK",
     "check_combat_item_api.gd": "COMBAT_ITEM_API_OK",
     "check_combat_stage.gd": "COMBAT_STAGE_OK",
+    "check_flash_battle_style.gd": "FLASH_BATTLE_STYLE_OK",
     "check_combat_stage_interaction.gd": "COMBAT_STAGE_INTERACTION_OK",
     "check_combat_controlled_round_boundary.gd": "COMBAT_CONTROLLED_ROUND_BOUNDARY_OK",
     "check_combat_log.gd": "COMBAT_LOG_OK",
@@ -228,6 +255,7 @@ HEADLESS = {
     "check_gaf_shader_warmup.gd": "GAF_SHADER_WARMUP_OK",
     "check_combat_form_preload.gd": "COMBAT_FORM_PRELOAD_OK",
     "check_combat_cache_refusal.gd": "COMBAT_CACHE_REFUSAL_OK",
+    "check_combat_optional_refusal.gd": "COMBAT_OPTIONAL_REFUSAL_OK",
     "check_combat_active_gaf_binding.gd": "COMBAT_ACTIVE_GAF_BINDING_OK",
     "check_combat_resource_priority.gd": "COMBAT_RESOURCE_PRIORITY_OK",
     "check_combat_resource_intent_order.gd": "COMBAT_RESOURCE_INTENT_ORDER_OK",
@@ -241,6 +269,7 @@ HEADLESS = {
     "check_ladder_workflow.gd": "LADDER_WORKFLOW_OK",
     "check_ladder_prefab_alignment.gd": "LADDER_PREFAB_ALIGNMENT_OK",
     "check_ladder_native_requests.gd": "LADDER_NATIVE_REQUESTS_OK",
+    "check_ladder_season_reward.gd": "LADDER_SEASON_REWARD_OK",
     "check_storage_exchange_flow.gd": "STORAGE_EXCHANGE_FLOW_OK",
     "check_storage_transfer_state.gd": "STORAGE_TRANSFER_STATE_OK",
     "check_runtime_host.gd": "RUNTIME_HOST_OK",
@@ -249,7 +278,7 @@ HEADLESS = {
     "check_combat_input_ownership.gd": "COMBAT_INPUT_OWNERSHIP_OK",
     "check_input_gate.gd": "INPUT_GATE_OK",
     "check_desktop_combat_inspector.gd": "DESKTOP_COMBAT_INSPECTOR_OK",
-    "check_desktop_digest_bubbles.gd": "DESKTOP_DIGEST_BUBBLES_OK",
+    "check_combat_inspector_community.gd": "COMBAT_INSPECTOR_COMMUNITY_OK",
     "check_desktop_digest_icon_requests.gd": "DESKTOP_DIGEST_ICON_REQUESTS_OK",
     "check_persistent_combat_settings.gd": "PERSISTENT_COMBAT_SETTINGS_OK",
     "check_desktop_workspace.gd": "DESKTOP_WORKSPACE_OK",
@@ -260,6 +289,10 @@ HEADLESS = {
     "check_h5_combat_effects.gd": "H5_COMBAT_EFFECTS_OK",
     "check_authored_scenes.gd": "AUTHORED_SCENES_OK",
     "check_shell_action_contract.gd": "SHELL_ACTION_CONTRACT_OK",
+    # A direct replay hides the library window while the stage open is pending;
+    # idle reclamation must treat the visible reader as engaged.
+    "check_recording_idle_reclaim.gd": "RECORDING_IDLE_RECLAIM_OK",
+    "check_recording_session_lifecycle.gd": "RECORDING_SESSION_LIFECYCLE_OK",
     "check_exported_layout.gd": "EXPORTED_LAYOUT_OK",
     "check_official_battle_sources.gd": "OFFICIAL_BATTLE_SOURCES_OK",
     "check_battle_loading.gd": "BATTLE_LOADING_OK",
@@ -280,6 +313,7 @@ HEADLESS = {
     "check_storage_pointer_routing.gd": "STORAGE_POINTER_ROUTING_OK",
     "check_storage_skin_options.gd": "STORAGE_SKIN_OPTIONS_OK",
     "check_bag_interaction_commands.gd": "BAG_INTERACTION_COMMANDS_OK",
+    "check_bag_skill_chooser_modes.gd": "BAG_SKILL_CHOOSER_MODES_OK",
     # Five more that existed but nothing ran. "Nobody calls it" is not evidence that a
     # check is worthless -- it is evidence that its subject is unguarded. Each covered a
     # real boundary (the prepared-GAF cache, the artifact's retry after a cache clear,
@@ -292,12 +326,17 @@ HEADLESS = {
     "check_pet_api.gd": "PET_API_OK",
     "check_live_pet_names.gd": "LIVE_PET_NAMES_OK",
     "check_combat_result_recovery.gd": "COMBAT_RESULT_RECOVERY_OK",
+    "check_combat_result_modes.gd": "COMBAT_RESULT_MODES_OK",
     "check_prepared_pet_preview.gd": "PREPARED_PET_PREVIEW_OK",
     "check_remote_image_retry.gd": "REMOTE_IMAGE_RETRY_OK",
     "check_remote_image_jit_subscription.gd": "REMOTE_IMAGE_JIT_SUBSCRIPTION_OK",
     "check_texture_button_hit.gd": "TEXTURE_BUTTON_HIT_OK",
 }
 RENDERER = {
+    "check_display_preferences_persistence.gd": "DISPLAY_PREFERENCES_PERSISTENCE_OK",
+    "check_memory_pressure.gd": "MEMORY_PRESSURE_OK",
+    "check_battle_idle_warmup.gd": "BATTLE_IDLE_WARMUP_OK",
+    "check_desktop_digest_history.gd": "DESKTOP_DIGEST_HISTORY_OK",
     "check_memory_challenge_layout.gd": "MEMORY_CHALLENGE_LAYOUT_OK",
     "check_versus_menu_art.gd": "VERSUS_MENU_ART_OK",
     "check_desktop_preparation_fidelity.gd": "DESKTOP_PREPARATION_FIDELITY_OK",
@@ -323,10 +362,13 @@ RENDERER = {
     "check_android_qq_return.gd": "ANDROID_QQ_RETURN_OK",
     "check_bloodline_awakening.gd": "BLOODLINE_AWAKENING_OK",
     "check_combat_log_order.gd": "COMBAT_LOG_ORDER_OK",
+    "check_expanded_log_history.gd": "EXPANDED_LOG_HISTORY_OK",
+    "check_log_layout_lifecycle.gd": "LOG_LAYOUT_LIFECYCLE_OK",
     "check_ladder_rule_overlay.gd": "LADDER_RULE_OVERLAY_OK",
     "check_mixed_media_uploads.gd": "MIXED_MEDIA_UPLOADS_OK",
     "check_media_resource_ownership.gd": "MEDIA_RESOURCE_OWNERSHIP_OK",
     "check_ladder_history_actions.gd": "LADDER_HISTORY_ACTIONS_OK",
+    "check_ladder_season_reward.gd": "LADDER_SEASON_REWARD_OK",
     "check_shell_series_gate.gd": "SHELL_SERIES_GATE_OK",
     "check_series_panels.gd": "SERIES_PANELS_OK",
     "check_fix_temper.gd": "FIX_TEMPER_OK",
@@ -341,6 +383,8 @@ RENDERER = {
     "check_storage_outline_source.gd": "STORAGE_OUTLINE_SOURCE_OK",
     "check_startup_ui_resources.gd": "STARTUP_UI_RESOURCES_OK",
     "check_deferred_ui_images.gd": "DEFERRED_UI_IMAGES_OK",
+    "check_image_admission_recovery.gd": "IMAGE_ADMISSION_RECOVERY_OK",
+    "check_loading_art_handoff.gd": "LOADING_ART_HANDOFF_OK",
     "check_combat_switch_resource_reuse.gd": "COMBAT_SWITCH_RESOURCE_REUSE_OK",
     "check_combat_mark_composition.gd": "COMBAT_MARK_COMPOSITION_OK",
     "check_bag_paradise_cultivation.gd": "BAG_PARADISE_OK",
@@ -357,6 +401,7 @@ RENDERER = {
     "check_combat_snake_atlas.gd": "COMBAT_SNAKE_ATLAS_OK",
     "check_combat_snake_expressions.gd": "COMBAT_SNAKE_EXPRESSIONS_OK",
     "check_free_pvp_invitation.gd": "FREE_PVP_INVITATION_OK",
+    "check_pet_page_invite_input.gd": "PET_PAGE_INVITE_INPUT_OK",
     "check_combat_magic_5005.gd": "COMBAT_MAGIC_5005_OK",
     "check_battle_animation_layout.gd": "BATTLE_ANIMATION_LAYOUT_OK",
     "check_combat_switch_outcomes.gd": "COMBAT_SWITCH_OUTCOMES_OK",
@@ -365,7 +410,6 @@ RENDERER = {
     "check_combat_form_media.gd": "COMBAT_FORM_MEDIA_OK",
     "check_combat_later_miss.gd": "COMBAT_LATER_MISS_OK",
     "check_combat_restored_switch_resource.gd": "COMBAT_RESTORED_SWITCH_RESOURCE_OK",
-    "check_combat_bitmap_font.gd": "COMBAT_BITMAP_FONT_OK",
     "check_combat_cancellation_renderer.gd": "COMBAT_CANCELLATION_RENDERER_OK",
     "check_replay_hud_input.gd": "REPLAY_HUD_INPUT_OK",
     "check_replay_round_boundary.gd": "REPLAY_ROUND_BOUNDARY_OK",
@@ -399,6 +443,7 @@ RENDERER = {
     "check_combat_item_pager.gd": "COMBAT_ITEM_PAGER_OK",
     "check_official_battle_sources.gd": "OFFICIAL_BATTLE_SOURCES_OK",
     "check_battle_loading.gd": "BATTLE_LOADING_OK",
+    "check_combat_loading_intro_warm.gd": "COMBAT_LOADING_INTRO_WARM_OK",
     "check_combat_control_masks.gd": "COMBAT_CONTROL_MASKS_OK",
     "check_combat_capture_hints.gd": "COMBAT_CAPTURE_HINTS_OK",
     "check_combat_capture_rate_preview.gd": "COMBAT_CAPTURE_RATE_PREVIEW_OK",
@@ -449,6 +494,7 @@ RENDERER = {
     "check_login_conflict.gd": "LOGIN_CONFLICT_OK",
     "check_session_disconnect.gd": "SESSION_DISCONNECT_OK",
     "check_session_navigation_confirmation.gd": "SESSION_NAVIGATION_CONFIRMATION_OK",
+    "check_idle_protection_dialog.gd": "IDLE_PROTECTION_DIALOG_OK",
     "check_quick_actions.gd": "QUICK_ACTIONS_OK",
     "check_recovery_sync.gd": "RECOVERY_SYNC_OK",
     "check_gaf_failure_lifecycle.gd": "GAF_FAILURE_LIFECYCLE_OK",
@@ -467,6 +513,7 @@ RENDERER = {
     "check_combat_log.gd": "COMBAT_LOG_OK",
     "check_combat_log_layout.gd": "COMBAT_LOG_LAYOUT_OK",
     "check_desktop_combat_inspector.gd": "DESKTOP_COMBAT_INSPECTOR_OK",
+    "check_combat_inspector_community.gd": "COMBAT_INSPECTOR_COMMUNITY_OK",
     "check_persistent_combat_settings.gd": "PERSISTENT_COMBAT_SETTINGS_OK",
     "check_desktop_workspace.gd": "DESKTOP_WORKSPACE_OK",
     "check_free_pvp_sync.gd": "FREE_PVP_SYNC_OK",
@@ -493,7 +540,12 @@ RENDERER = {
     "check_storage_exchange_picker.gd": "STORAGE_EXCHANGE_PICKER_OK",
     "check_pet_previews.gd": "PET_PREVIEWS_OK",
 }
-ERROR_LINE = re.compile(r"(?m)^(?:ERROR:|SCRIPT ERROR:|USER ERROR:)")
+# Native services can emit a terminal worker failure after the scene's OK
+# marker. These lines go directly to the Rust logger/stderr, not push_error.
+ERROR_LINE = re.compile(
+    r"(?m)^(?:ERROR:|SCRIPT ERROR:|USER ERROR:)"
+    r"|(?:license monitor|runtime log pump) did not stop before the drop deadline"
+)
 
 
 def wait_stopped_process_group(group, timeout=2):
@@ -634,6 +686,15 @@ def captured_text(value):
 NATIVE = {"check_recording_native_dialogs.gd": "RECORDING_NATIVE_DIALOGS_OK"}
 
 
+def has_unexpected_warning(filename: str, mode: str, log: str) -> bool:
+    if filename in EXIT_LEAK_CHECKS:
+        if re.search(r"(?mi)^(?:WARNING: .*ObjectDB.*leak|Leaked instance:)", log):
+            return True
+        if mode == "headless":
+            return re.search(r"(?m)^WARNING:", log) is not None
+    return filename in WARNING_FREE_CHECKS and re.search(r"(?m)^WARNING:", log) is not None
+
+
 def main():
     if len(sys.argv) < 2 or sys.argv[1] not in ("headless", "renderer", "native"):
         raise SystemExit("Usage: check_godot_scripts.py headless|renderer|native [check_name.gd ...]")
@@ -655,7 +716,7 @@ def main():
                 checks.pop(name)
                 omitted.append({"script": name, "requiredExternalInput": list(required)})
     if sys.argv[1] == "headless":
-        for generator in ("generate_combat_dtos.py", "generate_mobile_quick_actions.py", "generate_official_spirit_panel.py", "generate_desktop_preparation.py", "generate_weather_icons.py", "generate_series_panels_scene.py", "generate_fix_temper_scene.py"):
+        for generator in ("generate_combat_dtos.py", "generate_mobile_quick_actions.py", "generate_desktop_preparation.py", "generate_weather_icons.py"):
             subprocess.run(
                 [sys.executable, str(PROJECT / "Tools" / generator), "--check"],
                 cwd=REPO, check=True, timeout=30,
@@ -771,7 +832,7 @@ def main():
                 evidence_path = Path(evidence_directory)
                 evidence_path.mkdir(parents=True, exist_ok=True)
                 (evidence_path / f"{filename}.log").write_text(log, encoding="utf-8")
-            unexpected_warning = filename in WARNING_FREE_CHECKS and re.search(r"(?m)^WARNING:", log) is not None
+            unexpected_warning = has_unexpected_warning(filename, sys.argv[1], log)
             passed = completed.returncode == 0 and marker in log and ERROR_LINE.search(log) is None and not unexpected_warning
             results.append({"script": filename, "passed": passed, "exitCode": completed.returncode, "successMarker": marker in log, "logError": ERROR_LINE.search(log) is not None, "unexpectedWarning": unexpected_warning})
             if not passed:

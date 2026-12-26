@@ -5,7 +5,6 @@ const SKILL_CARD_SCENE: PackedScene = preload("res://Scenes/OfficialSkillCard.ts
 const MAX_CARD_CAPACITY := 256
 const IDLE_CARD_KEEP := 16
 
-enum Phase { READY_TO_LEARN, CHOOSE_REPLACEMENT, LEARNED }
 var _host: Variant = null
 var _catalog: RocoEdgeOfficialCatalog
 var _deferred: RocoEdgeDeferredUiImages = null
@@ -38,10 +37,10 @@ func _ready() -> void:
 	$Panel/Add.pressed.connect(_confirm)
 	$Confirmation.confirmed.connect(_submit)
 	$Confirmation.cancelled.connect(func() -> void:
-		if _state == null or _state.phase() == Phase.READY_TO_LEARN: close()
+		if _state == null or _state.phase() == RocoEdgeSkillStonePhase.READY_TO_LEARN: close()
 	)
 	$Notice.confirmed.connect(func() -> void:
-		if _state == null or _state.phase() != Phase.CHOOSE_REPLACEMENT: close()
+		if _state == null or _state.phase() != RocoEdgeSkillStonePhase.CHOOSE_REPLACEMENT: close()
 	)
 	$Panel/Add.hide()
 	_pool_scroll = RocoEdgeBagPoolScroll.new($Panel, Callable(self, "_hide_pool_tooltip"), Callable(self, "_visible_card_count"))
@@ -63,6 +62,8 @@ func _on_card_reset(node: Node) -> void:
 	card.hide()
 	card.set_meta("skill_id", 0)
 	card.set_chosen(false)
+	card.set_order_badge(0)
+	card.set_dimmed(false)
 	card.disabled = false
 
 func _clear_cards() -> void:
@@ -103,6 +104,29 @@ func bind(
 		return
 	_binding.connect_to(host, &"pet_skill_stone_ready", _on_ready, CONNECT_DEFERRED)
 	_binding.connect_to(host, &"pet_command_failed", _on_failed, CONNECT_DEFERRED)
+	_binding.connect_to(host, &"account_state_changed", _on_account_state_changed, CONNECT_DEFERRED)
+
+
+func _on_account_state_changed() -> void:
+	if _host == null or (_host.has_method("account_session_online") and not bool(_host.account_session_online())):
+		on_session_disconnected()
+
+
+func on_session_disconnected() -> void:
+	if _ticket == null:
+		return
+	_ticket = null
+	if visible:
+		_show_notice("会话已断开，请重新连接后重试。")
+		_render()
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not visible or _ticket == null:
+		return
+	var key := event as InputEventKey
+	if key != null and key.pressed and key.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
 
 func open(pet: RocoEdgeSpirit, item_id: int) -> void:
 	close()
@@ -138,25 +162,53 @@ func sync_pet(pet: RocoEdgeSpirit) -> void:
 func _on_ready(request_id: int, state: RocoEdgeSkillStoneState) -> void:
 	if not visible or _ticket == null or request_id != _ticket.request_id() or _pet == null: return
 	_ticket = null
-	if state.spirit_id() != _pet.id() or state.caught_time() != _pet.caught_time() or state.position() != _pet.bag_index() or state.item_id() != _item_id: return
+	if state.spirit_id() != _pet.id() or state.caught_time() != _pet.caught_time() or state.position() != _pet.bag_index() or state.item_id() != _item_id:
+		_show_notice("目标宠物已变更，请重新打开技能石面板。")
+		_render()
+		return
 	$Notice.close()
 	_state = state
 	_old_skill = 0
 	_new_skill = 0
 	$Panel/Scroll.scroll_vertical = 0
-	$Panel/Status.text = "技能学习成功。" if state.phase() == Phase.LEARNED else "请选择新技能和要替换的携带技能。" if state.phase() == Phase.CHOOSE_REPLACEMENT else "确认使用一个技能石学习技能。"
-	if state.phase() == Phase.LEARNED:
-		var refreshed: bool = _host.pet_refresh_bag().is_accepted()
-		refreshed = _host.pet_refresh_items().is_accepted() and refreshed
-		_show_notice("技能学习成功。" if refreshed
-			else "技能学习成功，但背包刷新未能提交，请稍后重试。")
-	elif state.phase() == Phase.READY_TO_LEARN:
-		$Confirmation.open_message("技能石", "确定消耗 1 个技能石，为【%s】学习技能吗？" % _catalog.pet_name(_pet.id()), true)
+	var phase: int = state.phase()
+	if not _known_phase(phase):
+		push_warning("Unknown skill stone phase %d" % phase)
+		_render()
+		return
+	match phase:
+		RocoEdgeSkillStonePhase.READY_TO_LEARN:
+			$Panel/Status.text = "确认使用一个技能石学习技能。"
+			$Confirmation.open_message("技能石", "确定消耗 1 个技能石，为【%s】学习技能吗？" % _catalog.pet_name(_pet.id()), true)
+		RocoEdgeSkillStonePhase.CHOOSE_REPLACEMENT:
+			$Panel/Status.text = "请选择新技能和要替换的携带技能。"
+		RocoEdgeSkillStonePhase.LEARNED:
+			$Panel/Status.text = "技能学习成功。"
+			var refreshed: bool = _host.pet_refresh_bag().is_accepted()
+			refreshed = _host.pet_refresh_items().is_accepted() and refreshed
+			_show_notice("技能学习成功。" if refreshed
+				else "技能学习成功，但背包刷新未能提交，请稍后重试。")
 	_render()
+
+func _known_phase(phase: int) -> bool:
+	return phase in [
+		RocoEdgeSkillStonePhase.READY_TO_LEARN,
+		RocoEdgeSkillStonePhase.CHOOSE_REPLACEMENT,
+		RocoEdgeSkillStonePhase.LEARNED,
+	]
 
 func _render() -> void:
 	if not is_node_ready(): return
-	$Panel.visible = _state != null and _state.phase() == Phase.CHOOSE_REPLACEMENT
+	if _state != null and not _known_phase(_state.phase()):
+		$Panel.visible = false
+		$Panel/Status.text = "未知技能石状态 #%d" % _state.phase()
+		$Panel/Add.visible = false
+		$Panel/Apply.visible = false
+		RocoEdgeOfficialTextureButton.set_disabled_state($Panel/Apply, true)
+		RocoEdgeOfficialTextureButton.set_disabled_state($Panel/Add, true)
+		_clear_cards()
+		return
+	$Panel.visible = _state != null and _state.phase() == RocoEdgeSkillStonePhase.CHOOSE_REPLACEMENT
 	var current: Array[RocoEdgeSkillStoneSkill] = []
 	var candidates: Array[RocoEdgeSkillStoneSkill] = []
 	if _state != null:
@@ -173,7 +225,7 @@ func _render() -> void:
 			var name := card.show_skill(skill.skill_id(), skill.pp(), definition)
 			card.set_meta("skill_id", skill.skill_id())
 			card.set_chosen(skill.skill_id() == _old_skill)
-			card.disabled = _ticket != null or _state.phase() != Phase.CHOOSE_REPLACEMENT
+			card.disabled = _ticket != null or _state.phase() != RocoEdgeSkillStonePhase.CHOOSE_REPLACEMENT
 			$ItemTooltip.set_item(card, name, RocoEdgeTooltipBubble.skill_record_description(definition))
 		else:
 			card.set_meta("skill_id", 0)
@@ -189,15 +241,15 @@ func _render() -> void:
 			card.show_skill(skill.skill_id(), skill.pp(), candidate)
 			card.set_meta("skill_id", skill.skill_id())
 			card.set_chosen(skill.skill_id() == _new_skill)
-			card.disabled = _ticket != null or _state.phase() != Phase.CHOOSE_REPLACEMENT
+			card.disabled = _ticket != null or _state.phase() != RocoEdgeSkillStonePhase.CHOOSE_REPLACEMENT
 			$ItemTooltip.set_item(card, "", RocoEdgeTooltipBubble.skill_record_description(candidate))
 	else:
 		overflow = true
 		$Panel/Status.text = "服务器技能列表超过场景容量，无法安全确认。"
-	var ready := _state != null and not overflow and _ticket == null and (_state.phase() == Phase.READY_TO_LEARN or _state.phase() == Phase.CHOOSE_REPLACEMENT and _old_skill > 0 and _new_skill > 0 and _old_skill != _new_skill)
+	var ready := _state != null and not overflow and _ticket == null and (_state.phase() == RocoEdgeSkillStonePhase.READY_TO_LEARN or _state.phase() == RocoEdgeSkillStonePhase.CHOOSE_REPLACEMENT and _old_skill > 0 and _new_skill > 0 and _old_skill != _new_skill)
 	RocoEdgeOfficialTextureButton.set_disabled_state($Panel/Apply, not ready)
 	RocoEdgeOfficialTextureButton.set_disabled_state($Panel/Add, not ready)
-	$Panel/Add.visible = _state != null and _state.phase() == Phase.READY_TO_LEARN
+	$Panel/Add.visible = _state != null and _state.phase() == RocoEdgeSkillStonePhase.READY_TO_LEARN
 	$Panel/Apply.visible = not $Panel/Add.visible
 	$Panel/Scroll/Pool.custom_minimum_size.y = maxf(532, candidates.size() * 130 + 15)
 	_update_scroll()
@@ -218,15 +270,15 @@ func _choose_old(index: int) -> void:
 	_render()
 
 func _choose_new(id: int) -> void:
-	if _ticket != null or _state == null or _state.phase() != Phase.CHOOSE_REPLACEMENT: return
+	if _ticket != null or _state == null or _state.phase() != RocoEdgeSkillStonePhase.CHOOSE_REPLACEMENT: return
 	_new_skill = id
 	_render()
 
 func _confirm() -> void:
 	if _state == null or _pet == null: return
-	if ($Panel/Add.disabled if _state.phase() == Phase.READY_TO_LEARN else $Panel/Apply.disabled): return
+	if ($Panel/Add.disabled if _state.phase() == RocoEdgeSkillStonePhase.READY_TO_LEARN else $Panel/Apply.disabled): return
 	var message := "确定消耗1个技能石，为【%s】学习技能吗？" % _catalog.pet_name(_pet.id())
-	if _state.phase() == Phase.CHOOSE_REPLACEMENT:
+	if _state.phase() == RocoEdgeSkillStonePhase.CHOOSE_REPLACEMENT:
 		message = "确定消耗1个技能石，将【%s】替换为【%s】吗？" % [_catalog.skill(_old_skill).name, _catalog.skill(_new_skill).name]
 	$Confirmation.open_message("", message, true)
 
@@ -234,7 +286,7 @@ func _submit() -> void:
 	if _state == null or _pet == null or _ticket != null: return
 	_ticket = _host.pet_apply_skill_stone(_state, _old_skill, _new_skill)
 	$Panel/Status.text = "正在确认技能学习…" if _ticket != null else "请求未能提交，请重试。"
-	if _state.phase() == Phase.READY_TO_LEARN:
+	if _state.phase() == RocoEdgeSkillStonePhase.READY_TO_LEARN:
 		_show_notice("正在确认技能学习…" if _ticket != null else "请求未能提交，请重新打开后重试。", _ticket != null)
 	_render()
 

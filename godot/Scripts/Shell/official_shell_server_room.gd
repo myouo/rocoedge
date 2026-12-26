@@ -9,7 +9,7 @@ var id: int
 var name: String
 var population: int
 var capacity: int
-var crowding_stars: int
+var crowding: int
 
 
 func _init(
@@ -17,13 +17,13 @@ func _init(
 	room_name: String,
 	room_population: int,
 	room_capacity: int,
-	room_crowding_stars: int
+	room_crowding: int
 ) -> void:
 	id = room_id
 	name = room_name
 	population = room_population
 	capacity = room_capacity
-	crowding_stars = room_crowding_stars
+	crowding = room_crowding
 
 
 static func from_room(room: Variant, room_name: String) -> RocoEdgeOfficialServerRoom:
@@ -33,5 +33,5 @@ static func from_room(room: Variant, room_name: String) -> RocoEdgeOfficialServe
 		room_name,
 		int(room.population()),
 		int(room.capacity()),
-		int(room.crowding_stars())
+		int(room.crowding())
 	)

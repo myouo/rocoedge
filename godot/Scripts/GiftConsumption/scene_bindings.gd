@@ -11,15 +11,44 @@ const ROOT := "Window/UIResMain"
 const COLUMN := ROOT + "/ctlGift%d"
 const LADDER := ROOT + "/progress"
 
-## `xml.button[i]`, which is also the frame a column is stopped on once one is added: 未达成,
+## The scene's three faces per column and how a registered tier state projects onto them. This is
+## the one adapter table from the typed state to frame, greying and ladder progress: 未达成,
 ## 可领取, 已领取. Only the middle one draws a button, so the state and the affordance are one fact
 ## and the press cannot arrive from a column the server has not opened.
-const FRAME_STATE := 1
+const FRAME_LOCKED := 1
 const FRAME_CLAIMABLE := 2
+const FRAME_CLAIMED := 3
 
 ## The five frames of `progress`, one per "columns reached" count plus the empty one, so the ladder
 ## is `reached + 1` and never reaches frame 6.
 const LADDER_FRAMES := 5
+
+
+## How one tier state draws: its frame, whether that face is greyed and whether it counts as a
+## reached rung. Built only by the mapping table below.
+class TierLook:
+	var frame: int
+	var grayed: bool
+	var reached: bool
+
+	func _init(tier_frame: int, is_grayed: bool, is_reached: bool) -> void:
+		frame = tier_frame
+		grayed = is_grayed
+		reached = is_reached
+
+
+## The single state-to-scene table. Unknown states return null after warning so the window can fail
+## explicitly instead of painting a locked column.
+static func tier_look(state: int) -> TierLook:
+	match state:
+		RocoEdgeGiftConsumption.TIER_LOCKED:
+			return TierLook.new(FRAME_LOCKED, true, false)
+		RocoEdgeGiftConsumption.TIER_CLAIMABLE:
+			return TierLook.new(FRAME_CLAIMABLE, false, true)
+		RocoEdgeGiftConsumption.TIER_CLAIMED:
+			return TierLook.new(FRAME_CLAIMED, false, true)
+	push_warning("Unknown consumption gift tier state: %d" % state)
+	return null
 
 
 ## One ladder column with the greyscale material and the drawings of its 未达成 face. Per column
@@ -36,26 +65,28 @@ class Column:
 	var node: Control
 	var material: ShaderMaterial
 	var drawings: Array[CanvasItem] = []
-	## `button[i]` off the last reply, carried on the column it describes. Zero is 未达成, which is
-	## also the state an unanswered window shows.
-	var state := 0
+	## The last reply's state projection, carried on the column it describes.
+	var look: TierLook
 	## `btnGet` lives on the claimable frame only -- the other two frames draw no button.
 	var button: RocoEdgeOfficialTextureButton
 
 	func _init(column_node: Control, gray_material: ShaderMaterial,
-			frame_drawings: Array[CanvasItem], claim_button: RocoEdgeOfficialTextureButton) -> void:
+			frame_drawings: Array[CanvasItem], claim_button: RocoEdgeOfficialTextureButton,
+			initial_look: TierLook) -> void:
 		node = column_node
 		material = gray_material
 		drawings = frame_drawings
+		look = initial_look
 		button = claim_button
 
 	static func from_node(column_node: Control, state_frame: Control,
-			claim_button: RocoEdgeOfficialTextureButton) -> Column:
+			claim_button: RocoEdgeOfficialTextureButton, initial_look: TierLook) -> Column:
 		return Column.new(
 			column_node,
 			RocoEdgeOfficialNodes.gray_material(),
 			RocoEdgeOfficialNodes.face_drawings(state_frame),
-			claim_button
+			claim_button,
+			initial_look
 		)
 
 
@@ -77,8 +108,9 @@ static func bind(root: Control) -> RocoEdgeGiftConsumptionSceneBindings:
 		var hit := node.get_node_or_null("Frame%d/btnGet" % FRAME_CLAIMABLE) as RocoEdgeOfficialTextureButton
 		view.columns.append(Column.from_node(
 			node,
-			node.get_node_or_null("Frame%d" % FRAME_STATE) as Control,
-			hit
+			node.get_node_or_null("Frame%d" % FRAME_LOCKED) as Control,
+			hit,
+			tier_look(RocoEdgeGiftConsumption.TIER_LOCKED)
 		))
 	var ladder := root.get_node_or_null(LADDER) as Control
 	if ladder != null:

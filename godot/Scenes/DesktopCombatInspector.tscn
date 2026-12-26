@@ -1,13 +1,20 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://Scripts/desktop_combat_inspector.gd" id="script"]
 [ext_resource type="PackedScene" path="res://Scenes/CombatInspectorCell.tscn" id="cell"]
 [ext_resource type="Theme" path="res://Themes/CombatInspectorDesktop.tres" id="theme"]
 [ext_resource type="Theme" path="res://Themes/CombatInspectorDesktopDark.tres" id="dark_theme"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktopSandCrimson.tres" id="theme_sand_crimson"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktopOceanCoral.tres" id="theme_ocean_coral"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktopIndigoPlum.tres" id="theme_indigo_plum"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktopSlateFocus.tres" id="theme_slate_focus"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktopSandCrimsonDark.tres" id="dark_theme_sand_crimson"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktopOceanCoralDark.tres" id="dark_theme_ocean_coral"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktopIndigoPlumDark.tres" id="dark_theme_indigo_plum"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktopSlateFocusDark.tres" id="dark_theme_slate_focus"]
 [ext_resource type="Theme" path="res://Themes/DesktopPreparation.tres" id="light_preparation"]
 [ext_resource type="Theme" path="res://Themes/DesktopPresetEditor.tres" id="dark_preparation"]
 [ext_resource type="PackedScene" path="res://Scenes/DesktopCombatInspectorTooltip.tscn" id="tooltip"]
-[ext_resource type="PackedScene" path="res://Scenes/CombatPreferencesSettings.tscn" id="preferences"]
 [ext_resource type="PackedScene" path="res://Scenes/DesktopTools.tscn" id="dashboard"]
 [ext_resource type="Script" path="res://Scripts/Core/view_slot.gd" id="view_slot"]
 [ext_resource type="Texture2D" path="res://Assets/UI/CombatInspector/Desktop/settings.svg" id="settings"]
@@ -16,9 +23,28 @@
 
 [sub_resource type="StyleBoxEmpty" id="preparation_panel"]
 
+[sub_resource type="StyleBoxEmpty" id="hidden_scrollbar_box"]
+
+[sub_resource type="PlaceholderTexture2D" id="hidden_scrollbar_icon"]
+size = Vector2(0, 0)
+
+[sub_resource type="Theme" id="hidden_scrollbar_theme"]
+VScrollBar/icons/decrement = SubResource("hidden_scrollbar_icon")
+VScrollBar/icons/decrement_highlight = SubResource("hidden_scrollbar_icon")
+VScrollBar/icons/decrement_pressed = SubResource("hidden_scrollbar_icon")
+VScrollBar/icons/increment = SubResource("hidden_scrollbar_icon")
+VScrollBar/icons/increment_highlight = SubResource("hidden_scrollbar_icon")
+VScrollBar/icons/increment_pressed = SubResource("hidden_scrollbar_icon")
+VScrollBar/styles/grabber = SubResource("hidden_scrollbar_box")
+VScrollBar/styles/grabber_highlight = SubResource("hidden_scrollbar_box")
+VScrollBar/styles/grabber_pressed = SubResource("hidden_scrollbar_box")
+VScrollBar/styles/scroll = SubResource("hidden_scrollbar_box")
+VScrollBar/styles/scroll_focus = SubResource("hidden_scrollbar_box")
+
 [node name="DesktopCombatInspector" type="Control"]
 layout_mode = 3
 visible = false
+oversampling_with_scale = 2
 offset_right = 1600.0
 offset_bottom = 900.0
 mouse_filter = 2
@@ -26,6 +52,8 @@ theme = ExtResource("theme")
 script = ExtResource("script")
 light_inspector_theme = ExtResource("theme")
 dark_inspector_theme = ExtResource("dark_theme")
+light_color_scheme_themes = Array[Theme]([ExtResource("theme"), ExtResource("theme_sand_crimson"), ExtResource("theme_ocean_coral"), ExtResource("theme_indigo_plum"), ExtResource("theme_slate_focus")])
+dark_color_scheme_themes = Array[Theme]([ExtResource("dark_theme"), ExtResource("dark_theme_sand_crimson"), ExtResource("dark_theme_ocean_coral"), ExtResource("dark_theme_indigo_plum"), ExtResource("dark_theme_slate_focus")])
 light_preparation_theme = ExtResource("light_preparation")
 dark_preparation_theme = ExtResource("dark_preparation")
 metadata/design_size = Vector2(2371, 1332.5625)
@@ -1164,8 +1192,8 @@ visible = false
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 1984.24
-offset_bottom = 1180.19
+offset_right = 2371
+offset_bottom = 1263.5625
 mouse_filter = 2
 
 [node name="Left" type="Control" parent="Geometry/Mobile/Both"]
@@ -1174,50 +1202,50 @@ mouse_filter = 2
 
 [node name="Stage" type="Control" parent="Geometry/Mobile/Both/Left"]
 layout_mode = 0
-offset_left = 698.24
+offset_left = 604
 offset_top = 6
-offset_right = 1978.24
-offset_bottom = 726
+offset_right = 2365
+offset_bottom = 996.5625
 mouse_filter = 2
 
 [node name="Own" type="Control" parent="Geometry/Mobile/Both/Left"]
 layout_mode = 0
 offset_left = 6
 offset_top = 6
-offset_right = 689.24
-offset_bottom = 882.96
+offset_right = 595
+offset_bottom = 762
 mouse_filter = 2
 
 [node name="Log" type="Control" parent="Geometry/Mobile/Both/Left"]
 layout_mode = 0
-offset_left = 698.24
-offset_top = 735
-offset_right = 1978.24
-offset_bottom = 882.96
+offset_left = 6
+offset_top = 774
+offset_right = 595
+offset_bottom = 1257.5625
 mouse_filter = 2
 
 [node name="OwnSwapped" type="Control" parent="Geometry/Mobile/Both/Left"]
 layout_mode = 0
 offset_left = 6
-offset_top = 6
-offset_right = 689.24
-offset_bottom = 882.96
+offset_top = 501.5625
+offset_right = 595
+offset_bottom = 1257.5625
 mouse_filter = 2
 
 [node name="LogSwapped" type="Control" parent="Geometry/Mobile/Both/Left"]
 layout_mode = 0
-offset_left = 698.24
-offset_top = 735
-offset_right = 1978.24
-offset_bottom = 882.96
+offset_left = 6
+offset_top = 6
+offset_right = 595
+offset_bottom = 489.5625
 mouse_filter = 2
 
 [node name="Rival" type="Control" parent="Geometry/Mobile/Both/Left"]
 layout_mode = 0
-offset_left = 6
-offset_top = 891.96
-offset_right = 1978.24
-offset_bottom = 1174.19
+offset_left = 604
+offset_top = 1005.5625
+offset_right = 2365
+offset_bottom = 1257.5625
 mouse_filter = 2
 
 [node name="InlineTools" type="Control" parent="Geometry/Mobile/Both/Left"]
@@ -1242,58 +1270,58 @@ mouse_filter = 2
 
 [node name="Directory" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="State" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="Shortcuts" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="BattleBackground" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="BattleMusic" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="Preferences" type="Control" parent="Geometry/Mobile/Both/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="Right" type="Control" parent="Geometry/Mobile/Both"]
@@ -1304,48 +1332,48 @@ mouse_filter = 2
 layout_mode = 0
 offset_left = 6
 offset_top = 6
-offset_right = 1286
-offset_bottom = 726
+offset_right = 1767
+offset_bottom = 996.5625
 mouse_filter = 2
 
 [node name="Own" type="Control" parent="Geometry/Mobile/Both/Right"]
 layout_mode = 0
-offset_left = 1295
+offset_left = 1776
 offset_top = 6
-offset_right = 1978.24
-offset_bottom = 882.96
+offset_right = 2365
+offset_bottom = 762
 mouse_filter = 2
 
 [node name="Log" type="Control" parent="Geometry/Mobile/Both/Right"]
 layout_mode = 0
-offset_left = 6
-offset_top = 735
-offset_right = 1286
-offset_bottom = 882.96
+offset_left = 1776
+offset_top = 774
+offset_right = 2365
+offset_bottom = 1257.5625
 mouse_filter = 2
 
 [node name="OwnSwapped" type="Control" parent="Geometry/Mobile/Both/Right"]
 layout_mode = 0
-offset_left = 1295
-offset_top = 6
-offset_right = 1978.24
-offset_bottom = 882.96
+offset_left = 1776
+offset_top = 501.5625
+offset_right = 2365
+offset_bottom = 1257.5625
 mouse_filter = 2
 
 [node name="LogSwapped" type="Control" parent="Geometry/Mobile/Both/Right"]
 layout_mode = 0
-offset_left = 6
-offset_top = 735
-offset_right = 1286
-offset_bottom = 882.96
+offset_left = 1776
+offset_top = 6
+offset_right = 2365
+offset_bottom = 489.5625
 mouse_filter = 2
 
 [node name="Rival" type="Control" parent="Geometry/Mobile/Both/Right"]
 layout_mode = 0
 offset_left = 6
-offset_top = 891.96
-offset_right = 1978.24
-offset_bottom = 1174.19
+offset_top = 1005.5625
+offset_right = 1767
+offset_bottom = 1257.5625
 mouse_filter = 2
 
 [node name="InlineTools" type="Control" parent="Geometry/Mobile/Both/Right"]
@@ -1370,66 +1398,66 @@ mouse_filter = 2
 
 [node name="Directory" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="State" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="Shortcuts" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="BattleBackground" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="BattleMusic" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="Preferences" type="Control" parent="Geometry/Mobile/Both/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 170.1
-offset_right = 1622.12
-offset_bottom = 1010.1
+offset_left = 555.5
+offset_top = 211.78
+offset_right = 1815.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="Own" type="Control" parent="Geometry/Mobile"]
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 1984.24
-offset_bottom = 888.96
+offset_right = 2371
+offset_bottom = 1002.5625
 mouse_filter = 2
 
 [node name="Left" type="Control" parent="Geometry/Mobile/Own"]
@@ -1438,50 +1466,50 @@ mouse_filter = 2
 
 [node name="Stage" type="Control" parent="Geometry/Mobile/Own/Left"]
 layout_mode = 0
-offset_left = 698.24
+offset_left = 604
 offset_top = 6
-offset_right = 1978.24
-offset_bottom = 726
+offset_right = 2365
+offset_bottom = 996.5625
 mouse_filter = 2
 
 [node name="Own" type="Control" parent="Geometry/Mobile/Own/Left"]
 layout_mode = 0
 offset_left = 6
 offset_top = 6
-offset_right = 689.24
-offset_bottom = 882.96
+offset_right = 595
+offset_bottom = 762
 mouse_filter = 2
 
 [node name="Log" type="Control" parent="Geometry/Mobile/Own/Left"]
 layout_mode = 0
-offset_left = 698.24
-offset_top = 735
-offset_right = 1978.24
-offset_bottom = 882.96
+offset_left = 6
+offset_top = 774
+offset_right = 595
+offset_bottom = 996.5625
 mouse_filter = 2
 
 [node name="OwnSwapped" type="Control" parent="Geometry/Mobile/Own/Left"]
 layout_mode = 0
 offset_left = 6
-offset_top = 6
-offset_right = 689.24
-offset_bottom = 882.96
+offset_top = 240.5625
+offset_right = 595
+offset_bottom = 996.5625
 mouse_filter = 2
 
 [node name="LogSwapped" type="Control" parent="Geometry/Mobile/Own/Left"]
 layout_mode = 0
-offset_left = 698.24
-offset_top = 735
-offset_right = 1978.24
-offset_bottom = 882.96
+offset_left = 6
+offset_top = 6
+offset_right = 595
+offset_bottom = 228.5625
 mouse_filter = 2
 
 [node name="Rival" type="Control" parent="Geometry/Mobile/Own/Left"]
 layout_mode = 0
-offset_left = 6
-offset_top = 891.96
-offset_right = 1978.24
-offset_bottom = 1174.19
+offset_left = 604
+offset_top = 1005.5625
+offset_right = 2365
+offset_bottom = 1257.5625
 mouse_filter = 2
 
 [node name="InlineTools" type="Control" parent="Geometry/Mobile/Own/Left"]
@@ -1506,58 +1534,58 @@ mouse_filter = 2
 
 [node name="Directory" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="State" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="Shortcuts" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="BattleBackground" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="BattleMusic" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="Preferences" type="Control" parent="Geometry/Mobile/Own/Left/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="Right" type="Control" parent="Geometry/Mobile/Own"]
@@ -1568,48 +1596,48 @@ mouse_filter = 2
 layout_mode = 0
 offset_left = 6
 offset_top = 6
-offset_right = 1286
-offset_bottom = 726
+offset_right = 1767
+offset_bottom = 996.5625
 mouse_filter = 2
 
 [node name="Own" type="Control" parent="Geometry/Mobile/Own/Right"]
 layout_mode = 0
-offset_left = 1295
+offset_left = 1776
 offset_top = 6
-offset_right = 1978.24
-offset_bottom = 882.96
+offset_right = 2365
+offset_bottom = 762
 mouse_filter = 2
 
 [node name="Log" type="Control" parent="Geometry/Mobile/Own/Right"]
 layout_mode = 0
-offset_left = 6
-offset_top = 735
-offset_right = 1286
-offset_bottom = 882.96
+offset_left = 1776
+offset_top = 774
+offset_right = 2365
+offset_bottom = 996.5625
 mouse_filter = 2
 
 [node name="OwnSwapped" type="Control" parent="Geometry/Mobile/Own/Right"]
 layout_mode = 0
-offset_left = 1295
-offset_top = 6
-offset_right = 1978.24
-offset_bottom = 882.96
+offset_left = 1776
+offset_top = 240.5625
+offset_right = 2365
+offset_bottom = 996.5625
 mouse_filter = 2
 
 [node name="LogSwapped" type="Control" parent="Geometry/Mobile/Own/Right"]
 layout_mode = 0
-offset_left = 6
-offset_top = 735
-offset_right = 1286
-offset_bottom = 882.96
+offset_left = 1776
+offset_top = 6
+offset_right = 2365
+offset_bottom = 228.5625
 mouse_filter = 2
 
 [node name="Rival" type="Control" parent="Geometry/Mobile/Own/Right"]
 layout_mode = 0
 offset_left = 6
-offset_top = 891.96
-offset_right = 1978.24
-offset_bottom = 1174.19
+offset_top = 1005.5625
+offset_right = 1767
+offset_bottom = 1257.5625
 mouse_filter = 2
 
 [node name="InlineTools" type="Control" parent="Geometry/Mobile/Own/Right"]
@@ -1634,58 +1662,58 @@ mouse_filter = 2
 
 [node name="Directory" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="State" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="Shortcuts" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="BattleBackground" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="BattleMusic" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="Preferences" type="Control" parent="Geometry/Mobile/Own/Right/Menus"]
 layout_mode = 0
-offset_left = 362.12
-offset_top = 24.48
-offset_right = 1622.12
-offset_bottom = 864.48
+offset_left = 555.5
+offset_top = 81.28
+offset_right = 1815.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="Footer" type="Control" parent="Geometry/Mobile"]
@@ -1693,7 +1721,7 @@ layout_mode = 0
 offset_left = 0
 offset_top = 0
 offset_right = 1773
-offset_bottom = 993
+offset_bottom = 1263.5625
 mouse_filter = 2
 
 [node name="Left" type="Control" parent="Geometry/Mobile/Footer"]
@@ -1702,10 +1730,10 @@ mouse_filter = 2
 
 [node name="Stage" type="Control" parent="Geometry/Mobile/Footer/Left"]
 layout_mode = 0
-offset_left = 246.5
+offset_left = 6
 offset_top = 6
-offset_right = 1526.5
-offset_bottom = 726
+offset_right = 1767
+offset_bottom = 996.5625
 mouse_filter = 2
 
 [node name="Own" type="Control" parent="Geometry/Mobile/Footer/Left"]
@@ -1743,9 +1771,9 @@ mouse_filter = 2
 [node name="Rival" type="Control" parent="Geometry/Mobile/Footer/Left"]
 layout_mode = 0
 offset_left = 6
-offset_top = 735
+offset_top = 1005.5625
 offset_right = 1767
-offset_bottom = 987
+offset_bottom = 1257.5625
 mouse_filter = 2
 
 [node name="InlineTools" type="Control" parent="Geometry/Mobile/Footer/Left"]
@@ -1771,57 +1799,57 @@ mouse_filter = 2
 [node name="Directory" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="State" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="Shortcuts" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="BattleBackground" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="BattleMusic" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="Preferences" type="Control" parent="Geometry/Mobile/Footer/Left/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="Right" type="Control" parent="Geometry/Mobile/Footer"]
@@ -1830,10 +1858,10 @@ mouse_filter = 2
 
 [node name="Stage" type="Control" parent="Geometry/Mobile/Footer/Right"]
 layout_mode = 0
-offset_left = 246.5
+offset_left = 6
 offset_top = 6
-offset_right = 1526.5
-offset_bottom = 726
+offset_right = 1767
+offset_bottom = 996.5625
 mouse_filter = 2
 
 [node name="Own" type="Control" parent="Geometry/Mobile/Footer/Right"]
@@ -1871,9 +1899,9 @@ mouse_filter = 2
 [node name="Rival" type="Control" parent="Geometry/Mobile/Footer/Right"]
 layout_mode = 0
 offset_left = 6
-offset_top = 735
+offset_top = 1005.5625
 offset_right = 1767
-offset_bottom = 987
+offset_bottom = 1257.5625
 mouse_filter = 2
 
 [node name="InlineTools" type="Control" parent="Geometry/Mobile/Footer/Right"]
@@ -1899,65 +1927,65 @@ mouse_filter = 2
 [node name="Directory" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="State" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="Shortcuts" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="BattleBackground" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="BattleMusic" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="Preferences" type="Control" parent="Geometry/Mobile/Footer/Right/Menus"]
 layout_mode = 0
 offset_left = 256.5
-offset_top = 76.5
+offset_top = 211.78
 offset_right = 1516.5
-offset_bottom = 916.5
+offset_bottom = 1051.78
 mouse_filter = 2
 
 [node name="Off" type="Control" parent="Geometry/Mobile"]
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 1292
-offset_bottom = 732
+offset_right = 1773
+offset_bottom = 1002.5625
 mouse_filter = 2
 
 [node name="Left" type="Control" parent="Geometry/Mobile/Off"]
@@ -1966,10 +1994,10 @@ mouse_filter = 2
 
 [node name="Stage" type="Control" parent="Geometry/Mobile/Off/Left"]
 layout_mode = 0
-offset_left = 6.0
+offset_left = 6
 offset_top = 6
-offset_right = 1286.0
-offset_bottom = 726
+offset_right = 1767
+offset_bottom = 996.5625
 mouse_filter = 2
 
 [node name="Own" type="Control" parent="Geometry/Mobile/Off/Left"]
@@ -2007,9 +2035,9 @@ mouse_filter = 2
 [node name="Rival" type="Control" parent="Geometry/Mobile/Off/Left"]
 layout_mode = 0
 offset_left = 6
-offset_top = 735
+offset_top = 1005.5625
 offset_right = 1767
-offset_bottom = 987
+offset_bottom = 1257.5625
 mouse_filter = 2
 
 [node name="InlineTools" type="Control" parent="Geometry/Mobile/Off/Left"]
@@ -2034,58 +2062,58 @@ mouse_filter = 2
 
 [node name="Directory" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="State" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="Shortcuts" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="BattleBackground" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="BattleMusic" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="Preferences" type="Control" parent="Geometry/Mobile/Off/Left/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="Right" type="Control" parent="Geometry/Mobile/Off"]
@@ -2094,10 +2122,10 @@ mouse_filter = 2
 
 [node name="Stage" type="Control" parent="Geometry/Mobile/Off/Right"]
 layout_mode = 0
-offset_left = 6.0
+offset_left = 6
 offset_top = 6
-offset_right = 1286.0
-offset_bottom = 726
+offset_right = 1767
+offset_bottom = 996.5625
 mouse_filter = 2
 
 [node name="Own" type="Control" parent="Geometry/Mobile/Off/Right"]
@@ -2135,9 +2163,9 @@ mouse_filter = 2
 [node name="Rival" type="Control" parent="Geometry/Mobile/Off/Right"]
 layout_mode = 0
 offset_left = 6
-offset_top = 735
+offset_top = 1005.5625
 offset_right = 1767
-offset_bottom = 987
+offset_bottom = 1257.5625
 mouse_filter = 2
 
 [node name="InlineTools" type="Control" parent="Geometry/Mobile/Off/Right"]
@@ -2162,58 +2190,58 @@ mouse_filter = 2
 
 [node name="Directory" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="State" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="BattlePreparation" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="Shortcuts" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="BattleBackground" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="BattleMusic" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="Preferences" type="Control" parent="Geometry/Mobile/Off/Right/Menus"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 12.0
-offset_right = 1276.0
-offset_bottom = 720.0
+offset_left = 256.5
+offset_top = 81.28
+offset_right = 1516.5
+offset_bottom = 921.28
 mouse_filter = 2
 
 [node name="Layout" type="Control" parent="."]
@@ -2223,6 +2251,7 @@ offset_top = 0
 offset_right = 2371
 offset_bottom = 1332.5625
 mouse_filter = 2
+oversampling_with_scale = 2
 
 [node name="StageBounds" type="Control" parent="Layout"]
 layout_mode = 0
@@ -2239,7 +2268,7 @@ offset_top = 6
 offset_right = 595
 offset_bottom = 762
 mouse_filter = 2
-theme_type_variation = &"InspectorRoster"
+theme_type_variation = &"InspectorRosterOwn"
 
 [node name="Collapse" type="Button" parent="Layout/OwnPanel"]
 layout_mode = 0
@@ -2303,6 +2332,18 @@ text_overrun_behavior = 3
 visible = false
 autowrap_mode = 2
 
+[node name="DigestDrawerShield" type="Panel" parent="Layout"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 2371
+offset_bottom = 1332.5625
+mouse_filter = 2
+visible = false
+z_index = 20
+mouse_filter = 0
+theme_type_variation = &"InspectorModalBackdrop"
+
 [node name="DigestPanel" type="Panel" parent="Layout"]
 layout_mode = 0
 offset_left = 6
@@ -2310,15 +2351,17 @@ offset_top = 774
 offset_right = 595
 offset_bottom = 1326.5625
 mouse_filter = 2
+oversampling_with_scale = 2
 theme_type_variation = &"InspectorPanel"
 
 [node name="Header" type="HBoxContainer" parent="Layout/DigestPanel"]
-layout_mode = 0
-offset_left = 8
-offset_top = 6
-offset_right = 581
-offset_bottom = 34
 mouse_filter = 2
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -8.0
+offset_bottom = 34.0
 theme_override_constants/separation = 6
 
 [node name="Title" type="Label" parent="Layout/DigestPanel/Header"]
@@ -2327,27 +2370,7 @@ mouse_filter = 2
 text = "战斗简报"
 vertical_alignment = 1
 text_overrun_behavior = 3
-theme_override_font_sizes/font_size = 14
-
-[node name="ConciseTab" type="Button" parent="Layout/DigestPanel/Header"]
-layout_mode = 2
-mouse_filter = 2
-mouse_filter = 0
-toggle_mode = true
-button_pressed = true
-text = "简洁"
 theme_override_font_sizes/font_size = 12
-theme_type_variation = &"InspectorToolPlainTab"
-
-[node name="FullTab" type="Button" parent="Layout/DigestPanel/Header"]
-layout_mode = 2
-mouse_filter = 2
-mouse_filter = 0
-toggle_mode = true
-button_pressed = false
-text = "全信息"
-theme_override_font_sizes/font_size = 12
-theme_type_variation = &"InspectorToolPlainTab"
 
 [node name="HeaderSpacer" type="Control" parent="Layout/DigestPanel/Header"]
 layout_mode = 2
@@ -2360,795 +2383,362 @@ layout_mode = 2
 mouse_filter = 2
 mouse_filter = 0
 text = "最新"
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 11
 
-[node name="TimelineScroll" type="ScrollContainer" parent="Layout/DigestPanel"]
-layout_mode = 0
-offset_left = 8
-offset_top = 38
-offset_right = 38
-offset_bottom = 544
+[node name="CloseDrawer" type="Button" parent="Layout/DigestPanel/Header"]
+layout_mode = 2
 mouse_filter = 2
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 3
+visible = false
+mouse_filter = 0
+text = "收起"
+theme_override_font_sizes/font_size = 11
+
+[node name="DigestDrawerToggle" type="Button" parent="Layout"]
+layout_mode = 0
+offset_left = 2293
+offset_top = 10
+offset_right = 2361
+offset_bottom = 44
+mouse_filter = 2
+visible = false
+z_index = 15
+mouse_filter = 0
+toggle_mode = true
+text = "战斗简报"
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 16
+
+[node name="TimelineScroll" type="Control" parent="Layout/DigestPanel"]
+layout_mode = 0
+offset_left = 6
+offset_top = 36
+offset_right = 46
+offset_bottom = 544
+clip_contents = true
 mouse_filter = 1
 
 [node name="TimelineText" type="RichTextLabel" parent="Layout/DigestPanel/TimelineScroll"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+focus_mode = 2
+theme = SubResource("hidden_scrollbar_theme")
 bbcode_enabled = true
-fit_content = true
-scroll_active = false
+hint_underlined = false
+meta_underlined = false
+fit_content = false
+scroll_active = true
 autowrap_mode = 0
 mouse_filter = 1
-theme_override_font_sizes/normal_font_size = 13
+theme_override_constants/line_separation = 0
+theme_override_font_sizes/normal_font_size = 10
 
-[node name="Scroll" type="ScrollContainer" parent="Layout/DigestPanel"]
+[node name="Scroll" type="Control" parent="Layout/DigestPanel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-offset_left = 60
-offset_top = 38
+offset_left = 50
+offset_top = 36
 offset_right = -8
 offset_bottom = -8
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 3
+clip_contents = true
+mouse_filter = 1
 
 [node name="Text" type="RichTextLabel" parent="Layout/DigestPanel/Scroll"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-bbcode_enabled = true
-fit_content = true
-scroll_active = false
-autowrap_mode = 3
-mouse_filter = 1
-theme_override_font_sizes/normal_font_size = 15
-
-[node name="RoundScroll" type="ScrollContainer" parent="Layout/DigestPanel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-offset_left = 60
-offset_top = 38
-offset_right = -8
-offset_bottom = -8
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 3
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+focus_mode = 2
+theme = SubResource("hidden_scrollbar_theme")
+bbcode_enabled = true
+hint_underlined = false
+meta_underlined = false
+fit_content = false
+scroll_active = true
+autowrap_mode = 3
 mouse_filter = 1
-visible = false
+theme_override_constants/line_separation = 2
+theme_override_font_sizes/normal_font_size = 12
 
-[node name="RoundView" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
-
-[node name="TopSpacer" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(0, 0)
-size_flags_horizontal = 3
-
-[node name="Round0" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-visible = false
-theme_override_constants/separation = 10
-
-[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_type_variation = &"DigestRoundHeader"
-
-[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(20, 20)
-
-[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 0
-offset_top = 0
-offset_right = 20
-offset_bottom = 20
-mouse_filter = 2
-theme_type_variation = &"DigestNodeRing"
-
-[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader/Content/Node"]
+[node name="CompanionPanel" type="Panel" parent="Layout"]
 layout_mode = 0
 offset_left = 6
-offset_top = 6
-offset_right = 14
-offset_bottom = 14
+offset_top = 774
+offset_right = 386
+offset_bottom = 1326.5625
 mouse_filter = 2
-theme_type_variation = &"DigestNodeDot"
-
-[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
-
-[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(18, 18)
-expand_mode = 1
-stretch_mode = 5
 visible = false
+clip_contents = true
+mouse_filter = 0
+theme_type_variation = &"InspectorPanel"
 
-[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0/RoundHeader/Content"]
+[node name="Header" type="HBoxContainer" parent="Layout/CompanionPanel"]
+mouse_filter = 2
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = -10.0
+offset_bottom = 52.0
+theme_override_constants/separation = 6
+
+[node name="ToolsTab" type="Button" parent="Layout/CompanionPanel/Header"]
 layout_mode = 2
 mouse_filter = 2
-text = ""
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
-
-[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0"]
-layout_mode = 2
-mouse_filter = 2
+mouse_filter = 0
+toggle_mode = true
+button_pressed = true
 size_flags_horizontal = 3
+text = "快捷工具"
+theme_type_variation = &"InspectorToolPlainTab"
+theme_override_font_sizes/font_size = 20
+
+[node name="DetailTab" type="Button" parent="Layout/CompanionPanel/Header"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+toggle_mode = true
+button_pressed = false
+size_flags_horizontal = 3
+text = "点按详情"
+theme_type_variation = &"InspectorToolPlainTab"
+theme_override_font_sizes/font_size = 20
+
+[node name="HeaderDivider" type="HSeparator" parent="Layout/CompanionPanel"]
+mouse_filter = 2
+layout_mode = 1
+anchor_right = 1.0
+offset_left = 10.0
+offset_top = 54.0
+offset_right = -10.0
+offset_bottom = 56.0
+
+[node name="ToolsBody" type="VBoxContainer" parent="Layout/CompanionPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 14
+offset_top = 66
+offset_right = -14
+offset_bottom = -14
+mouse_filter = 1
 theme_override_constants/separation = 10
 
-[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0"]
+[node name="AutoRecovery" type="Button" parent="Layout/CompanionPanel/ToolsBody"]
 layout_mode = 2
 mouse_filter = 2
-text = ""
-vertical_alignment = 1
+mouse_filter = 0
+toggle_mode = true
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 62)
+text = "战后自动恢复 · 关闭"
+theme_type_variation = &"InspectorToolTab"
+theme_override_font_sizes/font_size = 20
+
+[node name="CoreGrid" type="GridContainer" parent="Layout/CompanionPanel/ToolsBody"]
+layout_mode = 2
+mouse_filter = 2
+columns = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+
+[node name="RecoverAll" type="Button" parent="Layout/CompanionPanel/ToolsBody/CoreGrid"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 54)
+text = "一键恢复"
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 21
+
+[node name="StoreAll" type="Button" parent="Layout/CompanionPanel/ToolsBody/CoreGrid"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 54)
+text = "一键入库"
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 21
+
+[node name="PrepareState" type="Button" parent="Layout/CompanionPanel/ToolsBody/CoreGrid"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 54)
+text = "压状态"
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 21
+
+[node name="PrepareBattle" type="Button" parent="Layout/CompanionPanel/ToolsBody/CoreGrid"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 54)
+text = "战前准备"
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 21
+
+[node name="ScopeRow" type="HBoxContainer" parent="Layout/CompanionPanel/ToolsBody"]
+layout_mode = 2
+mouse_filter = 2
 visible = false
-horizontal_alignment = 1
-autowrap_mode = 3
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
+custom_minimum_size = Vector2(0, 54)
+theme_override_constants/separation = 4
 
-[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round0"]
+[node name="Both" type="Button" parent="Layout/CompanionPanel/ToolsBody/ScopeRow"]
 layout_mode = 2
 mouse_filter = 2
-custom_minimum_size = Vector2(0, 12)
+mouse_filter = 0
 size_flags_horizontal = 3
+text = "双方"
+theme_type_variation = &"InspectorToolPlainTab"
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
 
-[node name="Round1" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
+[node name="Own" type="Button" parent="Layout/CompanionPanel/ToolsBody/ScopeRow"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+text = "我方"
+theme_type_variation = &"InspectorToolPlainTab"
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+
+[node name="Rival" type="Button" parent="Layout/CompanionPanel/ToolsBody/ScopeRow"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+text = "敌方"
+theme_type_variation = &"InspectorToolPlainTab"
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+
+[node name="Hide" type="Button" parent="Layout/CompanionPanel/ToolsBody/ScopeRow"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+text = "关闭透视"
+theme_type_variation = &"InspectorToolPlainTab"
+theme_override_font_sizes/font_size = 18
+toggle_mode = false
+
+[node name="FooterDivider" type="HSeparator" parent="Layout/CompanionPanel/ToolsBody"]
 layout_mode = 2
 mouse_filter = 2
 size_flags_horizontal = 3
-visible = false
-theme_override_constants/separation = 10
 
-[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1"]
+[node name="FooterRow" type="HBoxContainer" parent="Layout/CompanionPanel/ToolsBody"]
 layout_mode = 2
 mouse_filter = 2
 size_flags_horizontal = 3
-theme_type_variation = &"DigestRoundHeader"
-
-[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader"]
-layout_mode = 2
-mouse_filter = 2
+custom_minimum_size = Vector2(0, 52)
 theme_override_constants/separation = 8
 
-[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader/Content"]
+[node name="MapTools" type="Button" parent="Layout/CompanionPanel/ToolsBody/FooterRow"]
 layout_mode = 2
 mouse_filter = 2
-custom_minimum_size = Vector2(20, 20)
+mouse_filter = 0
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 50)
+text = "地图/更多"
+theme_type_variation = &"InspectorToolPlainTab"
+theme_override_font_sizes/font_size = 19
 
-[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 0
-offset_top = 0
-offset_right = 20
-offset_bottom = 20
+[node name="Appearance" type="Button" parent="Layout/CompanionPanel/ToolsBody/FooterRow"]
+layout_mode = 2
 mouse_filter = 2
-theme_type_variation = &"DigestNodeRing"
+mouse_filter = 0
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 50)
+text = "深色"
+theme_type_variation = &"InspectorToolPlainTab"
+theme_override_font_sizes/font_size = 19
 
-[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader/Content/Node"]
-layout_mode = 0
+[node name="Settings" type="Button" parent="Layout/CompanionPanel/ToolsBody/FooterRow"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 50)
+text = "设置"
+theme_type_variation = &"InspectorToolPrimary"
+theme_override_font_sizes/font_size = 19
+
+[node name="DetailPage" type="Control" parent="Layout/CompanionPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 offset_left = 6
-offset_top = 6
-offset_right = 14
-offset_bottom = 14
-mouse_filter = 2
-theme_type_variation = &"DigestNodeDot"
-
-[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
-
-[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(18, 18)
-expand_mode = 1
-stretch_mode = 5
+offset_top = 60
+offset_right = -6
+offset_bottom = -6
 visible = false
+clip_contents = true
+mouse_filter = 1
 
-[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
-
-[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 10
-
-[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-visible = false
+[node name="EmptyHint" type="Label" parent="Layout/CompanionPanel/DetailPage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 12
+offset_top = 12
+offset_right = -12
+offset_bottom = -12
+text = "点按任意宠物、技能、装备、\n血脉、状态或印记查看详情"
+autowrap_mode = 3
 horizontal_alignment = 1
-autowrap_mode = 3
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
-
-[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round1"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(0, 12)
-size_flags_horizontal = 3
-
-[node name="Round2" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-visible = false
-theme_override_constants/separation = 10
-
-[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_type_variation = &"DigestRoundHeader"
-
-[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(20, 20)
-
-[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 0
-offset_top = 0
-offset_right = 20
-offset_bottom = 20
-mouse_filter = 2
-theme_type_variation = &"DigestNodeRing"
-
-[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 6
-offset_top = 6
-offset_right = 14
-offset_bottom = 14
-mouse_filter = 2
-theme_type_variation = &"DigestNodeDot"
-
-[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
 vertical_alignment = 1
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
-
-[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(18, 18)
-expand_mode = 1
-stretch_mode = 5
-visible = false
-
-[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
-
-[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 10
-
-[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-visible = false
-horizontal_alignment = 1
-autowrap_mode = 3
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
-
-[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round2"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(0, 12)
-size_flags_horizontal = 3
-
-[node name="Round3" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-visible = false
-theme_override_constants/separation = 10
-
-[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_type_variation = &"DigestRoundHeader"
-
-[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(20, 20)
-
-[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 0
-offset_top = 0
-offset_right = 20
-offset_bottom = 20
-mouse_filter = 2
-theme_type_variation = &"DigestNodeRing"
-
-[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 6
-offset_top = 6
-offset_right = 14
-offset_bottom = 14
-mouse_filter = 2
-theme_type_variation = &"DigestNodeDot"
-
-[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
-
-[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(18, 18)
-expand_mode = 1
-stretch_mode = 5
-visible = false
-
-[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
-
-[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 10
-
-[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-visible = false
-horizontal_alignment = 1
-autowrap_mode = 3
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
-
-[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round3"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(0, 12)
-size_flags_horizontal = 3
-
-[node name="Round4" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-visible = false
-theme_override_constants/separation = 10
-
-[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_type_variation = &"DigestRoundHeader"
-
-[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(20, 20)
-
-[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 0
-offset_top = 0
-offset_right = 20
-offset_bottom = 20
-mouse_filter = 2
-theme_type_variation = &"DigestNodeRing"
-
-[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 6
-offset_top = 6
-offset_right = 14
-offset_bottom = 14
-mouse_filter = 2
-theme_type_variation = &"DigestNodeDot"
-
-[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
-
-[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(18, 18)
-expand_mode = 1
-stretch_mode = 5
-visible = false
-
-[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
-
-[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 10
-
-[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-visible = false
-horizontal_alignment = 1
-autowrap_mode = 3
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
-
-[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round4"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(0, 12)
-size_flags_horizontal = 3
-
-[node name="Round5" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-visible = false
-theme_override_constants/separation = 10
-
-[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_type_variation = &"DigestRoundHeader"
-
-[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(20, 20)
-
-[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 0
-offset_top = 0
-offset_right = 20
-offset_bottom = 20
-mouse_filter = 2
-theme_type_variation = &"DigestNodeRing"
-
-[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 6
-offset_top = 6
-offset_right = 14
-offset_bottom = 14
-mouse_filter = 2
-theme_type_variation = &"DigestNodeDot"
-
-[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
-
-[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(18, 18)
-expand_mode = 1
-stretch_mode = 5
-visible = false
-
-[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
-
-[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 10
-
-[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-visible = false
-horizontal_alignment = 1
-autowrap_mode = 3
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
-
-[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round5"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(0, 12)
-size_flags_horizontal = 3
-
-[node name="Round6" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-visible = false
-theme_override_constants/separation = 10
-
-[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_type_variation = &"DigestRoundHeader"
-
-[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(20, 20)
-
-[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 0
-offset_top = 0
-offset_right = 20
-offset_bottom = 20
-mouse_filter = 2
-theme_type_variation = &"DigestNodeRing"
-
-[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 6
-offset_top = 6
-offset_right = 14
-offset_bottom = 14
-mouse_filter = 2
-theme_type_variation = &"DigestNodeDot"
-
-[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
-
-[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(18, 18)
-expand_mode = 1
-stretch_mode = 5
-visible = false
-
-[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
-
-[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 10
-
-[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-visible = false
-horizontal_alignment = 1
-autowrap_mode = 3
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
-
-[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round6"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(0, 12)
-size_flags_horizontal = 3
-
-[node name="Round7" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-visible = false
-theme_override_constants/separation = 10
-
-[node name="RoundHeader" type="PanelContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_type_variation = &"DigestRoundHeader"
-
-[node name="Content" type="HBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
-
-[node name="Node" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(20, 20)
-
-[node name="Ring" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 0
-offset_top = 0
-offset_right = 20
-offset_bottom = 20
-mouse_filter = 2
-theme_type_variation = &"DigestNodeRing"
-
-[node name="Dot" type="Panel" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader/Content/Node"]
-layout_mode = 0
-offset_left = 6
-offset_top = 6
-offset_right = 14
-offset_bottom = 14
-mouse_filter = 2
-theme_type_variation = &"DigestNodeDot"
-
-[node name="Title" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 14
-
-[node name="WeatherIcon" type="TextureRect" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(18, 18)
-expand_mode = 1
-stretch_mode = 5
-visible = false
-
-[node name="Weather" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7/RoundHeader/Content"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-theme_override_font_sizes/font_size = 12
-
-[node name="Items" type="VBoxContainer" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 10
-
-[node name="Overflow" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-visible = false
-horizontal_alignment = 1
-autowrap_mode = 3
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
-
-[node name="Gap" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView/Round7"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(0, 12)
-size_flags_horizontal = 3
-
-[node name="BottomSpacer" type="Control" parent="Layout/DigestPanel/RoundScroll/RoundView"]
-layout_mode = 2
-mouse_filter = 2
-custom_minimum_size = Vector2(0, 0)
-size_flags_horizontal = 3
-
-[node name="Failure" type="Label" parent="Layout/DigestPanel/RoundScroll/RoundView"]
-layout_mode = 2
-mouse_filter = 2
-text = ""
-vertical_alignment = 1
-visible = false
-autowrap_mode = 3
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 12
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 19
+
+[node name="DetailView" parent="Layout/CompanionPanel/DetailPage" instance=ExtResource("tooltip")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("preparation_panel")
+docked = true
 
 [node name="RivalPanel" type="Panel" parent="Layout"]
 layout_mode = 0
@@ -3157,7 +2747,7 @@ offset_top = 1074.5625
 offset_right = 2365
 offset_bottom = 1326.5625
 mouse_filter = 2
-theme_type_variation = &"InspectorRoster"
+theme_type_variation = &"InspectorRosterRival"
 
 [node name="Roster" type="GridContainer" parent="Layout/RivalPanel"]
 layout_mode = 0
@@ -3224,6 +2814,43 @@ offset_left = 6
 offset_top = 774
 offset_right = 595
 offset_bottom = 1218
+
+[node name="MobileFooter" type="HBoxContainer" parent="Layout"]
+layout_mode = 0
+offset_left = 6
+offset_top = 1005.5625
+offset_right = 1767
+offset_bottom = 1109.5625
+mouse_filter = 2
+visible = false
+theme_override_constants/separation = 12
+
+[node name="Both" type="Button" parent="Layout/MobileFooter"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+text = "双方阵容"
+theme_type_variation = &"InspectorToolTab"
+theme_override_font_sizes/font_size = 42
+
+[node name="Swap" type="Button" parent="Layout/MobileFooter"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+text = "切到我方"
+theme_type_variation = &"InspectorToolTab"
+theme_override_font_sizes/font_size = 42
+
+[node name="Hide" type="Button" parent="Layout/MobileFooter"]
+layout_mode = 2
+mouse_filter = 2
+mouse_filter = 0
+size_flags_horizontal = 3
+text = "关闭透视"
+theme_type_variation = &"InspectorToolTab"
+theme_override_font_sizes/font_size = 42
 
 [node name="QuickBar" type="Panel" parent="Layout"]
 layout_mode = 0
@@ -3355,6 +2982,20 @@ theme_override_font_sizes/font_size = 18
 theme_type_variation = &"InspectorToolTab"
 toggle_mode = false
 
+[node name="DigestDrawer" type="Button" parent="Layout/QuickBar"]
+layout_mode = 0
+offset_left = 1348
+offset_top = 9
+offset_right = 1444
+offset_bottom = 51
+mouse_filter = 2
+visible = false
+mouse_filter = 0
+text = "简报"
+theme_override_font_sizes/font_size = 18
+theme_type_variation = &"InspectorToolPlainTab"
+toggle_mode = true
+
 [node name="SwitchServer" type="Button" parent="Layout/QuickBar"]
 layout_mode = 0
 offset_left = 1481
@@ -3467,6 +3108,15 @@ offset_right = 1336
 offset_bottom = 51
 mouse_filter = 2
 metadata/shown = true
+
+[node name="DigestDrawer" type="Control" parent="Layout/ToolbarLayouts/Standard"]
+layout_mode = 0
+offset_left = 1348
+offset_top = 9
+offset_right = 1444
+offset_bottom = 51
+mouse_filter = 2
+metadata/shown = false
 
 [node name="SwitchServer" type="Control" parent="Layout/ToolbarLayouts/Standard"]
 layout_mode = 0
@@ -3607,6 +3257,7 @@ offset_right = 2371
 offset_bottom = 1332.5625
 mouse_filter = 2
 visible = false
+z_index = 40
 mouse_filter = 0
 theme_type_variation = &"InspectorModalBackdrop"
 
@@ -3618,16 +3269,22 @@ offset_right = 1765
 offset_bottom = 1016
 mouse_filter = 2
 visible = false
+z_index = 41
 mouse_filter = 0
+oversampling_with_scale = 2
 theme_type_variation = &"InspectorModalWindow"
 
-[node name="Window" parent="Layout/SettingsModal" instance=ExtResource("preferences")]
+[node name="WindowSlot" type="Control" parent="Layout/SettingsModal"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/CombatPreferencesSettings.tscn"
+mounted_name = "Window"
 
 [node name="Tooltip" parent="." instance=ExtResource("tooltip")]
 theme = ExtResource("theme")

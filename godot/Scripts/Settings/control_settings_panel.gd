@@ -91,7 +91,8 @@ func _on_settings(settings: RocoEdgeControlSettings) -> void:
 
 
 func _on_failure(error: RocoEdgeRuntimeError) -> void:
-	var message := error.message()
+	var message := String(error.message())
+	if error.retryability() == RocoEdgeRuntimeError.RETRYABILITY_RETRYABLE: message += "（可重试）"
 	if compact: feedback_changed.emit(message)
 	$Panel/Status.text = "" if compact else message
 	_refresh()

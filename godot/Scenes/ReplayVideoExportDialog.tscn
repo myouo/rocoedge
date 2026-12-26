@@ -1,0 +1,645 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scripts/replay_video_export_dialog.gd" id="1_script"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktop.tres" id="2_light_theme"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktopDark.tres" id="3_dark_theme"]
+[ext_resource type="PackedScene" path="res://Scenes/DesktopDropdown.tscn" id="4_dropdown"]
+[ext_resource type="Theme" path="res://Themes/RecordingFileDialog.tres" id="5_dialog_theme"]
+
+[node name="ReplayVideoExportDialog" type="Control"]
+visible = false
+z_index = 41
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+oversampling_with_scale = 2
+theme = ExtResource("2_light_theme")
+script = ExtResource("1_script")
+light_theme = ExtResource("2_light_theme")
+dark_theme = ExtResource("3_dark_theme")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.02, 0.05, 0.10, 0.54)
+
+[node name="Card" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 40.0
+offset_right = 1290.0
+offset_bottom = 860.0
+mouse_filter = 0
+oversampling_with_scale = 2
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="Root" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Card/Root"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleBox" type="VBoxContainer" parent="Card/Root/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Card/Root/Header/TitleBox"]
+layout_mode = 2
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 20
+text = "导出回放视频（MP4）"
+
+[node name="Subtitle" type="Label" parent="Card/Root/Header/TitleBox"]
+layout_mode = 2
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+text = "后台独立进程确定性渲染（Godot MovieWriter + FFmpeg），不占用前台画面、零丢帧且包含完整音频"
+
+[node name="CloseBtn" type="Button" parent="Card/Root/Header"]
+custom_minimum_size = Vector2(76, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 14
+text = "关闭"
+
+[node name="HeaderSep" type="HSeparator" parent="Card/Root"]
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="Card/Root"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Form" type="VBoxContainer" parent="Card/Root/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="OutputCard" type="PanelContainer" parent="Card/Root/Scroll/Form"]
+layout_mode = 2
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="Body" type="VBoxContainer" parent="Card/Root/Scroll/Form/OutputCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PathRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/OutputCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/OutputCard/Body/PathRow"]
+custom_minimum_size = Vector2(132, 0)
+layout_mode = 2
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 15
+text = "输出文件路径"
+
+[node name="PathEdit" type="LineEdit" parent="Card/Root/Scroll/Form/OutputCard/Body/PathRow"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+placeholder_text = "选择保存的 .mp4 文件路径"
+
+[node name="BrowseBtn" type="Button" parent="Card/Root/Scroll/Form/OutputCard/Body/PathRow"]
+custom_minimum_size = Vector2(104, 36)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 14
+text = "选择位置…"
+
+[node name="Sep1" type="HSeparator" parent="Card/Root/Scroll/Form/OutputCard/Body"]
+layout_mode = 2
+
+[node name="ResolutionRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/OutputCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/OutputCard/Body/ResolutionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 15
+text = "输出分辨率"
+
+[node name="Control" parent="Card/Root/Scroll/Form/OutputCard/Body/ResolutionRow" instance=ExtResource("4_dropdown")]
+custom_minimum_size = Vector2(340, 38)
+layout_mode = 2
+items = PackedStringArray("720p（1280×720 · 省空间）", "1080p（1920×1080 · 推荐）", "1440p（2560×1440 · 2K 高清）")
+selected = 1
+
+[node name="SepFps" type="HSeparator" parent="Card/Root/Scroll/Form/OutputCard/Body"]
+layout_mode = 2
+
+[node name="FpsRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/OutputCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/OutputCard/Body/FpsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 15
+text = "视频帧率"
+
+[node name="Control" parent="Card/Root/Scroll/Form/OutputCard/Body/FpsRow" instance=ExtResource("4_dropdown")]
+custom_minimum_size = Vector2(340, 38)
+layout_mode = 2
+items = PackedStringArray("30 fps（流畅省体积 · 推荐）", "60 fps（高帧丝滑）")
+selected = 0
+
+[node name="Sep2" type="HSeparator" parent="Card/Root/Scroll/Form/OutputCard/Body"]
+layout_mode = 2
+
+[node name="BitrateRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/OutputCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/OutputCard/Body/BitrateRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 15
+text = "视频码率"
+
+[node name="Control" parent="Card/Root/Scroll/Form/OutputCard/Body/BitrateRow" instance=ExtResource("4_dropdown")]
+custom_minimum_size = Vector2(340, 38)
+layout_mode = 2
+items = PackedStringArray("低码率（2.5 Mbps · 体积小）", "中码率（5 Mbps · 均衡推荐）", "高码率（8 Mbps · 清晰锐利）", "超高码率（14 Mbps · 极清收藏）")
+selected = 1
+
+[node name="Sep4" type="HSeparator" parent="Card/Root/Scroll/Form/OutputCard/Body"]
+layout_mode = 2
+
+[node name="ThreadsRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/OutputCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/OutputCard/Body/ThreadsRow"]
+custom_minimum_size = Vector2(132, 0)
+layout_mode = 2
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 15
+text = "计算线程数"
+
+[node name="Slider" type="HSlider" parent="Card/Root/Scroll/Form/OutputCard/Body/ThreadsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 1.0
+max_value = 16.0
+step = 1.0
+value = 4.0
+
+[node name="Value" type="Label" parent="Card/Root/Scroll/Form/OutputCard/Body/ThreadsRow"]
+custom_minimum_size = Vector2(78, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+text = "4 线程"
+
+[node name="Sep5" type="HSeparator" parent="Card/Root/Scroll/Form/OutputCard/Body"]
+layout_mode = 2
+
+[node name="EstimateLabel" type="Label" parent="Card/Root/Scroll/Form/OutputCard/Body"]
+layout_mode = 2
+autowrap_mode = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 14
+text = "预估体积与耗时计算中…"
+
+[node name="ContentCard" type="PanelContainer" parent="Card/Root/Scroll/Form"]
+layout_mode = 2
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="Body" type="VBoxContainer" parent="Card/Root/Scroll/Form/ContentCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Card/Root/Scroll/Form/ContentCard/Body"]
+layout_mode = 2
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+text = "画面与宠物印记（Marks）配置"
+
+[node name="IncludeInspectorRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/ContentCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/ContentCard/Body/IncludeInspectorRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 15
+text = "包含透视面板（关闭则战斗画面 16:9 铺满全屏）"
+
+[node name="Control" type="Button" parent="Card/Root/Scroll/Form/ContentCard/Body/IncludeInspectorRow"]
+custom_minimum_size = Vector2(96, 34)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = true
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 14
+text = "已开启"
+
+[node name="IncludeBgmRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/ContentCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/ContentCard/Body/IncludeBgmRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 15
+text = "录制完整战斗音频（BGM + 技能音效）"
+
+[node name="Control" type="Button" parent="Card/Root/Scroll/Form/ContentCard/Body/IncludeBgmRow"]
+custom_minimum_size = Vector2(96, 34)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = true
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 14
+text = "已开启"
+
+[node name="BattleMarksRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/ContentCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/ContentCard/Body/BattleMarksRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 15
+text = "显示对战界面宠物印记（Marks）"
+
+[node name="Control" type="Button" parent="Card/Root/Scroll/Form/ContentCard/Body/BattleMarksRow"]
+custom_minimum_size = Vector2(96, 34)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = true
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 14
+text = "已开启"
+
+[node name="InspectorMarksRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/ContentCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/ContentCard/Body/InspectorMarksRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 15
+text = "显示透视界面宠物印记（Marks）"
+
+[node name="Control" type="Button" parent="Card/Root/Scroll/Form/ContentCard/Body/InspectorMarksRow"]
+custom_minimum_size = Vector2(96, 34)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = true
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 14
+text = "已开启"
+
+[node name="ClickCard" type="PanelContainer" parent="Card/Root/Scroll/Form"]
+layout_mode = 2
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="Body" type="VBoxContainer" parent="Card/Root/Scroll/Form/ClickCard"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="Card/Root/Scroll/Form/ClickCard/Body"]
+layout_mode = 2
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+text = "模拟点击与换宠参数（自动读取全局设置，可仅本次导出覆写）"
+
+[node name="EnableClickRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/ClickCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/ClickCard/Body/EnableClickRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 15
+text = "启用回放模拟点击（技能与换宠）"
+
+[node name="Control" type="Button" parent="Card/Root/Scroll/Form/ClickCard/Body/EnableClickRow"]
+custom_minimum_size = Vector2(96, 34)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = true
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 14
+text = "已开启"
+
+[node name="PetModeRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/ClickCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/ClickCard/Body/PetModeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 15
+text = "换宠延迟分布"
+
+[node name="Control" parent="Card/Root/Scroll/Form/ClickCard/Body/PetModeRow" instance=ExtResource("4_dropdown")]
+custom_minimum_size = Vector2(320, 38)
+layout_mode = 2
+items = PackedStringArray("固定值（常量分布）", "均匀分布 U(a, b)", "正态近似分布 N(μ, σ²)", "右偏分布 Beta(1, 2)（偏快）", "左偏分布 Beta(2, 1)（偏慢）")
+selected = 0
+
+[node name="PetFixedRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/ClickCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/ClickCard/Body/PetFixedRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 14
+text = "换宠固定延迟"
+
+[node name="Slider" type="HSlider" parent="Card/Root/Scroll/Form/ClickCard/Body/PetFixedRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 100.0
+max_value = 3000.0
+step = 50.0
+value = 600.0
+
+[node name="Value" type="Label" parent="Card/Root/Scroll/Form/ClickCard/Body/PetFixedRow"]
+custom_minimum_size = Vector2(78, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+text = "600 ms"
+
+[node name="PetRangeRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/ClickCard/Body"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/ClickCard/Body/PetRangeRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 14
+text = "换宠随机区间 [a, b]"
+
+[node name="MinSlider" type="HSlider" parent="Card/Root/Scroll/Form/ClickCard/Body/PetRangeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 100.0
+max_value = 3000.0
+step = 50.0
+value = 400.0
+
+[node name="MaxSlider" type="HSlider" parent="Card/Root/Scroll/Form/ClickCard/Body/PetRangeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 100.0
+max_value = 3000.0
+step = 50.0
+value = 900.0
+
+[node name="Value" type="Label" parent="Card/Root/Scroll/Form/ClickCard/Body/PetRangeRow"]
+custom_minimum_size = Vector2(118, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+text = "400~900 ms"
+
+[node name="SkillModeRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/ClickCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/ClickCard/Body/SkillModeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 15
+text = "出技能后延迟分布"
+
+[node name="Control" parent="Card/Root/Scroll/Form/ClickCard/Body/SkillModeRow" instance=ExtResource("4_dropdown")]
+custom_minimum_size = Vector2(320, 38)
+layout_mode = 2
+items = PackedStringArray("固定值（常量分布）", "均匀分布 U(a, b)", "正态近似分布 N(μ, σ²)", "右偏分布 Beta(1, 2)（偏快）", "左偏分布 Beta(2, 1)（偏慢）")
+selected = 0
+
+[node name="SkillFixedRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/ClickCard/Body"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/ClickCard/Body/SkillFixedRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 14
+text = "出技能后固定延迟"
+
+[node name="Slider" type="HSlider" parent="Card/Root/Scroll/Form/ClickCard/Body/SkillFixedRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 3000.0
+step = 50.0
+value = 600.0
+
+[node name="Value" type="Label" parent="Card/Root/Scroll/Form/ClickCard/Body/SkillFixedRow"]
+custom_minimum_size = Vector2(78, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+text = "600 ms"
+
+[node name="SkillRangeRow" type="HBoxContainer" parent="Card/Root/Scroll/Form/ClickCard/Body"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="Card/Root/Scroll/Form/ClickCard/Body/SkillRangeRow"]
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 14
+text = "出技能后随机区间 [a, b]"
+
+[node name="MinSlider" type="HSlider" parent="Card/Root/Scroll/Form/ClickCard/Body/SkillRangeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 3000.0
+step = 50.0
+value = 400.0
+
+[node name="MaxSlider" type="HSlider" parent="Card/Root/Scroll/Form/ClickCard/Body/SkillRangeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.0
+max_value = 3000.0
+step = 50.0
+value = 900.0
+
+[node name="Value" type="Label" parent="Card/Root/Scroll/Form/ClickCard/Body/SkillRangeRow"]
+custom_minimum_size = Vector2(118, 0)
+layout_mode = 2
+horizontal_alignment = 2
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+text = "400~900 ms"
+
+[node name="StatusLabel" type="Label" parent="Card/Root"]
+layout_mode = 2
+autowrap_mode = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 14
+text = ""
+
+[node name="Footer" type="HBoxContainer" parent="Card/Root"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="CancelBtn" type="Button" parent="Card/Root/Footer"]
+custom_minimum_size = Vector2(108, 38)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 15
+text = "取消"
+
+[node name="StartBtn" type="Button" parent="Card/Root/Footer"]
+custom_minimum_size = Vector2(144, 38)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 15
+text = "开始导出"
+
+[node name="ProgressBanner" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 430.0
+offset_top = 18.0
+offset_right = 1170.0
+offset_bottom = 112.0
+mouse_filter = 0
+oversampling_with_scale = 2
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="VBox" type="VBoxContainer" parent="ProgressBanner"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopRow" type="HBoxContainer" parent="ProgressBanner/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Text" type="Label" parent="ProgressBanner/VBox/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 14
+text = "正在导出回放视频…"
+
+[node name="CollapseBtn" type="Button" parent="ProgressBanner/VBox/TopRow"]
+custom_minimum_size = Vector2(110, 30)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 13
+text = "收起悬浮条"
+
+[node name="StopBtn" type="Button" parent="ProgressBanner/VBox/TopRow"]
+custom_minimum_size = Vector2(84, 30)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 13
+text = "取消导出"
+
+[node name="Bar" type="ProgressBar" parent="ProgressBanner/VBox"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="FloatingPill" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 1280.0
+offset_top = 18.0
+offset_right = 1582.0
+offset_bottom = 66.0
+mouse_filter = 0
+oversampling_with_scale = 2
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="Row" type="HBoxContainer" parent="FloatingPill"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Text" type="Label" parent="FloatingPill/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 13
+text = "导出 0%"
+
+[node name="ExpandBtn" type="Button" parent="FloatingPill/Row"]
+custom_minimum_size = Vector2(56, 28)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 12
+text = "展开"
+
+[node name="StopBtn" type="Button" parent="FloatingPill/Row"]
+custom_minimum_size = Vector2(56, 28)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"InspectorActionButton"
+theme_override_font_sizes/font_size = 12
+text = "取消"
+
+[node name="SaveDialog" type="FileDialog" parent="."]
+title = "选择视频保存路径"
+size = Vector2i(900, 560)
+file_mode = 4
+access = 2
+theme = ExtResource("5_dialog_theme")
+filters = PackedStringArray("*.mp4 ; MP4 视频文件")
+use_native_dialog = false

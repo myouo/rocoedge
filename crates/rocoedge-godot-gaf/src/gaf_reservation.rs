@@ -9,14 +9,14 @@ use std::{
     sync::{Arc, Mutex, MutexGuard, Weak},
 };
 
-pub(crate) const MAX_GAF_RESERVATION_OWNERS: usize = 8;
-pub(crate) const MAX_GAF_HORIZON_KEYS: usize = 12;
+pub const MAX_GAF_RESERVATION_OWNERS: usize = 8;
+pub const MAX_GAF_HORIZON_KEYS: usize = 12;
 
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
-pub(crate) struct GafReservationOwnerId(u64);
+pub struct GafReservationOwnerId(u64);
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub(crate) enum GafReservationError {
+pub enum GafReservationError {
     OwnerCapacity,
     OwnerIdExhausted,
     HorizonCapacity,
@@ -36,9 +36,9 @@ struct ReservationState {
 }
 
 #[derive(Debug, PartialEq, Eq)]
-pub(crate) struct DeferredGafAliasPurge {
-    pub(crate) alias: String,
-    pub(crate) content_identity: String,
+pub struct DeferredGafAliasPurge {
+    pub alias: String,
+    pub content_identity: String,
 }
 
 impl Default for ReservationState {
@@ -52,7 +52,7 @@ impl Default for ReservationState {
 }
 
 /// The host cache owns only this weak owner index, never the owner's resources.
-pub(crate) struct GafReservationBook {
+pub struct GafReservationBook {
     state: Arc<Mutex<ReservationState>>,
 }
 
@@ -78,7 +78,7 @@ impl GafReservationBook {
 
     /// Open one RAII owner. Its strong metadata token owns the horizon; the
     /// cache keeps only a Weak index and therefore cannot extend that lifetime.
-    pub(crate) fn open_owner(&self) -> Result<GafReservationLease, GafReservationError> {
+    pub fn open_owner(&self) -> Result<GafReservationLease, GafReservationError> {
         let mut state = self.lock();
         Self::prune_expired(&mut state);
         if state.owners.len() >= MAX_GAF_RESERVATION_OWNERS {
@@ -101,7 +101,7 @@ impl GafReservationBook {
     }
 
     #[cfg(test)]
-    pub(crate) fn alias_is_reserved(&self, alias: &str) -> bool {
+    pub fn alias_is_reserved(&self, alias: &str) -> bool {
         let mut state = self.lock();
         Self::prune_expired(&mut state);
         state.owners.iter().any(|weak_owner| {
@@ -111,7 +111,7 @@ impl GafReservationBook {
         })
     }
 
-    pub(crate) fn content_is_reserved(
+    pub fn content_is_reserved(
         &self,
         aliases: &BTreeMap<String, String>,
         content_identity: &str,
@@ -131,7 +131,7 @@ impl GafReservationBook {
     /// Defer a global immutable-alias purge while any live owner horizon still
     /// references the alias. The caller purges it after a later reconciliation.
     /// Returns true when the caller must leave the alias mapping in place.
-    pub(crate) fn defer_alias_purge(&self, alias: &str, content_identity: Option<&str>) -> bool {
+    pub fn defer_alias_purge(&self, alias: &str, content_identity: Option<&str>) -> bool {
         let mut state = self.lock();
         Self::prune_expired(&mut state);
         let reserved = state.owners.iter().any(|weak_owner| {
@@ -153,7 +153,7 @@ impl GafReservationBook {
 
     /// Return purges whose last weak-indexed owner has dropped or replaced its
     /// horizon. The cache performs the actual alias/content removal.
-    pub(crate) fn take_unreserved_purges(&self) -> Vec<DeferredGafAliasPurge> {
+    pub fn take_unreserved_purges(&self) -> Vec<DeferredGafAliasPurge> {
         let mut state = self.lock();
         Self::prune_expired(&mut state);
         let ready: Vec<DeferredGafAliasPurge> = state
@@ -179,7 +179,7 @@ impl GafReservationBook {
 
     /// Cache teardown invalidates still-live handles. The id counter is not reset,
     /// so a stale token can never bind a later owner by identity reuse.
-    pub(crate) fn clear(&self) {
+    pub fn clear(&self) {
         let mut state = self.lock();
         state.owners.clear();
         state.pending_alias_purges.clear();
@@ -202,18 +202,18 @@ fn lock_aliases(aliases: &Mutex<BTreeSet<String>>) -> std::sync::MutexGuard<'_, 
 
 /// Strong metadata handle held by exactly one GAF resource owner. Dropping it
 /// retires the horizon; it contains no bundle and does not charge media bytes.
-pub(crate) struct GafReservationLease {
+pub struct GafReservationLease {
     owner: Option<Arc<OwnerState>>,
     book: Weak<Mutex<ReservationState>>,
 }
 
 impl GafReservationLease {
     #[cfg(test)]
-    pub(crate) fn owner_id(&self) -> Option<GafReservationOwnerId> {
+    pub fn owner_id(&self) -> Option<GafReservationOwnerId> {
         self.owner.as_ref().map(|owner| owner.id)
     }
 
-    pub(crate) fn is_valid(&self) -> bool {
+    pub fn is_valid(&self) -> bool {
         let Some(owner) = self.owner.as_ref() else {
             return false;
         };
@@ -233,7 +233,7 @@ impl GafReservationLease {
 
     /// Atomically replace this owner's bounded alias horizon. On any error, the
     /// previous set remains untouched.
-    pub(crate) fn replace_horizon(
+    pub fn replace_horizon(
         &mut self,
         aliases: &[String],
     ) -> Result<(), GafReservationError> {
@@ -272,7 +272,7 @@ impl GafReservationLease {
     }
 
     /// Explicit reset path; Drop remains the fallback lifecycle owner.
-    pub(crate) fn release(&mut self) {
+    pub fn release(&mut self) {
         self.owner = None;
     }
 }

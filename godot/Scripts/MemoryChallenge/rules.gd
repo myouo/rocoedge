@@ -1,31 +1,22 @@
 extends RefCounted
 class_name RocoEdgeMemoryChallengeRules
 
-## 回忆挑战赛里不依赖场景节点的规则：官方文案、槽位的 `canfight` 表、禁赛名单与计数格式。
+## 回忆挑战赛里不依赖场景节点的规则：官方文案、禁赛名单与计数格式。
 ##
-## 文案逐条取自活动 `Config.as` 与 `SpiritItem.as`，不是这一版另写的说法；`canfight` 的六个
-## 取值就是官方 `if/else` 的六条分支，服务端给不认识的值时按「不可上阵」处理而不是当作正常。
+## 文案逐条取自活动 `Config.as` 与 `SpiritItem.as`，不是这一版另写的说法；槽位资格原因、
+## 重复标记与阵容是否可参赛由共享应用层投影给出，窗口不再自行解释 `canfight` 数值。
 
 ## 活动配置在运行时不经过端口：归档副本已连同来源与摘要锁进仓库，由生成器投影成表。
 const CONDITIONS := preload("res://Scripts/MemoryChallenge/conditions.gd")
 
 const TITLE := "回忆挑战赛"
 
-## `Config.WORDS_*`，键是服务端的 `canfight`。
-const CANFIGHT_TEXT := {
-	1: "重伤宠物不能上阵！",
-	2: "仅可携带编号为1~1700的宠物参赛。",
-	3: "禁用的宠物不能上阵！",
-	4: "宠物携带禁用的技能不能上阵！",
-	5: "需要6只100宠物方可参与！",
-}
 ## 窗口外四周的端口暗底权重。窗口自己的 `panel_0/c1` 已经是 60% 黑；四个浮层（禁赛、规则、
 ## 商店、匹配）也各自带一整片 60% 黑，官方客户端在 960×560 上等于整屏再压暗一层。端口的
 ## 边缘环因此跟着当前最上层浮层切换权重，两层 60% 叠起来是 `1 - 0.4² = 0.84`。
 const DIM_WEIGHT := 0.6
 const DIM_MODAL_WEIGHT := 0.84
 
-const READY := 0
 const WORDS_SPIRIT_REPEAT := "相同的宠物不能一起上阵！"
 const WORDS_NONE := "无"
 const WORDS_START_SHORT := "上阵宠物数量不足，需要携带6只宠物"
@@ -48,20 +39,12 @@ const RECOVERY_NON_VIP_TIP := "非VIP玩家无法一键恢复所有宠物的HP�
 const RECOVERY_DONE := "成功恢复所有宠物的HP和PP"
 const RECOVERY_BUSY_TIP := "一键恢复请求未能提交，请稍后重试。"
 
-## 六个槽位是 `CtlList02(res.list, 6)` 的固定数量。
+## 六个槽位是 `CtlList02(res.list, 6)` 的固定界面数量；满员与可参赛结论读共享回包事实。
 const SLOT_COUNT := 6
 
 ## 一条没有官方名字的禁赛名单项。查不到静态资料时显示 id，不猜名字。
 static func unnamed(id: int) -> String:
 	return "#%d" % id
-
-
-static func eligibility_tip(code: int) -> String:
-	return String(CANFIGHT_TEXT.get(code, "该宠物不能上阵！"))
-
-
-static func ready(code: int) -> bool:
-	return code == READY
 
 
 ## `resp.winTimes + "/" + resp.times`。

@@ -3,8 +3,8 @@ class_name RocoEdgeMarketRoutes
 
 
 ## The 洛克贝集市 route table and every node-free rule: the two first-level entries, the two
-## sub-bars, the local page size, and the limit, countdown and icon decisions. The window
-## holds the one state; nothing here reads or writes a node.
+## sub-bars, the local page size, and the limit and countdown decisions. The window holds the
+## one state; nothing here reads or writes a node.
 ##
 ## The two first-level entries, top to bottom. A `const` cannot hold records and
 ## process-lifetime state would outlive every window, so each caller gets its own copy.
@@ -22,13 +22,6 @@ static func bars() -> Array[RocoEdgeCatalogBar]:
 		RocoEdgeCatalogBar.new("BarAvatar", 0, [0, 1]),
 		RocoEdgeCatalogBar.new("BarBag", 1, [0, 1]),
 	]
-
-## The icon loaders, numbered as `RocoEdgeMarketItem.ICON_*`. Unlike the 钻石商城 there is no
-## 炫装 fork on this leg: 6 and 7 also travel through the plain item loader.
-const ICON_SPIRIT_IDOL := 0
-const ICON_ITEM := 1
-const ICON_EQUIPMENT := 2
-const ICON_FURNITURE := 3
 
 
 ## The sub-bar a first-level entry shows.
@@ -88,7 +81,7 @@ static func limit_line(entry: RocoEdgeCatalogMarketEntryCard) -> String:
 ## which is not a remaining span. The window copies the client rather than correcting it.
 static func suit_time_line(entry: RocoEdgeCatalogMarketEntryCard) -> String:
 	var shown := entry.presentation()
-	if shown.hot != 2:
+	if not shown.limited_time:
 		return ""
 	var parts := Time.get_datetime_dict_from_unix_time(
 		shown.end + int(Time.get_time_zone_from_system().bias) * 60)
@@ -100,17 +93,3 @@ static func suit_time_line(entry: RocoEdgeCatalogMarketEntryCard) -> String:
 static func chosen_totals(parts: Array[RocoEdgeCatalogMarketComponentCard],
 		chosen: Dictionary[int, bool]) -> RocoEdgeCatalogTotals.PartsTotals:
 	return RocoEdgeCatalogTotals.chosen_components(parts, chosen)
-
-
-## The market leg has no 炫装 fork: 6 and 7 are plain items.
-static func icon_key(icon_kind: int, icon_id: int) -> RocoEdgeResourceKey:
-	match icon_kind:
-		ICON_SPIRIT_IDOL:
-			return RocoEdgeResourceKey.spirit_icon(icon_id)
-		ICON_ITEM:
-			return RocoEdgeResourceKey.item_icon(icon_id)
-		ICON_EQUIPMENT:
-			return RocoEdgeResourceKey.equipment_icon(icon_id)
-		ICON_FURNITURE:
-			return RocoEdgeResourceKey.furniture_icon(icon_id)
-	return null

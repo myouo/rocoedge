@@ -22,7 +22,7 @@ class_name RocoEdgeOfficialNodes
 ## alone, which is the order H5's builtin `ui-sprite` uses for its own `IS_GRAY`, and the two agree
 ## on every sprite whose colour is baked into its texture. They part company on a `Label`, whose
 ## colour is the tint: see `set_gray`.
-const GRAY_SHADER := preload("res://Assets/Shaders/h5_sprite_gray.gdshader")
+const GRAY_MATERIAL: ShaderMaterial = preload("res://Assets/Shaders/h5_sprite_gray.tres")
 
 
 static func set_visible(root: Node, path: String, shown: bool) -> void:
@@ -81,28 +81,24 @@ static func face_drawings(face: Control) -> Array[CanvasItem]:
 
 ## The 置灰 the activity framework puts on a face the player cannot act on --
 ## `ButtonHelper.setButtonGray`, a desaturating `ColorMatrixFilter` and `enabled = false` together.
-## The material comes grey from here and `set_gray` is the whole of the answer afterwards.
-##
-## One material per face and never one shared instance: the parameter is what says grey, so faces
-## carrying the same material would all take the last one's answer.
+## Because `set_gray` clears `material` to `null` whenever `gray == false`, the
+## active material is immutable (`grayscale = true`) and safely shared across
+## every grayed face so Godot can keep 2D batching intact.
 static func gray_material() -> ShaderMaterial:
-	var grey := ShaderMaterial.new()
-	grey.shader = GRAY_SHADER
-	grey.set_shader_parameter("grayscale", false)
-	return grey
+	return GRAY_MATERIAL
 
 
 ## The half of 置灰 a reply can change. Dropping the material is the whole of "not grey" -- the
-## shader's other branch is the identity -- so the parameter only has to be right on the way in.
+## shader's other branch is the identity -- so the shared material stays fixed at `grayscale = true`.
 ##
 ## What this cannot reach is a `Label`: its colour arrives as a vertex tint and the shader converts
 ## the sampled RGB first, which is H5's own order for the flag it copies. So a face greys its plate
 ## and keeps the ink of the word on it, the way the 在线时长窗口's icons keep their `X1` numbers.
 static func set_gray(material: ShaderMaterial, drawings: Array[CanvasItem], gray: bool) -> void:
-	material.set_shader_parameter("grayscale", gray)
 	var applied: Material = material if gray else null
 	for node: CanvasItem in drawings:
-		(node as CanvasItem).material = applied
+		if (node as CanvasItem).material != applied:
+			(node as CanvasItem).material = applied
 
 
 ## Publish one frame of a plate: `Frame1..N` under it, one of them drawn at a time. The projector

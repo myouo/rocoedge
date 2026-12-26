@@ -209,17 +209,9 @@ func _render(equipment: Array[RocoEdgePetEquipment]) -> void:
 	fields.effort_magic_defense.text = str(efforts.magic_defense())
 	fields.effort_speed.text = str(efforts.speed())
 	for attribute: RocoEdgeCombatAttribute in _pet.equipment_attributes(equipment):
-		match str(attribute.key):
-			"Hp": RocoEdgeBagAttributePresenter.render(attribute, fields.stats_hp)
-			"Attack": RocoEdgeBagAttributePresenter.render(attribute, fields.stats_attack)
-			"Defense": RocoEdgeBagAttributePresenter.render(attribute, fields.stats_defense)
-			"MagicAttack": RocoEdgeBagAttributePresenter.render(attribute, fields.stats_magic_attack)
-			"MagicDefense": RocoEdgeBagAttributePresenter.render(attribute, fields.stats_magic_defense)
-			"Speed": RocoEdgeBagAttributePresenter.render(attribute, fields.stats_speed)
-			"Hit": RocoEdgeBagAttributePresenter.render(attribute, fields.hit)
-			"Dodge": RocoEdgeBagAttributePresenter.render(attribute, fields.dodge)
-			"Critical": RocoEdgeBagAttributePresenter.render(attribute, fields.critical)
-			"CriticalResist": RocoEdgeBagAttributePresenter.render(attribute, fields.critical_resist)
+		var field: RichTextLabel = _attribute_field(int(attribute.kind()))
+		if field != null:
+			RocoEdgeBagAttributePresenter.render(attribute, field)
 	var sex := int(_pet.sex())
 	_show_sex(sex)
 	match sex:
@@ -231,6 +223,22 @@ func _render(equipment: Array[RocoEdgePetEquipment]) -> void:
 	_show_intimacy(int(_pet.intimacy_kind()))
 	_render_elements()
 	RocoEdgeOfficialTextureButton.set_disabled_state(_training, _busy or _pet == null)
+
+
+func _attribute_field(kind: int) -> RichTextLabel:
+	match kind:
+		RocoEdgeEquipmentAttribute.ENERGY: return _fields.stats_hp
+		RocoEdgeEquipmentAttribute.PHYSICAL_ATTACK: return _fields.stats_attack
+		RocoEdgeEquipmentAttribute.PHYSICAL_DEFENSE: return _fields.stats_defense
+		RocoEdgeEquipmentAttribute.MAGIC_ATTACK: return _fields.stats_magic_attack
+		RocoEdgeEquipmentAttribute.MAGIC_DEFENSE: return _fields.stats_magic_defense
+		RocoEdgeEquipmentAttribute.SPEED: return _fields.stats_speed
+		RocoEdgeEquipmentAttribute.ACCURACY: return _fields.hit
+		RocoEdgeEquipmentAttribute.EVASION: return _fields.dodge
+		RocoEdgeEquipmentAttribute.CRITICAL: return _fields.critical
+		RocoEdgeEquipmentAttribute.CRITICAL_RESISTANCE: return _fields.critical_resist
+	push_warning("Unknown equipment attribute row %d" % kind)
+	return null
 
 
 func _render_experience(label: Label) -> void:
@@ -277,11 +285,10 @@ static func intimacy_value_text(kind: int, value: int) -> String:
 	return ""
 
 
-## A named relationship states its name; the partial and unmodeled kinds fall back to
-## the closeness. The shared bag rules own the words so the allocation panel and this
-## badge cannot drift apart.
-static func intimacy_tooltip(kind: int, value: int) -> String:
-	return RULES.intimacy_tooltip(kind, value)
+## A named relationship states its shared label; the partial and unmodeled kinds fall
+## back to the closeness.
+static func intimacy_tooltip(label: String, value: int) -> String:
+	return RULES.intimacy_tooltip(label, value)
 
 
 func _show_intimacy(kind: int) -> void:
@@ -289,7 +296,7 @@ func _show_intimacy(kind: int) -> void:
 	for node_name: String in INTIMACY_NODES.values():
 		(_intimacy.get_node(node_name) as TextureRect).visible = node_name == INTIMACY_NODES[shown]
 	_intimacy_value.text = intimacy_value_text(kind, _pet.intimacy_value())
-	_intimacy.tooltip_text = intimacy_tooltip(kind, _pet.intimacy_value())
+	_intimacy.tooltip_text = intimacy_tooltip(str(_pet.intimacy_label()), _pet.intimacy_value())
 	_intimacy_hit.tooltip_text = _intimacy.tooltip_text
 	_intimacy_hit.disabled = false
 

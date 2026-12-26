@@ -193,7 +193,8 @@ func set_map_caption(scenes: Array[RocoEdgeQuickScene], force := false) -> void:
 
 ## 动作区的可用性：控件状态全部由这里决定，协调器只提交宿主与窗口的输入。
 func render_actions(state: ActionState, maintenance: RocoEdgeQuickActionsMaintenance,
-		navigation: RocoEdgeQuickActionsNavigation, multi_hp := false) -> void:
+		navigation: RocoEdgeQuickActionsNavigation, multi_hp: bool,
+		hp_preview: RocoEdgeQuickHpDrainPreview) -> void:
 	var available := not state.external_blocked and state.online and state.snapshot != null \
 		and not state.pending and not state.combat_blocked and not state.snapshot.busy()
 	_view.theatre.disabled = not available
@@ -234,24 +235,20 @@ func render_actions(state: ActionState, maintenance: RocoEdgeQuickActionsMainten
 	_view.hp_potion_choice.visible = state.hp_section
 	_view.hp_mode.disabled = not available
 	_view.hp_second_choice.disabled = not available
-	var living := maintenance.living_count()
-	var required := 3 if state.pair else 2
 	var potion_index := _view.hp_potion_choice.selected
-	var potion_ready := maintenance.potion_ready(potion_index, state.pair)
 	_view.hp_potion_choice.tooltip_text = "压血后，每只目标使用 1 瓶所选药剂"
-	var already_zero := maintenance.hp_targets_already_zero(state.pair)
-	_view.hp_button.disabled = not available or not maintenance.targets_ready(state.pair) or (not already_zero and living < required) or maintenance.remembered_potion_missing() or not potion_ready
+	var hp_ready := hp_preview != null and hp_preview.ready()
+	_view.hp_button.disabled = not available or not hp_ready
 	_view.hp_button.text = "开始双宠压血" if state.pair else "开始压血"
-	if not potion_ready:
-		_view.hp_button.tooltip_text = "所选药剂库存不足，每只目标需要 1 瓶"
-	elif already_zero:
+	if hp_preview == null or not hp_ready:
+		_view.hp_button.tooltip_text = String(hp_preview.message()) if hp_preview != null else "压血选择尚未就绪"
+	elif hp_preview.already_zero():
 		_view.hp_button.tooltip_text = "目标已为 0 HP，跳过战斗并使用所选药剂" if potion_index > 0 else "目标已为 0 HP，无需操作"
 	else:
-		_view.hp_button.tooltip_text = "背包至少需要 %d 只存活宠物，其中 1 只用于逃跑" % required
+		_view.hp_button.tooltip_text = "背包至少需要 %d 只存活宠物，其中 1 只用于逃跑" % hp_preview.required_living()
 	if multi_hp:
 		var targets := maintenance.hp_targets()
-		var problem := maintenance.multi_hp_problem(potion_index)
-		_view.hp_button.disabled = not available or not problem.is_empty()
+		_view.hp_button.disabled = not available or not hp_ready
 		_view.hp_button.text = "开始压血 · %d 只" % targets.size() if not targets.is_empty() else "开始压血"
-		_view.hp_button.tooltip_text = problem
+		_view.hp_button.tooltip_text = "" if hp_preview == null or hp_ready else String(hp_preview.message())
 	_view.pp_button.disabled = not ready or pp <= int(_view.target_pp.value)

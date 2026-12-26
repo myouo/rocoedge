@@ -11,6 +11,7 @@ mouse_filter = 0
 clip_contents = true
 theme = ExtResource("theme")
 theme_type_variation = &"InspectorTooltipPanel"
+oversampling_with_scale = 2
 script = ExtResource("script")
 adaptive_desktop = true
 

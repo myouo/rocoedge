@@ -45,13 +45,20 @@ func bind(scene_player: Node2D, allow_fixture: bool) -> bool:
 
 func connect_receipts(on_frame: Callable, on_settled: Callable, on_failed: Callable) -> void:
 	if _fixture:
-		node.connect(&"frame_confirmed", on_frame, CONNECT_DEFERRED)
-		node.connect(&"playback_settled", on_settled, CONNECT_DEFERRED)
-		node.connect(&"playback_failed", on_failed, CONNECT_DEFERRED)
+		_connect_fixture_signal(&"frame_confirmed", on_frame)
+		_connect_fixture_signal(&"playback_settled", on_settled)
+		_connect_fixture_signal(&"playback_failed", on_failed)
 		return
-	_native.frame_confirmed.connect(on_frame, CONNECT_DEFERRED)
-	_native.playback_settled.connect(on_settled, CONNECT_DEFERRED)
-	_native.playback_failed.connect(on_failed, CONNECT_DEFERRED)
+	if not _native.frame_confirmed.is_connected(on_frame):
+		_native.frame_confirmed.connect(on_frame, CONNECT_DEFERRED)
+	if not _native.playback_settled.is_connected(on_settled):
+		_native.playback_settled.connect(on_settled, CONNECT_DEFERRED)
+	if not _native.playback_failed.is_connected(on_failed):
+		_native.playback_failed.connect(on_failed, CONNECT_DEFERRED)
+
+func _connect_fixture_signal(signal_name: StringName, callback: Callable) -> void:
+	if not node.is_connected(signal_name, callback):
+		node.connect(signal_name, callback, CONNECT_DEFERRED)
 
 func initialize_bundle(bundle: Object, linkage: String, sequence: String) -> bool:
 	if _fixture: return bool(node.call("initialize_bundle", bundle, linkage, sequence))
@@ -133,3 +140,7 @@ func reset_asset() -> void:
 func clear_hit_flash() -> void:
 	if _fixture: node.set("hit_flash_strength", 0.0)
 	else: _native.hit_flash_strength = 0.0
+
+func trim_idle_surfaces() -> void:
+	if not _fixture and _native != null:
+		_native.trim_idle_surfaces()

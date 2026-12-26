@@ -3,18 +3,16 @@ class_name RocoEdgeBagTalentRefreshAssistantPanel
 
 ## The bag's 培养 window: the RocoAI talent-refresh page over one selected pet.
 ##
-## The host still performs one refresh per command; this panel owns the batch --
-## the item stock, the two stop rules, the retry between commands, the stop
-## request, the explicit confirmation that overrides a stop rule already satisfied
-## at Start, and the result log. `official_bag` forwards the host's result and
-## failure signals here, because the same signals also carry the single-item
-## flow whose official result dialog must stay untouched.
+## The shared Rust backend owns the batch loop, live inventory/position guards,
+## stop-rule evaluation, cooperative cancellation and live progress pushes; this
+## panel owns only the widgets, integer form parsing, explicit confirmation when
+## the pet already satisfies the stop rule at Start, and the rolling log view.
+## Presets, defaults, limits and validation errors come from the shared rules.
 
 signal activity_changed
 signal inventory_refresh_requested
 
 const LOG_LIMIT := 200
-const PENDING_LIMIT := 40
 
 const RULES = preload("res://Scripts/Bag/talent_refresh_rules.gd")
 
@@ -35,17 +33,6 @@ class StatRow:
 	var maximum: LineEdit
 	var direction: RocoEdgeOfficialTextureButton
 	var weight: RocoEdgeOfficialTextureButton
-
-
-class RowLimits:
-	var minimum: int
-	var maximum: int
-	var valid: bool
-
-	func _init(low := -1, high := -1) -> void:
-		minimum = low
-		maximum = high
-		valid = low >= 0
 
 
 class View:
@@ -83,31 +70,38 @@ class View:
 
 
 var _view: View
+# dynamic: the host boundary is Variant so headless checks can bind a fake host.
 var _host: Variant = null
 var _pet: RocoEdgeSpirit = null
 var _spirit_id := 0
 var _caught_time := 0
-var _submitted_index := 0
-var _item_key := RULES.ItemKey.GUOER
+var _item_key := RocoEdgeTalentRefreshItem.GUOER
 var _algorithm := RULES.Algorithm.RANGE
-var _max_attempts := RULES.DEFAULT_MAX_ATTEMPTS
+var _max_attempts: int = RULES.default_max_attempts()
 var _attempts_edited := false
-var _margin := RULES.DEFAULT_STOP_MARGIN
+var _margin: int = RULES.default_stop_margin()
 var _ranges: Array[RocoEdgeBagTalentRefreshRules.TalentRange] = []
 var _preferences: Array[RocoEdgeBagTalentRefreshRules.TalentPreference] = []
-var _thresholds := PackedInt64Array()
 var _effective_margin := 0
 var _counts: Dictionary[int, int] = {}
 var _stock := 0
 var _attempts := 0
-var _sent_attempt := false
-var _waiting := false
+var _logged_attempt := 0
 var _running := false
+var _attach_running := false
 var _stop_requested := false
 var _closed_while_running := false
-var _pending_ticks := 0
-var _launch_pending := false
 var _confirming_satisfied := false
+var _run_request_id := 0
+var _cancel_request_id := 0
+var _status_request_id := 0
+var _active_run_id := 0
+var _finished_run_id := 0
+const MAX_STATUS_RETRIES := 3
+const STATUS_RETRY_DELAY_SEC := 1.0
+
+var _stale_run_barrier := false
+var _status_retry_count := 0
 var _last_values := PackedInt32Array()
 var _log_lines: Array[String] = []
 var _rendering := false
@@ -115,10 +109,11 @@ var _rendering := false
 
 func _ready() -> void:
 	_view = _bind_view()
-	_counts[RULES.ItemKey.GUOER] = 0
-	_counts[RULES.ItemKey.HAPPY] = 0
+	_view.attempts.max_length = str(RULES.max_attempts_limit()).length()
+	_view.margin_slider.max_value = float(RULES.stop_margin_cap())
+	_counts[RocoEdgeTalentRefreshItem.GUOER] = 0
+	_counts[RocoEdgeTalentRefreshItem.HAPPY] = 0
 	_view.close.pressed.connect(close)
-	_view.retry.timeout.connect(_on_retry_timeout)
 	for key in _view.items:
 		var card: ItemCard = _view.items[key]
 		card.button.pressed.connect(_on_item_pressed.bind(key))
@@ -131,6 +126,7 @@ func _ready() -> void:
 	_view.stop.pressed.connect(stop)
 	_view.satisfied_confirmation.confirmed.connect(_on_confirm_satisfied)
 	_view.satisfied_confirmation.cancelled.connect(_on_cancel_satisfied)
+	_view.retry.timeout.connect(_on_status_retry_timeout)
 	for row in _view.rows:
 		row.minimum.text_changed.connect(_on_range_changed.bind(row.index, true))
 		row.maximum.text_changed.connect(_on_range_changed.bind(row.index, false))
@@ -139,9 +135,8 @@ func _ready() -> void:
 	_render()
 
 
-## The panel has no business host signals of its own: the bag forwards the one
-## result and failure it already routes, so a single-item refresh keeps its old
-## result dialog. Binding here only hands the asset slots their host.
+## Hands the host to the asset slots; the bag forwards the typed batch signals
+## and failures here.
 func bind(runtime_host: Variant) -> void:
 	if _host == runtime_host:
 		return
@@ -155,7 +150,20 @@ func bind(runtime_host: Variant) -> void:
 
 
 func has_active_batch() -> bool:
-	return _running
+	return _running or _attach_running
+
+
+func on_session_disconnected() -> void:
+	if has_active_batch():
+		_finish_error("会话已断开", _attempts > 0)
+	else:
+		_run_request_id = 0
+		_cancel_request_id = 0
+		_status_request_id = 0
+		_render()
+	_active_run_id = 0
+	_finished_run_id = 0
+	_stale_run_barrier = false
 
 
 func open(pet: RocoEdgeSpirit, pet_name: String, items: Array[RocoEdgePetItem]) -> void:
@@ -165,26 +173,20 @@ func open(pet: RocoEdgeSpirit, pet_name: String, items: Array[RocoEdgePetItem]) 
 	_pet = pet
 	_spirit_id = pet.id()
 	_caught_time = pet.caught_time()
-	_submitted_index = pet.bag_index()
-	_item_key = RULES.ItemKey.GUOER
+	_item_key = RocoEdgeTalentRefreshItem.GUOER
 	_algorithm = RULES.Algorithm.RANGE
-	_max_attempts = RULES.DEFAULT_MAX_ATTEMPTS
+	_max_attempts = RULES.default_max_attempts()
 	_attempts_edited = false
-	_margin = RULES.DEFAULT_STOP_MARGIN
+	_margin = RULES.default_stop_margin()
 	_last_values = RULES.current_talents(pet)
 	_preferences = RULES.default_preferences()
 	_ranges = RULES.ranges_for(RULES.item_preset(_item_key), _last_values)
-	_thresholds = PackedInt64Array()
 	_effective_margin = 0
 	_attempts = 0
-	_sent_attempt = false
-	_pending_ticks = 0
+	_logged_attempt = 0
 	_read_counts(items)
 	_stock = int(_counts.get(_item_key, 0))
 	_apply_stock_attempt_default()
-	# The talent item snapshot can still be in flight when the window opens. Ask the
-	# bag for a fresh read instead of leaving Start disabled with a zero attempt
-	# budget until the user closes and reopens the window.
 	if _stock <= 0:
 		inventory_refresh_requested.emit()
 	_rendering = true
@@ -199,35 +201,34 @@ func open(pet: RocoEdgeSpirit, pet_name: String, items: Array[RocoEdgePetItem]) 
 	_log_lines.clear()
 	_write_range_fields()
 	visible = true
+	_status_retry_count = 0
+	_view.retry.stop()
 	_load_pet_icon()
 	_render()
+	_request_batch_status()
 
 
 func close() -> void:
-	if not visible and not _running:
+	if not visible and not has_active_batch():
 		return
-	if _running:
+	if has_active_batch():
 		_closed_while_running = true
-		_stop_requested = true
 		visible = false
-		if _waiting:
-			_view.status.text = "正在停止…"
-		else:
-			_finish("已停止")
+		stop()
 		return
 	_reset_view()
 
 
 func sync_pet(pet: RocoEdgeSpirit) -> void:
-	if not visible and not _running:
+	if not visible and not has_active_batch():
 		return
 	var matches := (
 		pet != null and pet.id() == _spirit_id and pet.caught_time() == _caught_time)
 	if not matches:
-		if _running:
+		if has_active_batch():
 			if not _stop_requested:
-				_stop_requested = true
-				_view.status.text = "目标宠物已切换，等待当前请求结束。"
+				stop()
+				_show_status("目标宠物已切换，等待当前请求结束。")
 				_render()
 			return
 		close()
@@ -241,12 +242,9 @@ func sync_items(items: Array[RocoEdgePetItem]) -> void:
 	if _view == null:
 		return
 	_read_counts(items)
-	if _running:
+	if has_active_batch():
 		_stock = mini(_stock, int(_counts.get(_item_key, 0)))
 		_counts[_item_key] = _stock
-		if _stock <= 0 and not _waiting:
-			_finish("道具不足")
-			return
 	else:
 		_stock = int(_counts.get(_item_key, 0))
 		_apply_stock_attempt_default()
@@ -254,40 +252,206 @@ func sync_items(items: Array[RocoEdgePetItem]) -> void:
 		_render()
 
 
-## True only for the batch's own outstanding command. The bag keeps its old
-## single-item result path for every other answer.
-func take_refresh_result(result: RefCounted) -> bool:
-	if not _running or not _waiting:
+func take_batch_status(id: int, status: Variant) -> bool:
+	if id == 0:
+		if _view == null or (not visible and not has_active_batch()):
+			return false
+	else:
+		if _status_request_id == 0 or _status_request_id != id:
+			return false
+		_status_request_id = 0
+		_status_retry_count = 0
+		if _view != null:
+			_view.retry.stop()
+	if status == null or _view == null:
+		return true
+	var phase := int(status.phase())
+	if phase == RocoEdgeTalentRefreshBatchStatus.RUNNING:
+		if not _status_target_matches(status):
+			return true
+		var run_id := _status_run_id(status)
+		if run_id <= 0 or run_id <= _finished_run_id:
+			return true
+		if _active_run_id != 0 and run_id < _active_run_id:
+			return true
+		if id == 0 and _stale_run_barrier:
+			return true
+		var status_key := _item_key_for_id(int(status.item_id()))
+		if status_key < 0:
+			return true
+		if _running and status_key != _item_key:
+			return true
+		if id > 0:
+			_stale_run_barrier = false
+		if _active_run_id != 0 and run_id != _active_run_id:
+			_active_run_id = run_id
+			_attempts = 0
+			_logged_attempt = 0
+			_log_lines.clear()
+			_view.log.text = ""
+		else:
+			_active_run_id = run_id
+		var was_active := has_active_batch()
+		if not _running:
+			_attach_running = true
+			if _item_key != status_key:
+				_item_key = status_key
+				var preset := RULES.item_preset(_item_key)
+				_ranges = RULES.ranges_for(preset, _current_values())
+				_write_range_fields()
+				_apply_stock_attempt_default()
+		_stock = int(status.remaining_stock())
+		_counts[status_key] = _stock
+		if bool(status.has_effective_margin()):
+			_effective_margin = int(status.effective_margin())
+		var latest: Variant = status.latest_attempt()
+		if latest != null:
+			var attempt_num := int(latest.attempt())
+			if attempt_num > _logged_attempt:
+				_logged_attempt = attempt_num
+				_attempts = attempt_num
+				var prev: PackedInt32Array = latest.previous_talents()
+				var next_values: PackedInt32Array = latest.new_talents()
+				if next_values.size() == 6:
+					_last_values = next_values
+					for index in range(_ranges.size()):
+						_ranges[index].current = next_values[index]
+					_append_log("[color=#386aa6]#%d[/color] %s"
+						% [attempt_num, _values_bbcode(next_values, prev)])
+		if bool(status.cancelling()):
+			_stop_requested = true
+			_show_status("正在停止…")
+		elif _attempts > 0:
+			_show_status("已刷新 %d 次，继续…" % _attempts)
+		else:
+			_show_status("正在刷新第 1 次…")
+		_render()
+		if not was_active:
+			activity_changed.emit()
+		return true
+	if phase == RocoEdgeTalentRefreshBatchStatus.INACTIVE:
+		var last_result: Variant = status.last_result()
+		if last_result == null:
+			return true
+		var result_run_id := _result_run_id(last_result)
+		if result_run_id > 0 and result_run_id <= _finished_run_id:
+			return true
+		if _active_run_id != 0 and result_run_id > 0 and result_run_id < _active_run_id:
+			return true
+		if not has_active_batch():
+			if result_run_id > 0:
+				_finished_run_id = maxi(_finished_run_id, result_run_id)
+			return true
+		if _attach_running:
+			if _active_run_id != 0 and result_run_id != _active_run_id:
+				return true
+			_apply_terminal_result(last_result)
+		return true
+	if phase == RocoEdgeTalentRefreshBatchStatus.FAILED:
+		if not _status_target_matches(status):
+			return true
+		var failed_run_id := _status_run_id(status)
+		if failed_run_id <= 0 or failed_run_id <= _finished_run_id:
+			return true
+		if _active_run_id != 0 and failed_run_id < _active_run_id:
+			return true
+		if not has_active_batch():
+			_finished_run_id = maxi(_finished_run_id, failed_run_id)
+			return true
+		if _attach_running:
+			if _active_run_id != 0 and failed_run_id != _active_run_id:
+				return true
+			_finished_run_id = maxi(_finished_run_id, failed_run_id)
+			var msg := str(status.error_message())
+			var code := str(status.error_code())
+			_finish_error(
+				"刷新失败：%s" % (msg if not msg.is_empty() else code),
+				int(status.completed_attempts()) > 0,
+			)
+		return true
+	return true
+
+func take_batch_result(id: int, result: Variant) -> bool:
+	if _run_request_id == 0 or _run_request_id != id:
 		return false
-	_waiting = false
-	_pending_ticks = 0
-	_view.retry.stop()
+	_run_request_id = 0
 	if result == null:
-		_finish("刷新结果缺失")
+		_stale_run_barrier = true
+		_finish_error("刷新结果缺失", _attempts > 0)
 		return true
-	var new_talents: RocoEdgeSpiritTalents = result.new_talents()
-	var values: PackedInt32Array = RULES.page_talents(new_talents)
-	if int(result.spirit_index()) != _submitted_index:
-		_attempts += 1
-		_decrement_stock()
-		_append_log("[color=#b33247]目标位置已变化，本次结果已丢弃。[/color]")
-		_finish("目标宠物位置已变化，已停止")
+	var run_id := _result_run_id(result)
+	if run_id > 0 and run_id <= _finished_run_id:
 		return true
-	_accept_talents(values)
+	if _active_run_id != 0 and run_id > 0 and run_id < _active_run_id:
+		return true
+	_apply_terminal_result(result)
 	return true
 
 
-func take_failure(operation: int, code: String, message: String) -> bool:
-	if not _running or not _waiting or operation != RocoEdgeRequestOperation.TALENT_REFRESH:
+func take_batch_cancel(id: int, cancelled: bool) -> bool:
+	if _cancel_request_id == 0 or _cancel_request_id != id:
 		return false
-	_waiting = false
-	_view.retry.stop()
-	_finish("刷新失败：%s" % (message if not message.is_empty() else code))
+	_cancel_request_id = 0
+	if not has_active_batch():
+		return true
+	if cancelled:
+		_show_status("正在停止…")
+		_render()
+	else:
+		_restore_after_stop_refused("停止请求未被接受，批量刷新继续。")
 	return true
+
+
+func take_batch_failure(id: int, operation: int, code: String, message: String) -> bool:
+	match operation:
+		RocoEdgeRequestOperation.TALENT_REFRESH_BATCH_RUN:
+			if _run_request_id == 0 or _run_request_id != id:
+				return false
+			_run_request_id = 0
+			if code == RocoEdgeTalentRefreshBatchStatus.already_satisfied_error_code():
+				_running = false
+				_attach_running = false
+				_stop_requested = false
+				_active_run_id = 0
+				if _closed_while_running:
+					_closed_while_running = false
+					visible = true
+				var prompt := message if not message.is_empty() else "当前天赋已满足停止条件，是否继续刷新？"
+				_show_satisfied_confirmation(prompt)
+				activity_changed.emit()
+				return true
+			_active_run_id = 0
+			_stale_run_barrier = true
+			_finish_error("刷新失败：%s" % (message if not message.is_empty() else code), _attempts > 0)
+			return true
+		RocoEdgeRequestOperation.TALENT_REFRESH_BATCH_CANCEL:
+			if _cancel_request_id == 0 or _cancel_request_id != id:
+				return false
+			_cancel_request_id = 0
+			if has_active_batch():
+				_restore_after_stop_refused(
+					"停止请求失败：%s" % (message if not message.is_empty() else code))
+			return true
+		RocoEdgeRequestOperation.TALENT_REFRESH_BATCH_STATUS:
+			if _status_request_id == 0 or _status_request_id != id:
+				return false
+			_status_request_id = 0
+			var detail := message if not message.is_empty() else code
+			if visible and not has_active_batch() and _status_retry_count < MAX_STATUS_RETRIES:
+				_status_retry_count += 1
+				_show_status("查询批量刷新状态失败：%s，正在重试（%d/%d）…" % [
+					detail, _status_retry_count, MAX_STATUS_RETRIES
+				])
+				if _view != null:
+					_view.retry.start(STATUS_RETRY_DELAY_SEC)
+			elif visible and not has_active_batch():
+				_show_status("查询批量刷新状态失败：%s，请关闭后重试。" % detail)
+			return true
+	return false
 
 
 func start() -> void:
-	if _running or _launch_pending or _confirming_satisfied or _host == null or _pet == null:
+	if has_active_batch() or _confirming_satisfied or _host == null or _pet == null:
 		return
 	if not _read_settings():
 		return
@@ -301,69 +465,253 @@ func start() -> void:
 		_show_status("读取不到当前天赋。")
 		return
 	_ranges = _refreshed_ranges(_last_values)
-	_log_lines.clear()
-	_view.log.text = "[color=#386aa6]暂无刷新记录[/color]"
+	var request := _build_batch_request(false)
+	if not _validate_request(request):
+		return
 	if _algorithm == RULES.Algorithm.RANGE:
-		if RULES.in_range(_last_values, _ranges):
+		var satisfied_result := request.satisfied(_last_values)
+		if satisfied_result.has_error():
+			_show_status(_error_message(satisfied_result.error()))
+			return
+		if bool(satisfied_result.value()):
 			_show_satisfied_confirmation("当前天赋已满足范围目标，是否继续刷新？")
 			return
-		_prepare_run(target)
-		_begin_refreshing()
-		return
-	_launch_pending = true
-	_view.status.text = "正在计算期望阈值…"
-	_render()
-	_launch_expected.bind(target).call_deferred()
+	_submit_batch(false, request)
 
 
 func stop() -> void:
-	if not _running or _stop_requested:
+	if not has_active_batch() or _stop_requested:
 		return
+	if _host == null:
+		_finish_error("连接已断开", _attempts > 0)
+		return
+	var ticket: Variant = _host.pet_cancel_talent_refresh_batch()
+	var id := _ticket_id(ticket)
+	if id == 0:
+		_restore_after_stop_refused("无法提交停止请求，请稍后重试。")
+		return
+	_cancel_request_id = id
 	_stop_requested = true
-	if _waiting:
-		_view.status.text = "正在停止…"
-		_render()
-		return
-	_finish("已停止")
+	_show_status("正在停止…")
+	_render()
 
 
-func _launch_expected(target: RocoEdgeSpirit) -> void:
-	if not _launch_pending:
-		return
-	_launch_pending = false
-	if (
-		not is_instance_valid(target) or target.id() != _spirit_id
-		or target.caught_time() != _caught_time
-	):
-		_show_status("目标宠物已切换。")
-		_render()
-		return
-	if not _compute_thresholds():
-		_show_status("期望阈值计算失败。")
-		_render()
+func _build_batch_request(continue_if_satisfied: bool) -> RocoEdgeTalentRefreshBatchRequest:
+	var preset := RULES.item_preset(_item_key)
+	if preset == null:
+		return null
+	if _algorithm == RULES.Algorithm.RANGE:
+		var mins := PackedInt32Array()
+		var maxs := PackedInt32Array()
+		for row: RocoEdgeBagTalentRefreshRules.TalentRange in _ranges:
+			mins.append(row.minimum)
+			maxs.append(row.maximum)
+		return RocoEdgeTalentRefreshBatchRequest.for_range(
+			_spirit_id,
+			_caught_time,
+			int(preset.item_id),
+			_max_attempts,
+			mins,
+			maxs,
+			continue_if_satisfied,
+		)
+	var directions := PackedInt32Array()
+	var weights := PackedInt32Array()
+	for pref: RocoEdgeBagTalentRefreshRules.TalentPreference in _preferences:
+		directions.append(pref.direction)
+		weights.append(pref.weight)
+	return RocoEdgeTalentRefreshBatchRequest.for_expected(
+		_spirit_id,
+		_caught_time,
+		int(preset.item_id),
+		_max_attempts,
+		directions,
+		weights,
+		_margin,
+		continue_if_satisfied,
+	)
+
+
+func _error_message(error: RocoEdgeTalentRefreshError) -> String:
+	if error == null:
+		return "天赋刷新参数无效"
+	var message := str(error.message())
+	return message if not message.is_empty() else str(error.code())
+
+
+func _validate_request(request: RocoEdgeTalentRefreshBatchRequest) -> bool:
+	if request == null:
+		_show_status("天赋刷新参数无效")
+		return false
+	if request.is_valid():
+		return true
+	var error: RocoEdgeTalentRefreshError = request.error()
+	_show_status(_error_message(error))
+	return false
+
+
+func _submit_batch(continue_if_satisfied: bool,
+		prepared_request: RocoEdgeTalentRefreshBatchRequest = null) -> void:
+	if _host == null or _view == null or has_active_batch():
 		return
 	var preset := RULES.item_preset(_item_key)
-	var score := RULES.utility(_last_values, _preferences, preset.minimum, preset.maximum)
-	if score + _effective_margin >= _thresholds[_max_attempts]:
-		_show_satisfied_confirmation("当前天赋已达到期望阈值，是否继续刷新？")
+	if preset == null:
+		_show_status("未知的天赋刷新道具。")
 		return
-	_prepare_run(target)
-	if not _compute_thresholds():
-		_finish("期望阈值计算失败")
+	var request := (
+		prepared_request if prepared_request != null
+		else _build_batch_request(continue_if_satisfied))
+	if not _validate_request(request):
+		_render()
 		return
-	_begin_refreshing()
+	var effective_margin := 0
+	if _algorithm == RULES.Algorithm.EXPECTED_VALUE:
+		var margin_result := RULES.effective_margin(_margin, _preferences)
+		if margin_result.has_error():
+			_show_status(_error_message(margin_result.error()))
+			_render()
+			return
+		effective_margin = int(margin_result.value())
+	var ticket: Variant = _host.pet_run_talent_refresh_batch(request)
+	var id := _ticket_id(ticket)
+	if id == 0:
+		_show_status("刷新请求未能提交，请检查连接")
+		_render()
+		return
+	_run_request_id = id
+	_running = true
+	_attach_running = false
+	_stop_requested = false
+	_closed_while_running = false
+	_active_run_id = 0
+	_stale_run_barrier = false
+	_attempts = 0
+	_logged_attempt = 0
+	_effective_margin = effective_margin
+	_log_lines.clear()
+	_view.log.text = ""
+	if _algorithm == RULES.Algorithm.EXPECTED_VALUE:
+		_append_log("开始：%s · 期望最优 · 最多 %d 次 · 余量 %d"
+			% [str(preset.label), _max_attempts, _effective_margin])
+	else:
+		_append_log("开始：%s · 范围命中 · 最多 %d 次" % [str(preset.label), _max_attempts])
+	_show_status("正在刷新第 1 次…")
+	_render()
+	activity_changed.emit()
 
 
-func _compute_thresholds() -> bool:
-	var preset := RULES.item_preset(_item_key)
-	_effective_margin = RULES.effective_margin(_margin, _preferences)
-	_thresholds = RULES.expected_thresholds(
-		_max_attempts, preset.minimum, preset.maximum, _preferences)
-	return _thresholds.size() > _max_attempts
+func _request_batch_status() -> void:
+	if _host == null or not _host.has_method("pet_talent_refresh_batch_status"):
+		return
+	var ticket: Variant = _host.pet_talent_refresh_batch_status()
+	var id := _ticket_id(ticket)
+	if id > 0:
+		_status_request_id = id
 
 
-## Satisfied at Start is a stop-rule outcome the user may override. Confirming
-## starts a fresh batch whose own stop rule still applies to every new result.
+func _on_status_retry_timeout() -> void:
+	if not visible or has_active_batch() or _status_request_id != 0:
+		return
+	_request_batch_status()
+
+
+func _apply_terminal_result(result: Variant) -> void:
+	var run_id := _result_run_id(result)
+	if run_id <= 0 or run_id <= _finished_run_id:
+		return
+	if _active_run_id != 0 and run_id < _active_run_id:
+		return
+	_finished_run_id = maxi(_finished_run_id, run_id)
+	_active_run_id = 0
+	_running = false
+	_attach_running = false
+	_stop_requested = false
+	_run_request_id = 0
+	_cancel_request_id = 0
+	_status_request_id = 0
+	if _view != null:
+		_view.retry.stop()
+	_attempts = int(result.completed_attempts())
+	_stock = int(result.remaining_stock())
+	_counts[_item_key] = _stock
+	var final_talents: PackedInt32Array = result.final_talents()
+	if final_talents.size() == 6:
+		_last_values = final_talents
+		for index in range(_ranges.size()):
+			_ranges[index].current = final_talents[index]
+	var reason := _stop_reason_text(int(result.reason()))
+	var summary := reason
+	if _attempts > 0:
+		summary += " · 刷新 %d 次" % _attempts
+	summary += " · 剩余 %d" % _stock
+	if _last_values.size() == 6:
+		summary += " · " + _values_text(_last_values)
+	if bool(result.has_final_score()):
+		summary += " · 得分 %d" % int(result.final_score())
+	_append_log("[color=#386aa6]— %s —[/color]" % summary)
+	_show_status("%s · 刷新 %d 次 · 剩余 %d" % [reason, _attempts, _stock])
+	var hide := _closed_while_running
+	_closed_while_running = false
+	_render()
+	if hide:
+		visible = false
+	activity_changed.emit()
+	if _attempts > 0:
+		inventory_refresh_requested.emit()
+
+
+func _finish_error(reason: String, should_reconcile: bool) -> void:
+	var was_active := has_active_batch()
+	_running = false
+	_attach_running = false
+	_stop_requested = false
+	_active_run_id = 0
+	_run_request_id = 0
+	_cancel_request_id = 0
+	_status_request_id = 0
+	if _view != null:
+		_view.retry.stop()
+	if was_active:
+		var summary := reason
+		if _attempts > 0:
+			summary += " · 刷新 %d 次" % _attempts
+		summary += " · 剩余 %d" % _stock
+		if _last_values.size() == 6:
+			summary += " · " + _values_text(_last_values)
+		_append_log("[color=#386aa6]— %s —[/color]" % summary)
+		_show_status("%s · 刷新 %d 次 · 剩余 %d" % [reason, _attempts, _stock])
+	else:
+		_show_status(reason)
+	var hide := _closed_while_running
+	_closed_while_running = false
+	_render()
+	if hide:
+		visible = false
+	if was_active:
+		activity_changed.emit()
+	if should_reconcile:
+		inventory_refresh_requested.emit()
+
+
+static func _stop_reason_text(reason: int) -> String:
+	match reason:
+		RocoEdgeTalentRefreshBatchResult.RANGE_MATCHED:
+			return "已满足范围目标"
+		RocoEdgeTalentRefreshBatchResult.EXPECTED_THRESHOLD_REACHED:
+			return "已达到期望阈值"
+		RocoEdgeTalentRefreshBatchResult.MAX_ATTEMPTS_REACHED:
+			return "已达到最大次数"
+		RocoEdgeTalentRefreshBatchResult.STOCK_EXHAUSTED:
+			return "道具不足"
+		RocoEdgeTalentRefreshBatchResult.CANCELLED:
+			return "已停止"
+		RocoEdgeTalentRefreshBatchResult.TARGET_MOVED:
+			return "目标宠物位置已变化，已停止"
+		RocoEdgeTalentRefreshBatchResult.TARGET_MISSING:
+			return "目标宠物已不在背包"
+	return "批量刷新已结束"
+
+
 func _show_satisfied_confirmation(message: String) -> void:
 	if _view == null:
 		return
@@ -393,11 +741,7 @@ func _on_confirm_satisfied() -> void:
 		_render()
 		return
 	_ranges = _refreshed_ranges(_last_values)
-	_prepare_run(target)
-	if _algorithm == RULES.Algorithm.EXPECTED_VALUE and not _compute_thresholds():
-		_finish("期望阈值计算失败")
-		return
-	_begin_refreshing()
+	_submit_batch(true)
 
 
 func _on_cancel_satisfied() -> void:
@@ -409,150 +753,8 @@ func _on_cancel_satisfied() -> void:
 	_render()
 
 
-func _prepare_run(target: RocoEdgeSpirit) -> void:
-	_attempts = 0
-	_sent_attempt = false
-	_waiting = false
-	_stop_requested = false
-	_closed_while_running = false
-	_pending_ticks = 0
-	_thresholds = PackedInt64Array()
-	_effective_margin = 0
-	_submitted_index = target.bag_index()
-	_running = true
-	activity_changed.emit()
-	_render()
-
-
-func _begin_refreshing() -> void:
-	var preset := RULES.item_preset(_item_key)
-	if _algorithm == RULES.Algorithm.EXPECTED_VALUE:
-		_append_log("开始：%s · 期望最优 · 最多 %d 次 · 余量 %d"
-			% [preset.label, _max_attempts, _effective_margin])
-	else:
-		_append_log("开始：%s · 范围命中 · 最多 %d 次" % [preset.label, _max_attempts])
-	_view.status.text = "正在刷新第 1 次…"
-	_render()
-	_submit()
-
-
-func _submit() -> void:
-	if not _running:
-		return
-	if _host == null:
-		_finish("连接已断开")
-		return
-	if _stop_requested:
-		_finish("已停止")
-		return
-	if _stock <= 0:
-		_finish("道具不足")
-		return
-	var target := _resolve_target()
-	if target == null:
-		_finish("目标宠物已不在背包")
-		return
-	_submitted_index = target.bag_index()
-	if _host.pending_operation(RocoEdgeRequestOperation.TALENT_REFRESH):
-		_pending_ticks += 1
-		if _pending_ticks > PENDING_LIMIT:
-			_finish("刷新请求排队超时")
-			return
-		_view.retry.start()
-		return
-	_pending_ticks = 0
-	var preset := RULES.item_preset(_item_key)
-	var admission: RocoEdgeRequestAdmission = _host.pet_use_talent_refresh_item(
-		_spirit_id, _submitted_index, preset.item_id)
-	if admission == null or not admission.is_accepted():
-		var refusal := admission.refusal_text() if admission != null else ""
-		_finish(refusal if not refusal.is_empty() else "刷新请求未能提交，请检查连接")
-		return
-	_sent_attempt = true
-	_waiting = true
-	_view.status.text = "正在刷新第 %d 次…" % (_attempts + 1)
-	_render()
-
-
-func _accept_talents(values: PackedInt32Array) -> void:
-	if values.size() != 6:
-		_finish("刷新结果不完整")
-		return
-	var previous := _last_values
-	_attempts += 1
-	_decrement_stock()
-	_last_values = values
-	for index in range(_ranges.size()):
-		_ranges[index].current = values[index]
-	_append_log("[color=#386aa6]#%d[/color] %s"
-		% [_attempts, _values_bbcode(values, previous)])
-	if _algorithm == RULES.Algorithm.RANGE and RULES.in_range(values, _ranges):
-		_finish("已满足范围目标")
-		return
-	if _algorithm == RULES.Algorithm.EXPECTED_VALUE and not _thresholds.is_empty():
-		var preset := RULES.item_preset(_item_key)
-		var score := RULES.utility(values, _preferences, preset.minimum, preset.maximum)
-		var remaining := _max_attempts - _attempts
-		var threshold: int = _thresholds[clampi(remaining, 0, _thresholds.size() - 1)]
-		if score + _effective_margin >= threshold:
-			_finish("已达到期望阈值")
-			return
-	if _stop_requested:
-		_finish("已停止")
-		return
-	if _stock <= 0:
-		_finish("道具不足")
-		return
-	if _attempts >= _max_attempts:
-		_finish("已达到最大次数")
-		return
-	_view.status.text = "已刷新 %d 次，继续…" % _attempts
-	_render()
-	_view.retry.start()
-
-
-func _finish(reason: String) -> void:
-	if not _running:
-		return
-	_running = false
-	_waiting = false
-	_stop_requested = false
-	_pending_ticks = 0
-	if _view != null:
-		_view.retry.stop()
-	var summary := reason
-	if _attempts > 0:
-		summary += " · 刷新 %d 次" % _attempts
-	summary += " · 剩余 %d" % _stock
-	if _last_values.size() == 6:
-		summary += " · " + _values_text(_last_values)
-	if _algorithm == RULES.Algorithm.EXPECTED_VALUE and _thresholds.size() > _max_attempts:
-		var preset := RULES.item_preset(_item_key)
-		summary += " · 得分 %d" % RULES.utility(
-			_last_values, _preferences, preset.minimum, preset.maximum)
-	_append_log("[color=#386aa6]— %s —[/color]" % summary)
-	if _view != null:
-		_view.status.text = "%s · 刷新 %d 次 · 剩余 %d" % [reason, _attempts, _stock]
-	var sent := _sent_attempt
-	_sent_attempt = false
-	var hide := _closed_while_running
-	_closed_while_running = false
-	_render()
-	if hide:
-		visible = false
-	activity_changed.emit()
-	if sent:
-		inventory_refresh_requested.emit()
-
-
-func _on_retry_timeout() -> void:
-	if not _running or _waiting:
-		return
-	_submit()
-
-
 func _on_item_pressed(key: int) -> void:
-	if _running or key == _item_key:
+	if has_active_batch() or key == _item_key:
 		return
 	var preset := RULES.item_preset(key)
 	if preset == null:
@@ -562,13 +764,12 @@ func _on_item_pressed(key: int) -> void:
 	_stock = int(_counts.get(key, 0))
 	_attempts_edited = false
 	_apply_stock_attempt_default()
-	_thresholds = PackedInt64Array()
 	_effective_margin = 0
 	_ranges = RULES.ranges_for(preset, _current_values())
 	_log_lines.clear()
 	_view.log.text = "[color=#386aa6]暂无刷新记录[/color]"
 	_write_range_fields()
-	_show_status("已选择%s。" % preset.label)
+	_show_status("已选择%s。" % str(preset.label))
 	_render()
 
 
@@ -576,10 +777,9 @@ func _on_algorithm_pressed(value: int) -> void:
 	if value != RULES.Algorithm.RANGE and value != RULES.Algorithm.EXPECTED_VALUE:
 		push_error("Unknown talent refresh algorithm: %d" % value)
 		return
-	if _running or value == _algorithm:
+	if has_active_batch() or value == _algorithm:
 		return
 	_algorithm = value
-	_thresholds = PackedInt64Array()
 	_effective_margin = 0
 	_log_lines.clear()
 	_view.log.text = "[color=#386aa6]暂无刷新记录[/color]"
@@ -589,49 +789,56 @@ func _on_algorithm_pressed(value: int) -> void:
 
 
 func _on_direction_pressed(index: int) -> void:
-	if _running or index < 0 or index >= _preferences.size():
+	if has_active_batch() or index < 0 or index >= _preferences.size():
 		return
 	_preferences[index].direction = -_preferences[index].direction
 	_render()
 
 
 func _on_weight_pressed(index: int) -> void:
-	if _running or index < 0 or index >= _preferences.size():
+	if has_active_batch() or index < 0 or index >= _preferences.size():
 		return
-	_preferences[index].weight = RULES.next_weight(_preferences[index].weight)
+	var result := RULES.next_weight(_preferences[index].weight)
+	if result.has_error():
+		_show_status(_error_message(result.error()))
+		return
+	_preferences[index].weight = int(result.value())
 	_render()
 
 
 func _on_attempts_changed(_text: String) -> void:
-	if _rendering or _running:
+	if _rendering or has_active_batch():
 		return
 	_attempts_edited = true
 	_update_start_state()
 
 
 func _apply_stock_attempt_default() -> void:
-	if _running or _attempts_edited or _view == null:
+	if has_active_batch() or _attempts_edited or _view == null:
 		return
-	_max_attempts = mini(RULES.DEFAULT_MAX_ATTEMPTS, maxi(_stock, 0))
+	var result := RULES.default_attempts_for_stock(_stock)
+	if result.has_error():
+		_show_status(_error_message(result.error()))
+		return
+	_max_attempts = int(result.value())
 	_view.attempts.text = str(_max_attempts)
 
 
 func _on_range_changed(_text: String, index: int, is_min: bool) -> void:
-	if _rendering or _running or index < 0 or index >= _ranges.size():
+	if _rendering or has_active_batch() or index < 0 or index >= _ranges.size():
 		return
 	var row := _view.rows[index]
 	var raw := (row.minimum if is_min else row.maximum).text.strip_edges()
 	if raw.is_valid_int():
-		var preset := RULES.item_preset(_item_key)
 		if is_min:
-			_ranges[index].minimum = clampi(int(raw), preset.minimum, preset.maximum)
+			_ranges[index].minimum = int(raw)
 		else:
-			_ranges[index].maximum = clampi(int(raw), preset.minimum, preset.maximum)
+			_ranges[index].maximum = int(raw)
 	_update_start_state()
 
 
 func _on_margin_changed(value: float) -> void:
-	if _rendering or _running:
+	if _rendering or has_active_batch():
 		return
 	_margin = int(value)
 	_view.margin_value.text = str(_margin)
@@ -648,31 +855,23 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _read_settings() -> bool:
-	var attempts := _attempts_value()
-	if attempts <= 0:
-		_show_status("最大次数需为 1 到 %d 之间的整数。" % RULES.MAX_ATTEMPTS_LIMIT)
+	var raw_attempts := _view.attempts.text.strip_edges()
+	if not raw_attempts.is_valid_int():
+		_show_status("最大次数需为 1 到 %d 之间的整数。" % RULES.max_attempts_limit())
 		return false
-	_max_attempts = attempts
+	_max_attempts = int(raw_attempts)
 	_margin = int(_view.margin_slider.value)
 	if _algorithm != RULES.Algorithm.RANGE:
 		return true
-	var preset := RULES.item_preset(_item_key)
 	for index in range(_view.rows.size()):
 		var row := _view.rows[index]
-		var limits := _row_limits(row, preset)
-		if not limits.valid:
+		var low_text := row.minimum.text.strip_edges()
+		var high_text := row.maximum.text.strip_edges()
+		if not low_text.is_valid_int() or not high_text.is_valid_int():
 			_show_status("第 %d 行的区间需要整数。" % (index + 1))
 			return false
-		if limits.minimum > limits.maximum:
-			_show_status("第 %d 行的最小值不能大于最大值。" % (index + 1))
-			return false
-		_ranges[index].minimum = limits.minimum
-		_ranges[index].maximum = limits.maximum
-		if limits.minimum != int(row.minimum.text.strip_edges()) or limits.maximum != int(row.maximum.text.strip_edges()):
-			_rendering = true
-			row.minimum.text = str(limits.minimum)
-			row.maximum.text = str(limits.maximum)
-			_rendering = false
+		_ranges[index].minimum = int(low_text)
+		_ranges[index].maximum = int(high_text)
 	return true
 
 
@@ -683,7 +882,9 @@ func _render() -> void:
 	for key in _view.items:
 		var card: ItemCard = _view.items[key]
 		card.count.text = str(_counts.get(key, 0))
-		card.button.tooltip_text = "%s：%s 个" % [RULES.item_preset(key).label, card.count.text]
+		var preset := RULES.item_preset(key)
+		if preset != null:
+			card.button.tooltip_text = "%s：%s 个" % [str(preset.label), card.count.text]
 		card.chosen.visible = key == _item_key
 	_view.range_chosen.visible = _algorithm == RULES.Algorithm.RANGE
 	_view.expected_chosen.visible = _algorithm == RULES.Algorithm.EXPECTED_VALUE
@@ -715,8 +916,9 @@ func _render() -> void:
 		row.direction.tooltip_text = "越高越好" if _preferences[index].direction > 0 else "越低越好"
 		row.weight.set_caption_text(str(_preferences[index].weight))
 		row.weight.tooltip_text = "评分 0 表示不参与目标"
-	_view.start.visible = not _running
-	_view.stop.visible = _running
+	var active := has_active_batch()
+	_view.start.visible = not active
+	_view.stop.visible = active
 	_rendering = false
 	_update_start_state()
 
@@ -724,60 +926,35 @@ func _render() -> void:
 func _update_start_state() -> void:
 	if _view == null:
 		return
+	var active := has_active_batch()
 	var range_mode := _algorithm == RULES.Algorithm.RANGE
 	for key in _view.items:
 		var card: ItemCard = _view.items[key]
-		RocoEdgeOfficialTextureButton.set_disabled_state(card.button, _running)
-	RocoEdgeOfficialTextureButton.set_disabled_state(_view.algorithm_range, _running)
-	RocoEdgeOfficialTextureButton.set_disabled_state(_view.algorithm_expected, _running)
-	_view.attempts.editable = not _running
-	_view.margin_slider.editable = not _running and not range_mode
+		RocoEdgeOfficialTextureButton.set_disabled_state(card.button, active)
+	RocoEdgeOfficialTextureButton.set_disabled_state(_view.algorithm_range, active)
+	RocoEdgeOfficialTextureButton.set_disabled_state(_view.algorithm_expected, active)
+	_view.attempts.editable = not active
+	_view.margin_slider.editable = not active and not range_mode
 	for row in _view.rows:
-		row.minimum.editable = not _running and range_mode
-		row.maximum.editable = not _running and range_mode
+		row.minimum.editable = not active and range_mode
+		row.maximum.editable = not active and range_mode
 		RocoEdgeOfficialTextureButton.set_disabled_state(
-			row.direction, _running or range_mode)
-		RocoEdgeOfficialTextureButton.set_disabled_state(row.weight, _running or range_mode)
+			row.direction, active or range_mode)
+		RocoEdgeOfficialTextureButton.set_disabled_state(row.weight, active or range_mode)
 	var disabled := (
-		_running or _launch_pending or _confirming_satisfied or _host == null or _pet == null
-		or _stock <= 0 or _attempts_value() <= 0)
-	if not disabled and range_mode:
-		disabled = not _ranges_valid()
+		active or _confirming_satisfied or _host == null or _pet == null
+		or _stock <= 0 or not _attempts_valid())
 	RocoEdgeOfficialTextureButton.set_disabled_state(_view.start, disabled)
 	RocoEdgeOfficialTextureButton.set_disabled_state(_view.stop, _stop_requested)
 
 
-## The committed attempt limit, or 0 while the field is not a 1..limit integer.
-func _attempts_value() -> int:
+func _attempts_valid() -> bool:
 	if _view == null:
-		return 0
+		return false
 	var raw := _view.attempts.text.strip_edges()
 	if not raw.is_valid_int():
-		return 0
-	var value := int(raw)
-	return value if value >= 1 and value <= RULES.MAX_ATTEMPTS_LIMIT else 0
-
-
-## The row's window after the preset clamp; `valid` is false when either field is
-## not an integer. Start admission and the committed settings share this so they
-## cannot disagree about what a row accepts.
-func _row_limits(row: StatRow, preset: RocoEdgeBagTalentRefreshRules.ItemPreset) -> RowLimits:
-	var low_text := row.minimum.text.strip_edges()
-	var high_text := row.maximum.text.strip_edges()
-	if not low_text.is_valid_int() or not high_text.is_valid_int():
-		return RowLimits.new()
-	return RowLimits.new(
-		clampi(int(low_text), preset.minimum, preset.maximum),
-		clampi(int(high_text), preset.minimum, preset.maximum))
-
-
-func _ranges_valid() -> bool:
-	var preset := RULES.item_preset(_item_key)
-	for row in _view.rows:
-		var limits := _row_limits(row, preset)
-		if not limits.valid or limits.minimum > limits.maximum:
-			return false
-	return true
+		return false
+	return RULES.attempts_valid(int(raw))
 
 
 func _write_range_fields() -> void:
@@ -796,7 +973,7 @@ func _refreshed_ranges(values: PackedInt32Array) -> Array[RocoEdgeBagTalentRefre
 		return RULES.ranges_for(preset, values)
 	for index in range(_ranges.size()):
 		_ranges[index].current = (
-			values[index] if index < values.size() else preset.minimum)
+			values[index] if index < values.size() else int(preset.minimum))
 	return _ranges
 
 
@@ -818,17 +995,13 @@ func _resolve_target() -> RocoEdgeSpirit:
 
 func _read_counts(items: Array[RocoEdgePetItem]) -> void:
 	_counts.clear()
-	for preset in RULES.item_presets():
-		_counts[preset.key] = 0
+	for preset: RocoEdgeTalentRefreshPreset in RULES.item_presets():
+		_counts[int(preset.kind)] = 0
 	for item in items:
-		for preset in RULES.item_presets():
-			if item.id() == preset.item_id:
-				_counts[preset.key] = _counts.get(preset.key, 0) + item.count()
-
-
-func _decrement_stock() -> void:
-	_stock = maxi(0, _stock - 1)
-	_counts[_item_key] = _stock
+		for preset: RocoEdgeTalentRefreshPreset in RULES.item_presets():
+			if item.id() == int(preset.item_id):
+				var key := int(preset.kind)
+				_counts[key] = _counts.get(key, 0) + item.count()
 
 
 func _render_pet_identity() -> void:
@@ -847,6 +1020,8 @@ func _load_pet_icon() -> void:
 
 
 func _append_log(line: String) -> void:
+	if _view == null:
+		return
 	_log_lines.append(line)
 	while _log_lines.size() > LOG_LIMIT:
 		_log_lines.pop_front()
@@ -875,9 +1050,47 @@ func _values_text(values: PackedInt32Array) -> String:
 	return " ".join(parts)
 
 
+func _status_run_id(status: Variant) -> int:
+	if not bool(status.has_run_id()):
+		return 0
+	return int(status.run_id())
+
+
+func _result_run_id(result: Variant) -> int:
+	if result == null or not result.has_method("run_id"):
+		return 0
+	return int(result.run_id())
+
+
+func _status_target_matches(status: Variant) -> bool:
+	return (
+		int(status.spirit_id()) == _spirit_id
+		and int(status.caught_time()) == _caught_time)
+
+
+func _item_key_for_id(item_id: int) -> int:
+	for preset: RocoEdgeTalentRefreshPreset in RULES.item_presets():
+		if int(preset.item_id) == item_id:
+			return int(preset.kind)
+	return -1
+
+
+func _restore_after_stop_refused(message: String) -> void:
+	_stop_requested = false
+	if _closed_while_running:
+		_closed_while_running = false
+		visible = true
+	_show_status(message)
+	_render()
+
+
 func _show_status(text: String) -> void:
 	if _view != null:
 		_view.status.text = text
+
+
+static func _ticket_id(ticket: Variant) -> int:
+	return 0 if ticket == null else int(ticket.request_id())
 
 
 func _reset_view() -> void:
@@ -888,18 +1101,20 @@ func _reset_view() -> void:
 	_ranges.clear()
 	_preferences.clear()
 	_last_values = PackedInt32Array()
-	_thresholds = PackedInt64Array()
 	_log_lines.clear()
 	_stock = 0
 	_attempts = 0
-	_sent_attempt = false
-	_waiting = false
+	_logged_attempt = 0
 	_running = false
+	_attach_running = false
 	_stop_requested = false
 	_closed_while_running = false
-	_pending_ticks = 0
-	_launch_pending = false
 	_confirming_satisfied = false
+	_run_request_id = 0
+	_cancel_request_id = 0
+	_status_request_id = 0
+	_status_retry_count = 0
+	_active_run_id = 0
 	if _view == null:
 		return
 	_view.retry.stop()
@@ -913,6 +1128,9 @@ func _reset_view() -> void:
 
 func _cancel_all() -> void:
 	_reset_view()
+	_active_run_id = 0
+	_finished_run_id = 0
+	_stale_run_barrier = false
 	if _view != null:
 		_view.pet_icon.bind(null)
 
@@ -925,8 +1143,8 @@ func _bind_view() -> View:
 	view.pet_health = $PetHealth as TextureProgressBar
 	view.pet_hp = $PetHp as Label
 	view.close = $Close as RocoEdgeOfficialTextureButton
-	view.items[RULES.ItemKey.GUOER] = _bind_item("ItemGuoer")
-	view.items[RULES.ItemKey.HAPPY] = _bind_item("ItemHappy")
+	view.items[RocoEdgeTalentRefreshItem.GUOER] = _bind_item("ItemGuoer")
+	view.items[RocoEdgeTalentRefreshItem.HAPPY] = _bind_item("ItemHappy")
 	view.algorithm_range = $AlgorithmRange as RocoEdgeOfficialTextureButton
 	view.algorithm_expected = $AlgorithmExpected as RocoEdgeOfficialTextureButton
 	view.range_chosen = $AlgorithmRange/ButtonContent/Chosen as Panel

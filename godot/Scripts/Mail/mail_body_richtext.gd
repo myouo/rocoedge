@@ -38,6 +38,42 @@ class OpenTag extends RefCounted:
 		close = tag_close
 
 
+## Track open names so a run of unmatched closes never walks the whole stack.
+## Each source tag has exactly one entry, even if it emits several BBCode tags.
+class Body extends RefCounted:
+	var _opened: Array[OpenTag] = []
+	var _counts: Dictionary[String, int] = {}
+	var _parts := PackedStringArray()
+
+	func append(text: String) -> void:
+		if not text.is_empty(): _parts.append(text)
+
+	func open(key: String, prefix: String, suffix: String) -> void:
+		append(prefix)
+		_opened.append(OpenTag.new(key, suffix))
+		_counts[key] = _counts.get(key, 0) + 1
+
+	func _pop() -> String:
+		var tag: OpenTag = _opened.pop_back()
+		_counts[tag.key] -= 1
+		append(tag.close)
+		return tag.key
+
+	func close(key: String) -> void:
+		if _counts.get(key, 0) == 0: return
+		while not _opened.is_empty():
+			if _pop() == key: return
+
+	func paragraph() -> void:
+		close("p")
+		if not _parts.is_empty() and not _parts[-1].ends_with("\n"):
+			append("\n")
+
+	func finish() -> String:
+		while not _opened.is_empty(): _pop()
+		return "".join(_parts)
+
+
 ## The body is a Flash `TextField`'s `htmlText` rather than plain text -- the server sends a small
 ## HTML dialect and the client's own field lays it out -- so handing it to a label is what makes a
 ## mail read as tag soup. `RichTextLabel` speaks BBCode, which is the same idea spelled
@@ -50,149 +86,97 @@ class OpenTag extends RefCounted:
 ## changing the scene, which is the shell's router and not this window's, so a link keeps the
 ## client's own red underline and goes no further than the drawing.
 static func to_bbcode(html: String) -> String:
-	var out := ""
-	# Every tag BBCode renders is a pair, so what this opens is remembered and a closing tag closes
-	# back to its own opening. That is also how the client's field treats `<p>`, whose `</p>` is
-	# optional: an unclosed block runs to the next paragraph or to the end of the text either way.
-	var opened: Array[OpenTag] = []
+	var body := Body.new()
 	var index := 0
 	while index < html.length():
 		var bracket := html.find("<", index)
 		if bracket < 0:
-			out += _body_text(html.substr(index))
+			body.append(_body_text(html.substr(index)))
 			break
-		out += _body_text(html.substr(index, bracket - index))
+		body.append(_body_text(html.substr(index, bracket - index)))
 		var end := html.find(">", bracket)
 		if end < 0:
-			# A `<` with no `>` after it is text the body happens to contain.
-			out += _body_text(html.substr(bracket))
+			body.append(_body_text(html.substr(bracket)))
 			break
 		var tag := html.substr(bracket + 1, end - bracket - 1).strip_edges()
 		index = end + 1
-		if tag.is_empty():
+		var words := tag.lstrip("/!").split(" ", false, 1)
+		if words.is_empty(): continue
+		var name := words[0].to_lower().trim_suffix("/")
+		if tag.begins_with("/"):
+			body.close(name)
 			continue
-		var closing := tag.begins_with("/")
-		var name := tag.lstrip("/!").split(" ", false, 1)[0].to_lower().trim_suffix("/")
-		if closing:
-			name = "/" + name
 		match name:
 			"br":
-				out += "\n"
+				body.append("\n")
 			"p":
-				# A paragraph is this dialect's line break, and opening one ends the last.
-				out += _body_close(opened, "p")
-				if not out.is_empty() and not out.ends_with("\n"):
-					out += "\n"
+				body.paragraph()
 				var align := _body_align(tag)
 				if not align.is_empty():
-					out += "[%s]" % align
-					opened.append(OpenTag.new("p", "[/%s]" % align))
-			"/p":
-				out += _body_close(opened, "p")
+					body.open("p", "[%s]" % align, "[/%s]" % align)
 			"b", "i", "u":
-				out += "[%s]" % name
-				opened.append(OpenTag.new(name, "[/%s]" % name))
-			"/b", "/i", "/u":
-				out += _body_close(opened, name.substr(1))
+				body.open(name, "[%s]" % name, "[/%s]" % name)
 			"font":
+				var prefix := ""
+				var suffix := ""
 				var size := _tag_attr(tag, "size")
 				if size.is_valid_float():
-					out += "[font_size=%d]" % roundi(size.to_float() * FLASH_SCALE)
-					opened.append(OpenTag.new("font", "[/font_size]"))
+					var scaled := size.to_float() * FLASH_SCALE
+					if is_finite(scaled) and scaled >= 0.5 and scaled <= 2147483647:
+						prefix = "[font_size=%d]" % roundi(scaled)
+						suffix = "[/font_size]"
 				var ink := _body_colour(_tag_attr(tag, "color"))
 				if not ink.is_empty():
-					out += "[color=%s]" % ink
-					opened.append(OpenTag.new("font", "[/color]"))
-			"/font":
-				out += _body_close(opened, "font")
+					prefix += "[color=%s]" % ink
+					suffix = "[/color]" + suffix
+				body.open("font", prefix, suffix)
 			"a":
-				out += "[color=%s][u]" % LINK_INK
-				opened.append(OpenTag.new("a", "[/u][/color]"))
-			"/a":
-				out += _body_close(opened, "a")
-	while not opened.is_empty():
-		var entry: OpenTag = opened.pop_back()
-		out += entry.close
-	return out
+				body.open("a", "[color=%s][u]" % LINK_INK, "[/u][/color]")
+	return body.finish()
 
 
-## Close back to the block a closing tag names, innermost first, and report what that wrote. A
-## closing tag with nothing open to match it -- which a hand-written body has plenty of -- writes
-## nothing rather than closing somebody else's block.
-static func _body_close(opened: Array[OpenTag], key: String) -> String:
-	var found := false
-	for entry: OpenTag in opened:
-		if entry.key == key:
-			found = true
-			break
-	if not found:
-		return ""
-	var out := ""
-	while not opened.is_empty():
-		var entry: OpenTag = opened.pop_back()
-		out += entry.close
-		if entry.key == key:
-			break
-	return out
-
-
-## One run of the body's own text: the entities the client's field understands are decoded, and
-## then the two brackets BBCode reserves are written out as its literals -- in that order, so a
-## mail about an `&lt;b&gt;` reads as the tag it typed rather than turning into one. The brackets
-## are rewritten one at a time because BBCode has no escape character to double: a pair of
-## replacements would rewrite the brackets it had just written.
+## Decode first, then protect both BBCode delimiters without re-escaping the
+## brackets we emit ourselves.
 static func _body_text(text: String) -> String:
 	var decoded := _body_entities(text)
-	# The two brackets are the whole of what this translation touches, so a body carrying neither
-	# of them -- which is nearly every body -- is already the BBCode it has to be. Translating one
-	# character at a time is also what keeps a bracket this adds from being translated again, so
-	# the escape cannot be two `replace` calls.
-	if not decoded.contains("[") and not decoded.contains("]"):
-		return decoded
-	var out := ""
-	for index in range(decoded.length()):
-		match decoded[index]:
-			"[":
-				out += "[lb]"
-			"]":
-				out += "[rb]"
-			_:
-				out += decoded[index]
-	return out
+	if not decoded.contains("[") and not decoded.contains("]"): return decoded
+	var parts := decoded.split("[")
+	for index in range(parts.size()):
+		parts[index] = parts[index].replace("]", "[rb]")
+	return "[lb]".join(parts)
 
 
 static func _body_entities(text: String) -> String:
-	var out := ""
-	var index := 0
-	while index < text.length():
-		var at := text.find("&", index)
-		if at < 0:
-			out += text.substr(index)
-			break
-		out += text.substr(index, at - index)
-		var end := text.find(";", at)
-		# The body is something a person typed, so a lone `&` is an `&` and not the head of an
-		# entity that never ends; the ten-character bound is what keeps a stray one from eating the
-		# rest of the line up to some later semicolon.
-		var name := "" if end < 0 or end - at > 10 else text.substr(at + 1, end - at - 1)
-		var decoded: String = BODY_ENTITIES.get(name.to_lower(), "")
-		if decoded.is_empty() and name.begins_with("#"):
-			decoded = _body_codepoint(name)
-		if decoded.is_empty():
-			out += "&"
-			index = at + 1
-			continue
-		out += decoded
-		index = end + 1
-	return out
+	var at := text.find("&")
+	if at < 0: return text
+	var parts := PackedStringArray()
+	var start := 0
+	while at >= 0:
+		# Bound the search itself. Unknown entities stay in the original text.
+		var candidate := text.substr(at + 1, 10)
+		var end := candidate.find(";")
+		if end > 0:
+			var name := candidate.left(end).to_lower()
+			var decoded: String = _body_codepoint(name) if name.begins_with("#") else BODY_ENTITIES.get(name, "")
+			if not decoded.is_empty():
+				parts.append(text.substr(start, at - start))
+				parts.append(decoded)
+				start = at + end + 2
+		at = text.find("&", maxi(at + 1, start))
+	parts.append(text.substr(start))
+	return "".join(parts)
 
 
-## `&#20013;` or `&#x4e2d;`. An entity that is neither, or a code point that is not one, reads
-## back empty and leaves the ampersand where it was found.
+## Only complete unsigned numbers denoting Unicode scalar values are entities.
 static func _body_codepoint(entity: String) -> String:
-	var digits := entity.substr(1).to_lower()
-	var value := digits.substr(1).hex_to_int() if digits.begins_with("x") else int(digits)
-	if value <= 0 or value > 0x10ffff:
+	var hexadecimal := entity.begins_with("#x")
+	var digits := entity.substr(2 if hexadecimal else 1)
+	if digits.is_empty(): return ""
+	var alphabet := "0123456789abcdef" if hexadecimal else "0123456789"
+	for digit: String in digits:
+		if not alphabet.contains(digit): return ""
+	var value := digits.hex_to_int() if hexadecimal else int(digits)
+	if value <= 0 or value > 0x10ffff or (value >= 0xd800 and value <= 0xdfff):
 		return ""
 	return String.chr(value)
 

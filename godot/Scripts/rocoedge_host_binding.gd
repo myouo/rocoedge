@@ -10,19 +10,24 @@ class Connection extends RefCounted:
 	var callback: Callable
 	var forwarding: Callable
 	var track_epoch: bool
+	## When positive, this connection only receives an asset result carrying this
+	## request ID. The relay compares it before queueing a deferred delivery.
+	var asset_request_id: int
 
 	func _init(
 		connection_source: WeakRef,
 		connection_signal: StringName,
 		connection_callback: Callable,
 		connection_forwarding: Callable,
-		connection_track_epoch: bool
+		connection_track_epoch: bool,
+		connection_asset_request_id: int
 	) -> void:
 		source = connection_source
 		signal_name = connection_signal
 		callback = connection_callback
 		forwarding = connection_forwarding
 		track_epoch = connection_track_epoch
+		asset_request_id = connection_asset_request_id
 
 	## The relay captures this record so a deferred delivery can be dropped once the
 	## binding dies, which means forwarding cannot be built before the record exists.
@@ -33,10 +38,11 @@ class Connection extends RefCounted:
 		observed_callback: Callable,
 		argument_count: int,
 		generation: int,
-		flags: int
+		flags: int,
+		asset_request: int
 	) -> Connection:
 		var tracks_epoch := not UPDATE_SIGNALS.has(observed_signal) and observed.has_method("presentation_epoch")
-		var connection := Connection.new(weakref(observed), observed_signal, observed_callback, Callable(), tracks_epoch)
+		var connection := Connection.new(weakref(observed), observed_signal, observed_callback, Callable(), tracks_epoch, asset_request)
 		if flags & CONNECT_DEFERRED:
 			connection.forwarding = Callable(owner, "_relay_deferred_%d" % argument_count).bind(connection, generation)
 		else:
@@ -55,6 +61,16 @@ const UPDATE_SIGNALS := {
 	&"update_request_slot_available": true,
 }
 
+## Result signals whose first argument is the host-allocated asset request ID.
+## A connection may filter on that ID, which keeps a hot synchronous result from
+## queuing one deferred call for every other in-flight consumer.
+const ASSET_REQUEST_SIGNALS := {
+	&"asset_image_ready": true,
+	&"asset_image_failed": true,
+	&"asset_cached": true,
+	&"asset_cache_failed": true,
+}
+
 const RUNTIME_SIGNAL_ARITIES := {
 	&"pet_model_pack_changed": 1,
 	&"pet_model_pack_failed": 1,
@@ -69,7 +85,6 @@ const RUNTIME_SIGNAL_ARITIES := {
 	&"combat_music_failed": 4,
 	&"recording_page_ready": 1,
 	&"local_replay_library_ready": 1,
-	&"recording_frame_ready": 1,
 	&"recording_stage_ready": 1,
 	&"recording_stage_cleared": 0,
 	&"recording_imported": 1,
@@ -106,7 +121,6 @@ const RUNTIME_SIGNAL_ARITIES := {
 	&"free_pvp_pending_invite": 1,
 	&"free_pvp_command_completed": 1,
 	&"free_pvp_command_failed": 2,
-	&"log_batch_delivered": 2,
 	&"runtime_logs_delivered": 3,
 	&"runtime_log_snapshot_ready": 1,
 	&"runtime_log_page_ready": 2,
@@ -114,6 +128,7 @@ const RUNTIME_SIGNAL_ARITIES := {
 	&"runtime_log_command_failed": 2,
 	&"ladder_state_changed": 0,
 	&"ladder_reward_received": 1,
+	&"ladder_season_reward_claimed": 1,
 	&"ladder_request_failed": 1,
 	&"ladder_score_exchange_ready": 1,
 	&"ladder_exchange_shop_ready": 0,
@@ -131,7 +146,8 @@ const RUNTIME_SIGNAL_ARITIES := {
 	&"beginner_memory_combat_finished": 0,
 	&"beginner_memory_request_failed": 2,
 	&"type_ladder_recovery_completed": 0,
-	&"combat_finished": 0,
+	&"idle_protection_reminder_started": 3,
+	&"idle_protection_reminder_closed": 1,
 	&"pet_skill_pool_ready": 2,
 	&"account_state_changed": 0,
 	&"pet_state_changed": 0,
@@ -153,7 +169,6 @@ const RUNTIME_SIGNAL_ARITIES := {
 	&"combat_result_step_failed": 3,
 	&"session_snapshot_ready": 8,
 	&"session_command_failed": 3,
-	&"command_completed": 2,
 	&"qr_login_started": 4,
 	&"qr_login_status_changed": 3,
 	&"qr_login_authenticated": 2,
@@ -163,12 +178,10 @@ const RUNTIME_SIGNAL_ARITIES := {
 	&"login_conflict_closed": 1,
 	&"login_conflict_answer_failed": 2,
 	&"session_disconnected": 1,
-	&"session_finalized": 0,
 	&"system_state_changed": 0,
 	&"account_times_changed": 0,
 	&"system_operation_finished": 3,
 	&"license_access_denied": 1,
-	&"account_notification": 3,
 	&"server_message": 2,
 	&"auth_state_ready": 4,
 	&"license_snapshot_ready": 4,
@@ -189,9 +202,6 @@ const RUNTIME_SIGNAL_ARITIES := {
 	&"shop_page_ready": 1,
 	&"shop_vip_profile_ready": 1,
 	&"shop_purchased": 1,
-	&"shop_gifted": 1,
-	&"shop_searched": 1,
-	&"shop_items_ready": 1,
 	&"shop_gift_bag_ready": 1,
 	&"shop_http_purchased": 1,
 	&"shop_skins_ready": 1,
@@ -207,6 +217,7 @@ const RUNTIME_SIGNAL_ARITIES := {
 	&"gift_consumption_ready": 1,
 	&"gift_consumption_claimed": 1,
 	&"role_preview_ready": 4,
+	&"player_rating_ready": 4,
 	&"pet_recovery_quote_ready": 2,
 	&"pet_auto_recover_ready": 2,
 	&"pet_roster_ready": 3,
@@ -217,6 +228,8 @@ const RUNTIME_SIGNAL_ARITIES := {
 	&"pet_equipment_quick_equipped": 2,
 	&"pet_item_used": 6,
 	&"pet_talent_refresh_ready": 2,
+	&"pet_talent_refresh_batch_ready": 2,
+	&"pet_talent_refresh_batch_status_ready": 2,
 	&"pet_paradise_catalog_ready": 2,
 	&"pet_paradise_material_bag_ready": 2,
 	&"pet_paradise_preparation_ready": 2,
@@ -237,8 +250,6 @@ const RUNTIME_SIGNAL_ARITIES := {
 	&"pet_cloud_storage_ready": 9,
 	&"pet_blood_gift_snapshot_ready": 3,
 	&"pet_blood_gift_failed": 3,
-	&"pet_blood_gift_ready": 5,
-	&"role_wallet_ready": 7,
 	&"account_wallet_ready": 3,
 	&"pet_command_completed": 2,
 	&"pet_command_failed": 3,
@@ -251,7 +262,6 @@ const RUNTIME_SIGNAL_ARITIES := {
 	&"asset_cache_failed": 3,
 	&"asset_cache_cleared": 2,
 	&"asset_request_slot_available": 0,
-	&"asset_texture_ready": 1,
 	&"gaf_bundle_ready": 3,
 	&"gaf_bundle_failed": 3,
 	&"host_state_changed": 2,
@@ -271,7 +281,10 @@ const MAX_ARGUMENTS := 12
 var _connections: Array[Connection] = []
 var _generation := 0
 
-func connect_to(source: Object, signal_name: StringName, callback: Callable, flags: int = 0) -> bool:
+func connect_to(source: Object, signal_name: StringName, callback: Callable, flags: int = 0, asset_request_id: int = 0) -> bool:
+	if asset_request_id < 0 or (asset_request_id > 0 and not ASSET_REQUEST_SIGNALS.has(signal_name)):
+		push_error("Cannot route %s by asset request %d" % [signal_name, asset_request_id])
+		return false
 	if not is_instance_valid(source):
 		# A view with no host to work through is a mode this port has, the same one
 		# `require_host` warns about -- a check script driving a window with a fixture, a panel
@@ -300,7 +313,7 @@ func connect_to(source: Object, signal_name: StringName, callback: Callable, fla
 		push_error("Cannot observe %s: the callback is gone" % [signal_name])
 		return false
 	for connection: Connection in _connections:
-		if connection.source.get_ref() == source and connection.signal_name == signal_name and connection.callback == callback:
+		if connection.source.get_ref() == source and connection.signal_name == signal_name and connection.callback == callback and connection.asset_request_id == asset_request_id:
 			return false
 	var signal_ref: Signal = source.get(signal_name)
 	if signal_ref.is_connected(callback): return false
@@ -317,7 +330,7 @@ func connect_to(source: Object, signal_name: StringName, callback: Callable, fla
 	if argument_count < 0 or argument_count > MAX_ARGUMENTS:
 		push_error("Unsupported signal signature %s: %d arguments" % [signal_name, argument_count])
 		return false
-	var connection := Connection.from_source(self, source, signal_name, callback, argument_count, _generation, flags)
+	var connection := Connection.from_source(self, source, signal_name, callback, argument_count, _generation, flags, asset_request_id)
 	# Defer the guarded delivery, not the unguarded receiver. Capture the host epoch
 	# when the signal is emitted rather than when the queued callback finally runs.
 	var result := signal_ref.connect(connection.forwarding, flags & ~CONNECT_DEFERRED)
@@ -407,6 +420,13 @@ func _call(callback: Callable, arguments: Array[Variant]) -> void:
 		3: callback.call(arguments[0], arguments[1], arguments[2])
 		4: callback.call(arguments[0], arguments[1], arguments[2], arguments[3])
 		5: callback.call(arguments[0], arguments[1], arguments[2], arguments[3], arguments[4])
+		6: callback.call(arguments[0], arguments[1], arguments[2], arguments[3], arguments[4], arguments[5])
+		7: callback.call(arguments[0], arguments[1], arguments[2], arguments[3], arguments[4], arguments[5], arguments[6])
+		8: callback.call(arguments[0], arguments[1], arguments[2], arguments[3], arguments[4], arguments[5], arguments[6], arguments[7])
+		9: callback.call(arguments[0], arguments[1], arguments[2], arguments[3], arguments[4], arguments[5], arguments[6], arguments[7], arguments[8])
+		10: callback.call(arguments[0], arguments[1], arguments[2], arguments[3], arguments[4], arguments[5], arguments[6], arguments[7], arguments[8], arguments[9])
+		11: callback.call(arguments[0], arguments[1], arguments[2], arguments[3], arguments[4], arguments[5], arguments[6], arguments[7], arguments[8], arguments[9], arguments[10])
+		12: callback.call(arguments[0], arguments[1], arguments[2], arguments[3], arguments[4], arguments[5], arguments[6], arguments[7], arguments[8], arguments[9], arguments[10], arguments[11])
 		_: callback.callv(arguments)
 
 func _relay_sync_0(connection: Connection, generation: int) -> void:
@@ -417,85 +437,109 @@ func _relay_deferred_0(connection: Connection, generation: int) -> void:
 	_forward_deferred(connection, generation, [])
 
 func _relay_sync_1(argument_0: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	if generation != _generation or not is_instance_valid(connection.source.get_ref()): return
 	if connection.callback.is_valid(): connection.callback.call(argument_0)
 
 func _relay_deferred_1(argument_0: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	_forward_deferred(connection, generation, [argument_0])
 
 func _relay_sync_2(argument_0: Variant, argument_1: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	if generation != _generation or not is_instance_valid(connection.source.get_ref()): return
 	if connection.callback.is_valid(): connection.callback.call(argument_0, argument_1)
 
 func _relay_deferred_2(argument_0: Variant, argument_1: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	_forward_deferred(connection, generation, [argument_0, argument_1])
 
 func _relay_sync_3(argument_0: Variant, argument_1: Variant, argument_2: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	if generation != _generation or not is_instance_valid(connection.source.get_ref()): return
 	if connection.callback.is_valid(): connection.callback.call(argument_0, argument_1, argument_2)
 
 func _relay_deferred_3(argument_0: Variant, argument_1: Variant, argument_2: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	_forward_deferred(connection, generation, [argument_0, argument_1, argument_2])
 
 func _relay_sync_4(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	if generation != _generation or not is_instance_valid(connection.source.get_ref()): return
 	if connection.callback.is_valid(): connection.callback.call(argument_0, argument_1, argument_2, argument_3)
 
 func _relay_deferred_4(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	_forward_deferred(connection, generation, [argument_0, argument_1, argument_2, argument_3])
 
 func _relay_sync_5(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	if generation != _generation or not is_instance_valid(connection.source.get_ref()): return
 	if connection.callback.is_valid(): connection.callback.call(argument_0, argument_1, argument_2, argument_3, argument_4)
 
 func _relay_deferred_5(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	_forward_deferred(connection, generation, [argument_0, argument_1, argument_2, argument_3, argument_4])
 
 func _relay_sync_6(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	if generation != _generation or not is_instance_valid(connection.source.get_ref()): return
-	if connection.callback.is_valid(): connection.callback.callv([argument_0, argument_1, argument_2, argument_3, argument_4, argument_5])
+	if connection.callback.is_valid(): connection.callback.call(argument_0, argument_1, argument_2, argument_3, argument_4, argument_5)
 
 func _relay_deferred_6(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	_forward_deferred(connection, generation, [argument_0, argument_1, argument_2, argument_3, argument_4, argument_5])
 
 func _relay_sync_7(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, argument_6: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	if generation != _generation or not is_instance_valid(connection.source.get_ref()): return
-	if connection.callback.is_valid(): connection.callback.callv([argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6])
+	if connection.callback.is_valid(): connection.callback.call(argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6)
 
 func _relay_deferred_7(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, argument_6: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	_forward_deferred(connection, generation, [argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6])
 
 func _relay_sync_8(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, argument_6: Variant, argument_7: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	if generation != _generation or not is_instance_valid(connection.source.get_ref()): return
-	if connection.callback.is_valid(): connection.callback.callv([argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7])
+	if connection.callback.is_valid(): connection.callback.call(argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7)
 
 func _relay_deferred_8(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, argument_6: Variant, argument_7: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	_forward_deferred(connection, generation, [argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7])
 
 func _relay_sync_9(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, argument_6: Variant, argument_7: Variant, argument_8: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	if generation != _generation or not is_instance_valid(connection.source.get_ref()): return
-	if connection.callback.is_valid(): connection.callback.callv([argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7, argument_8])
+	if connection.callback.is_valid(): connection.callback.call(argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7, argument_8)
 
 func _relay_deferred_9(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, argument_6: Variant, argument_7: Variant, argument_8: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	_forward_deferred(connection, generation, [argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7, argument_8])
 
 func _relay_sync_10(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, argument_6: Variant, argument_7: Variant, argument_8: Variant, argument_9: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	if generation != _generation or not is_instance_valid(connection.source.get_ref()): return
-	if connection.callback.is_valid(): connection.callback.callv([argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7, argument_8, argument_9])
+	if connection.callback.is_valid(): connection.callback.call(argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7, argument_8, argument_9)
 
 func _relay_deferred_10(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, argument_6: Variant, argument_7: Variant, argument_8: Variant, argument_9: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	_forward_deferred(connection, generation, [argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7, argument_8, argument_9])
 
 func _relay_sync_11(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, argument_6: Variant, argument_7: Variant, argument_8: Variant, argument_9: Variant, argument_10: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	if generation != _generation or not is_instance_valid(connection.source.get_ref()): return
-	if connection.callback.is_valid(): connection.callback.callv([argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7, argument_8, argument_9, argument_10])
+	if connection.callback.is_valid(): connection.callback.call(argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7, argument_8, argument_9, argument_10)
 
 func _relay_deferred_11(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, argument_6: Variant, argument_7: Variant, argument_8: Variant, argument_9: Variant, argument_10: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	_forward_deferred(connection, generation, [argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7, argument_8, argument_9, argument_10])
 
 func _relay_sync_12(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, argument_6: Variant, argument_7: Variant, argument_8: Variant, argument_9: Variant, argument_10: Variant, argument_11: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	if generation != _generation or not is_instance_valid(connection.source.get_ref()): return
-	if connection.callback.is_valid(): connection.callback.callv([argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7, argument_8, argument_9, argument_10, argument_11])
+	if connection.callback.is_valid(): connection.callback.call(argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7, argument_8, argument_9, argument_10, argument_11)
 
 func _relay_deferred_12(argument_0: Variant, argument_1: Variant, argument_2: Variant, argument_3: Variant, argument_4: Variant, argument_5: Variant, argument_6: Variant, argument_7: Variant, argument_8: Variant, argument_9: Variant, argument_10: Variant, argument_11: Variant, connection: Connection, generation: int) -> void:
+	if connection.asset_request_id > 0 and (typeof(argument_0) != TYPE_INT or argument_0 != connection.asset_request_id): return
 	_forward_deferred(connection, generation, [argument_0, argument_1, argument_2, argument_3, argument_4, argument_5, argument_6, argument_7, argument_8, argument_9, argument_10, argument_11])

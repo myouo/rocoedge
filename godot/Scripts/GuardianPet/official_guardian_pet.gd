@@ -30,14 +30,10 @@ class_name RocoEdgeOfficialGuardianPet
 
 const TITLE := "守护兽"
 
-## `btnOpenGetGift`'s own refusal, verbatim from `GuardianPetMainWindow.onWinClick`.
-const ALREADY_CLAIMED := "今天你已经领过礼包了，明天再来吧！"
-
-## The guard sentences the client keeps beside its feed and level-up buttons.
+## The guard sentence that only describes a missing snapshot; eligibility, stock and experience
+## checks and their prompts come from the shared guardian-pet rules on the status DTO.
 const NO_STATUS := "还没有读到守护兽的状态，请稍后再试。"
-const NO_PANACEA := "当前没有灵兽丹。"
-const NOT_FULL := "经验还没有满，暂时不能升级。"
-const BAD_COUNT := "请输入 1 到 %d 之间的灵兽丹数量。"
+const INVALID_OFFER := "守护兽状态无效，请重新打开窗口。"
 
 ## The 属性加成 plate's hover text, verbatim from the official window.
 const PROP_TIPS_TEXT := "能力加成在战斗中生效！"
@@ -49,6 +45,7 @@ var _status: RefCounted = null
 var _claiming := false
 var _feeding := false
 var _upgrading := false
+var _feed_default := ""
 
 
 func _ready() -> void:
@@ -98,7 +95,32 @@ func bind(runtime_host: Variant) -> void:
 	if _host != null:
 		_binding.connect_to(_host, &"guardian_pet_changed", _on_changed)
 		_binding.connect_to(_host, &"pet_command_failed", _on_command_failed)
+		_binding.connect_to(_host, &"account_state_changed", _on_account_state_changed)
 	_reset()
+
+
+func _on_account_state_changed() -> void:
+	if _host == null or (_host.has_method("account_session_online") and not bool(_host.account_session_online())):
+		on_session_disconnected()
+
+
+func on_session_disconnected() -> void:
+	_claiming = false
+	_feeding = false
+	_upgrading = false
+
+
+func back() -> bool:
+	var alert := get_node_or_null("Alert") as RocoEdgeOfficialCommonAlert
+	if alert != null and alert.back():
+		return true
+	if _view != null and ((_view.onekey != null and _view.onekey.visible) or (_view.levelup != null and _view.levelup.visible)):
+		_close_dialogs()
+		return true
+	if _view != null and _view.appearance != null and _view.appearance.visible:
+		_close_appearance()
+		return true
+	return false
 
 
 ## Open on the unanswered picture and read. The client sends the query before it clears the last
@@ -123,6 +145,7 @@ func _reset() -> void:
 	_claiming = false
 	_feeding = false
 	_upgrading = false
+	_feed_default = ""
 	_presenter.reset()
 
 
@@ -172,9 +195,11 @@ func _press_gift() -> void:
 		return
 	if _host.guardian_pet_busy():
 		return
-	if _status != null and _status.daily_gift_claimed():
-		_tell(ALREADY_CLAIMED)
-		return
+	if _status != null:
+		var check: RefCounted = _status.validate_daily_gift()
+		if not bool(check.accepted()):
+			_tell(String(check.message()))
+			return
 	_claiming = true
 	if not _host.guardian_pet_claim_daily_gift():
 		_claiming = false
@@ -182,8 +207,8 @@ func _press_gift() -> void:
 
 
 ## `btnOneKey`. A full bar can only become the level-up prompt; a bar with room opens the
-## multi-feed dialog. Whether the player actually owns a pill is a guard here and again on the
-## server, because the count is typed into a free-text field.
+## multi-feed dialog prefilled from the shared feed limit. Whether the player actually owns a pill
+## is a guard here and again on the server, because the count is typed into a free-text field.
 func _press_feed() -> void:
 	if not RocoEdgeHostBinding.require_host(_host, self, "_press_feed"):
 		return
@@ -192,20 +217,70 @@ func _press_feed() -> void:
 	if _status == null:
 		_tell(NO_STATUS)
 		return
-	if _experience_full():
-		_open_levelup()
-		return
-	if int(_status.panacea_count()) <= 0:
-		_tell(NO_PANACEA)
-		return
-	_open_onekey()
+	var offer: RefCounted = _status.feed_offer()
+	match int(offer.kind()):
+		RocoEdgeGuardianPetStatus.LEVEL_UP:
+			_open_levelup()
+		RocoEdgeGuardianPetStatus.FEED:
+			var limit: RefCounted = offer.feed_limit()
+			if limit == null:
+				_reject_offer("feed offer is missing its shared limit")
+				return
+			_open_onekey(int(limit.max_count()))
+		RocoEdgeGuardianPetStatus.NO_PANACEA:
+			var input: RefCounted = _status.validate_feed_input("")
+			_tell(String(input.message()))
+		_:
+			_reject_offer("unknown feed offer %d" % int(offer.kind()))
 
 
-func _open_onekey() -> void:
+func _reject_offer(detail: String) -> void:
+	push_warning("guardian_pet: " + detail)
+	_tell(INVALID_OFFER)
+
+
+func _open_onekey(max_count: int) -> void:
+	if max_count <= 0:
+		push_warning("guardian_pet: feed offer max_count is %d" % max_count)
+		var rejected: RefCounted = _status.validate_feed_input("1")
+		_tell(String(rejected.message()))
+		return
 	_view.levelup.visible = false
 	_view.onekey.visible = true
-	_view.onekey_input.text = "1"
+	_feed_default = str(max_count)
+	_view.onekey_input.text = _feed_default
+	_apply_feed_hint(max_count)
 	_view.onekey_input.grab_focus()
+
+
+func _apply_feed_hint(max_count: int) -> void:
+	if max_count <= 0:
+		_view.onekey_input.placeholder_text = ""
+		_view.onekey_input.tooltip_text = ""
+		return
+	_view.onekey_input.placeholder_text = "1-%d" % max_count
+	_view.onekey_input.tooltip_text = "一次可使用 1 到 %d 个灵兽丹。" % max_count
+
+
+## Keep an already-open feed dialog aligned with a refreshed status: the hint follows the new
+## shared limit, and an untouched default follows it too. A count the player edited is preserved
+## and checked by the shared validator on confirm.
+func _sync_feed_dialog() -> void:
+	if _view == null or not _view.onekey.visible or _status == null:
+		return
+	var offer: RefCounted = _status.feed_offer()
+	if int(offer.kind()) != RocoEdgeGuardianPetStatus.FEED:
+		_apply_feed_hint(0)
+		return
+	var limit: RefCounted = offer.feed_limit()
+	if limit == null:
+		_apply_feed_hint(0)
+		return
+	var max_count := int(limit.max_count())
+	_apply_feed_hint(max_count)
+	if max_count > 0 and _view.onekey_input.text == _feed_default:
+		_feed_default = str(max_count)
+		_view.onekey_input.text = _feed_default
 
 
 func _open_levelup() -> void:
@@ -218,6 +293,7 @@ func _close_dialogs() -> void:
 		return
 	_view.onekey.visible = false
 	_view.levelup.visible = false
+	_feed_default = ""
 
 
 func _on_count_submitted(_text: String) -> void:
@@ -232,20 +308,12 @@ func _press_onekey_confirm() -> void:
 	if _status == null:
 		_tell(NO_STATUS)
 		return
-	var stock := int(_status.panacea_count())
-	if stock <= 0:
-		_tell(NO_PANACEA)
-		return
-	var raw := _view.onekey_input.text.strip_edges()
-	if not raw.is_valid_int():
-		_tell(BAD_COUNT % stock)
-		return
-	var count := raw.to_int()
-	if count < 1 or count > stock:
-		_tell(BAD_COUNT % stock)
+	var input: RefCounted = _status.validate_feed_input(_view.onekey_input.text)
+	if not bool(input.accepted()):
+		_tell(String(input.message()))
 		return
 	_feeding = true
-	if not _host.guardian_pet_feed(count):
+	if not _host.guardian_pet_feed(int(input.count())):
 		_feeding = false
 		_tell(NOT_SENT_NOTE)
 
@@ -258,20 +326,15 @@ func _press_levelup_confirm() -> void:
 	if _status == null:
 		_tell(NO_STATUS)
 		return
-	if not _experience_full():
-		_tell(NOT_FULL)
+	var check: RefCounted = _status.validate_upgrade()
+	if not bool(check.accepted()):
+		_tell(String(check.message()))
 		return
 	_upgrading = true
 	if not _host.guardian_pet_upgrade():
 		_upgrading = false
 		_tell(NOT_SENT_NOTE)
 
-
-func _experience_full() -> bool:
-	if _status == null:
-		return false
-	var next := int(_status.next_level_experience())
-	return next > 0 and int(_status.current_experience()) >= next
 
 
 ## `mcLvTree` is the same shape of clip as the follow box.
@@ -334,6 +397,7 @@ func _on_changed() -> void:
 	if _status == null:
 		return
 	_presenter.render(_status)
+	_sync_feed_dialog()
 	if _view.appearance.visible:
 		_presenter.render_skins(_status.skins())
 	if fed or upgraded:

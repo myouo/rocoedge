@@ -27,3 +27,12 @@ func _init(
 	recordings = recordings_slot
 	inspector = inspector_slot
 	quick_actions = quick_actions_slot
+
+
+## The invitation draws above the pet pages, but Godot hit-tests the later
+## siblings first. Keep their views mounted and exclude the whole subtree,
+## including lazy dialogs, until the invitation releases input.
+func set_pet_input_blocked(blocked: bool) -> void:
+	for slot: RocoEdgeViewSlot in [bag, storage]:
+		slot.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED if blocked else Control.MOUSE_BEHAVIOR_INHERITED
+		slot.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED if blocked else Control.FOCUS_BEHAVIOR_INHERITED

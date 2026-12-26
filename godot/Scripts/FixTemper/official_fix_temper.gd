@@ -66,6 +66,10 @@ var _amend_pending := false
 var _candidates_pending := false
 var _vip_prompt_pending := false
 var _awaiting_charge_url := false
+var _qualification_retry_pending := false
+var _qualification_waiting := false
+var _candidates_intent_pending := false
+var _last_account_identity := ""
 
 var _cp_slots: Array[PersonalitySlot] = []
 var _candidate_slots: Array[CandidateSlot] = []
@@ -108,7 +112,7 @@ func _ready() -> void:
 		if visible:
 			_alert.open_message("", message, false))
 	_alert.confirmed.connect(_on_alert_confirmed)
-	_alert.cancelled.connect(func() -> void: _vip_prompt_pending = false)
+	_alert.cancelled.connect(_on_alert_cancelled)
 	(_full.get_node("btnToBan") as BaseButton).pressed.connect(_show_ban)
 	(_full.get_node("btnToCS") as BaseButton).pressed.connect(_request_candidates)
 	(_full.get_node("btnToRand") as BaseButton).pressed.connect(_show_rand)
@@ -179,13 +183,65 @@ func bind(runtime_host: Variant, catalog: RocoEdgeOfficialCatalog) -> void:
 		slot.icon.bind(runtime_host)
 	for slot: BanSlot in _ban_slots:
 		slot.icon.bind(runtime_host)
+	_qualification_retry_pending = false
+	_qualification_waiting = false
+	_candidates_intent_pending = false
+	_last_account_identity = _account_identity()
 	if _host == null:
 		return
 	_binding.connect_to(_host, &"fix_temper_restricted_ready", _on_restricted_ready)
 	_binding.connect_to(_host, &"fix_temper_candidates_ready", _on_candidates_ready)
 	_binding.connect_to(_host, &"fix_temper_amended", _on_amended)
 	_binding.connect_to(_host, &"pet_command_failed", _on_command_failed)
+	_binding.connect_to(_host, &"session_command_failed", _on_command_failed)
 	_binding.connect_to(_host, &"shop_recharge_url_ready", _on_charge_url_ready)
+	_binding.connect_to(_host, &"account_state_changed", _on_account_state_changed, CONNECT_DEFERRED)
+
+
+func _on_account_state_changed() -> void:
+	if _host == null:
+		on_session_disconnected()
+		return
+	var identity := _account_identity()
+	if identity != _last_account_identity:
+		_last_account_identity = identity
+		on_session_disconnected()
+		close()
+		return
+	if _host.has_method("account_session_online") and not bool(_host.account_session_online()):
+		on_session_disconnected()
+		return
+	_refresh_qualification_prompt()
+
+
+func _account_identity() -> String:
+	if _host == null:
+		return ""
+	if not _host.has_method("account_uin") or not _host.has_method("account_session_room") or not _host.has_method("account_session_online"):
+		return ""
+	return "%d:%d:%d" % [int(_host.account_uin()), int(_host.account_session_room()), int(_host.account_session_online())]
+
+
+func on_session_disconnected() -> void:
+	_amend_pending = false
+	_candidates_pending = false
+	_vip_prompt_pending = false
+	_awaiting_charge_url = false
+	_qualification_retry_pending = false
+	_qualification_waiting = false
+	_candidates_intent_pending = false
+	_sync_buttons()
+
+
+func back() -> bool:
+	if _alert != null and _alert.back():
+		return true
+	var views: Array[Control] = [_cp, _rand, _over, _introduce, _ban, _choose]
+	for view: Control in views:
+		if view != null and view.visible:
+			view.visible = false
+			return true
+	return false
 
 
 ## Open on one bag pet.  `prs` is the one-based personality id the bag already
@@ -200,6 +256,7 @@ func open(pet: RocoEdgeSpirit) -> void:
 ## Keeping that projection separate lets a host-less showcase open the same
 ## authored state without inventing a second pet record.
 func _open_identity(spirit_id: int, catch_time: int, level: int, personality: int) -> void:
+	_last_account_identity = _account_identity()
 	_spirit_id = spirit_id
 	_catch_time = catch_time
 	_level = level
@@ -213,6 +270,9 @@ func _open_identity(spirit_id: int, catch_time: int, level: int, personality: in
 	_candidates_pending = false
 	_vip_prompt_pending = false
 	_awaiting_charge_url = false
+	_qualification_retry_pending = false
+	_qualification_waiting = false
+	_candidates_intent_pending = false
 	_restricted = _host.fix_temper_restricted_snapshot() if _host != null else null
 	_hide_subviews()
 	visible = true
@@ -243,6 +303,9 @@ func close() -> void:
 	_full.visible = false
 	_vip_prompt_pending = false
 	_awaiting_charge_url = false
+	_qualification_retry_pending = false
+	_qualification_waiting = false
+	_candidates_intent_pending = false
 	_hide_subviews()
 	_alert.close()
 	_preview.show_pet(0)
@@ -347,6 +410,8 @@ func _submit_personality() -> void:
 
 func _select_personality(index: int) -> void:
 	if index < 0 or index >= PERSONALITY_COUNT or _amend_pending:
+		return
+	if index == _personality - 1:
 		return
 	if _selected_personality >= 0 and _selected_personality != index:
 		_set_personality_state(_selected_personality, 1)
@@ -546,15 +611,142 @@ func _require_vip() -> bool:
 	if _host == null:
 		_alert.open_message("", "尚未连接游戏服务器。", false)
 		return false
-	var role: RocoEdgeRoleDetail = _host.account_role_detail()
-	if role != null and role.is_vip():
-		return true
-	_vip_prompt_pending = true
-	_alert.open_message("", "修正性格仅限VIP使用。\n是否前往开通VIP？", true)
+	var qualification: RocoEdgeRoleQualification = _host.account_role_qualification()
+	if qualification == null:
+		push_warning("Runtime host did not return role qualification")
+		_show_qualification_error("角色资格暂时无法读取，请重试。", true)
+		return false
+	match int(qualification.state()):
+		RocoEdgeRoleQualification.AVAILABLE:
+			var available: RocoEdgeRoleQualificationAvailable = qualification.available()
+			if available == null:
+				push_warning("Role qualification is available without its payload")
+				_show_qualification_error("角色资格状态异常，请重试。", true)
+				return false
+			if bool(available.is_vip()):
+				_qualification_waiting = false
+				_qualification_retry_pending = false
+				_candidates_intent_pending = false
+				return true
+			_qualification_retry_pending = false
+			_qualification_waiting = false
+			_candidates_intent_pending = false
+			_vip_prompt_pending = true
+			_alert.open_message("", "修正性格仅限VIP使用。\n是否前往开通VIP？", true)
+			return false
+		RocoEdgeRoleQualification.UNREAD:
+			_begin_candidates_after_qualification()
+			if not bool(_host.query_role_detail()):
+				_show_qualification_error("角色资格读取未能发出，请检查连接后重试。", true)
+				return false
+			_show_qualification_loading()
+			return false
+		RocoEdgeRoleQualification.LOADING:
+			_begin_candidates_after_qualification()
+			_show_qualification_loading()
+			return false
+		RocoEdgeRoleQualification.UNAVAILABLE:
+			_begin_candidates_after_qualification()
+			_show_qualification_failure(qualification)
+			return false
+	push_warning("Unknown role qualification state: %d" % int(qualification.state()))
+	_begin_candidates_after_qualification()
+	_show_qualification_error("角色资格状态异常，请重试。", true)
 	return false
 
 
+func _begin_candidates_after_qualification() -> void:
+	_qualification_waiting = true
+	_candidates_intent_pending = true
+	_vip_prompt_pending = false
+	_qualification_retry_pending = false
+
+
+func _show_qualification_loading() -> void:
+	_alert.open_message("", "正在读取角色资格，请稍候…", false)
+
+
+func _show_qualification_error(message: String, retryable: bool) -> void:
+	_vip_prompt_pending = false
+	_awaiting_charge_url = false
+	_qualification_retry_pending = retryable
+	_qualification_waiting = true
+	_alert.open_message("", message, retryable)
+
+
+func _show_qualification_failure(qualification: RocoEdgeRoleQualification) -> void:
+	var message := "角色资格读取失败"
+	var unavailable: RocoEdgeRoleQualificationUnavailable = qualification.unavailable()
+	if unavailable == null:
+		push_warning("Role qualification is unavailable without its failure")
+	else:
+		var detail := str(unavailable.message())
+		if detail.is_empty():
+			detail = str(unavailable.code())
+		if not detail.is_empty():
+			message += "：" + detail
+	_show_qualification_error(message + "\n是否重试？", true)
+
+
+func _refresh_qualification_prompt() -> void:
+	if not visible or not _qualification_waiting or _host == null:
+		return
+	var qualification: RocoEdgeRoleQualification = _host.account_role_qualification()
+	if qualification == null:
+		push_warning("Runtime host did not return role qualification")
+		_show_qualification_error("角色资格暂时无法读取，请重试。", true)
+		return
+	match int(qualification.state()):
+		RocoEdgeRoleQualification.UNREAD, RocoEdgeRoleQualification.LOADING:
+			_show_qualification_loading()
+		RocoEdgeRoleQualification.AVAILABLE:
+			var available: RocoEdgeRoleQualificationAvailable = qualification.available()
+			if available == null:
+				push_warning("Role qualification is available without its payload")
+				_show_qualification_error("角色资格状态异常，请重试。", true)
+				return
+			if not bool(available.is_vip()):
+				_qualification_waiting = false
+				_candidates_intent_pending = false
+				_qualification_retry_pending = false
+				_vip_prompt_pending = true
+				_alert.open_message("", "修正性格仅限VIP使用。\n是否前往开通VIP？", true)
+				return
+			var resume_candidates := _candidates_intent_pending
+			_qualification_waiting = false
+			_candidates_intent_pending = false
+			_qualification_retry_pending = false
+			_vip_prompt_pending = false
+			_alert.close()
+			if resume_candidates:
+				_request_candidates()
+		RocoEdgeRoleQualification.UNAVAILABLE:
+			_show_qualification_failure(qualification)
+		_:
+			push_warning("Unknown role qualification state: %d" % int(qualification.state()))
+			_show_qualification_error("角色资格状态异常，请重试。", true)
+
+
+func _on_alert_cancelled() -> void:
+	_vip_prompt_pending = false
+	_awaiting_charge_url = false
+	_qualification_retry_pending = false
+	_qualification_waiting = false
+	_candidates_intent_pending = false
+
+
 func _on_alert_confirmed() -> void:
+	if _qualification_retry_pending:
+		_qualification_retry_pending = false
+		if _host == null:
+			_qualification_waiting = false
+			_candidates_intent_pending = false
+			return
+		if not bool(_host.query_role_detail()):
+			_show_qualification_error("角色资格读取未能发出，请检查连接后重试。", true)
+			return
+		_show_qualification_loading()
+		return
 	if not _vip_prompt_pending:
 		return
 	_vip_prompt_pending = false

@@ -32,6 +32,42 @@ static func _axis(direction: Vector2, stat: int) -> RadarAxis:
 	return RadarAxis.new(direction, stat)
 
 
+## The display facts derived from one owned-state enum. `Unsupported` stays an explicit
+## diagnostic instead of falling into 未遇见 or any owned face.
+class StateFace:
+	var blind := false
+	var met := false
+	var owned := false
+	var gray := false
+	var unsupported := false
+
+static func _face(spirit_id: int, state: int) -> StateFace:
+	var face := StateFace.new()
+	match state:
+		RocoEdgeSpiritBookOwnership.STATE_UNKNOWN:
+			face.blind = spirit_id > 0
+			face.gray = true
+		RocoEdgeSpiritBookOwnership.STATE_FOUND:
+			face.met = true
+			face.gray = true
+		RocoEdgeSpiritBookOwnership.STATE_CAUGHT:
+			face.met = true
+			face.owned = true
+		RocoEdgeSpiritBookOwnership.STATE_RELEASED:
+			face.met = true
+			face.owned = true
+			face.gray = true
+		RocoEdgeSpiritBookOwnership.STATE_UNSUPPORTED:
+			push_warning("图鉴：物种 %d 的拥有状态不受支持" % spirit_id)
+			face.gray = true
+			face.unsupported = true
+		_:
+			push_warning("图鉴：物种 %d 返回未知拥有状态码 %d" % [spirit_id, state])
+			face.gray = true
+			face.unsupported = true
+	return face
+
+
 ## The window's records, read through callables so the drawing layer never holds the host.
 class Lookup:
 	var state: Callable
@@ -84,20 +120,37 @@ func render_cards(entries: Array[RocoEdgeSpiritBookEntry]) -> void:
 		var page_name := str(entry.name()) if entry != null else ""
 		var state := _icon_state(spirit_id) if spirit_id > 0 \
 			else RocoEdgeSpiritBookOwnership.STATE_UNKNOWN
-		var blind := spirit_id > 0 and state == RocoEdgeSpiritBookOwnership.STATE_UNKNOWN
+		var face := _face(spirit_id, state)
 		card.icon.load_spirit_icon(spirit_id)
 		if card.name != null:
-			card.name.text = "未知宠物" if blind else page_name
-		_set_gray(card, spirit_id > 0 and not _is_skin(spirit_id)
-			and state != RocoEdgeSpiritBookOwnership.STATE_CAUGHT)
+			if face.unsupported:
+				card.name.text = "未知状态"
+			else:
+				card.name.text = "未知宠物" if face.blind else page_name
+		_set_gray(card, spirit_id > 0 and not _is_skin(spirit_id) and face.gray)
 		if card.unseen != null:
-			card.unseen.visible = blind
+			card.unseen.visible = face.blind
 		# The corner mark is the frame's NEW sticker. The client picks between its `HotUI` and
 		# `NewUI` by the species' own `des.state`, which is a config attribute this deployment
-		# does not carry either; the page's own state is the same distinction from the side
-		# that has it.
+		# does not carry either; the page's own mark carries the same closed set the host
+		# projects.
 		if card.new_mark != null:
-			card.new_mark.visible = entry != null and int(entry.state()) != 0
+			if entry == null:
+				card.new_mark.visible = false
+			else:
+				match entry.state():
+					RocoEdgeSpiritBookEntry.MARK_NORMAL:
+						card.new_mark.visible = false
+					RocoEdgeSpiritBookEntry.MARK_HOT, RocoEdgeSpiritBookEntry.MARK_NEW:
+						card.new_mark.visible = true
+					RocoEdgeSpiritBookEntry.MARK_UNSUPPORTED:
+						push_warning("图鉴：物种 %d 的页面标记不受支持" % spirit_id)
+						card.new_mark.visible = false
+					_:
+						push_warning("图鉴：物种 %d 返回未知页面标记 %d" % [
+							spirit_id, int(entry.state())
+						])
+						card.new_mark.visible = false
 		if card.hit != null:
 			RocoEdgeOfficialTextureButton.set_disabled_state(card.hit, spirit_id <= 0)
 
@@ -119,32 +172,67 @@ func render_detail(entry: RocoEdgeSpiritBookEntry) -> void:
 	var known := definition != null and int(definition.status()) == RocoEdgePetDefinition.FOUND
 	var state := _state(selected) if selected > 0 \
 		else RocoEdgeSpiritBookOwnership.STATE_UNKNOWN
-	var met := selected > 0 and state != RocoEdgeSpiritBookOwnership.STATE_UNKNOWN
-	var owned := state == RocoEdgeSpiritBookOwnership.STATE_CAUGHT \
-		or state == RocoEdgeSpiritBookOwnership.STATE_RELEASED
-	var name := str(definition.name()) if known else selected_name
+	var face := _face(selected, state)
+	var met := selected > 0 and face.met
+	var owned := selected > 0 and face.owned
+	var name := selected_name
+	var features := PackedInt32Array()
+	var stats := PackedInt32Array()
+	var height_text := "--m"
+	var weight_text := "--kg"
+	var form_text := ""
+	var description_text := "--"
+	var root := 0
+	if known:
+		var raw_name: Variant = definition.name()
+		if raw_name is String:
+			name = str(raw_name)
+		else:
+			push_warning("图鉴：物种 %d 缺少名称，使用列表名" % selected)
+		var raw_features: Variant = definition.features()
+		if raw_features is PackedInt32Array:
+			features = raw_features
+		else:
+			push_warning("图鉴：物种 %d 缺少元素列表，使用空列表" % selected)
+		if met:
+			var raw_stats: Variant = definition.stats()
+			if raw_stats is PackedInt32Array:
+				stats = raw_stats
+			else:
+				push_warning("图鉴：物种 %d 缺少种族值，使用空列表" % selected)
+			height_text = str(definition.height())
+			weight_text = str(definition.weight())
+			description_text = str(definition.description())
+		if not owned:
+			form_text = "     " + str(definition.get_form())
+		var first_value: Variant = definition.first_id()
+		if typeof(first_value) == TYPE_INT:
+			root = int(first_value)
+		else:
+			push_warning("图鉴：物种 %d 缺少首形态编号" % selected)
+	elif definition != null:
+		push_warning("图鉴：物种 %d 的资料不可用，使用占位内容" % selected)
 	_view.detail.name.text = "%d %s" % [selected, name] if selected > 0 else ""
-	var features: PackedInt32Array = definition.features() if known else PackedInt32Array()
 	for index in range(_view.properties.size()):
 		# A species has fewer elements than the frame has badges, and the client blanks the
 		# rest of them (`gotoAndStop(totalFrames)`) rather than repeating the first.
 		_view.properties[index].load_property_icon(
 			int(features[index]) if index < features.size() else 0)
-	_render_radar(definition.stats() if known and met else PackedInt32Array())
+	_render_radar(stats)
 	# The three lines the client blanks for a species the player has not met, and the two it
 	# blanks for one they have not got: height and weight are the record's, while the way to
 	# get the species is only worth reading once there is still a way to.
-	_view.detail.height.text = str(definition.height()) if known and met else "--m"
-	_view.detail.weight.text = str(definition.weight()) if known and met else "--kg"
-	_view.detail.form.text = "" if owned or not known else "     " + str(definition.get_form())
-	_view.detail.description.text = str(definition.description()) if known and met else "--"
+	_view.detail.height.text = height_text
+	_view.detail.weight.text = weight_text
+	_view.detail.form.text = form_text
+	_view.detail.description.text = description_text
 	_render_portrait(selected, known and met)
-	var root := int(definition.first_id()) if known else 0
 	# 该组宠物尚未遇见: the client shows its own caption and "?" where the portrait would be when
 	# no form of the species' family has been met, which is `getIconState` of the family's
 	# first form rather than of the species itself.
-	var unmet := root > 0 \
-		and _icon_state(root) == RocoEdgeSpiritBookOwnership.STATE_UNKNOWN
+	var family_state := _icon_state(root) if root > 0 \
+		else RocoEdgeSpiritBookOwnership.STATE_UNKNOWN
+	var unmet := root > 0 and _face(root, family_state).blind
 	_view.detail.all_unknown.visible = unmet
 	_view.detail.unseen_portrait.visible = unmet
 	render_chain(root if root > 0 else selected, selected)
@@ -251,7 +339,8 @@ func _place_step(step: RocoEdgeSpiritBookSceneBindings.Step, spot: Vector2,
 		spirit_id: int, selected: int) -> void:
 	step.node.position = spot
 	var state := _state(spirit_id)
-	var met := state != RocoEdgeSpiritBookOwnership.STATE_UNKNOWN
+	var face := _face(spirit_id, state)
+	var met := face.met
 	if step.plate != null:
 		step.plate.visible = met
 	if step.unknown != null:
@@ -264,12 +353,12 @@ func _place_step(step: RocoEdgeSpiritBookSceneBindings.Step, spot: Vector2,
 			step.icon.load_spirit_icon(spirit_id)
 		else:
 			step.icon.show_local(null)
-		var material := step.icon.material as ShaderMaterial
-		if material != null:
-			# `LinkItemIcon.setDes` greys by the mark, not by `getIconState`: a species the
-			# player only met is grey, and one they own or released is not.
-			material.set_shader_parameter(
-				"grayscale", state == RocoEdgeSpiritBookOwnership.STATE_FOUND)
+		# `LinkItemIcon.setDes` greys by the mark, not by `getIconState`: a species the
+		# player only met is grey, and one they own or released is not.
+		var step_gray := state == RocoEdgeSpiritBookOwnership.STATE_FOUND
+		var step_material: Material = RocoEdgeOfficialNodes.gray_material() if step_gray else null
+		if step.icon.material != step_material:
+			step.icon.material = step_material
 	if _view.selected_ring != null and spirit_id == selected:
 		_view.selected_ring.position = spot
 		_view.selected_ring.visible = true
@@ -278,25 +367,39 @@ func _place_step(step: RocoEdgeSpiritBookSceneBindings.Step, spot: Vector2,
 
 func _step_tooltip(spirit_id: int, state: int) -> String:
 	var definition := _definition(spirit_id)
-	var name := str(definition.name()) if definition != null else ""
+	var name := "未知宠物"
+	if definition == null or int(definition.status()) != RocoEdgePetDefinition.FOUND:
+		push_warning("图鉴：物种 %d 的资料不可用，使用占位名称" % spirit_id)
+	else:
+		var raw_name: Variant = definition.name()
+		if raw_name is String and not str(raw_name).is_empty():
+			name = str(raw_name)
+		else:
+			push_warning("图鉴：物种 %d 缺少可用名称，使用占位名称" % spirit_id)
+	if _face(spirit_id, state).unsupported:
+		return "%s\n状态不受支持" % name
 	match state:
+		RocoEdgeSpiritBookOwnership.STATE_UNKNOWN:
+			return "%s\n尚未遇见" % name
 		RocoEdgeSpiritBookOwnership.STATE_FOUND:
 			return "%s\n尚未拥有" % name
 		RocoEdgeSpiritBookOwnership.STATE_CAUGHT:
 			return "%s\n已拥有" % name
 		RocoEdgeSpiritBookOwnership.STATE_RELEASED:
 			return "%s\n曾经拥有" % name
+		RocoEdgeSpiritBookOwnership.STATE_UNSUPPORTED:
+			return "%s\n状态不受支持" % name
 		_:
-			return "%s\n尚未遇见" % name
+			return "%s\n状态不受支持" % name
 
 
 ## The card's greyscale is a material on its icon, the same one the storage grid paints with.
 ## The name plate has no material of its own: it is white ink on the ribbon, and a grey
 ## filter over white ink is the identity, so painting the ink grey would do nothing.
 static func _set_gray(card: RocoEdgeSpiritBookSceneBindings.Card, gray: bool) -> void:
-	var material := card.icon.material as ShaderMaterial
-	if material != null:
-		material.set_shader_parameter("grayscale", gray)
+	var applied: Material = RocoEdgeOfficialNodes.gray_material() if gray else null
+	if card.icon.material != applied:
+		card.icon.material = applied
 
 
 ## `DataProxy.getIconState`'s answer for one species; the root owns the mark table.
@@ -320,8 +423,16 @@ func _targets(spirit_id: int) -> Array[int]:
 	var definition := _definition(spirit_id)
 	if definition == null:
 		return []
+	if int(definition.status()) != RocoEdgePetDefinition.FOUND:
+		push_warning("图鉴：物种 %d 的资料不可用，无法读取进化目标" % spirit_id)
+		return []
+	var raw_targets: Variant = definition.evolution_to_ids()
+	if not (raw_targets is PackedInt32Array):
+		push_warning("图鉴：物种 %d 缺少进化目标列表" % spirit_id)
+		return []
+	var evolution: PackedInt32Array = raw_targets
 	var targets: Array[int] = []
-	for target: int in definition.evolution_to_ids():
+	for target: int in evolution:
 		if int(target) > 0:
 			targets.append(int(target))
 	return targets

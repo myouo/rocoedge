@@ -14,29 +14,35 @@ uniform float glow_strength;
 uniform bool inner;
 uniform bool knockout;
 
-vec4 source_at(sampler2D image, vec2 p) {
+// `p` and the bounds are logical composition pixels. The destination surfaces are
+// bucketed up to 64px and never downsized (composition.rs `retain_surface_size`),
+// so a draw covers only the top-left logical area of its texture: clip in logical
+// space, but normalize the sample by the physical texture size.
+vec4 source_at(sampler2D image, vec2 p, vec2 inv_tex_size) {
  if (any(lessThan(p,vec2(0.0))) || any(greaterThanEqual(p,input_size))) return vec4(0.0);
- return texture(image,p/input_size);
+ return texture(image,p*inv_tex_size);
 }
 
 void fragment() {
+ vec2 inv_tex_size = 1.0 / max(vec2(textureSize(TEXTURE,0)),vec2(1.0));
  vec4 filtered;
  if (filter_kind == 1) {
-  float radius = (blur_width - 1.0) * 0.5;
-  filtered = source_at(TEXTURE,local_position);
+  float safe_width = max(blur_width,1.0);
+  float radius = (safe_width - 1.0) * 0.5;
+  filtered = source_at(TEXTURE,local_position,inv_tex_size);
   for (int i=1; i<=32; i++) {
    float weight = clamp(radius - float(i) + 1.0,0.0,1.0);
    if (weight <= 0.0) break;
    vec2 offset = blur_direction * float(i);
-   filtered += (source_at(TEXTURE,local_position+offset)+source_at(TEXTURE,local_position-offset))*weight;
+   filtered += (source_at(TEXTURE,local_position+offset,inv_tex_size)+source_at(TEXTURE,local_position-offset,inv_tex_size))*weight;
   }
-  filtered /= blur_width;
+  filtered /= safe_width;
  } else {
-  float blur = source_at(TEXTURE,local_position-displacement).a;
+  float blur = source_at(TEXTURE,local_position-displacement,inv_tex_size).a;
   vec2 original_p = local_position-original_offset;
   vec4 dest = vec4(0.0);
   if (all(greaterThanEqual(original_p,vec2(0.0))) && all(lessThan(original_p,original_size))) {
-   dest = texture(original_image,original_p/original_size);
+   dest = texture(original_image,original_p/max(vec2(textureSize(original_image,0)),vec2(1.0)));
   }
   vec4 glow = vec4(glow_color.rgb,1.0);
   if (inner) {

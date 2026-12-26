@@ -10,6 +10,26 @@ signal movie_completed
 signal movie_failed(message: String)
 signal movie_recovered(message: String)
 signal frame_ready(frame: RocoEdgeReplayStageView)
+signal upload_result_available
+
+## The host admits one diagnostic upload per account. A reply can outlive the
+## lazy recording panel, so the session client keeps it until the library opens.
+class UploadResult extends RefCounted:
+	var epoch: int
+	func _init(owner_epoch: int) -> void:
+		epoch = owner_epoch
+
+class UploadSuccess extends UploadResult:
+	var feedback_id: String
+	func _init(owner_epoch: int, id: String) -> void:
+		super(owner_epoch)
+		feedback_id = id
+
+class UploadFailure extends UploadResult:
+	var error: RocoEdgeRuntimeError
+	func _init(owner_epoch: int, failure: RocoEdgeRuntimeError) -> void:
+		super(owner_epoch)
+		error = failure
 
 class SeekIntent extends RefCounted:
 	var token: int
@@ -27,12 +47,14 @@ var _binding := RocoEdgeHostBinding.new()
 var _paused := false
 var _completion: RocoEdgeCombatPlaybackSnapshot
 var _frame: RocoEdgeReplayStageView
+var _upload_result: UploadResult
 # One active request and one replaceable target for this replay token.
 var _desired_seek: SeekIntent
 var _in_flight_seek: SeekIntent
 
 func bind(host: Variant) -> void:
 	_binding.disconnect_all()
+	if _host != host: _upload_result = null
 	_host = host
 	_completion = null
 	_desired_seek = null
@@ -43,11 +65,35 @@ func bind(host: Variant) -> void:
 		_binding.connect_to(_host, &"recording_stage_ready", _on_frame)
 		_binding.connect_to(_host, &"recording_stage_cleared", _on_cleared)
 		_binding.connect_to(_host, &"recording_failed", _on_request_failed)
-		if _host.has_signal("asset_request_slot_available"):
-			_binding.connect_to(_host, &"asset_request_slot_available", _dispatch_seek)
+		if _host.has_signal("recording_uploaded"):
+			_binding.connect_to(_host, &"recording_uploaded", _on_uploaded)
+			_binding.connect_to(_host, &"recording_upload_failed", _on_upload_failed)
+			_binding.connect_to(_host, &"account_state_changed", _discard_retired_upload)
+			_discard_retired_upload()
+		if _host.has_signal("request_capacity_available"):
+			_binding.connect_to(_host, &"request_capacity_available", _dispatch_seek)
 		if _host.has_signal("system_state_changed"):
 			_binding.connect_to(_host, &"system_state_changed", _dispatch_seek)
 	changed.emit()
+
+func _on_uploaded(feedback_id: String) -> void:
+	_upload_result = UploadSuccess.new(_host.presentation_epoch(), feedback_id)
+	upload_result_available.emit()
+
+func _on_upload_failed(error: RocoEdgeRuntimeError) -> void:
+	_upload_result = UploadFailure.new(_host.presentation_epoch(), error)
+	upload_result_available.emit()
+
+func _discard_retired_upload() -> void:
+	if _upload_result != null and _upload_result.epoch != _host.presentation_epoch():
+		_upload_result = null
+
+func take_upload_result(owner_epoch: int) -> UploadResult:
+	_discard_retired_upload()
+	if _upload_result == null or _upload_result.epoch != owner_epoch: return null
+	var result := _upload_result
+	_upload_result = null
+	return result
 
 func snapshot() -> RocoEdgeReplayStageView:
 	return _frame
@@ -184,6 +230,9 @@ func _on_request_failed(_error: RocoEdgeRuntimeError) -> void:
 
 func _exit_tree() -> void:
 	_binding.disconnect_all()
+	_host = null
+	_upload_result = null
+	_completion = null
 	_desired_seek = null
 	_in_flight_seek = null
 	_frame = null

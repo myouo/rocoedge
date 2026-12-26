@@ -32,8 +32,8 @@ const allowedWaivers = new Map([
   ["Core/view_slot.gd", new Set(["nodes"])],
 ]);
 const allowedNativeNodeOwners = new Set([
-  "gaf_renderer.rs",
-  "gaf_renderer/composition.rs",
+  "gaf/gaf_renderer.rs",
+  "gaf/gaf_renderer/composition.rs",
 ]);
 
 // Only a real project has `project.godot`; the unit tests copy this script into

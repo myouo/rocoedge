@@ -9,6 +9,7 @@
 //! `unwrap`/`panic`，一次 `borrow_mut` 撞车就会变成生产环境的崩溃。下标方案把
 //! 别名冲突挡在编译期。语义逐条对齐，`Schedule`/`Tick` 的可见顺序也照抄。
 
+use std::cell::OnceCell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 
@@ -146,8 +147,6 @@ pub struct GafRuntime {
   /// `tick` 复用的调度快照缓冲，避免每拍堆分配。
   scheduled_scratch: Vec<usize>,
   events: Vec<GafFrameEvent>,
-  /// `realize` 的复用变化缓冲：子实例 ID 与目标激活状态。
-  state_changes: Vec<(usize, bool)>,
   action_budget: i32,
   action_depth: usize,
   revision: i64,
@@ -232,7 +231,6 @@ impl GafRuntime {
       scheduled: Vec::new(),
       scheduled_scratch: Vec::new(),
       events: Vec::new(),
-      state_changes: Vec::new(),
       action_budget,
       action_depth: 0,
       revision: 0,
@@ -391,6 +389,7 @@ impl GafRuntime {
       .get(&instance.definition)
       .ok_or_else(|| GafError::invalid("Composite timeline definition is absent."))?;
     let states = showing_states(definition, instance.showing_frame);
+    let state_index = OnceCell::new();
     for state in states {
       if state.alpha + state.color.offset.w <= 0.0 {
         continue;
@@ -416,7 +415,11 @@ impl GafRuntime {
       }
       if let Some(mask) = state.mask.and_then(|id| definition.objects.get(&id)) {
         if mask.kind == GafObjectKind::Timeline
-          || single_state(states, mask.id)?.mask.is_some()
+          || state_index
+            .get_or_init(|| FrameStateIndex::new(states))
+            .single(mask.id)?
+            .mask
+            .is_some()
         {
           return Ok(true);
         }
@@ -446,6 +449,7 @@ impl GafRuntime {
       return Ok(Vec::new());
     };
     let mut children = Vec::with_capacity(frame.states.len());
+    let state_index = OnceCell::new();
     for state in frame.ordered_states() {
       let object = definition
         .objects
@@ -454,17 +458,18 @@ impl GafRuntime {
       if object.mask || state.alpha + state.color.offset.w <= 0.0 {
         continue;
       }
-      children.push(self.display_node(index, state, depth + 1, remaining)?);
+      children.push(self.display_node(index, state, depth + 1, remaining, &state_index)?);
     }
     Ok(children)
   }
 
-  fn display_node(
-    &self,
+  fn display_node<'a>(
+    &'a self,
     index: usize,
     state: &GafState,
     depth: usize,
     remaining: &mut usize,
+    state_index: &OnceCell<FrameStateIndex<'a>>,
   ) -> GafResult<GafDisplayNode> {
     if depth >= ANCESTRY_LIMIT || *remaining == 0 {
       return Err(GafError::invalid(
@@ -501,8 +506,10 @@ impl GafRuntime {
       None => None,
       Some(id) => {
         let states = showing_states(definition, instance.showing_frame);
-        let mask_state = single_state(states, id)?;
-        let mut mask = self.display_node(index, mask_state, depth + 1, remaining)?;
+        let mask_state = state_index
+          .get_or_init(|| FrameStateIndex::new(states))
+          .single(id)?;
+        let mut mask = self.display_node(index, mask_state, depth + 1, remaining, state_index)?;
         let inverse = state
           .matrix
           .invert()
@@ -929,6 +936,13 @@ impl GafRuntime {
     Ok(())
   }
 
+  fn set_child_active(&mut self, index: usize, object: u32, active: bool) -> GafResult<()> {
+    if let Some(child) = self.instance(index)?.children.get(&object).copied() {
+      self.instance_mut(child)?.active = active;
+    }
+    Ok(())
+  }
+
   /// 把当前帧的状态落到实例上，并执行该帧的动作。
   fn realize(&mut self, index: usize, same: bool) -> GafResult<()> {
     if same {
@@ -984,34 +998,21 @@ impl GafRuntime {
         }
       }
 
-      // 对比上一帧与本帧的子实例状态。复用运行时持有的缓冲区，热路径不再分配。
-      let previous_states = showing_states(definition, previous_frame);
-      let mut changes = std::mem::take(&mut self.state_changes);
-      changes.clear();
-      {
-        let instance = self.instance(index)?;
-        for previous in previous_states {
-          if let Some(child) = instance.children.get(&previous.object).copied() {
-            if !next.iter().any(|state| state.object == previous.object) {
-              changes.push((child, false));
-            }
-          }
+      // 二进制与 JSON 解码都从 BTreeMap 生成按对象 ID 唯一升序的状态快照。
+      // 合并扫描只在成员变化时查子实例，不能改用按绘制深度排序的 ordered_states。
+      // 首次 flash_goto 全部成功后再修改激活树，以保留递归动作失败时的原状态。
+      let mut previous = showing_states(definition, previous_frame).iter().peekable();
+      for state in next {
+        while let Some(old) = previous.next_if(|old| old.object < state.object) {
+          self.set_child_active(index, old.object, false)?;
         }
-        for state in next {
-          if let Some(child) = instance.children.get(&state.object).copied() {
-            if !previous_states
-              .iter()
-              .any(|previous| previous.object == state.object)
-            {
-              changes.push((child, true));
-            }
-          }
+        if previous.next_if(|old| old.object == state.object).is_none() {
+          self.set_child_active(index, state.object, true)?;
         }
       }
-      for (child, active) in changes.iter().copied() {
-        self.instance_mut(child)?.active = active;
+      for old in previous {
+        self.set_child_active(index, old.object, false)?;
       }
-      self.state_changes = changes;
     }
 
     {
@@ -1125,6 +1126,7 @@ impl GafRuntime {
     let Some(frame) = showing_frame(definition, instance.showing_frame) else {
       return Ok(());
     };
+    let state_index = OnceCell::new();
 
     for state in frame.ordered_states() {
       // 完全透明的状态不进绘制列表。
@@ -1165,7 +1167,9 @@ impl GafRuntime {
             let Some(mask) = state.mask else {
               continue;
             };
-            let mask_state = single_state(&frame.states, mask)?;
+            let mask_state = state_index
+              .get_or_init(|| FrameStateIndex::new(&frame.states))
+              .single(mask)?;
             let Some(mask_object) = definition.objects.get(&mask) else {
               continue;
             };
@@ -1210,7 +1214,9 @@ impl GafRuntime {
           let Some(mask) = state.mask else {
             continue;
           };
-          let mask_state = single_state(&frame.states, mask)?;
+          let mask_state = state_index
+            .get_or_init(|| FrameStateIndex::new(&frame.states))
+            .single(mask)?;
           let Some(mask_object) = definition.objects.get(&mask) else {
             continue;
           };
@@ -1260,19 +1266,46 @@ fn showing_states(definition: &GafTimeline, showing: i32) -> &[GafState] {
   showing_frame(definition, showing).map_or(&[], |frame| frame.states.as_slice())
 }
 
-/// 取唯一的匹配状态，多于一条时报错——对齐 LINQ 的 `SingleOrDefault`。
-fn single_state(states: &[GafState], object: u32) -> GafResult<&GafState> {
-  let mut found: Option<&GafState> = None;
-  for state in states {
-    if state.object != object {
-      continue;
+/// Per-frame object index: one O(S) scan, then unique state lookup by object.
+///
+/// A masked collection previously rescanned the whole frame for every masked
+/// object, expanding M masked objects and S states into M × S checks. The index
+/// is built lazily on the first mask lookup, lives only for that frame, and
+/// preserves the scan's error semantics: a repeated object is a duplicate and an
+/// absent object is missing.
+struct FrameStateIndex<'a> {
+  states: &'a [GafState],
+  first: BTreeMap<u32, usize>,
+  duplicated: BTreeSet<u32>,
+}
+
+impl<'a> FrameStateIndex<'a> {
+  fn new(states: &'a [GafState]) -> Self {
+    let mut first = BTreeMap::new();
+    let mut duplicated = BTreeSet::new();
+    for (index, state) in states.iter().enumerate() {
+      if first.insert(state.object, index).is_some() {
+        duplicated.insert(state.object);
+      }
     }
-    if found.is_some() {
+    Self {
+      states,
+      first,
+      duplicated,
+    }
+  }
+
+  /// 取唯一的匹配状态，多于一条时报错——对齐 LINQ 的 `SingleOrDefault`。
+  fn single(&self, object: u32) -> GafResult<&'a GafState> {
+    if self.duplicated.contains(&object) {
       return Err(GafError::invalid("Duplicate GAF display state."));
     }
-    found = Some(state);
+    self
+      .first
+      .get(&object)
+      .and_then(|index| self.states.get(*index))
+      .ok_or_else(|| GafError::invalid("Missing GAF mask state."))
   }
-  found.ok_or_else(|| GafError::invalid("Missing GAF mask state."))
 }
 
 /// 深度优先建出实例树。
@@ -1353,4 +1386,39 @@ fn build_instance(
 
   ancestry.pop();
   Ok(index)
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  fn state(object: u32) -> GafState {
+    GafState {
+      object,
+      depth: i32::try_from(object).unwrap_or(i32::MAX),
+      alpha: 1.0,
+      matrix: Mat3x2::IDENTITY,
+      color: GafColor::IDENTITY,
+      mask: None,
+      filters: Vec::new(),
+    }
+  }
+
+  #[test]
+  fn frame_state_index_preserves_unique_scan_semantics() {
+    let states = [state(10), state(12), state(12), state(13)];
+    let index = FrameStateIndex::new(&states);
+    let error = index.single(12).expect_err("duplicate mask state");
+    assert_eq!(error.to_string(), "Duplicate GAF display state.");
+    assert_eq!(index.single(10).expect("unique state").object, 10);
+    assert_eq!(
+      index
+        .single(13)
+        .expect("unrelated duplicate is tolerated")
+        .object,
+      13
+    );
+    let error = index.single(99).expect_err("missing mask state");
+    assert_eq!(error.to_string(), "Missing GAF mask state.");
+  }
 }

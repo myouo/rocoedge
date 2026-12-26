@@ -12,6 +12,7 @@ signal manage_presets_requested
 signal hp_requested
 signal pp_requested
 signal feedback_changed(message: String)
+signal modal_changed
 
 enum Page { HP, PP, PRESETS, BATTLE_PREPARATION }
 var _view: RocoEdgeQuickActionsSceneBindings
@@ -64,6 +65,7 @@ func _ready() -> void:
 	$Columns/Hp/Options/Execute.pressed.connect(func() -> void: hp_requested.emit())
 	$Columns/Pp/Options/Execute.pressed.connect(func() -> void: pp_requested.emit())
 	_presets.appearance_requested.connect(appearance_requested.emit)
+	_presets.modal_changed.connect(modal_changed.emit)
 	_presets.set_battle_preparation(_battle_preparation)
 	_battle_preparation.manage_requested.connect(manage_presets_requested.emit)
 	_presets.feedback_changed.connect(feedback_changed.emit)
@@ -241,4 +243,6 @@ func retire_input() -> void:
 	for choices: Array[RocoEdgeMobileQuickChoice] in [_hp_pets,_pp_pets,_skills,_potions]:
 		for choice: RocoEdgeMobileQuickChoice in choices: choice.retire()
 	if is_node_ready(): _battle_preparation.retire_input()
+func close_dialogs() -> void:
+	if is_node_ready(): _presets.close_dialogs()
 func blocks_input() -> bool: return _presets.dialog_is_open()

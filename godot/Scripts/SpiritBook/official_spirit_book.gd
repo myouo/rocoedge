@@ -15,6 +15,7 @@ class_name RocoEdgeOfficialSpiritBook
 ## A line the window has no field for: the marks read the host would not take. The shell owns the
 ## surface that shows it, because the alert it uses outranks every overlay on the canvas.
 signal notice_requested(message: String)
+signal storage_requested
 
 ## The rail's four books, in rail order, keyed by the ids the client's own book table uses:
 ## the page query, the player's marks and the 拥有种类 line are all keyed by them. Each book
@@ -72,6 +73,7 @@ var _entries: Array[RocoEdgeSpiritBookEntry] = []
 var _selected: RocoEdgeSpiritBookEntry = null
 ## The host payloads are duck-typed by the checks, which model them as RefCounted.
 var _ownership: RefCounted = null
+var _marks_failed := false
 var _definitions: Dictionary[int, RefCounted] = {}
 var _port: RocoEdgeSpiritBookPort = null
 
@@ -84,6 +86,8 @@ func _ready() -> void:
 	if _view.portrait != null:
 		_view.portrait.configure_placement(RocoEdgeOfficialPetPreview.Placement.SPIRIT_BOOK)
 	_view.close.pressed.connect(_dismiss)
+	if _view.detail_storage != null:
+		_view.detail_storage.pressed.connect(_open_storage)
 	for index in range(_view.cards.size()):
 		var hit := _view.cards[index].hit
 		if hit != null:
@@ -97,6 +101,11 @@ func _ready() -> void:
 
 ## Pair each authored book with the rail entry bound for it. This is the one place the book
 ## table and the scene's tab order are walked together.
+func _open_storage() -> void:
+	_dismiss()
+	storage_requested.emit()
+
+
 func _bind_books() -> void:
 	for index in range(mini(_books.size(), _view.tabs.size())):
 		var book := _books[index]
@@ -132,11 +141,13 @@ func bind(port: RocoEdgeSpiritBookPort, catalog: RocoEdgeOfficialCatalog) -> voi
 		return
 	if _port != null:
 		_port.spirit_book_states_ready.disconnect(_on_marks_ready)
+		_port.spirit_book_states_failed.disconnect(_on_marks_failed)
 		_port.role_detail_ready.disconnect(_on_role_detail_ready)
 		_port.detach()
 	_port = port
 	_catalog = catalog
 	_ownership = null
+	_marks_failed = false
 	_definitions.clear()
 	_entries = []
 	_selected = null
@@ -149,6 +160,7 @@ func bind(port: RocoEdgeSpiritBookPort, catalog: RocoEdgeOfficialCatalog) -> voi
 		_view.portrait.bind(assets, catalog)
 	if _port != null:
 		_port.spirit_book_states_ready.connect(_on_marks_ready)
+		_port.spirit_book_states_failed.connect(_on_marks_failed)
 		_port.role_detail_ready.connect(_on_role_detail_ready)
 	_render_cards()
 	_render_detail()
@@ -307,12 +319,24 @@ func _request_marks() -> void:
 	# page then keeps the marks `_state()` falls back to -- the species reads as the player's --
 	# and no second request is coming, so the window says which number to distrust rather than
 	# leaving every card owned for the rest of the session.
+	_marks_failed = false
 	if not bool(_port.query_spirit_book_states()):
+		_marks_failed = true
 		notice_requested.emit(NOT_SENT_NOTE)
 
 
 func _on_marks_ready(ownership: RefCounted) -> void:
+	_marks_failed = false
 	_ownership = ownership
+	_render_owner()
+	_render_cards()
+	_render_detail()
+
+
+func _on_marks_failed(detail: String) -> void:
+	_marks_failed = true
+	var note := "图鉴拥有状态读取失败：%s，当前未显示已拥有标记，请重新打开图鉴重试。" % detail if not detail.is_empty() else "图鉴拥有状态读取失败，当前未显示已拥有标记，请重新打开图鉴重试。"
+	notice_requested.emit(note)
 	_render_owner()
 	_render_cards()
 	_render_detail()
@@ -329,16 +353,16 @@ func _on_role_detail_ready(_detail: RefCounted) -> void:
 ## grey under its own name. The family walk needs the evolution table, which is the archive's.
 func _icon_state(spirit_id: int) -> int:
 	if _ownership == null:
-		return RocoEdgeSpiritBookOwnership.STATE_CAUGHT
+		return RocoEdgeSpiritBookOwnership.STATE_FOUND if _marks_failed else RocoEdgeSpiritBookOwnership.STATE_CAUGHT
 	return int(_ownership.family_state(spirit_id))
 
 
 func _state(spirit_id: int) -> int:
 	if _ownership == null:
 		# Until the marks arrive every species reads as the player's, which is what the scene
-		# was authored to show; the reply then repaints the grid and the chain once, in one
-		# frame, rather than showing everything unseen on the way in.
-		return RocoEdgeSpiritBookOwnership.STATE_CAUGHT
+		# was authored to show; if the query failed or could not be sent, show grey instead of
+		# falsely claiming ownership for the whole book.
+		return RocoEdgeSpiritBookOwnership.STATE_FOUND if _marks_failed else RocoEdgeSpiritBookOwnership.STATE_CAUGHT
 	return int(_ownership.state(spirit_id))
 
 

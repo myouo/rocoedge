@@ -16,8 +16,14 @@ const REPLAY_SKILL_CLICK_HIGHLIGHT_SEC := 0.08
 const REPLAY_SKILL_CLICK_PRESS_SEC := 0.08
 const REPLAY_SKILL_CLICK_GAP_SEC := 0.05
 const REPLAY_SKILL_CLICK_PRESS_SCALE := 0.95
-## Matches `RocoEdgeFreePvpOperation::CancelWaiting` on `RocoEdgeRuntimeHost`.
-const FREE_PVP_CANCEL_WAITING := 7
+const REPLAY_PET_WHEEL_PRESS_SEC := 0.16
+const REPLAY_PET_WHEEL_GAP_SEC := 0.08
+const REPLAY_PET_PANEL_OPEN_SEC := 0.14
+const REPLAY_PET_SLOT_PRESS_SEC := 0.24
+## A COMBAT_READY request may fail after the opening resources are ready. Retry
+## it a bounded number of times with backoff instead of letting the failure
+## callback immediately resubmit on every render pass.
+const READY_RETRY_DELAYS_SEC := [0.25, 0.75, 2.0]
 enum ReplaySkillClickPhase { IDLE, HIGHLIGHT, PRESSED }
 ## A voluntary switch flashes the pet wheel before choosing the slot; a faint
 ## replacement was opened by the system and goes straight to the pet panel.
@@ -29,6 +35,8 @@ var _replay_skill_click_phase := ReplaySkillClickPhase.IDLE
 var _replay_skill_click_token := 0
 var _replay_skill_click_done_token := 0
 var _replay_skill_pp_serial := -1
+var _replay_skill_pp_owner_position := 0
+var _replay_skill_pp_owner_spirit_id := 0
 var _replay_skill_pp_overrides: Dictionary[int, int] = {}
 # Only clicks that actually committed. The authored cards start from the
 # recorded pp-before value, but the inspector keeps showing recorded facts
@@ -39,6 +47,9 @@ var _replay_pet_click_slot := -1
 var _replay_pet_click_phase := ReplayPetClickPhase.IDLE
 var _replay_pet_click_previous_panel := CombatPanel.NONE
 var _replay_pet_click_panel_consumed := false
+var _replay_timing_override: RocoEdgeReplayTimingPreferences = null
+var _video_export_saved_scope := -1
+var _video_export_fullscreen_stage := false
 var _replay_pet_wheel_pressed := false
 var _live_admitting_serial := -1
 var _diagnostics := RocoEdgeCombatDiagnostics.new()
@@ -46,16 +57,6 @@ var _overlay_input_blocked := false
 var _window_focused := true
 var _terminal_close_requested := false
 var _terminal_media_serial := -1
-
-class RolePreviewRequest:
-	var uin: int
-	var ticket: Variant  # dynamic: duck-typed host ticket object.
-	var replay_token: int
-	func _init(request_uin: int, request_ticket: Variant, token: int) -> void:
-		uin = request_uin
-		ticket = request_ticket
-		replay_token = token
-
 
 func quick_actions_priority_controls() -> Array[Control]:
 	return [_escape_dialog, _result_panel, _action_error_dialog]
@@ -105,8 +106,13 @@ func set_overlay_input_blocked(blocked: bool) -> void:
 @onready var _replay_bounds: Control = $ReplayLayout/StageBounds
 @onready var _custom_background: RocoEdgeBackgroundSurface = $CustomBackground
 @onready var _hud: Control = $OfficialBattleCanvas/Hud
-@onready var _original_hud: RocoEdgeCombatHudDetails = $OfficialBattleCanvas/Hud/OriginalHudDetails
-@onready var _skill_details: Control = $OfficialBattleCanvas/Hud/SkillDetails
+@onready var _h5_slot: RocoEdgeViewSlot = $OfficialBattleCanvas/Hud/H5HudSlot
+var _h5_hud: Control = null
+var _original_hud: RocoEdgeCombatHudDetails = null
+@onready var _flash_slot: RocoEdgeViewSlot = $OfficialBattleCanvas/Hud/BattleFlashSlot
+var _flash_ui: RocoEdgeFlashBattleUi = null
+var _deferred_ui_owner: RocoEdgeDeferredUiImages = null
+var _skill_details: Control = null
 @onready var _presenter: RocoEdgeCombatGafPresenter = $OfficialBattleCanvas/CombatGafPresenter
 @onready var _pet_panel: RocoEdgeCombatPetPanel = $OfficialBattleCanvas/BattlePetChoices
 @onready var _item_panel: RocoEdgeCombatItemPanel = $OfficialBattleCanvas/BattleItemChoices
@@ -115,6 +121,7 @@ func set_overlay_input_blocked(blocked: bool) -> void:
 var _action_error_prompt := RocoEdgeCombatActionErrorPrompt.create()
 @onready var _loading: RocoEdgeCombatLoading = $OfficialBattleCanvas/BattleLoading
 @onready var _result_panel: RocoEdgeCombatResultPanel = $OfficialBattleCanvas/BattleResult
+@onready var _hud_layout_editor: RocoEdgeBattleHudLayoutEditor = get_node_or_null("OfficialBattleCanvas/HudLayoutEditor") as RocoEdgeBattleHudLayoutEditor
 @onready var _skill_tooltip: RocoEdgeTooltipBubble = $OfficialBattleCanvas/Hud/SkillTooltip
 @onready var _control_tooltip: RocoEdgeOfficialItemTooltip = $OfficialBattleCanvas/Hud/ControlTooltip
 @onready var _desktop_inspector_slot: RocoEdgeViewSlot = $InspectorOverlay/DesktopCombatInspectorSlot
@@ -129,7 +136,11 @@ var _official_catalog: RocoEdgeOfficialCatalog
 var _music: RocoEdgeCombatMusicControl
 var _binding := RocoEdgeHostBinding.new()
 var _buttons: Dictionary[String, RocoEdgeOfficialTextureButton] = {}
+var _control_states: Dictionary[String, RocoEdgeCombatControlState] = {}
+var _control_enabled: Dictionary[String, bool] = {}
 var _skill_cards: Dictionary[int, RocoEdgeOfficialTextureButton] = {}
+var _skill_slot_ids: Array[int] = [0, 0, 0, 0]
+var _skill_slot_disabled: Array[bool] = [true, true, true, true]
 var _labels: Dictionary[String, Label] = {}
 var _rival_labels: Dictionary[String, Label] = {}
 var _demo_icon: TextureRect
@@ -157,9 +168,22 @@ var _escape_scope: RocoEdgeCombatActionScope
 var _escape_read: RocoEdgeCombatReadSnapshot
 var _escape_scope_captured := false
 var _ready_submitted := false
+var _waiting_ready_capacity := false
 var _ready_generation := 0
+var _ready_retry_attempt := 0
+var _ready_retry_pending: bool:
+	get: return _ready_retry_timer != null and not _ready_retry_timer.is_stopped()
+var _ready_retry_exhausted := false
+var _ready_retry_generation := 0
 var _forced_switch_open := false
 var _opening_assets_ready_serial := -1
+## Hard wall-clock ceiling for holding the loading overlay during live
+## `PLAYING_OPENING`. If opening presentation preloading stalls (for example
+## after a fallback confirmation while the UI was throttled), skip the opening
+## movie and enter battle controls instead of keeping the mask up forever.
+const PLAYING_OPENING_LOADING_DEADLINE_MSEC := 8000
+var _playing_opening_wait_serial := -1
+var _playing_opening_wait_started_msec := 0
 var _shown_actor_keys: Dictionary[String, String] = {}
 var _loading_error_message := ""
 ## A server-side PK timeout retires this wait: the loading screen must not paint again
@@ -169,6 +193,7 @@ var _battle_view_painted := false
 var _error_status := ""
 var _projection_error_displayed := false
 var _last_phase := -1
+var _last_opening_scope_key := ""
 ## A finished battle or an exited replay keeps its desktop perspective facts so
 ## the player can still review or screenshot them. Only an ended account session
 ## (or the next source's own projection) replaces them.
@@ -190,13 +215,16 @@ var _frontend_preparation_started := false
 var _replay_preparing_serial := -1
 var _frontend_resources_ready := false
 
-var _role_preview_key := ""
-var _own_role_preview_request: RolePreviewRequest
-var _rival_role_preview_request: RolePreviewRequest
+var _role_previews := RocoEdgeCombatRolePreviews.new()
 var _countdown := RocoEdgeCombatCountdown.create()
 @onready var _countdown_refresh: Timer = $CountdownRefresh
+@onready var _ready_retry_timer: Timer = $ReadyRetry
 var _escape_confirmation := RocoEdgeCombatEscapeConfirmation.create()
 var _hovered_skill_slot := -1
+var _flash_style := false
+var _flash_style_applied := false
+var _flash_round := 0
+var _skills_visible := false
 enum InspectorMode { OFF, OPPONENT, OWN, BOTH }
 const InspectorPresentation = RocoEdgeInspectorPlatform.Presentation
 func _presentation_changed() -> void:
@@ -233,6 +261,8 @@ func _mount_presentation_inspector() -> void:
 		if _desktop_inspector == null: return
 		_desktop_inspector.layout_changed.connect(_place_desktop_stage)
 	_desktop_inspector.scope_changed.connect(_on_desktop_scope_changed)
+	if not _desktop_inspector.hud_interactive_edit_requested.is_connected(open_hud_layout_editor):
+		_desktop_inspector.hud_interactive_edit_requested.connect(open_hud_layout_editor)
 	if _runtime_host != null: _desktop_inspector.bind(_runtime_host)
 
 
@@ -254,6 +284,7 @@ func _build_placement() -> void:
 
 
 func _ready() -> void:
+	_ready_retry_timer.timeout.connect(_retry_ready)
 	_mount_presentation_inspector()
 	_build_placement()
 	_music = RocoEdgeCombatMusicControl.new(Callable(self, "is_visible_in_tree"))
@@ -271,13 +302,17 @@ func _ready() -> void:
 		$OfficialBattleCanvas/SkillEffects/OwnEffectAnchor,
 		$OfficialBattleCanvas/SkillEffects/RivalEffectAnchor
 	)
+	var resources := _presenter.get_node("Resources") as RocoEdgeCombatGafResources
+	resources.texture_upload_settled.connect(texture_upload_finished.emit.unbind(1))
 	_presenter.preload_started.connect(_on_preload_started)
 	_presenter.preload_progress.connect(_on_preload_progress)
 	_presenter.preload_finished.connect(_on_preload_finished)
 	_presenter.source_contract_progress.connect(_on_source_contract_progress)
 	_presenter.actor_withdrawal_started.connect(_on_actor_withdrawal_started)
 	_replay_skill_click_timer.timeout.connect(_on_replay_skill_click_timeout)
-	_bind_hud_controls()
+	for binding: String in CONTROL_BINDINGS.values():
+		_control_states[binding] = RocoEdgeCombatControlState.create()
+		_control_enabled[binding] = false
 	_pet_panel.spirit_selected.connect(_on_spirit_selected)
 	_pet_panel.closed.connect(_restore_default_panel)
 	_item_panel.item_selected.connect(_on_item_selected)
@@ -311,13 +346,12 @@ func _ready() -> void:
 
 func bind(runtime_host: Variant, combat_client: RocoEdgeCombatClient, catalog: RocoEdgeOfficialCatalog = null) -> void:
 	unbind(_replay_client != null)
-	for button: RocoEdgeOfficialTextureButton in _buttons.values(): button.show()
 	_client = combat_client
 	_runtime_host = runtime_host
 	_music.bind(runtime_host)
 	_official_catalog = catalog
 	_diagnostics.bind(runtime_host, "stage")
-	_diagnostics.write(RocoEdgeCombatDiagnostics.Level.INFO, "view_bound", "replay=false desktop=%s" % _uses_desktop_inspector())
+	_diagnostics.write(RocoEdgeRuntimeLogLevel.INFO, "view_bound", "replay=false desktop=%s" % _uses_desktop_inspector())
 	_custom_background.bind(runtime_host)
 	if _desktop_inspector != null and desktop_inspector_path.is_empty(): _desktop_inspector.bind(runtime_host)
 	_presenter.bind(runtime_host)
@@ -329,11 +363,8 @@ func bind(runtime_host: Variant, combat_client: RocoEdgeCombatClient, catalog: R
 	)
 	_results.bind(_client, _result_panel)
 	_loading.bind_role_previews(runtime_host)
-	_original_hud.bind(runtime_host)
-	if runtime_host != null and runtime_host.has_signal("asset_cached"):
-		for slot in range(4):
-			var property_icon := _skill_details.get_node("SkillCell%d/ButtonContent/PropertyIcon" % slot) as RocoEdgeOfficialRemoteImage
-			property_icon.bind(runtime_host)
+	_apply_battle_hud_preferences()
+	for button: RocoEdgeOfficialTextureButton in _buttons.values(): button.show()
 	_binding.connect_to(_client, &"changed", _render)
 	_binding.connect_to(_client, &"items_received", _on_items_received)
 	_binding.connect_to(_client, &"request_failed", _on_request_failed)
@@ -342,23 +373,30 @@ func bind(runtime_host: Variant, combat_client: RocoEdgeCombatClient, catalog: R
 	_binding.connect_to(_client, &"result_step_confirmation", _results.apply_confirmation)
 	_binding.connect_to(_client, &"result_step_failed", _results.apply_failure)
 	_binding.connect_to(_client, &"presentation_requested", _present_live)
-	_binding.connect_to(_original_hud, &"round_progress", _on_replay_round_progress)
 	_binding.connect_to(_presenter, &"presentation_finished", _client.finish_presentation)
 	_binding.connect_to(_presenter, &"presentation_failed", _on_presentation_failed)
 	_binding.connect_to(_presenter, &"presentation_recovered", _on_presentation_recovered)
 	_binding.connect_to(_presenter, &"visual_failed", _on_visual_failed)
 	_binding.connect_to(_presenter, &"display_state_changed", _on_display_state_changed)
 	_binding.connect_to(runtime_host, &"role_preview_ready", _on_role_preview_ready)
+	if runtime_host.has_signal("player_rating_ready"):
+		_binding.connect_to(runtime_host, &"player_rating_ready", _on_player_rating_ready)
 	_binding.connect_to(runtime_host, &"pet_command_failed", _on_role_preview_failed)
 	_binding.connect_to(runtime_host, &"combat_music_ready", _music.on_ready)
 	_binding.connect_to(runtime_host, &"combat_music_failed", _music.on_failed)
 	if runtime_host.has_signal("combat_music_preference_changed"):
 		_binding.connect_to(runtime_host, &"combat_music_preference_changed", _music.apply_preference)
+	if runtime_host.has_signal("tool_preferences_changed"):
+		_binding.connect_to(runtime_host, &"tool_preferences_changed", _on_tool_preferences_changed)
 	if runtime_host.has_method("combat_music_preference"):
 		_music.apply_preference(runtime_host.combat_music_preference())
 	_binding.connect_to(runtime_host, &"free_pvp_command_completed", _on_free_pvp_command_completed)
 	_binding.connect_to(runtime_host, &"free_pvp_wait_failed", _on_pk_wait_failed)
 	_binding.connect_to(runtime_host, &"free_pvp_wait_overtime", _on_pk_wait_overtime)
+	if runtime_host != null and runtime_host.has_signal("request_capacity_available"):
+		# Deferred so a capacity release noticed at the end of the host's frame
+		# drain cannot re-enter the presentation rebuild inside that same drain.
+		_binding.connect_to(runtime_host, &"request_capacity_available", _on_ready_capacity_available, CONNECT_DEFERRED)
 	_render()
 
 func _cancel_pk_waiting() -> void:
@@ -368,7 +406,7 @@ func _cancel_pk_waiting() -> void:
 		_show_pk_wait_failure("取消等待请求未能提交，请稍后重试。")
 
 func _on_free_pvp_command_completed(operation: int) -> void:
-	if operation != FREE_PVP_CANCEL_WAITING:
+	if operation != RocoEdgeFreePvpOperation.CANCEL_WAITING:
 		return
 	_loading.pk_cancel_completed()
 	if _client != null and _client.phase() == RocoEdgeCombatPhase.WAITING_START_REPLY:
@@ -383,9 +421,9 @@ func _show_pk_wait_failure(message: String) -> void:
 
 func _on_pk_wait_overtime(_value: int) -> void:
 	# `free_pvp_wait_overtime` is the server closing the wait, not a cancel request.
-	# Hide the waiting screen first, then ask combat to leave the phase that owns it;
-	# leaving the loading screen up would leave the player on a battle that can never
-	# start. The abort is the same receipt path the cancel button uses.
+	# The shared session runtime already releases its wait phase and publishes the
+	# resulting combat state; the stage must not issue a second terminal command,
+	# because that abort would also terminate a real battle that has already started.
 	var message := "匹配超时"
 	_pk_wait_overtimed = true
 	_loading_error_message = message
@@ -394,10 +432,6 @@ func _on_pk_wait_overtime(_value: int) -> void:
 	_loading.show_status_message(message)
 	_loading.hide()
 	pk_wait_overtimed.emit(message)
-	if _client == null:
-		return
-	if not _client.abort():
-		_diagnostics.write(RocoEdgeCombatDiagnostics.Level.WARN, "pk_wait_overtime_abort_refused", "phase=%d" % _client.phase())
 	_render()
 
 func _present_live(presentation: RocoEdgeCombatPresentation) -> void:
@@ -414,7 +448,12 @@ func _present_live(presentation: RocoEdgeCombatPresentation) -> void:
 		if round_number < 1000:
 			# Official showRound starts an independent UI tween. Its authored
 			# 1.6-second lifetime must not gate pet/effect playback admission.
-			_original_hud.show_round(round_number, serial)
+			_flash_round = round_number
+			if _flash_style:
+				if _flash_ui != null:
+					_flash_ui.show_round(round_number)
+			elif _original_hud != null:
+				_original_hud.show_round(round_number, serial)
 	if not _live_admission_current(serial, generation):
 		_retire_live_admission(serial)
 		return
@@ -422,9 +461,12 @@ func _present_live(presentation: RocoEdgeCombatPresentation) -> void:
 	var read := _client.snapshot() if _client != null else null
 	var directive := read.music_directive() if read != null else null
 	var owner := directive.owner().battle_owner() if directive != null else null
-	if read != null and presentation.trigger().kind() == RocoEdgeCombatPresentationTrigger.BATTLE_OPENING:
-		_presenter.warm_roster_sources(RocoEdgeCombatRosterSources.for_read(read))
 	_presenter.present(presentation, owner)
+	if read != null and presentation.trigger().kind() == RocoEdgeCombatPresentationTrigger.BATTLE_OPENING:
+		# Warm roster sources AFTER `present()`: if `prepare_opening()` was
+		# bypassed by the Rust frontend-ready fallback, `present()` resets and
+		# reopens the battle lease first so warming is not immediately cancelled.
+		_presenter.warm_roster_sources(RocoEdgeCombatRosterSources.for_read(read))
 
 
 func _live_admission_current(serial: int, generation: int) -> bool:
@@ -447,37 +489,40 @@ func bind_replay(runtime_host: Variant, replay_client: RocoEdgeReplayClient, cat
 	_music.bind(runtime_host)
 	_official_catalog = catalog
 	_diagnostics.bind(runtime_host, "stage")
-	_diagnostics.write(RocoEdgeCombatDiagnostics.Level.INFO, "view_bound", "replay=true desktop=%s" % _uses_desktop_inspector())
+	_diagnostics.write(RocoEdgeRuntimeLogLevel.INFO, "view_bound", "replay=true desktop=%s" % _uses_desktop_inspector())
 	_replay_client = replay_client
 	_replay_skill_clicks = _read_replay_skill_clicks()
+	_apply_battle_hud_preferences()
 	if runtime_host != null and runtime_host.has_signal("tool_preferences_changed"):
 		_binding.connect_to(runtime_host, &"tool_preferences_changed", _on_tool_preferences_changed)
-	_binding.connect_to(_original_hud._log_view, &"replay_seek_requested", replay_seek_requested.emit)
 	if _desktop_inspector != null:
 		_binding.connect_to(_desktop_inspector, &"replay_seek_requested", replay_seek_requested.emit)
 	_custom_background.bind(runtime_host)
 	if _desktop_inspector != null and desktop_inspector_path.is_empty(): _desktop_inspector.bind(runtime_host)
 	_presenter.bind(runtime_host)
-	_original_hud.bind(runtime_host)
 	_pet_panel.bind(runtime_host)
 	_loading.bind_role_previews(runtime_host)
 	_result_panel.bind_role_previews(runtime_host)
 	_loading.clear_role_previews()
-	_original_hud.clear_role_previews()
+	if _original_hud != null:
+		_original_hud.clear_role_previews()
+		_original_hud.show_countdown(null)
+	elif _flash_ui != null:
+		_flash_ui.show_countdown(0)
 	_result_panel.suspend()
 	_countdown_refresh.stop()
-	_original_hud.show_countdown(null)
 	_binding.connect_to(_replay_client, &"changed", _render)
 	_binding.connect_to(_replay_client, &"presentation_requested", _present_replay)
 	_binding.connect_to(_replay_client, &"reset_requested", _reset_replay_media)
 	_binding.connect_to(_replay_client, &"pause_changed", _set_replay_paused)
-	_binding.connect_to(_original_hud, &"round_progress", _on_replay_round_progress)
 	_binding.connect_to(_presenter, &"presentation_finished", _on_replay_finished)
 	_binding.connect_to(_presenter, &"presentation_failed", _on_presentation_failed)
 	_binding.connect_to(_presenter, &"presentation_recovered", _on_presentation_recovered)
 	_binding.connect_to(_presenter, &"visual_failed", _on_visual_failed)
 	_binding.connect_to(_presenter, &"display_state_changed", _on_display_state_changed)
 	_binding.connect_to(runtime_host, &"role_preview_ready", _on_role_preview_ready)
+	if runtime_host.has_signal("player_rating_ready"):
+		_binding.connect_to(runtime_host, &"player_rating_ready", _on_player_rating_ready)
 	_binding.connect_to(runtime_host, &"pet_command_failed", _on_role_preview_failed)
 	_binding.connect_to(runtime_host, &"combat_music_ready", _music.on_ready)
 	_binding.connect_to(runtime_host, &"combat_music_failed", _music.on_failed)
@@ -486,12 +531,12 @@ func bind_replay(runtime_host: Variant, replay_client: RocoEdgeReplayClient, cat
 	if runtime_host.has_method("combat_music_preference"):
 		_music.apply_preference(runtime_host.combat_music_preference())
 	_result_panel.clear_replay()
-	for node: Node in [_pet_panel, _skill_details, _skill_tooltip, _control_tooltip, _result_panel, _desktop_inspector]:
+	for node: Node in [_pet_panel, _skill_details, _flash_ui, _skill_tooltip, _control_tooltip, _result_panel]:
 		if node != null: node.process_mode = Node.PROCESS_MODE_ALWAYS
+	if _desktop_inspector != null and desktop_inspector_path.is_empty():
+		_desktop_inspector.process_mode = Node.PROCESS_MODE_ALWAYS
 	for button: RocoEdgeOfficialTextureButton in _buttons.values(): button.process_mode = Node.PROCESS_MODE_ALWAYS
 	_presenter.get_node("Resources").process_mode = Node.PROCESS_MODE_ALWAYS
-	for slot in range(4):
-		(_skill_details.get_node("SkillCell%d/ButtonContent/PropertyIcon" % slot) as RocoEdgeOfficialRemoteImage).bind(runtime_host)
 	_fit_canvas()
 	_set_replay_paused(_replay_client.is_paused())
 	_render()
@@ -511,8 +556,14 @@ func _reset_replay_media() -> void:
 	_opening_assets_ready_serial = -1
 	_display_state = null
 	_result_panel.clear_replay()
-	_original_hud.reset_presentation_motion()
-	_presenter.reset()
+	if _original_hud != null:
+		_original_hud.reset_presentation_motion()
+	if _flash_ui != null:
+		_flash_ui.reset_presentation_motion()
+	# A seek re-presents the same loaded battle: keep its asset lease alive so
+	# scrubbing does not release required GAF and revalidate on every position.
+	# A cleared replay has no snapshot and ends the lease with the media.
+	_presenter.reset(_replay_client != null and _replay_client.snapshot() != null)
 
 func _present_replay(presentation: RocoEdgeCombatPresentation) -> void:
 	if presentation == null or _replay_client == null: return
@@ -549,10 +600,14 @@ func _present_replay(presentation: RocoEdgeCombatPresentation) -> void:
 		_replay_preparing_serial = -1
 		if not error.is_empty():
 			if not _presenter.opening_preparation_resolved():
+				_replay_admitting_serial = -1
 				_loading.show_status_message(error)
+				# Release the admission slot before failing: a retry of the same
+				# serial must not be silently dropped by the guard above.
+				_replay_admitting_serial = -1
 				_replay_client.fail_presentation(serial, error)
 				return
-			_presenter.log_diagnostic("replay_opening_media_skipped", {"message": error}, RocoEdgeCombatDiagnostics.Level.WARN)
+			_presenter.log_diagnostic("replay_opening_media_skipped", {"message": error}, RocoEdgeRuntimeLogLevel.WARN)
 		if replay_manifest != null and not replay_manifest.is_empty():
 			_loading.show_status_message("正在准备回放资源…")
 			var gate_started := Time.get_ticks_usec()
@@ -561,9 +616,11 @@ func _present_replay(presentation: RocoEdgeCombatPresentation) -> void:
 				gate_error = await _presenter.prepare_replay_cue(replay_manifest, gate_position)
 				if not _replay_admission_current(serial, admission_generation) or generation != _ready_generation: return
 				if not gate_error.is_empty(): break
-			_presenter.log_diagnostic("replay_media_gate", {"position": REPLAY_INITIAL_GATE_END, "manifestEntries": replay_manifest.uses().size(), "elapsedMs": (Time.get_ticks_usec() - gate_started) / 1000.0}, RocoEdgeCombatDiagnostics.Level.INFO)
+			_presenter.log_diagnostic("replay_media_gate", {"position": REPLAY_INITIAL_GATE_END, "manifestEntries": replay_manifest.uses().size(), "elapsedMs": (Time.get_ticks_usec() - gate_started) / 1000.0}, RocoEdgeRuntimeLogLevel.INFO)
 			if not gate_error.is_empty():
+				_replay_admitting_serial = -1
 				_loading.show_status_message(gate_error)
+				_replay_admitting_serial = -1
 				_replay_client.fail_presentation(serial, gate_error)
 				return
 			_presenter.warm_replay_lookahead(replay_manifest, REPLAY_INITIAL_GATE_END, REPLAY_INITIAL_GATE_END + REPLAY_LOOKAHEAD_POSITIONS)
@@ -571,35 +628,48 @@ func _present_replay(presentation: RocoEdgeCombatPresentation) -> void:
 		_render_replay()
 	if not _replay_admission_current(serial, admission_generation): return
 	var frame := _replay_client.snapshot()
-	if frame == null: return
+	if frame == null:
+		_replay_admitting_serial = -1
+		return
+	# A paused seek still binds the target frame: pause freezes the timeline and
+	# the stage subtree, not the presentation. The authored ROUND banner and
+	# simulated clicks are playback-only animations, so a paused frame skips
+	# them and waits for playback to resume instead of leaving the reset media
+	# blank. The opening is the exception: it is one continuous authored sequence
+	# whose hidden actors only become visible on resume, so keep gating its start.
+	var replay_paused := _replay_client.is_paused()
+	if is_opening and replay_paused:
+		while _replay_client.is_paused():
+			await replay_handoff_progress
+			if not _replay_admission_current(serial, admission_generation): return
 	var new_display_round := (
-		not is_opening
+		not replay_paused
+		and not is_opening
 		and frame.round() > 0
 		and frame.round() < 1000
 		and frame.round() != _replay_presented_round
 	)
 	if new_display_round:
-		while _replay_client.is_paused():
-			await replay_handoff_progress
-			if not _replay_admission_current(serial, admission_generation): return
 		if _hud.visible and not is_opening:
 			# Optional future-cue uploads must not compete with the authored
 			# ROUND animation; the visible actors still keep their IDLE loops.
 			_presenter.set_replay_warm_paused(true)
-			_original_hud.show_round(frame.round(), serial)
+			_flash_round = frame.round()
+			if _flash_style:
+				if _flash_ui != null:
+					_flash_ui.show_round(frame.round(), serial)
+			elif _original_hud != null:
+				_original_hud.show_round(frame.round(), serial)
 			# Replay has no server/player decision interval. Use the authored
 			# ROUND as its pacing interval while existing actors keep idling.
 			# This awaits UI completion; it never pauses the stage or players.
-			while not _original_hud.round_transition_finished_for(frame.round(), serial):
+			while not _round_transition_finished_for(frame.round(), serial):
 				await replay_handoff_progress
 				if not _replay_admission_current(serial, admission_generation):
 					_presenter.set_replay_warm_paused(false)
 					return
 			_presenter.set_replay_warm_paused(false)
 		_replay_presented_round = frame.round()
-	while _replay_client.is_paused():
-		await replay_handoff_progress
-		if not _replay_admission_current(serial, admission_generation): return
 	if not _replay_admission_current(serial, admission_generation): return
 	if not new_display_round and not is_opening:
 		_replay_presented_round = frame.round()
@@ -608,12 +678,13 @@ func _present_replay(presentation: RocoEdgeCombatPresentation) -> void:
 		var gate_started := Time.get_ticks_usec()
 		var gate_error := await _presenter.prepare_replay_cue(replay_manifest, position)
 		if not _replay_admission_current(serial, admission_generation): return
-		_presenter.log_diagnostic("replay_media_gate", {"position": position, "manifestEntries": replay_manifest.uses().size(), "elapsedMs": (Time.get_ticks_usec() - gate_started) / 1000.0}, RocoEdgeCombatDiagnostics.Level.INFO)
+		_presenter.log_diagnostic("replay_media_gate", {"position": position, "manifestEntries": replay_manifest.uses().size(), "elapsedMs": (Time.get_ticks_usec() - gate_started) / 1000.0}, RocoEdgeRuntimeLogLevel.INFO)
 		if not gate_error.is_empty():
+			_replay_admitting_serial = -1
 			_replay_client.fail_presentation(serial, gate_error)
 			return
 		_presenter.warm_replay_lookahead(replay_manifest, position, position + REPLAY_LOOKAHEAD_POSITIONS)
-	if not is_opening:
+	if not is_opening and not replay_paused:
 		if not await _play_replay_skill_clicks(frame, serial, admission_generation): return
 		if not await _play_replay_pet_click(frame, serial, admission_generation): return
 	_replay_admitting_serial = -1
@@ -622,58 +693,131 @@ func _present_replay(presentation: RocoEdgeCombatPresentation) -> void:
 	_presenter.present(presentation)
 
 
-func _effective_skill_pp_left(slot: int, skill: RocoEdgeCombatReadView.Skill) -> int:
-	if skill == null:
-		return 0
-	if _replay_client != null and _replay_skill_pp_overrides.has(slot):
-		return _replay_skill_pp_overrides[slot]
-	return skill.pp_left
+static func _pp_override_entries(overrides: Dictionary[int, int]) -> Array[RocoEdgeCombatPpOverride]:
+	var entries: Array[RocoEdgeCombatPpOverride] = []
+	for slot: int in overrides:
+		var entry := RocoEdgeCombatPpOverride.create(slot, overrides[slot])
+		if not entry.is_valid():
+			push_error(entry.error_message())
+			continue
+		entries.append(entry)
+	return entries
 
 
-func _sync_replay_skill_pp_for_frame(frame: RocoEdgeReplayStageView) -> void:
+func _pp_projection_for_side(
+	side: RocoEdgeCombatReadView.ReadSide,
+	active: RocoEdgeCombatReadView.ActiveSpirit,
+	my_side: bool
+) -> RocoEdgeCombatPpProjection:
+	if side == null or active == null or active.spirit == null:
+		return RocoEdgeCombatPpProjection.empty()
+	var overrides: Array[RocoEdgeCombatPpOverride] = []
+	if (
+		my_side
+		and _replay_client != null
+		and _replay_skill_pp_owner_position == active.position
+		and _replay_skill_pp_owner_spirit_id == active.spirit.spirit_id
+	):
+		overrides = _pp_override_entries(_replay_skill_pp_overrides)
+	return RocoEdgeCombatPpProjection.from_read_spirit(active.spirit.native_spirit, overrides)
+
+
+func _skill_card_pp_projection(
+	view_override: RocoEdgeCombatReadView = null, readonly := false
+) -> RocoEdgeCombatPpProjection:
+	var current_view := view_override if view_override != null else _view_snapshot()
+	var no_side: RocoEdgeCombatReadView.ReadSide = null
+	var side := current_view.my_side if current_view != null else no_side
+	var active := _active_spirit(side, "my" if readonly else "")
+	return _pp_projection_for_side(side, active, true)
+
+
+func _sync_replay_skill_pp_for_frame(
+	frame: RocoEdgeReplayStageView, view: RocoEdgeCombatReadView
+) -> void:
 	var presentation := _current_presentation()
 	var serial := presentation.serial() if presentation != null else -1
 	if frame == null or frame.completed() or presentation == null or presentation.trigger().kind() == RocoEdgeCombatPresentationTrigger.BATTLE_OPENING:
-		if _replay_skill_pp_serial != -1 or not _replay_skill_pp_committed.is_empty():
+		if _replay_skill_pp_serial != -1 or not _replay_skill_pp_committed.is_empty() or _replay_skill_pp_owner_position != 0:
 			_replay_skill_pp_serial = -1
 			_clear_replay_skill_pp_state()
 			_publish_replay_skill_pp()
+			_refresh_hud_skill_pp_detail()
 		return
 	if _replay_skill_pp_serial == serial:
 		return
 	_replay_skill_pp_serial = serial
 	_clear_replay_skill_pp_state()
+	var side: RocoEdgeCombatReadView.ReadSide = view.my_side if view != null else null
+	var active := _active_spirit(side, "my")
+	if active != null and active.spirit != null:
+		_replay_skill_pp_owner_position = active.position
+		_replay_skill_pp_owner_spirit_id = active.spirit.spirit_id
 	for click: RocoEdgeReplaySkillClick in frame.round_skill_clicks():
 		var slot := int(click.slot())
 		if slot >= 0 and slot < 4 and click.has_pp_before():
 			_replay_skill_pp_overrides[slot] = int(click.pp_before())
 	_publish_replay_skill_pp()
+	_refresh_hud_skill_pp_detail()
 
 
-func _refresh_skill_slot_pp(slot: int) -> void:
+func _refresh_skill_slot_pp(
+	slot: int, projection: RocoEdgeCombatPpProjection = null
+) -> void:
 	var skill := _skill_slot(slot)
-	var pp_left := _effective_skill_pp_left(slot, skill)
+	var resolved := projection if projection != null else _skill_card_pp_projection(null, _replay_client != null)
+	var entry := resolved.slot(slot)
+	var pp_text := entry.pp_pair() if entry != null and entry.present() else ""
+	var depleted := skill != null and entry != null and entry.depleted()
+	var simulating_click := _skill_simulating_click(slot)
+	if _flash_style:
+		if _flash_ui != null:
+			var flash_pp_ratio := entry.ratio() if entry != null else 0.0
+			_flash_ui.update_skill_pp(slot, pp_text, depleted, simulating_click, flash_pp_ratio)
+		return
 	var pp_label := _skill_label(slot, "Pp")
 	if pp_label != null:
-		pp_label.text = "%d/%d" % [pp_left, skill.pp_max] if skill != null else ""
-	var cell := _skill_details.get_node_or_null("SkillCell%d/ButtonContent" % slot) as Control
+		pp_label.text = pp_text
+	var cell := _skill_details.get_node_or_null("SkillCell%d/ButtonContent" % slot) as Control if _skill_details != null else null
 	if cell != null:
-		var pp_max := skill.pp_max if skill != null else 0
-		var pp_ratio := clampf(float(pp_left) / pp_max, 0.0, 1.0) if pp_max > 0 else 0.0
+		var pp_ratio := entry.ratio() if entry != null else 0.0
 		var pp_fill := cell.get_node("Source14/FillClip") as Control
 		pp_fill.size = Vector2(115.6 * pp_ratio, pp_fill.size.y)
 	if _skill_cards.has(slot):
 		var card := _skill_cards[slot] as RocoEdgeCombatSkillCard
 		if card != null:
-			var depleted := skill != null and pp_left <= 0
-			var simulating_click := _replay_client != null and _replay_skill_click_slot == slot and _replay_skill_click_phase != ReplaySkillClickPhase.IDLE and skill != null
 			card.show_pp_state(depleted and not simulating_click)
 
 
+func _skill_simulating_click(slot: int) -> bool:
+	return (
+		_replay_client != null
+		and _replay_skill_click_slot == slot
+		and _replay_skill_click_phase != ReplaySkillClickPhase.IDLE
+		and _skill_slot(slot) != null
+	)
+
+
 func _refresh_all_replay_skill_pp() -> void:
+	var projection := _skill_card_pp_projection(null, _replay_client != null)
 	for slot in range(4):
-		_refresh_skill_slot_pp(slot)
+		_refresh_skill_slot_pp(slot, projection)
 	_publish_replay_skill_pp()
+	_refresh_hud_skill_pp_detail()
+
+
+func _refresh_hud_skill_pp_detail() -> void:
+	if _original_hud == null:
+		return
+	var view := _view_snapshot()
+	if view == null or view.my_side == null:
+		return
+	var active := _active_spirit(view.my_side, "my")
+	if active == null:
+		return
+	var source := _original_hud.source_node(68) as Control
+	if source != null:
+		source.tooltip_text = _spirit_detail(active, view.my_side, true)
 
 
 func _commit_replay_skill_click_pp(click: RocoEdgeReplaySkillClick) -> void:
@@ -689,6 +833,7 @@ func _commit_replay_skill_click_pp(click: RocoEdgeReplaySkillClick) -> void:
 	# The battle skill card follows its own click release; the inspector adopts
 	# these committed values only after the whole click sequence ends.
 	_refresh_skill_slot_pp(slot)
+	_refresh_hud_skill_pp_detail()
 
 
 ## Discard both the card's round-start values and the inspector's committed
@@ -696,6 +841,8 @@ func _commit_replay_skill_click_pp(click: RocoEdgeReplaySkillClick) -> void:
 func _clear_replay_skill_pp_state() -> void:
 	_replay_skill_pp_overrides.clear()
 	_replay_skill_pp_committed.clear()
+	_replay_skill_pp_owner_position = 0
+	_replay_skill_pp_owner_spirit_id = 0
 
 
 ## The inspector paints the PP each simulated click already committed. It is a
@@ -703,7 +850,11 @@ func _clear_replay_skill_pp_state() -> void:
 func _publish_replay_skill_pp() -> void:
 	if _desktop_inspector == null:
 		return
-	_desktop_inspector.set_replay_skill_pp(_replay_skill_pp_committed)
+	_desktop_inspector.set_replay_skill_pp(
+		_replay_skill_pp_committed,
+		_replay_skill_pp_owner_position,
+		_replay_skill_pp_owner_spirit_id
+	)
 
 
 ## The replay click option is device-local. A host without the typed preference
@@ -718,11 +869,333 @@ func _read_replay_skill_clicks() -> bool:
 	return choices == null or choices.replay_skill_click()
 
 
+func _read_battle_hud_preferences() -> RocoEdgeBattleHudPreferences:
+	if _runtime_host == null or not _runtime_host.has_method("tool_preferences"):
+		return null
+	var preferences: RocoEdgeToolPreferences = _runtime_host.tool_preferences()
+	if preferences == null:
+		return null
+	var choices: RocoEdgeToolChoices = preferences.choices()
+	return choices.battle_hud() if choices != null else null
+
+
+func _read_flash_battle_style() -> bool:
+	if _runtime_host == null or not _runtime_host.has_method("tool_preferences"):
+		return false
+	var preferences: RocoEdgeToolPreferences = _runtime_host.tool_preferences()
+	if preferences == null:
+		return false
+	var choices: RocoEdgeToolChoices = preferences.choices()
+	return choices != null and choices.flash_battle_style()
+
+
+func _read_replay_timing_preferences() -> RocoEdgeReplayTimingPreferences:
+	if _replay_timing_override != null:
+		return _replay_timing_override
+	if _runtime_host != null and _runtime_host.has_method("tool_preferences"):
+		var preferences: RocoEdgeToolPreferences = _runtime_host.tool_preferences()
+		if preferences != null:
+			var choices: RocoEdgeToolChoices = preferences.choices()
+			if choices != null:
+				return choices.replay_timing()
+	return RocoEdgeReplayTimingPreferences.defaults()
+
+
+func set_replay_timing_override(timing: RocoEdgeReplayTimingPreferences) -> void:
+	_replay_timing_override = timing
+
+
+func set_video_export_fullscreen_stage(enabled: bool) -> void:
+	_video_export_fullscreen_stage = enabled
+	_fit_canvas()
+
+
+func battle_canvas_screen_rect() -> Rect2i:
+	if _canvas == null:
+		return Rect2i()
+	var rect := _canvas.get_global_rect()
+	return Rect2i(
+		Vector2i(int(roundf(rect.position.x)), int(roundf(rect.position.y))),
+		Vector2i(maxi(2, int(roundf(rect.size.x))), maxi(2, int(roundf(rect.size.y))))
+	)
+
+
+func apply_video_export_overrides(
+	include_inspector: bool,
+	show_battle_marks: bool,
+	show_inspector_marks: bool,
+	replay_skill_click: bool,
+	timing: RocoEdgeReplayTimingPreferences
+) -> void:
+	_replay_skill_clicks = replay_skill_click
+	_replay_timing_override = timing
+	var base_hud := _read_battle_hud_preferences()
+	if base_hud == null:
+		base_hud = RocoEdgeBattleHudPreferences.defaults()
+	var export_hud := base_hud.with_marks(show_battle_marks, show_inspector_marks)
+	if _original_hud != null:
+		_original_hud.apply_hud_preferences(export_hud)
+	if _desktop_inspector != null:
+		if _video_export_saved_scope < 0:
+			_video_export_saved_scope = int(_desktop_inspector.scope())
+		if not include_inspector:
+			_desktop_inspector.set_scope(RocoEdgeDesktopCombatInspector.Scope.OFF)
+		elif _video_export_saved_scope == int(RocoEdgeDesktopCombatInspector.Scope.OFF):
+			_desktop_inspector.set_scope(RocoEdgeDesktopCombatInspector.Scope.BOTH)
+		_desktop_inspector.set_inspector_marks_visible(show_inspector_marks)
+	if _replay_client != null:
+		_render_replay()
+
+
+func clear_video_export_overrides() -> void:
+	_replay_timing_override = null
+	if _desktop_inspector != null:
+		if _video_export_saved_scope >= 0:
+			_desktop_inspector.set_scope(_video_export_saved_scope)
+			_video_export_saved_scope = -1
+		var base_hud := _read_battle_hud_preferences()
+		_desktop_inspector.set_inspector_marks_visible(base_hud.show_inspector_marks() if base_hud != null else true)
+	_on_tool_preferences_changed()
+
+
+func _round_transition_finished_for(round_number: int, presentation_serial: int) -> bool:
+	if _flash_style:
+		return _flash_ui == null or _flash_ui.round_transition_finished_for(round_number, presentation_serial)
+	return _original_hud == null or _original_hud.round_transition_finished_for(round_number, presentation_serial)
+
+
+func _apply_battle_hud_preferences() -> void:
+	_skill_render_key = ""
+	_apply_flash_battle_style(_read_flash_battle_style())
+	if not _flash_style and _original_hud != null:
+		_original_hud.apply_hud_preferences(_read_battle_hud_preferences())
+
+
+func _prepare_h5_hud(node: Node) -> void:
+	var h5 := node as Control
+	if h5 == null:
+		return
+	var details := h5.get_node_or_null("OriginalHudDetails") as RocoEdgeCombatHudDetails
+	if details != null:
+		details.input_owner_path = NodePath("../../../../..")
+
+
+func _ensure_h5_hud() -> bool:
+	if _h5_hud != null and is_instance_valid(_h5_hud):
+		return true
+	if _h5_slot == null:
+		return false
+	var mounted := _h5_slot.ensure_mounted(_prepare_h5_hud) as Control
+	if mounted == null:
+		return false
+	_h5_hud = mounted
+	_original_hud = _h5_hud.get_node("OriginalHudDetails") as RocoEdgeCombatHudDetails
+	_skill_details = _h5_hud.get_node("SkillDetails") as Control
+	_bind_hud_controls()
+	if _deferred_ui_owner != null:
+		_deferred_ui_owner.attach_subtree(_h5_hud)
+	if _original_hud != null:
+		if not _original_hud.round_progress.is_connected(_on_replay_round_progress):
+			_original_hud.round_progress.connect(_on_replay_round_progress)
+		if _runtime_host != null:
+			_original_hud.bind(_runtime_host)
+		_original_hud.apply_hud_preferences(_read_battle_hud_preferences())
+	if _skill_details != null and _runtime_host != null and _runtime_host.has_signal("asset_cached"):
+		for slot in range(4):
+			var property_icon := _skill_details.get_node("SkillCell%d/ButtonContent/PropertyIcon" % slot) as RocoEdgeOfficialRemoteImage
+			property_icon.bind(_runtime_host)
+	if _runtime_host != null:
+		_role_previews.bind(_runtime_host, _client, _replay_client, _loading, _result_panel, _original_hud)
+	if _replay_client != null:
+		if _original_hud != null and not _original_hud._log_view.replay_seek_requested.is_connected(replay_seek_requested.emit):
+			_original_hud._log_view.replay_seek_requested.connect(replay_seek_requested.emit)
+		if _skill_details != null:
+			_skill_details.process_mode = Node.PROCESS_MODE_ALWAYS
+		for button: RocoEdgeOfficialTextureButton in _buttons.values():
+			button.process_mode = Node.PROCESS_MODE_ALWAYS
+	return true
+
+
+func _unmount_h5_hud() -> void:
+	if _h5_hud == null:
+		return
+	var departing := _h5_hud
+	var departing_hud := _original_hud
+	var departing_skills := _skill_details
+	if is_instance_valid(departing_hud):
+		if departing_hud.round_progress.is_connected(_on_replay_round_progress):
+			departing_hud.round_progress.disconnect(_on_replay_round_progress)
+		if departing_hud._log_view != null and departing_hud._log_view.replay_seek_requested.is_connected(replay_seek_requested.emit):
+			departing_hud._log_view.replay_seek_requested.disconnect(replay_seek_requested.emit)
+		departing_hud.bind(null)
+	_h5_hud = null
+	_original_hud = null
+	_skill_details = null
+	for button: RocoEdgeOfficialTextureButton in _buttons.values():
+		if is_instance_valid(button):
+			_control_tooltip.set_item(button, "", "")
+	_buttons.clear()
+	_skill_cards.clear()
+	_labels.clear()
+	_rival_labels.clear()
+	_demo_icon = null
+	_status = null
+	if is_instance_valid(departing_skills):
+		for slot in range(4):
+			var icon := departing_skills.get_node_or_null("SkillCell%d/ButtonContent/PropertyIcon" % slot) as RocoEdgeOfficialRemoteImage
+			if icon != null:
+				icon.bind(null)
+	if is_instance_valid(departing) and _deferred_ui_owner != null:
+		_deferred_ui_owner.detach_subtree(departing)
+	if _h5_slot != null:
+		_h5_slot.unmount()
+		_h5_slot.discard_prepared_scene()
+	if _runtime_host != null:
+		_role_previews.bind(_runtime_host, _client, _replay_client, _loading, _result_panel, null)
+
+
+func _prepare_flash_ui(node: Node) -> void:
+	var flash := node as RocoEdgeFlashBattleUi
+	if flash == null:
+		return
+	flash.visible = false
+	flash.input_owner_path = NodePath("../../../..")
+
+
+func _ensure_flash_ui() -> RocoEdgeFlashBattleUi:
+	if _flash_ui != null and is_instance_valid(_flash_ui):
+		return _flash_ui
+	if _flash_slot == null:
+		return null
+	var mounted := _flash_slot.ensure_mounted(_prepare_flash_ui) as RocoEdgeFlashBattleUi
+	if mounted == null:
+		return null
+	_flash_ui = mounted
+	_flash_ui.control_pressed.connect(_on_control)
+	_flash_ui.skill_pressed.connect(_on_skill_card)
+	_flash_ui.skill_hovered.connect(_skill_extra_hover)
+	_flash_ui.skill_scrolled.connect(_scroll_skill_tooltip)
+	_flash_ui.skill_pressed_state.connect(_skill_extra_pressed)
+	_flash_ui.round_progress.connect(_on_replay_round_progress)
+	if _deferred_ui_owner != null:
+		_deferred_ui_owner.attach_subtree(_flash_ui)
+		_flash_ui.set_deferred_images(_deferred_ui_owner)
+	if _runtime_host != null:
+		_flash_ui.bind(_runtime_host)
+	if _replay_client != null:
+		_flash_ui.log_seek_requested.connect(replay_seek_requested.emit)
+		_flash_ui.process_mode = Node.PROCESS_MODE_ALWAYS
+	return _flash_ui
+
+
+func _unmount_flash_ui() -> void:
+	if _flash_ui == null:
+		return
+	var departing := _flash_ui
+	_flash_ui = null
+	if is_instance_valid(departing):
+		for binding: String in CONTROL_BINDINGS.values():
+			_control_tooltip.set_item(departing.control_button(binding), "", "")
+		if departing.round_progress.is_connected(_on_replay_round_progress):
+			departing.round_progress.disconnect(_on_replay_round_progress)
+		if departing.log_seek_requested.is_connected(replay_seek_requested.emit):
+			departing.log_seek_requested.disconnect(replay_seek_requested.emit)
+		if _deferred_ui_owner != null:
+			_deferred_ui_owner.detach_subtree(departing)
+		departing.set_deferred_images(null)
+		departing.bind(null)
+		departing.visible = false
+	if _flash_slot != null:
+		_flash_slot.unmount()
+		_flash_slot.discard_prepared_scene()
+
+
+## Atomic exclusive HUD replacement: mount the target HUD slot first, verify it
+## succeeded, and only then unmount the outgoing HUD slot and commit the style.
+## Only one HUD scene exists in memory and in the scene tree at any time.
+func _apply_flash_battle_style(enabled: bool) -> void:
+	if _flash_style_applied and _flash_style == enabled:
+		if enabled and _flash_ui != null and is_instance_valid(_flash_ui):
+			return
+		if not enabled and _h5_hud != null and is_instance_valid(_h5_hud):
+			return
+	if enabled:
+		if _ensure_flash_ui() == null:
+			return
+	else:
+		if not _ensure_h5_hud():
+			return
+	if _skill_tooltip != null: _skill_tooltip.close()
+	if _control_tooltip != null: _control_tooltip.hide_tip()
+	_hovered_skill_slot = -1
+	if enabled:
+		_unmount_h5_hud()
+		_role_previews.clear()
+	else:
+		_unmount_flash_ui()
+	_flash_style = enabled
+	_flash_style_applied = true
+	_selected_control_panel = ControlPanel.NONE
+	_control_visual_key = ""
+	_skill_render_key = ""
+	if enabled:
+		_flash_ui.clear()
+		_flash_ui.show_round(_flash_round)
+		_flash_ui.visible = true
+		for binding: String in CONTROL_BINDINGS.values():
+			_control_tooltip.set_item(_flash_ui.control_button(binding), "", "")
+	else:
+		for binding: String in CONTROL_BINDINGS.values():
+			var state := _control_states.get(binding) as RocoEdgeCombatControlState
+			var button := _buttons.get(binding) as RocoEdgeCombatControlButton
+			if state != null and button != null:
+				button.apply_permission(state.enabled())
+		_sync_h5_selection(true)
+
+
+func open_hud_layout_editor() -> void:
+	if _hud_layout_editor == null or _original_hud == null: return
+	if not is_visible_in_tree() or _flash_style:
+		if _desktop_inspector != null:
+			_desktop_inspector._inline_feedback("当前为经典 Flash 战斗界面，HUD 拖拽仅适用于默认 H5 界面" if _flash_style and is_visible_in_tree() else "请先进入战斗或回放，再在画面中拖拽调整 HUD")
+		return
+	if not _hud_layout_editor.saved.is_connected(_on_hud_layout_editor_saved): _hud_layout_editor.saved.connect(_on_hud_layout_editor_saved)
+	if not _hud_layout_editor.cancelled.is_connected(_on_hud_layout_editor_cancelled): _hud_layout_editor.cancelled.connect(_on_hud_layout_editor_cancelled)
+	_hud_layout_editor.open(_original_hud, _read_battle_hud_preferences())
+
+
+func _on_hud_layout_editor_saved(prefs: RocoEdgeBattleHudPreferences) -> void:
+	if _runtime_host != null and _runtime_host.has_method("remember_tool_battle_hud"):
+		_runtime_host.remember_tool_battle_hud(prefs)
+	_apply_battle_hud_preferences()
+	if _replay_client != null:
+		_render_replay()
+	elif _bound_read != null:
+		_render()
+
+
+func _on_hud_layout_editor_cancelled(_initial_prefs: RocoEdgeBattleHudPreferences) -> void:
+	_apply_battle_hud_preferences()
+	if _replay_client != null:
+		_render_replay()
+	elif _bound_read != null:
+		_render()
+
+
 func _on_tool_preferences_changed() -> void:
 	_replay_skill_clicks = _read_replay_skill_clicks()
+	_apply_battle_hud_preferences()
+	if _replay_client != null:
+		_render_replay()
+	elif _bound_read != null:
+		_render()
 	if _replay_client == null:
 		return
 	if not _replay_skill_clicks:
+		# Disabling the option must retire the skill click that may currently be
+		# waiting between phases, not only the pet-switch sequence. Both share
+		# the replay wait timer, so clearing one has to wake the pending step.
+		_clear_replay_skill_click()
 		_clear_replay_pet_click()
 	if _replay_skill_clicks or _replay_skill_pp_overrides.is_empty():
 		return
@@ -742,6 +1215,7 @@ func _replay_skill_click_stopped() -> bool:
 
 
 func _clear_replay_skill_click() -> void:
+	var timer_was_running := is_instance_valid(_replay_skill_click_timer) and not _replay_skill_click_timer.is_stopped()
 	_replay_skill_click_token += 1
 	if is_instance_valid(_replay_skill_click_timer):
 		_replay_skill_click_timer.stop()
@@ -757,6 +1231,10 @@ func _clear_replay_skill_click() -> void:
 		_apply_skill_cell_visual(previous_slot)
 	if previous_slot != -1 or previous_phase != ReplaySkillClickPhase.IDLE:
 		replay_skill_click_changed.emit(-1, ReplaySkillClickPhase.IDLE)
+	# A wait between phases (the multi-click GAP) has already reset the slot and
+	# phase to idle while the timer still owns the handoff. Stopping that timer
+	# without waking `replay_handoff_progress` strands the round's coroutine.
+	if previous_slot != -1 or previous_phase != ReplaySkillClickPhase.IDLE or timer_was_running:
 		replay_handoff_progress.emit()
 
 
@@ -818,7 +1296,7 @@ func _play_replay_skill_clicks(frame: RocoEdgeReplayStageView, serial: int, admi
 	var playable: Array[RocoEdgeReplaySkillClick] = []
 	for click: RocoEdgeReplaySkillClick in clicks:
 		var slot_value := int(click.slot())
-		if slot_value >= 0 and slot_value < 4 and _skill_cards.has(slot_value) and _skill_slot(slot_value) != null:
+		if slot_value >= 0 and slot_value < 4 and _skill_slot(slot_value) != null:
 			playable.append(click)
 	if playable.is_empty():
 		_clear_replay_skill_pp_state()
@@ -877,6 +1355,10 @@ func _play_replay_skill_clicks(frame: RocoEdgeReplayStageView, serial: int, admi
 	# The inspector adopts the committed values only after every simulated click
 	# in this round has finished, so its info never changes mid-click.
 	_publish_replay_skill_pp()
+	var post_delay_sec := float(_read_replay_timing_preferences().sample_post_skill_ms()) / 1000.0
+	if post_delay_sec > 0.0:
+		if not await _wait_replay_skill_click_step(post_delay_sec, serial, admission_generation):
+			return _replay_admission_current(serial, admission_generation)
 	return true
 
 
@@ -919,6 +1401,7 @@ func _release_replay_pet_feedback() -> void:
 ## change keeps its own state. Reset passes `false` because its next frame
 ## repaints the panel owner.
 func _clear_replay_pet_click(restore := true) -> void:
+	var timer_was_running := is_instance_valid(_replay_skill_click_timer) and not _replay_skill_click_timer.is_stopped()
 	_replay_skill_click_token += 1
 	if is_instance_valid(_replay_skill_click_timer):
 		_replay_skill_click_timer.stop()
@@ -935,6 +1418,10 @@ func _clear_replay_pet_click(restore := true) -> void:
 	_replay_pet_click_previous_panel = CombatPanel.NONE
 	if was_active:
 		replay_pet_click_changed.emit(-1, ReplayPetClickPhase.IDLE)
+	# The pet sequence shares the replay wait timer with skill clicks. A clear
+	# issued while that timer is arming a skill GAP must wake its waiter even
+	# when no pet phase is active.
+	if was_active or timer_was_running:
 		replay_handoff_progress.emit()
 
 
@@ -955,24 +1442,24 @@ func _replay_pet_click_abort(serial: int, admission_generation: int) -> bool:
 	return _replay_admission_current(serial, admission_generation)
 
 
-func _play_replay_pet_wheel(serial: int, admission_generation: int) -> bool:
+func _play_replay_pet_wheel(serial: int, admission_generation: int, press_sec: float, gap_sec: float) -> bool:
 	var wheel := _replay_pet_wheel()
 	if wheel == null or not wheel.visible or wheel.disabled:
 		return true
 	wheel.simulate_press()
 	_replay_pet_wheel_pressed = true
 	_set_replay_pet_click_phase(ReplayPetClickPhase.WHEEL_PRESSED)
-	if not await _wait_replay_skill_click_step(REPLAY_SKILL_CLICK_PRESS_SEC, serial, admission_generation):
+	if not await _wait_replay_skill_click_step(press_sec, serial, admission_generation):
 		return false
 	if not _replay_pet_view_available():
 		return false
 	wheel.simulate_release()
 	_replay_pet_wheel_pressed = false
 	_set_replay_pet_click_phase(ReplayPetClickPhase.WHEEL_RELEASED)
-	return await _wait_replay_skill_click_step(REPLAY_SKILL_CLICK_GAP_SEC, serial, admission_generation)
+	return await _wait_replay_skill_click_step(gap_sec, serial, admission_generation)
 
 
-## Simulate the recorded switch interaction at the authored pace: a voluntary
+## Simulate the recorded switch interaction at the configured pace: a voluntary
 ## switch presses the pet wheel first, then the target slot; a faint
 ## replacement was opened by the system and clicks only the slot. The pet view
 ## is shown temporarily and the viewer's previous panel is restored afterwards.
@@ -987,13 +1474,19 @@ func _play_replay_pet_click(frame: RocoEdgeReplayStageView, serial: int, admissi
 	var position := int(click.position())
 	if position < 1 or position > 6:
 		return true
+	var total_sec := maxf(0.1, float(_read_replay_timing_preferences().sample_pet_switch_ms()) / 1000.0)
 	var previous_panel := _panel
+	var need_wheel := click.wheel_click() and previous_panel != CombatPanel.PETS
+	var wheel_press_sec := total_sec * 0.22 if need_wheel else 0.0
+	var wheel_gap_sec := total_sec * 0.13 if need_wheel else 0.0
+	var panel_open_sec := total_sec * (0.25 if need_wheel else 0.35)
+	var slot_press_sec := total_sec * (0.40 if need_wheel else 0.65)
 	_replay_pet_click_previous_panel = previous_panel
 	_replay_pet_click_slot = position
 	_replay_pet_click_panel_consumed = false
 	# An already open pet view owns the selected wheel frame, which the original
 	# control ignores on press; the switch still clicks the target slot.
-	if click.wheel_click() and previous_panel != CombatPanel.PETS and not await _play_replay_pet_wheel(serial, admission_generation):
+	if need_wheel and not await _play_replay_pet_wheel(serial, admission_generation, wheel_press_sec, wheel_gap_sec):
 		return _replay_pet_click_abort(serial, admission_generation)
 	if not await _wait_replay_click_unpaused(serial, admission_generation):
 		return _replay_pet_click_abort(serial, admission_generation)
@@ -1004,9 +1497,13 @@ func _play_replay_pet_click(frame: RocoEdgeReplayStageView, serial: int, admissi
 	_render_replay()
 	if not _replay_pet_view_available() or _panel != CombatPanel.PETS:
 		return _replay_pet_click_abort(serial, admission_generation)
+	if not await _wait_replay_skill_click_step(panel_open_sec, serial, admission_generation):
+		return _replay_pet_click_abort(serial, admission_generation)
+	if not _replay_pet_view_available() or _panel != CombatPanel.PETS:
+		return _replay_pet_click_abort(serial, admission_generation)
 	_pet_panel.simulate_press(position - 1, true)
 	_set_replay_pet_click_phase(ReplayPetClickPhase.PET_PRESSED)
-	if not await _wait_replay_skill_click_step(REPLAY_SKILL_CLICK_PRESS_SEC, serial, admission_generation):
+	if not await _wait_replay_skill_click_step(slot_press_sec, serial, admission_generation):
 		return _replay_pet_click_abort(serial, admission_generation)
 	_release_replay_pet_feedback()
 	_end_replay_pet_click_phase()
@@ -1066,7 +1563,23 @@ func _current_presentation() -> RocoEdgeCombatPresentation:
 
 
 func attach_deferred_ui(owner: Variant) -> void:
+	var next_owner := owner as RocoEdgeDeferredUiImages
+	if _h5_hud != null and is_instance_valid(_h5_hud) and _deferred_ui_owner != null and _deferred_ui_owner != next_owner:
+		_deferred_ui_owner.detach_subtree(_h5_hud)
+	if _flash_ui != null and is_instance_valid(_flash_ui) and _deferred_ui_owner != null and _deferred_ui_owner != next_owner:
+		_deferred_ui_owner.detach_subtree(_flash_ui)
+	_deferred_ui_owner = next_owner
 	_loading.set_deferred_ui(owner)
+	if _h5_hud != null and is_instance_valid(_h5_hud) and _deferred_ui_owner != null:
+		_deferred_ui_owner.attach_subtree(_h5_hud)
+	if _flash_ui != null and is_instance_valid(_flash_ui):
+		if _deferred_ui_owner != null:
+			_deferred_ui_owner.attach_subtree(_flash_ui)
+		_flash_ui.set_deferred_images(_deferred_ui_owner)
+
+
+func can_warm_during_loading() -> bool:
+	return _loading.is_visible_in_tree() and not _presenter.uploading_textures()
 
 
 func prime_loading_screen() -> void:
@@ -1082,6 +1595,8 @@ func unbind(preserve_result := false) -> void:
 	process_mode = Node.PROCESS_MODE_INHERIT
 	_replay_client = null
 	_ready_generation += 1
+	_reset_ready_retry()
+	_waiting_ready_capacity = false
 	_live_admitting_serial = -1
 	_replay_admitting_serial = -1
 	_replay_presented_round = -1
@@ -1098,8 +1613,7 @@ func unbind(preserve_result := false) -> void:
 	_music.bind(null)
 	_diagnostics.bind(null, "stage")
 	if _custom_background != null: _custom_background.bind(null)
-	_clear_role_preview_requests()
-	_role_preview_key = ""
+	_role_previews.release()
 	# A retained perspective survives stage handoffs (including replay -> live)
 	# until its new source projects different facts or the session ends.
 	if _desktop_inspector != null:
@@ -1120,20 +1634,26 @@ func unbind(preserve_result := false) -> void:
 		_item_panel.bind(null)
 	if _result_panel != null:
 		_result_panel.bind(null)
-	if _original_hud != null:
-		_original_hud.bind(null)
-	if _skill_details != null:
-		# Retire physical presses with this view before a replacement owner is bound.
-		# Normal read/data updates keep the same authored card visible and follow
-		# Flash's current-cell-data click behavior.
-		_show_skill_cards(false)
-		for slot in range(4):
-			(_skill_details.get_node("SkillCell%d/ButtonContent/PropertyIcon" % slot) as RocoEdgeOfficialRemoteImage).bind(null)
+	_unmount_flash_ui()
+	_unmount_h5_hud()
+	_flash_style = false
+	_flash_style_applied = false
+	_show_skill_cards(false)
 	_reset_visual_state(not preserve_result)
-	for node: Node in [_pet_panel, _skill_details, _skill_tooltip, _control_tooltip, _result_panel, _desktop_inspector]:
+	for node: Node in [_pet_panel, _skill_tooltip, _control_tooltip, _result_panel]:
 		if node != null: node.process_mode = Node.PROCESS_MODE_INHERIT
-	for button: RocoEdgeOfficialTextureButton in _buttons.values(): button.process_mode = Node.PROCESS_MODE_INHERIT
+	if _desktop_inspector != null and desktop_inspector_path.is_empty():
+		_desktop_inspector.process_mode = Node.PROCESS_MODE_INHERIT
 	_fit_canvas()
+
+
+func trim_memory_pressure() -> void:
+	if not _flash_style and _flash_ui != null:
+		_unmount_flash_ui()
+	if _flash_style and _h5_hud != null:
+		_unmount_h5_hud()
+	if _presenter != null:
+		_presenter.trim_memory_pressure()
 
 
 func suspend() -> void:
@@ -1156,7 +1676,8 @@ func suspend() -> void:
 			_desktop_inspector.clear()
 	_item_panel.close()
 	_pet_panel.visible = false
-	_original_hud.reset()
+	if _original_hud != null:
+		_original_hud.reset()
 	_reset_visual_state(false)
 
 
@@ -1169,24 +1690,28 @@ func _reset_visual_state(clear_result := true) -> void:
 	_clear_opening_preparation_error()
 	_action_error_prompt.close()
 	if _action_error_dialog != null: _action_error_dialog.close()
+	if _hud_layout_editor != null: _hud_layout_editor.close_without_saving()
 	_inspector_mode = _default_inspector_mode()
 	_forced_switch_open = false
 	_opening_assets_ready_serial = -1
+	_playing_opening_wait_serial = -1
+	_playing_opening_wait_started_msec = 0
 	_loading_error_message = ""
 	_pk_wait_overtimed = false
 	_error_status = ""
 	_projection_error_displayed = false
 	_last_phase = -1
+	_last_opening_scope_key = ""
 	_bound_read = null
 	_warmed_submitted_scope = ""
 	_bound_view = null
 	_bound_replay_frame = null
 	_bound_replay_view = null
 	_skill_slots.clear()
+	_skills_visible = false
 	_unavailable_presentation = null
 	_display_state = null
-	_clear_role_preview_requests()
-	_role_preview_key = ""
+	_role_previews.clear()
 	_loading.clear_role_previews()
 	_result_panel.clear_role_previews()
 	_shown_actor_keys.clear()
@@ -1196,6 +1721,8 @@ func _reset_visual_state(clear_result := true) -> void:
 	_skill_tooltip.visible = false
 	_control_tooltip.hide_tip()
 	_escape_confirmation.reset()
+	_waiting_ready_capacity = false
+	_reset_ready_retry()
 	if _escape_dialog != null:
 		_escape_dialog.visible = false
 	_ready_submitted = false
@@ -1205,20 +1732,31 @@ func _reset_visual_state(clear_result := true) -> void:
 	_panel = CombatPanel.NONE
 	_item_panel.reset_pages()
 	_control_visual_key = ""
+	_skill_render_key = ""
 	_control_plan = null
 	_selected_control_panel = ControlPanel.NONE
+	_flash_round = 0
 	_action_waiting_state.reset()
 	_action_ticket = null
 	_action_failure_signal_seen = false
 	_escape_scope = null
 	_escape_read = null
 	_escape_scope_captured = false
+	for binding: String in _control_states:
+		_control_states[binding].reset()
+		_control_enabled[binding] = false
+	for slot in range(4):
+		_skill_slot_ids[slot] = 0
+		_skill_slot_disabled[slot] = true
 	for button: RocoEdgeOfficialTextureButton in _buttons.values():
 		if button is RocoEdgeCombatControlButton: button.reset_visual_state()
 		_control_tooltip.set_item(button, "", "")
 	_countdown.reset()
 	_countdown_refresh.stop()
-	_original_hud.show_countdown(null)
+	if _original_hud != null:
+		_original_hud.show_countdown(null)
+	if _flash_ui != null:
+		_flash_ui.clear()
 
 
 func _exit_tree() -> void:
@@ -1241,7 +1779,7 @@ func has_pending_result() -> bool:
 ## and matches its exact ticket before dispatch.
 func present_result_prompt(
 	prompt: RocoEdgeCombatResultPrompt,
-	mode: int,
+	mode: RocoEdgeCombatResultPresentation,
 	view: RocoEdgeCombatReadView
 ) -> bool:
 	return _results.present(prompt, mode, view)
@@ -1257,7 +1795,8 @@ func replay_result_visible() -> bool:
 func sprite_cache_counts() -> Vector2i:
 	var atlases := {}
 	var frames := {}
-	for node in _hud.get_children():
+	var root_node: Node = _h5_hud if _h5_hud != null else _hud
+	for node in root_node.get_children():
 		if not node is Control or not node.has_meta("source_index"):
 			continue
 		var texture: Texture2D
@@ -1273,14 +1812,20 @@ func sprite_cache_counts() -> Vector2i:
 
 
 func bind_mock_assets(runtime_host: Variant) -> void:
+	_runtime_host = runtime_host
+	_apply_flash_battle_style(_flash_style)
 	_diagnostics.bind(runtime_host, "fixture_stage")
 	if _desktop_inspector != null and desktop_inspector_path.is_empty(): _desktop_inspector.bind(runtime_host)
 	_presenter.bind(runtime_host)
 	_pet_panel.bind(runtime_host)
 	_item_panel.bind(runtime_host)
-	_original_hud.bind(runtime_host)
-	for slot in range(4):
-		(_skill_details.get_node("SkillCell%d/ButtonContent/PropertyIcon" % slot) as RocoEdgeOfficialRemoteImage).bind(runtime_host)
+	if _original_hud != null:
+		_original_hud.bind(runtime_host)
+	if _flash_ui != null:
+		_flash_ui.bind(runtime_host)
+	if _skill_details != null:
+		for slot in range(4):
+			(_skill_details.get_node("SkillCell%d/ButtonContent/PropertyIcon" % slot) as RocoEdgeOfficialRemoteImage).bind(runtime_host)
 
 
 func show_mock(
@@ -1291,36 +1836,49 @@ func show_mock(
 	capture_probability := false,
 	own_inspector: RocoEdgeCombatInspectorSnapshot = null
 ) -> void:
+	_apply_flash_battle_style(_flash_style)
 	visible = true
 	_loading.visible = false
 	_hud.visible = true
 	_item_panel.visible = false
 	_escape_dialog.visible = false
+	if view == null or view.status == null:
+		push_error("Combat mock view has no status")
+		return
 	_show_round(view.status.round + 1)
 	var actions := view.actions
+	var can_use_skill := actions != null and actions.can_use_skill
 	_control_plan = RocoEdgeCombatControlBarPlan.preview(
-		actions.can_use_skill, actions.can_capture, actions.can_recover,
-		actions.can_change_spirit, actions.can_escape
+		can_use_skill,
+		actions != null and actions.can_capture,
+		actions != null and actions.can_recover,
+		actions != null and actions.can_change_spirit,
+		actions != null and actions.can_escape
 	)
 	for update: RocoEdgeCombatControlBarUpdate in _control_plan.updates():
 		if update.kind() == RocoEdgeCombatControlBarUpdate.GRAY:
 			var payload := update.gray_payload()
 			_apply_h5_permission(payload.binding(), not payload.gray())
 	_set_button_states(actions)
+	if _flash_style and _flash_ui != null:
+		_flash_ui.set_roster_details_enabled(true)
 	_show_side(view.my_side, true, capture_probability)
 	_show_side(view.rival_side, false, capture_probability)
-	_original_hud.show_weather(view.weather)
-	_original_hud.show_buffs(
-		_active_spirit(view.my_side),
-		_active_spirit(view.rival_side),
-		_display_or_empty(view.my_side),
-		_display_or_empty(view.rival_side)
-	)
-	_original_hud.show_combat_log(log_book)
+	_show_weather(view.weather)
+	var mock_my_active := _active_spirit(view.my_side)
+	var mock_rival_active := _active_spirit(view.rival_side)
+	var mock_my_display := _display_or_missing(view.my_side)
+	var mock_rival_display := _display_or_missing(view.rival_side)
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.show_buffs(mock_my_active, mock_rival_active, mock_my_display, mock_rival_display)
+	elif _original_hud != null:
+		_original_hud.show_buffs(mock_my_active, mock_rival_active, mock_my_display, mock_rival_display)
+	_show_combat_log(log_book)
 	_set_status(status)
 	if _desktop_inspector != null:
 		_desktop_inspector.show_combat_state(own_inspector, inspector, log_book)
-	_panel = CombatPanel.SKILLS if actions.can_use_skill else CombatPanel.NONE
+	_panel = CombatPanel.SKILLS if can_use_skill else CombatPanel.NONE
 	if _panel == CombatPanel.SKILLS:
 		_render_skills(view)
 	else:
@@ -1347,7 +1905,15 @@ func show_mock_skill_choices(view: RocoEdgeCombatReadView) -> void:
 
 
 func _bind_hud_controls() -> void:
-	for visual in _hud.get_children() + _skill_details.get_children():
+	_buttons.clear()
+	_skill_cards.clear()
+	_labels.clear()
+	_rival_labels.clear()
+	_demo_icon = null
+	_status = null
+	if _h5_hud == null or _skill_details == null:
+		return
+	for visual in _h5_hud.get_children() + _skill_details.get_children():
 		if visual is RocoEdgeOfficialTextureButton and visual.has_meta("battle_control"):
 			var button := visual as RocoEdgeOfficialTextureButton
 			var binding := str(button.get_meta("battle_control"))
@@ -1370,9 +1936,9 @@ func _bind_hud_controls() -> void:
 			var binding := str(visual.get_meta("hud_binding"))
 			_labels[binding] = visual
 			if binding in ["DemoName", "DemoHp", "DemoLevel"]:
-				_rival_labels[binding] = _hud.get_node_or_null("Rival%s" % binding) as Label
-	_demo_icon = _hud.get_node_or_null("DemoPetIcon") as TextureRect
-	_status = _hud.get_node_or_null("BattleStatus") as Label
+				_rival_labels[binding] = _h5_hud.get_node_or_null("Rival%s" % binding) as Label
+	_demo_icon = _h5_hud.get_node_or_null("DemoPetIcon") as TextureRect
+	_status = _h5_hud.get_node_or_null("BattleStatus") as Label
 	_show_skill_cards(false)
 
 
@@ -1423,6 +1989,17 @@ func fit_canvas() -> void:
 
 func _fit_canvas() -> void:
 	if _canvas == null:
+		return
+	if _video_export_fullscreen_stage:
+		$DesktopSurface.visible = false
+		if _desktop_inspector != null:
+			_desktop_inspector.visible = false
+		_canvas.clip_contents = true
+		var fit_scale := minf(size.x / 1600.0, size.y / 900.0)
+		var scaled_size := Vector2(1600.0 * fit_scale, 900.0 * fit_scale)
+		_canvas.position = (size - scaled_size) * 0.5
+		_canvas.size = Vector2(1600.0, 900.0)
+		_canvas.scale = Vector2(fit_scale, fit_scale)
 		return
 	var embedded := desktop_inspector_path.is_empty()
 	# The workspace paints the backdrop behind a root-owned inspector; the stage
@@ -1500,9 +2077,9 @@ func _render() -> void:
 	if _client.has_projection_error():
 		_escape_confirmation.reset()
 		_escape_dialog.hide()
-		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.READ_PROJECTION, "failed", RocoEdgeCombatDiagnostics.Level.WARN, "read_projection_failed", "displaySerial=%d reason=%s" % [_presenter.display_serial(), _error_status])
+		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.READ_PROJECTION, "failed", RocoEdgeRuntimeLogLevel.WARN, "read_projection_failed", "displaySerial=%d reason=%s" % [_presenter.display_serial(), _error_status])
 		if _desktop_inspector != null: _desktop_inspector.clear()
-		_original_hud.show_combat_log(null)
+		_show_combat_log(null)
 		_projection_error_displayed = true
 		_sync_countdown()
 		_loading.visible = false
@@ -1514,7 +2091,7 @@ func _render() -> void:
 		_announce_battle_view_painted()
 		return
 	if _projection_error_displayed:
-		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.READ_PROJECTION, "recovered", RocoEdgeCombatDiagnostics.Level.INFO, "read_projection_recovered", "displaySerial=%d" % _presenter.display_serial())
+		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.READ_PROJECTION, "recovered", RocoEdgeRuntimeLogLevel.INFO, "read_projection_recovered", "displaySerial=%d" % _presenter.display_serial())
 		_projection_error_displayed = false
 		_error_status = ""
 	if read_snapshot == null:
@@ -1529,7 +2106,7 @@ func _render() -> void:
 				_desktop_inspector.clear_interaction()
 			else:
 				_desktop_inspector.clear()
-		_original_hud.show_combat_log(null)
+		_show_combat_log(null)
 		_sync_countdown()
 		_loading.visible = false
 		_show_round(0)
@@ -1564,29 +2141,45 @@ func _render() -> void:
 			_terminal_close_requested = true
 			call_deferred("_close_terminal_view")
 		return
-	_sync_role_previews(view, phase)
+	_role_previews.sync_live(view, phase, _last_phase)
 	_loading.set_pk_cancel_available(_replay_client == null and phase == RocoEdgeCombatPhase.WAITING_START_REPLY and read_snapshot.encounter_type().kind() == RocoEdgeCombatEncounterType.PVP)
 	if terminal_view != RocoEdgeCombatTerminalView.RESULT:
 		_result_panel.clear()
-	if phase != _last_phase:
-		if phase == RocoEdgeCombatPhase.WAITING_START_REPLY:
+	var opening_scope := read_snapshot.action_scope()
+	var opening_scope_key := str(opening_scope.key()) if opening_scope != null else ""
+	var new_opening_scope := (
+		phase == RocoEdgeCombatPhase.WAITING_FRONTEND_READY
+		and not opening_scope_key.is_empty()
+		and opening_scope_key != _last_opening_scope_key
+	)
+	if phase != _last_phase or new_opening_scope:
+		if phase == RocoEdgeCombatPhase.WAITING_START_REPLY or (
+			phase == RocoEdgeCombatPhase.WAITING_FRONTEND_READY
+			and (_last_phase != RocoEdgeCombatPhase.WAITING_START_REPLY or new_opening_scope)
+		):
 			_begin_opening_generation()
 		else:
 			_error_status = ""
 		_last_phase = phase
+	if phase == RocoEdgeCombatPhase.WAITING_FRONTEND_READY and not opening_scope_key.is_empty():
+		_last_opening_scope_key = opening_scope_key
+	elif phase == RocoEdgeCombatPhase.WAITING_START_REPLY:
+		_last_opening_scope_key = ""
 	var unavailable := read_snapshot.presentation_failure()
 	if unavailable != null:
 		if _unavailable_presentation == null or not _unavailable_presentation.same_content(unavailable):
 			_unavailable_presentation = unavailable
-			_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.FAILURE, str(unavailable.message()), RocoEdgeCombatDiagnostics.Level.WARN, "presentation_unavailable", "phase=%d round=%d displaySerial=%d reason=%s" % [phase, read_snapshot.status().round(), _presenter.display_serial(), unavailable.message()])
+			_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.FAILURE, str(unavailable.message()), RocoEdgeRuntimeLogLevel.WARN, "presentation_unavailable", "phase=%d round=%d displaySerial=%d reason=%s" % [phase, read_snapshot.status().round(), _presenter.display_serial(), unavailable.message()])
 			_presenter.clear_unavailable_presentation()
 		_error_status = "战斗动画不可用：%s" % unavailable.message()
 	elif _unavailable_presentation != null:
-		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.FAILURE, "available", RocoEdgeCombatDiagnostics.Level.INFO, "presentation_available", "phase=%d displaySerial=%d" % [phase, _presenter.display_serial()])
+		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.FAILURE, "available", RocoEdgeRuntimeLogLevel.INFO, "presentation_available", "phase=%d displaySerial=%d" % [phase, _presenter.display_serial()])
 		_unavailable_presentation = null
 		_error_status = ""
 	if phase in [RocoEdgeCombatPhase.WAITING_START_REPLY, RocoEdgeCombatPhase.WAITING_FRONTEND_READY]:
 		_opening_assets_ready_serial = -1
+		_playing_opening_wait_serial = -1
+		_playing_opening_wait_started_msec = 0
 	var decision_open := _client.can_submit_action()
 	var forced_mode := _forced_replacement_state(view)
 	var forced_mode_known := forced_mode != RocoEdgeCombatReadView.ViewControls.ForcedReplacement.UNKNOWN
@@ -1605,16 +2198,17 @@ func _render() -> void:
 		# The official showRound callback owns both the round label and field
 		# countdown. Older read fixtures only have the settled result counter.
 		var shown_round := read_snapshot.weather_round()
-		_show_round(shown_round.value() if shown_round != null else view.status.round + 1)
+		_show_round(shown_round.value() if shown_round != null else (view.status.round + 1 if view.status != null else 0))
 	_sync_countdown()
-	var opening_serial := view.status.presentation.serial if view.status.presentation != null else -1
+	var opening_serial := view.status.presentation.serial if view.status != null and view.status.presentation != null else -1
+	_sync_playing_opening_loading_ceiling(phase, opening_serial)
 	var loading_visible: bool = phase in [RocoEdgeCombatPhase.WAITING_START_REPLY, RocoEdgeCombatPhase.WAITING_FRONTEND_READY, RocoEdgeCombatPhase.WAITING_SERVER_OPENING_RELEASE] or (phase == RocoEdgeCombatPhase.PLAYING_OPENING and (opening_serial <= 0 or opening_serial != _opening_assets_ready_serial))
 	if _pk_wait_overtimed:
 		# The server already closed this wait. Keep the loading screen retired until a
 		# new wait starts, even if the abort reply has not changed the phase yet.
 		loading_visible = false
 	_loading.visible = loading_visible
-	if _loading.visible or not actions.can_escape:
+	if _loading.visible or actions == null or not actions.can_escape:
 		_escape_dialog.visible = false
 	if forced_mode_known and not _loading.visible and not forced_switch and _panel == CombatPanel.NONE and not _escape_confirmation.pending() and phase in [RocoEdgeCombatPhase.PLAYING_OPENING, RocoEdgeCombatPhase.WAITING_PLAYER_ACTION, RocoEdgeCombatPhase.WAITING_ROUND_RESULT, RocoEdgeCombatPhase.PLAYING_ROUND_RESULT, RocoEdgeCombatPhase.WAITING_ROUND_RELEASE, RocoEdgeCombatPhase.WAITING_MY_EXTRA_SWITCH, RocoEdgeCombatPhase.WAITING_OPPONENT_EXTRA_SWITCH]:
 		_panel = CombatPanel.SKILLS
@@ -1629,6 +2223,8 @@ func _render() -> void:
 		_loading_error_message = ""
 	var visible_actions: RocoEdgeCombatReadView.ActionState = actions if _decision_window_open() else null
 	_sync_capture_rate_sources(view, true)
+	if _flash_style and _flash_ui != null:
+		_flash_ui.set_roster_details_enabled(_flash_roster_details_enabled(read_snapshot))
 	_show_side(view.my_side, true, _show_capture_probability(read_snapshot))
 	_show_side(view.rival_side, false, _show_capture_probability(read_snapshot))
 	_sync_h5_controls(view, decision_open, phase)
@@ -1637,23 +2233,34 @@ func _render() -> void:
 	var display := _projection_for_presentation(read_snapshot.status().presentation())
 	# A selected playback's explicit empty field wins over the round's final
 	# facts. Keep the icon, counter and tooltip on that same admitted timeline.
-	_original_hud.show_weather(RocoEdgeCombatReadView.weather_from_native(read_snapshot.weather_for_playback(display)))
-	_original_hud.show_buffs(_active_spirit(view.my_side, "my"), _active_spirit(view.rival_side, "rival"), _display_or_empty(view.my_side), _display_or_empty(view.rival_side), display.hud() if display != null else null)
+	_show_weather(RocoEdgeCombatReadView.weather_from_native(read_snapshot.weather_for_playback(display)))
+	var live_my_active := _active_spirit(view.my_side, "my")
+	var live_rival_active := _active_spirit(view.rival_side, "rival")
+	var live_my_display := _display_or_missing(view.my_side)
+	var live_rival_display := _display_or_missing(view.rival_side)
+	var live_hud := display.hud() if display != null else null
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.show_buffs(live_my_active, live_rival_active, live_my_display, live_rival_display, live_hud)
+	elif _original_hud != null:
+		_original_hud.show_buffs(live_my_active, live_rival_active, live_my_display, live_rival_display, live_hud)
 	# Logs are settled application facts. Display them when the backend publishes
 	# them, independently of the stage's delayed animation projection.
-	_original_hud.show_combat_log(read_snapshot.log_display())
+	_show_combat_log(read_snapshot.log_display())
 	_set_status(_error_status)
-	if phase == RocoEdgeCombatPhase.WAITING_FRONTEND_READY and actions.can_confirm_ready:
+	if phase == RocoEdgeCombatPhase.WAITING_FRONTEND_READY and actions != null and actions.can_confirm_ready:
 		if not _frontend_preparation_started and read_snapshot.frontend_preparation() != null:
 			_frontend_preparation_started = true
 			call_deferred("_prepare_frontend", read_snapshot.frontend_preparation(), _ready_generation, read_snapshot.action_scope())
-		elif _frontend_resources_ready and not _ready_submitted:
+		elif _frontend_resources_ready and not _ready_submitted and not _waiting_ready_capacity and not _ready_retry_pending and not _ready_retry_exhausted:
 			_ready_submitted = true
 			call_deferred("_confirm_ready", _ready_generation)
 	else:
 		if _ready_submitted:
 			_ready_generation += 1
 		_ready_submitted = false
+		_waiting_ready_capacity = false
+		_reset_ready_retry()
 	if _panel == CombatPanel.SKILLS:
 		_render_skills()
 	else:
@@ -1709,12 +2316,12 @@ func _render_replay() -> void:
 	_retain_perspective = true
 	_music.sync(frame.music_directive())
 	var view := _view_for_replay(frame)
-	_sync_replay_skill_pp_for_frame(frame)
-	_sync_replay_role_previews(frame)
+	_sync_replay_skill_pp_for_frame(frame, view)
+	_role_previews.sync_replay(frame)
 	var presentation := _current_presentation()
 	var serial := presentation.serial() if presentation != null else -1
 	_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.READ, "%d/%d/%s/%d" % [frame.round(), frame.position(), frame.completed(), serial],
-		RocoEdgeCombatDiagnostics.Level.INFO if frame.completed() else RocoEdgeCombatDiagnostics.Level.DEBUG,
+		RocoEdgeRuntimeLogLevel.INFO if frame.completed() else RocoEdgeRuntimeLogLevel.DEBUG,
 		"replay_state", "round=%d position=%d count=%d complete=%s readSerial=%d displaySerial=%d" % [frame.round(), frame.position(), frame.count(), frame.completed(), serial, _presenter.display_serial()])
 	var opening := presentation != null and presentation.trigger().kind() == RocoEdgeCombatPresentationTrigger.BATTLE_OPENING
 	_loading.visible = opening and _opening_assets_ready_serial != presentation.serial()
@@ -1742,28 +2349,55 @@ func _render_replay() -> void:
 	elif _panel == CombatPanel.PETS and not _result_panel.visible:
 		_clear_replay_skill_click()
 		_show_skill_cards(false)
-		_pet_panel.show_choices(view.my_side, false, false)
+		var displayed_my := _active_spirit(view.my_side, "my")
+		var displayed_my_pos := displayed_my.position if displayed_my != null else 0
+		_pet_panel.show_choices(view.my_side, false, false, displayed_my_pos)
 	else:
 		_pet_panel.hide()
 		_render_skills(view, true)
-	for name in _buttons:
-		var button: RocoEdgeOfficialTextureButton = _buttons[name]
-		button.visible = _hud.visible and not _result_panel.visible
+	for name: String in CONTROL_BINDINGS.values():
+		var can_view := name in ["Skills", "Pets"]
+		var tip := "查看技能" if name == "Skills" else "查看宠物" if name == "Pets" else "回放中不可执行此操作"
+		_control_enabled[name] = can_view
 		if _control_visual_key != "replay":
-			var can_view := name in ["Skills", "Pets"]
-			RocoEdgeOfficialTextureButton.set_disabled_state(button, not can_view)
 			_apply_h5_permission(name, can_view)
-			button.tooltip_text = "查看技能" if name == "Skills" else "查看宠物" if name == "Pets" else "回放中不可执行此操作"
+		if _flash_style:
+			if _flash_ui != null:
+				_flash_ui.set_control_permission(name, can_view)
+				_flash_ui.set_control_enabled(name, can_view and _hud.visible and not _result_panel.visible)
+				_control_tooltip.set_item(_flash_ui.control_button(name), "", tip)
+		else:
+			var button := _buttons.get(name) as RocoEdgeOfficialTextureButton
+			if button != null:
+				button.visible = _hud.visible and not _result_panel.visible
+				if _control_visual_key != "replay":
+					RocoEdgeOfficialTextureButton.set_disabled_state(button, not can_view)
+					button.tooltip_text = tip
 	_control_visual_key = "replay"
 	_sync_h5_selection()
 	_sync_capture_rate_sources(view, false)
+	if _flash_style and _flash_ui != null:
+		_flash_ui.set_roster_details_enabled(frame.roster_details_enabled())
 	_show_side(view.my_side, true, false)
 	_show_side(view.rival_side, false, false)
+	_flash_round = frame.round()
+	if _flash_style and _flash_ui != null:
+		_flash_ui.show_round(frame.round())
 	var display := _projection_for_presentation(presentation)
-	_original_hud.show_buffs(_active_spirit(view.my_side, "my"), _active_spirit(view.rival_side, "rival"), _display_or_empty(view.my_side), _display_or_empty(view.rival_side), display.hud() if display != null else null)
-	_original_hud.show_combat_log(frame.logs())
-	_original_hud._log_view.set_replay_frame(frame)
-	_original_hud.show_weather(RocoEdgeCombatReadView.weather_from_native(frame.weather_for_playback(display)))
+	var replay_my_active := _active_spirit(view.my_side, "my")
+	var replay_rival_active := _active_spirit(view.rival_side, "rival")
+	var replay_my_display := _display_or_missing(view.my_side)
+	var replay_rival_display := _display_or_missing(view.rival_side)
+	var replay_hud := display.hud() if display != null else null
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.show_buffs(replay_my_active, replay_rival_active, replay_my_display, replay_rival_display, replay_hud)
+			_flash_ui.set_replay_frame(frame)
+	elif _original_hud != null:
+		_original_hud.show_buffs(replay_my_active, replay_rival_active, replay_my_display, replay_rival_display, replay_hud)
+		_original_hud._log_view.set_replay_frame(frame)
+	_show_combat_log(frame.logs())
+	_show_weather(RocoEdgeCombatReadView.weather_from_native(frame.weather_for_playback(display)))
 	_sync_desktop_inspector()
 	_set_status(_error_status)
 	_announce_battle_view_painted()
@@ -1830,7 +2464,11 @@ func combat_input_context() -> RocoEdgeCombatInputContext:
 	elif _result_panel.visible: modal = RocoEdgeCombatInputContext.RESULT
 	elif _action_error_dialog.visible: modal = RocoEdgeCombatInputContext.ACTION_ERROR
 	elif _escape_dialog.visible: modal = RocoEdgeCombatInputContext.ESCAPE_CONFIRMATION
-	return RocoEdgeCombatInputContext.capture(mounted and is_visible_in_tree(), source_active, _overlay_input_blocked, modal, _desktop_inspector != null and _desktop_inspector.shortcut_settings().is_capturing()).with_window_focus(_window_focused)
+	var inspector_capturing := false
+	if _desktop_inspector != null:
+		var inspector_shortcuts := _desktop_inspector.shortcut_settings()
+		inspector_capturing = inspector_shortcuts != null and inspector_shortcuts.is_capturing()
+	return RocoEdgeCombatInputContext.capture(mounted and is_visible_in_tree(), source_active, _overlay_input_blocked, modal, inspector_capturing).with_window_focus(_window_focused)
 
 
 func _inspector_controls_enabled() -> bool:
@@ -1870,136 +2508,25 @@ func retire_battle_input(release_focus := true) -> void:
 	_hovered_skill_slot = -1
 	_skill_tooltip.close()
 	_control_tooltip.hide_tip()
-	_original_hud.retire_hover()
+	if _original_hud != null:
+		_original_hud.retire_hover()
+	if _flash_ui != null:
+		_flash_ui.retire_hover()
 	_pet_panel._hide_skill_tooltip()
 	_item_panel._hover.hide_tip()
 
 
-func _sync_role_previews(view: RocoEdgeCombatReadView, phase: int) -> void:
-	if _runtime_host == null or not _runtime_host.has_method("query_role_preview"): return
-	if phase in [RocoEdgeCombatPhase.IDLE, RocoEdgeCombatPhase.ABORTED]:
-		_role_preview_key = ""
-		_clear_role_preview_requests()
-		_loading.clear_role_previews()
-		_result_panel.clear_role_previews()
-		_original_hud.clear_role_previews()
-		return
-	if phase in [RocoEdgeCombatPhase.WAITING_START_REPLY, RocoEdgeCombatPhase.WAITING_FRONTEND_READY] and _last_phase in [-1, RocoEdgeCombatPhase.IDLE, RocoEdgeCombatPhase.FINISHED, RocoEdgeCombatPhase.ABORTED]:
-		_role_preview_key = ""
-		_clear_role_preview_requests()
-		_loading.clear_role_previews()
-		_result_panel.clear_role_previews()
-		_original_hud.clear_role_previews()
-	var current := _client.snapshot()
-	var rival_is_player := current != null and current.known_player_opponent()
-	var my_uin := view.my_side.uin if view != null and view.my_side != null else 0
-	var rival_uin := view.rival_side.uin if view != null and view.rival_side != null else 0
-	if my_uin <= 0: return
-	if not rival_is_player: rival_uin = 0
-	_load_role_preview_pair(my_uin, rival_uin, "%d:%d" % [my_uin, rival_uin])
-
-
-func _sync_replay_role_previews(frame: RocoEdgeReplayStageView) -> void:
-	if frame == null or _runtime_host == null or not _runtime_host.has_method("query_role_preview"): return
-	var mirrored := frame.mirrored()
-	var my_is_player := frame.known_player_opponent() if mirrored else true
-	var rival_is_player := true if mirrored else frame.known_player_opponent()
-	var my_uin := frame.own_side().uin() if my_is_player else 0
-	var rival_uin := frame.rival_side().uin() if rival_is_player else 0
-	_load_role_preview_pair(my_uin, rival_uin, "replay:%d:%d:%d:%d" % [frame.token(), my_uin, rival_uin, 1 if mirrored else 0])
-
-
-func _role_preview_request(own: bool) -> RolePreviewRequest:
-	return _own_role_preview_request if own else _rival_role_preview_request
-
-
-func _set_role_preview_request(own: bool, request: RolePreviewRequest) -> void:
-	if own:
-		_own_role_preview_request = request
-	else:
-		_rival_role_preview_request = request
-
-
-func _clear_role_preview_requests() -> void:
-	_own_role_preview_request = null
-	_rival_role_preview_request = null
-
-
-func _load_role_preview_pair(my_uin: int, rival_uin: int, key: String) -> void:
-	if key == _role_preview_key: return
-	_role_preview_key = key
-	_clear_role_preview_requests()
-	_loading.clear_role_previews()
-	_result_panel.clear_role_previews()
-	_original_hud.clear_role_previews()
-	for own: bool in [true, false]:
-		var uin := my_uin if own else rival_uin
-		if uin <= 0: continue
-		if _replay_client != null:
-			var frame := _replay_client.snapshot()
-			var appearance := frame.recorded_appearance(own) if frame != null else null
-			if appearance != null:
-				_loading.show_recorded_role(own, appearance)
-				_result_panel.show_recorded_role(own, appearance)
-				_original_hud.show_recorded_role(own, appearance)
-				continue
-		if _runtime_host.has_method("cached_role_preview"):
-			var cached: RocoEdgeRoleDetail = _runtime_host.cached_role_preview(uin)
-			if cached != null:
-				_loading.show_role_preview(own, cached)
-				_result_panel.show_role_preview(own, cached)
-				_original_hud.show_role_preview(own, cached)
-				continue
-		if _replay_client != null and _runtime_host.has_method("account_session_online") and not _runtime_host.account_session_online():
-			var message := "录制未保存角色形象"
-			_loading.show_role_unavailable(own, message)
-			_result_panel.show_role_unavailable(own, message)
-			_original_hud.show_role_unavailable(own, message)
-			continue
-		_loading.show_role_unavailable(own, "正在加载角色形象…")
-		_result_panel.show_role_unavailable(own, "正在加载角色形象…")
-		var ticket: Variant = _runtime_host.query_role_preview(own, uin) # Duck-typed host seam.
-		if ticket != null:
-			var replay_token := -1
-			if _replay_client != null:
-				var frame := _replay_client.snapshot()
-				if frame != null: replay_token = frame.token()
-			_set_role_preview_request(own, RolePreviewRequest.new(uin, ticket, replay_token))
-		else:
-			_loading.show_role_unavailable(own, "角色形象暂时不可用")
-			_result_panel.show_role_unavailable(own, "角色形象暂时不可用")
-
-
-func _role_request_is_current(request: RolePreviewRequest) -> bool:
-	if request == null: return false
-	if _replay_client == null: return request.replay_token < 0
-	var frame := _replay_client.snapshot()
-	return frame != null and request.replay_token == frame.token()
-
-
 func _on_role_preview_ready(request_id: int, own: bool, uin: int, detail: RocoEdgeRoleDetail) -> void:
-	var request := _role_preview_request(own)
-	if not _role_request_is_current(request) or request.ticket.request_id() != request_id or request.uin != uin: return
-	_set_role_preview_request(own, null)
-	_loading.show_role_preview(own, detail)
-	_result_panel.show_role_preview(own, detail)
-	_original_hud.show_role_preview(own, detail)
+	_role_previews.on_ready(request_id, own, uin, detail)
 
 
-func _on_role_preview_failed(request_id: int, operation: int, _error: RocoEdgeRuntimeError) -> void:
-	if operation not in [RocoEdgeRequestOperation.ROLE_PREVIEW_MY, RocoEdgeRequestOperation.ROLE_PREVIEW_RIVAL]: return
-	var own := operation == RocoEdgeRequestOperation.ROLE_PREVIEW_MY
-	var request := _role_preview_request(own)
-	if _role_request_is_current(request) and request.ticket.request_id() == request_id:
-		_set_role_preview_request(own, null)
-		_loading.show_role_unavailable(own, "角色形象加载失败")
-		_result_panel.show_role_unavailable(own, "角色形象加载失败")
-		_original_hud.show_role_unavailable(own, "角色形象加载失败")
+func _on_role_preview_failed(request_id: int, operation: int, error: RocoEdgeRuntimeError) -> void:
+	_role_previews.on_failed(request_id, operation, error)
 
 
 func _on_source_contract_progress(progress: RocoEdgeCombatSourceProgress) -> void:
 	if not _loading.visible: return
-	if _phase_kind() != RocoEdgeCombatPhase.WAITING_FRONTEND_READY and _phase_kind() != RocoEdgeCombatPhase.PLAYING_OPENING:
+	if _replay_client == null and _phase_kind() != RocoEdgeCombatPhase.WAITING_FRONTEND_READY and _phase_kind() != RocoEdgeCombatPhase.PLAYING_OPENING:
 		return
 	if progress.phase() == RocoEdgeCombatSourceProgress.FAILED:
 		_loading.show_status_message("战斗资源加载失败")
@@ -2012,6 +2539,10 @@ func _on_source_contract_progress(progress: RocoEdgeCombatSourceProgress) -> voi
 	_loading.show_status_message(
 		"正在准备战斗资源 %d/%d" % [progress.required_ready_count(), progress.required_total()]
 	)
+
+
+func _on_player_rating_ready(request_id: int, own: bool, uin: int, rating: RocoEdgeObservedPlayerRating) -> void:
+	_role_previews.on_rating_ready(request_id, own, uin, rating)
 
 func _on_preload_started(serial: int, my_total: int, rival_total: int) -> void:
 	if _replay_client != null:
@@ -2064,6 +2595,9 @@ func _on_preload_finished(serial: int) -> void:
 	if _client.presentation_serial() != serial:
 		return
 	_opening_assets_ready_serial = serial
+	if _playing_opening_wait_serial == serial:
+		_playing_opening_wait_serial = -1
+		_playing_opening_wait_started_msec = 0
 	_render()
 
 
@@ -2086,8 +2620,14 @@ func _sync_h5_selection(force := false) -> void:
 	if not force and current == _selected_control_panel: return
 	_selected_control_panel = current
 	for control: int in CONTROL_BINDINGS:
-		var button := _buttons.get(CONTROL_BINDINGS[control]) as RocoEdgeCombatControlButton
-		if button != null: button.select_panel(control == current)
+		var binding := CONTROL_BINDINGS[control]
+		var selected := control == current
+		if _flash_style:
+			if _flash_ui != null:
+				_flash_ui.set_control_selected(binding, selected)
+		else:
+			var button := _buttons.get(binding) as RocoEdgeCombatControlButton
+			if button != null: button.select_panel(selected)
 
 
 func _control_for_panel(panel: int) -> int:
@@ -2113,6 +2653,15 @@ static func control_panel_from_binding(binding: String) -> int:
 
 
 func _apply_h5_permission(binding: String, allowed: bool) -> void:
+	var state := _control_states.get(binding) as RocoEdgeCombatControlState
+	if state != null:
+		state.set_gray(not allowed)
+		if binding == "Capture" and _bound_read != null:
+			state.stage_capture_hint(_bound_read.control_hints())
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.set_control_permission(binding, allowed)
+		return
 	var button := _buttons.get(binding) as RocoEdgeCombatControlButton
 	if button != null:
 		button.apply_permission(allowed)
@@ -2129,7 +2678,7 @@ func _accept_action_submission(submitted_read: RocoEdgeCombatReadSnapshot) -> vo
 		var message := str(admission.error_message())
 		_error_status = "战斗动作已接受，但界面回执分配失败（%s）：%s" % [code, message]
 		_set_status(_error_status)
-		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.FAILURE, code, RocoEdgeCombatDiagnostics.Level.ERROR,
+		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.FAILURE, code, RocoEdgeRuntimeLogLevel.ERROR,
 			"action_receipt_unavailable", "message=%s" % message)
 		return
 	_action_ticket = ticket
@@ -2175,7 +2724,7 @@ func _sync_h5_controls(view: RocoEdgeCombatReadView, decision_open: bool, _phase
 	var source := _bound_read.source_controls() if _bound_read != null else null
 	var plan := RocoEdgeCombatControlBarPlan.from_read(_bound_read)
 	var content_submission_open := _content_submission_open()
-	var round_number := view.status.round if view != null else 0
+	var round_number := view.status.round if view != null and view.status != null else 0
 	var active_position := view.my_side.active_position if view != null and view.my_side != null else 0
 	var active_spirit_id := active.spirit.spirit_id if active != null else 0
 	var key := "%d:%d:%d:%d:%s" % [round_number, active_position, active_spirit_id, hint.kind() if hint != null else -1, source != null]
@@ -2218,13 +2767,25 @@ func _set_button_states(actions: RocoEdgeCombatReadView.ActionState, can_view_sk
 
 
 func _set_button(binding: String, enabled: bool) -> void:
+	var disabled := not enabled or (binding == "Escape" and _client != null and _client.has_pending_operation(RocoEdgeRequestOperation.COMBAT_ACTION))
+	_control_enabled[binding] = not disabled
+	var state := _control_states.get(binding) as RocoEdgeCombatControlState
+	var hint_val := state.gray_hint_text() if state != null else null
+	var hint_text := hint_val.value() if hint_val != null else ""
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.set_control_permission(binding, state.enabled() if state != null else false)
+			_flash_ui.set_control_enabled(binding, not disabled)
+			_control_tooltip.set_item(_flash_ui.control_button(binding), "", hint_text)
+		return
 	var button := _buttons.get(binding) as RocoEdgeCombatControlButton
 	if button == null:
 		return
-	RocoEdgeOfficialTextureButton.set_disabled_state(button, not enabled or (binding == "Escape" and _client != null and _client.has_pending_operation(RocoEdgeRequestOperation.COMBAT_ACTION)))
+	RocoEdgeOfficialTextureButton.set_disabled_state(button, disabled)
 	button.tooltip_text = ""
-	var hint: Variant = button.gray_hint_text()
-	_control_tooltip.set_item(button, "", hint if hint != null else "")
+	var button_hint: Variant = button.gray_hint_text()
+	var button_hint_text := str(button_hint) if button_hint != null else ""
+	_control_tooltip.set_item(button, "", button_hint_text)
 
 
 func _show_side(side: RocoEdgeCombatReadView.ReadSide, my_side: bool, show_capture_probability := true) -> void:
@@ -2236,13 +2797,32 @@ func _show_side(side: RocoEdgeCombatReadView.ReadSide, my_side: bool, show_captu
 		_shown_actor_keys.erase(side_key)
 	if filled and _shown_actor_keys.get(side_key, "") != actor_key:
 		_shown_actor_keys[side_key] = actor_key
-		_original_hud.actor_entered(my_side)
+		if _flash_style:
+			if _flash_ui != null:
+				_flash_ui.actor_entered(my_side)
+		elif _original_hud != null:
+			_original_hud.actor_entered(my_side)
 		if my_side:
 			_skill_tooltip.hide()
 			_hovered_skill_slot = -1
 			# Source changeSpiritHandler updates currentViewData. Refresh its
 			# actor binding without dismissing the user's roster/item selection.
 			if _panel == CombatPanel.NONE and not _loading.visible: _panel = CombatPanel.SKILLS
+	var display_name := ""
+	if active != null and active.spirit != null:
+		display_name = (
+			active.spirit.name
+			if not active.spirit.name.is_empty()
+			else _official_catalog.pet_name(active.spirit.spirit_id)
+			if _official_catalog != null
+			else "宠物资料未就绪"
+		)
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.show_side(side, my_side, active, display_name, show_capture_probability)
+		return
+	if _original_hud == null:
+		return
 	_original_hud.show_side(side, my_side, active, show_capture_probability)
 	var legacy_labels := _labels if my_side else _rival_labels
 	for key: String in ["DemoName", "DemoHp", "DemoLevel"]:
@@ -2262,10 +2842,10 @@ func _show_side(side: RocoEdgeCombatReadView.ReadSide, my_side: bool, show_captu
 	var level_label := _original_hud.source_node(source_ids[2], "Text") as Label
 	if name_label == null or hp_label == null or level_label == null:
 		return
-	name_label.text = active.spirit.name if not active.spirit.name.is_empty() else _official_catalog.pet_name(active.spirit.spirit_id) if _official_catalog != null else "宠物资料未就绪"
+	name_label.text = display_name
 	hp_label.text = "%d/%d" % [active.current_hp, active.spirit.max_hp]
 	level_label.text = str(active.spirit.level)
-	(_original_hud.source_node(source_ids[1]) as Control).tooltip_text = _spirit_detail(active, side)
+	(_original_hud.source_node(source_ids[1]) as Control).tooltip_text = _spirit_detail(active, side, my_side)
 	(_original_hud.source_node(source_ids[0]) as Control).tooltip_text = _spirit_identity_detail(active.spirit)
 
 
@@ -2273,8 +2853,15 @@ static func _show_capture_probability(snapshot: RocoEdgeCombatReadSnapshot) -> b
 	return snapshot != null and snapshot.known_non_player_opponent()
 
 
-func _display_or_empty(side: RocoEdgeCombatReadView.ReadSide) -> RocoEdgeCombatReadView.SideDisplay:
-	return side.display if side != null else RocoEdgeCombatReadView.SideDisplay.empty()
+static func _flash_roster_details_enabled(snapshot: RocoEdgeCombatReadSnapshot) -> bool:
+	if snapshot == null:
+		return true
+	var mode := snapshot.roster_details_mode()
+	return mode == null or mode.kind() != RocoEdgeCombatHistoryRosterDetailsMode.HIDDEN
+
+
+static func _display_or_missing(side: RocoEdgeCombatReadView.ReadSide) -> RocoEdgeCombatReadView.SideDisplay:
+	return side.display if side != null else null
 
 
 func _current_actions() -> RocoEdgeCombatReadView.ActionState:
@@ -2289,11 +2876,16 @@ func _clear_hud_sides() -> void:
 	var no_active: RocoEdgeCombatReadView.ActiveSpirit = null
 	var no_weather: RocoEdgeCombatReadView.Weather = null
 	var no_actions: RocoEdgeCombatReadView.ActionState = null
+	var no_display: RocoEdgeCombatReadView.SideDisplay = null
 	_set_button_states(no_actions)
 	_show_side(no_side, true)
 	_show_side(no_side, false)
-	_original_hud.show_weather(no_weather)
-	_original_hud.show_buffs(no_active, no_active, RocoEdgeCombatReadView.SideDisplay.empty(), RocoEdgeCombatReadView.SideDisplay.empty())
+	_show_weather(no_weather)
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.show_buffs(no_active, no_active, no_display, no_display)
+	elif _original_hud != null:
+		_original_hud.show_buffs(no_active, no_active, no_display, no_display)
 
 
 func _sync_capture_rate_sources(view: RocoEdgeCombatReadView, allow_capture_preview: bool) -> void:
@@ -2304,14 +2896,20 @@ func _sync_capture_rate_sources(view: RocoEdgeCombatReadView, allow_capture_prev
 			own_source = view.my_side.display.capture_rate_source
 		if view.rival_side != null and view.rival_side.display != null:
 			rival_source = view.rival_side.display.capture_rate_source
-	if _original_hud != null:
-		_original_hud.set_capture_rate_sources(own_source, rival_source)
 	if _item_panel != null:
 		_item_panel.set_capture_rate_source(rival_source, allow_capture_preview)
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.set_capture_rate_source(rival_source)
+	elif _original_hud != null:
+		_original_hud.set_capture_rate_sources(own_source, rival_source)
 
 
 func _on_capture_rate_display_changed(display: RocoEdgeCombatCaptureRateDisplay) -> void:
-	if _original_hud != null:
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.set_capture_rate_display(display)
+	elif _original_hud != null:
 		_original_hud.set_rival_capture_rate_display(display)
 
 
@@ -2319,7 +2917,11 @@ func _on_actor_withdrawal_started(my_side: bool) -> void:
 	var projection := _display_projection()
 	if projection != null and projection.hud() != null: return
 	# Only old snapshots use this legacy media-triggered hiding contract.
-	_original_hud.actor_withdrawn(my_side)
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.actor_withdrawn(my_side)
+	elif _original_hud != null:
+		_original_hud.actor_withdrawn(my_side)
 
 
 func _active_spirit(side: RocoEdgeCombatReadView.ReadSide, display_side := "") -> RocoEdgeCombatReadView.ActiveSpirit:
@@ -2382,7 +2984,7 @@ func _active_spirit(side: RocoEdgeCombatReadView.ReadSide, display_side := "") -
 				var actor := state.actor()
 				if actor.side().kind() != actor_side or actor.position() != position or actor.spirit_id() != spirit.spirit_id: continue
 				projected_states.append(RocoEdgeCombatReadView.AbnormalState.new(
-					state.abnormal_state().kind(), state.display_name()
+					state.abnormal_state(), state.display_name()
 				))
 			states = projected_states
 		for hp in projection.hp():
@@ -2408,7 +3010,7 @@ func _projection_for_presentation(presentation: RocoEdgeCombatPresentation) -> R
 
 func _sync_countdown() -> void:
 	var restarted := _countdown.sync(_client.snapshot() if _client != null else null, _display_state)
-	if _countdown.needs_tick():
+	if _countdown.needs_tick() or _playing_opening_wait_serial > 0:
 		if _countdown_refresh.is_stopped(): _countdown_refresh.start()
 	else:
 		_countdown_refresh.stop()
@@ -2416,17 +3018,74 @@ func _sync_countdown() -> void:
 
 
 func _update_countdown(restart := false) -> void:
+	_check_playing_opening_loading_ceiling()
 	_countdown.refresh()
 	var frame := _countdown.countdown()
-	_original_hud.show_countdown(frame.remaining() if frame != null else null, frame.elapsed_seconds() if frame != null else 0.0, restart)
 	var labels := _client.waiting_text() if _client != null else null
 	var prompt := ""
 	if labels != null:
 		match _countdown.prompt_kind():
 			RocoEdgeCombatCountdown.WAITING_ACTION: prompt = labels.action()
 			RocoEdgeCombatCountdown.WAITING_PRESENTATION: prompt = labels.presentation()
-	_original_hud.show_phase_text(prompt)
-	if not _countdown.needs_tick(): _countdown_refresh.stop()
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.show_countdown(
+				int(frame.remaining()) if frame != null else 0,
+				frame.elapsed_seconds() if frame != null else 0.0,
+				restart
+			)
+			_flash_ui.show_phase_text(prompt)
+	elif _original_hud != null:
+		_original_hud.show_countdown(frame.remaining() if frame != null else null, frame.elapsed_seconds() if frame != null else 0.0, restart)
+		_original_hud.show_phase_text(prompt)
+	if not _countdown.needs_tick() and _playing_opening_wait_serial <= 0:
+		_countdown_refresh.stop()
+
+
+func _sync_playing_opening_loading_ceiling(phase: int, opening_serial: int) -> void:
+	var waiting := (
+		_replay_client == null
+		and _client != null
+		and not _pk_wait_overtimed
+		and phase == RocoEdgeCombatPhase.PLAYING_OPENING
+		and opening_serial > 0
+		and opening_serial != _opening_assets_ready_serial
+	)
+	if not waiting:
+		_playing_opening_wait_serial = -1
+		_playing_opening_wait_started_msec = 0
+		return
+	if _playing_opening_wait_serial != opening_serial:
+		_playing_opening_wait_serial = opening_serial
+		_playing_opening_wait_started_msec = Time.get_ticks_msec()
+	if _countdown_refresh != null and _countdown_refresh.is_stopped():
+		_countdown_refresh.start()
+	_check_playing_opening_loading_ceiling()
+
+
+func _check_playing_opening_loading_ceiling() -> void:
+	if _playing_opening_wait_serial <= 0 or _replay_client != null or _client == null:
+		return
+	if _phase_kind() != RocoEdgeCombatPhase.PLAYING_OPENING or _opening_assets_ready_serial == _playing_opening_wait_serial:
+		_playing_opening_wait_serial = -1
+		_playing_opening_wait_started_msec = 0
+		return
+	if Time.get_ticks_msec() - _playing_opening_wait_started_msec < PLAYING_OPENING_LOADING_DEADLINE_MSEC:
+		return
+	var serial := _playing_opening_wait_serial
+	_playing_opening_wait_serial = -1
+	_playing_opening_wait_started_msec = 0
+	_opening_assets_ready_serial = serial
+	_diagnostics.write(
+		RocoEdgeRuntimeLogLevel.WARN,
+		"playing_opening_loading_ceiling",
+		"serial=%d deadlineMs=%d" % [serial, PLAYING_OPENING_LOADING_DEADLINE_MSEC],
+	)
+	if _client.presentation_serial() == serial:
+		var terminal := _display_state != null and _display_state.serial() == serial and _display_state.status().kind() in [RocoEdgeCombatPlaybackStatus.COMPLETE, RocoEdgeCombatPlaybackStatus.FAILED]
+		if not terminal: _display_state = null
+		_client.fail_presentation(serial, "开场加载超过 8 秒上限，已跳过开场演出直接进入战斗。")
+	call_deferred("_render")
 
 
 func _opening_hud_pending(presentation: RocoEdgeCombatPresentation) -> bool:
@@ -2442,8 +3101,8 @@ func _panel_navigation_open() -> bool:
 
 
 func _retained_panel_permission(binding: String) -> bool:
-	var button := _buttons.get(binding) as RocoEdgeCombatControlButton
-	return button != null and button.panel_permission()
+	var state := _control_states.get(binding) as RocoEdgeCombatControlState
+	return state != null and state.enabled()
 
 
 func _decision_window_open() -> bool:
@@ -2455,22 +3114,33 @@ func _content_selection_open() -> bool:
 
 
 func _spirit_detail(
-	active: RocoEdgeCombatReadView.ActiveSpirit, side: RocoEdgeCombatReadView.ReadSide
+	active: RocoEdgeCombatReadView.ActiveSpirit,
+	side: RocoEdgeCombatReadView.ReadSide,
+	my_side := false
 ) -> String:
 	var spirit := active.spirit
 	var lines := PackedStringArray()
+	var projection := _pp_projection_for_side(side, active, my_side)
 	var pp_parts := PackedStringArray()
-	for skill: RocoEdgeCombatReadView.Skill in spirit.skills:
-		pp_parts.append(str(skill.pp_left) if skill != null else "-")
+	for slot in range(4):
+		var entry := projection.slot(slot)
+		pp_parts.append(str(entry.pp_left()) if entry != null and entry.present() else "-")
 	lines.append("技能 PP：%s" % " / ".join(pp_parts))
-	var display := _display_or_empty(side)
-	if display.shield_value != 0 or display.recovery_effect_percent != 0:
+	var display := _display_or_missing(side)
+	if display != null and (display.shield_value != 0 or display.recovery_effect_percent != 0):
 		lines.append("护盾：%d　回复效果：%d%%" % [display.shield_value, display.recovery_effect_percent])
-	if not display.locked_enhances.is_empty():
-		lines.append("锁定强化：%s" % "、".join(display.locked_enhances))
+	if display != null and not display.locked_enhances.is_empty():
+		var locked_parts := PackedStringArray()
+		for entry: RocoEdgeCombatReadView.LockedEnhance in display.locked_enhances:
+			var entry_name := entry.name.strip_edges()
+			if not entry.supported or entry_name.is_empty() or entry_name == RocoEdgeCombatReadView.LockedEnhance.UNSUPPORTED_NAME:
+				entry_name = RocoEdgeCombatReadView.LockedEnhance.UNSUPPORTED_NAME
+			locked_parts.append(entry_name)
+		lines.append("锁定强化：%s" % "、".join(locked_parts))
 	var field_parts := PackedStringArray()
-	for field: RocoEdgeCombatReadView.FieldStatus in display.field_statuses:
-		field_parts.append(field.name if not field.name.is_empty() else "状态信息待更新")
+	if display != null:
+		for field: RocoEdgeCombatReadView.FieldStatus in display.field_statuses:
+			field_parts.append(field.name if not field.name.is_empty() else "状态信息待更新")
 	if not field_parts.is_empty():
 		lines.append("、".join(field_parts))
 	if spirit.property_stages != null:
@@ -2509,8 +3179,8 @@ func _on_control(binding: String) -> void:
 		return
 	if not _panel_navigation_open():
 		return
-	var button := _buttons.get(binding) as RocoEdgeOfficialTextureButton
-	if button == null or button.disabled: return
+	if not _control_enabled.get(binding, false):
+		return
 	_select_control_panel(control)
 
 
@@ -2546,7 +3216,7 @@ func _select_control_panel(control: int, force_selection := false) -> void:
 			_pet_panel.show_choices(
 				view.my_side if view != null else no_side,
 				forced,
-				forced_known and view != null and view.actions.can_change_spirit and _content_selection_open() and not _client.has_pending_operation(RocoEdgeRequestOperation.COMBAT_ACTION)
+				forced_known and view != null and view.actions != null and view.actions.can_change_spirit and _content_selection_open() and not _client.has_pending_operation(RocoEdgeRequestOperation.COMBAT_ACTION)
 			)
 		ControlPanel.ITEMS:
 			_panel = CombatPanel.RECOVERY
@@ -2610,22 +3280,23 @@ func _skill_render_input_key(
 	skills: Array[RocoEdgeCombatReadView.Skill],
 	can_use_skill: bool,
 	readonly: bool,
-	pending_action: bool
+	pending_action: bool,
+	projection: RocoEdgeCombatPpProjection
 ) -> String:
 	var parts := PackedStringArray()
 	parts.append("%s:%s:%s:%s" % [can_use_skill, readonly, pending_action, _replay_client != null])
 	parts.append("click=%d:%d" % [_replay_skill_click_slot, _replay_skill_click_phase])
 	for slot in range(4):
-		var skill: RocoEdgeCombatReadView.Skill = null
-		if slot < skills.size():
-			skill = skills[slot]
+		var skill := _skill_for_slot(skills, slot)
 		if skill == null:
 			parts.append("-")
 			continue
+		var entry := projection.slot(slot)
+		var pp_left := entry.pp_left() if entry != null and entry.present() else 0
 		var property_id := skill.property.id if skill.property != null else -1
 		parts.append("%d:%d:%d:%s:%d:%d:%d:%s" % [
 			skill.skill_id,
-			_effective_skill_pp_left(slot, skill),
+			pp_left,
 			skill.pp_max,
 			skill.power,
 			skill.speed,
@@ -2645,55 +3316,96 @@ func _render_skills(view_override: RocoEdgeCombatReadView = null, readonly := fa
 	var active := _active_spirit(side, "my" if readonly else "")
 	var no_skills: Array[RocoEdgeCombatReadView.Skill] = []
 	var skills := active.spirit.skills if active != null else no_skills
-	var can_use_skill := not readonly and _content_submission_open() and (_control_plan == null or _control_plan.content_enabled()) and current_view != null and current_view.actions.can_use_skill and (_client == null or _decision_window_open())
+	var can_use_skill := not readonly and _content_submission_open() and (_control_plan == null or _control_plan.content_enabled()) and current_view != null and current_view.actions != null and current_view.actions.can_use_skill and (_client == null or _decision_window_open())
 	var pending_action := _client != null and _client.has_pending_operation(RocoEdgeRequestOperation.COMBAT_ACTION)
+	var projection := _pp_projection_for_side(side, active, true)
 	_show_skill_cards(true)
 	_skill_slots.resize(4)
-	var key := _skill_render_input_key(skills, can_use_skill, readonly, pending_action)
+	var key := _skill_render_input_key(skills, can_use_skill, readonly, pending_action, projection)
 	if key == _skill_render_key:
 		# The authored cells already show these inputs. Keep their live skill
 		# objects and hover/pressed visuals current without re-binding the nodes.
 		for slot in range(4):
-			_skill_slots[slot] = skills[slot] if slot < skills.size() else null
-			if _hovered_skill_slot == slot or _skill_tooltip.is_for(_skill_cards[slot]):
+			_skill_slots[slot] = _skill_for_slot(skills, slot)
+			var anchor := _skill_anchor(slot)
+			if _hovered_skill_slot == slot or (anchor != null and _skill_tooltip.is_for(anchor)):
 				_show_skill_tooltip(slot, true)
 			_apply_skill_cell_visual(slot)
 		return
 	_skill_render_key = key
 	for slot in range(4):
-		var skill: RocoEdgeCombatReadView.Skill = null
-		if slot < skills.size():
-			skill = skills[slot]
+		var skill := _skill_for_slot(skills, slot)
 		_skill_slots[slot] = skill
-		_render_skill_detail(slot, skill)
-		var card: RocoEdgeOfficialTextureButton = _skill_cards[slot]
-		card.set_meta("combat_skill_id", skill.skill_id if skill != null else 0)
-		var pp_left := _effective_skill_pp_left(slot, skill)
-		var depleted := skill != null and pp_left <= 0
-		var simulating_click := _replay_client != null and _replay_skill_click_slot == slot and _replay_skill_click_phase != ReplaySkillClickPhase.IDLE and skill != null
-		RocoEdgeOfficialTextureButton.set_disabled_state(card, skill == null or depleted or not can_use_skill or pending_action)
-		card.modulate = Color.WHITE
-		(card as RocoEdgeCombatSkillCard).show_pp_state(depleted and not simulating_click)
-		_apply_skill_cell_visual(slot)
-		card.tooltip_text = ""
-		var name_label := _skill_label(slot, "Name")
-		if name_label != null:
-			name_label.text = _skill_display_name(skill)
+		var entry := projection.slot(slot)
+		var depleted := skill != null and entry != null and entry.depleted()
+		var simulating_click := _skill_simulating_click(slot)
+		var disabled := skill == null or depleted or not can_use_skill or pending_action
+		_skill_slot_ids[slot] = skill.skill_id if skill != null else 0
+		_skill_slot_disabled[slot] = disabled
+		var display_name := _skill_display_name(skill)
 		var power := skill.power.strip_edges() if skill != null else ""
-		var power_label := _skill_label(slot, "Power")
-		if power_label != null:
-			power_label.text = "—" if power.is_empty() and skill != null else power
-		var pp_label := _skill_label(slot, "Pp")
-		if pp_label != null:
-			pp_label.text = "%d/%d" % [pp_left, skill.pp_max] if skill != null else ""
-		var power_caption := _skill_label(slot, "PowerCaption")
-		if power_caption != null:
-			power_caption.visible = skill != null
-		if _hovered_skill_slot == slot or _skill_tooltip.is_for(card):
+		var pp_text := entry.pp_pair() if skill != null and entry != null and entry.present() else ""
+		if _flash_style:
+			if _flash_ui != null:
+				var property_id := skill.property.id if skill != null and skill.property != null else 0
+				_flash_ui.show_skill(
+					slot,
+					skill != null,
+					display_name,
+					power,
+					str(skill.speed) if skill != null else "",
+					property_id,
+					pp_text,
+					not disabled,
+					depleted,
+					skill.damage_type if skill != null else 0,
+					entry.ratio() if entry != null else 0.0
+				)
+		else:
+			_render_skill_detail(slot, skill, projection)
+			var card := _skill_cards.get(slot) as RocoEdgeOfficialTextureButton
+			if card != null:
+				card.set_meta("combat_skill_id", _skill_slot_ids[slot])
+				RocoEdgeOfficialTextureButton.set_disabled_state(card, disabled)
+				card.modulate = Color.WHITE
+				(card as RocoEdgeCombatSkillCard).show_pp_state(depleted and not simulating_click)
+				var show_control_tags := _original_hud == null or _original_hud._hud_show(&"skill_control_badges")
+				if skill != null and show_control_tags:
+					var control_summary := RocoEdgeCombatSkillHeuristics.classify_skill(
+						skill.description,
+						skill.description2
+					)
+					(card as RocoEdgeCombatSkillCard).show_control_tags(
+						true,
+						control_summary.has_immunity,
+						control_summary.abnormals
+					)
+				else:
+					(card as RocoEdgeCombatSkillCard).show_control_tags(false, false, PackedStringArray())
+				card.tooltip_text = ""
+			var name_label := _skill_label(slot, "Name")
+			if name_label != null:
+				name_label.text = display_name
+			var power_label := _skill_label(slot, "Power")
+			if power_label != null:
+				power_label.text = "—" if power.is_empty() and skill != null else power
+			var pp_label := _skill_label(slot, "Pp")
+			if pp_label != null:
+				pp_label.text = pp_text
+			var power_caption := _skill_label(slot, "PowerCaption")
+			if power_caption != null:
+				power_caption.visible = skill != null
+		_apply_skill_cell_visual(slot)
+		var anchor := _skill_anchor(slot)
+		if _hovered_skill_slot == slot or (anchor != null and _skill_tooltip.is_for(anchor)):
 			_show_skill_tooltip(slot, true)
 
 
-func _render_skill_detail(slot: int, skill: RocoEdgeCombatReadView.Skill) -> void:
+func _render_skill_detail(
+	slot: int, skill: RocoEdgeCombatReadView.Skill, projection: RocoEdgeCombatPpProjection
+) -> void:
+	if _skill_details == null:
+		return
 	var cell := _skill_details.get_node("SkillCell%d/ButtonContent" % slot) as Control
 	var filled := skill != null
 	for source_id: int in [5, 14, 15, 16]:
@@ -2707,9 +3419,8 @@ func _render_skill_detail(slot: int, skill: RocoEdgeCombatReadView.Skill) -> voi
 	if magic != null:
 		magic.visible = damage_type == 2
 	(cell.get_node("Source16/Text") as Label).text = str(skill.speed) if filled else ""
-	var pp_max := skill.pp_max if filled else 0
-	var pp_left := _effective_skill_pp_left(slot, skill)
-	var pp_ratio := clampf(float(pp_left) / pp_max, 0.0, 1.0) if pp_max > 0 else 0.0
+	var pp_entry := projection.slot(slot)
+	var pp_ratio := pp_entry.ratio() if pp_entry != null else 0.0
 	var pp_fill := cell.get_node("Source14/FillClip") as Control
 	pp_fill.size = Vector2(115.6 * pp_ratio, pp_fill.size.y)
 	var property_icon := cell.get_node("PropertyIcon") as RocoEdgeOfficialRemoteImage
@@ -2722,29 +3433,50 @@ func _render_skill_detail(slot: int, skill: RocoEdgeCombatReadView.Skill) -> voi
 
 
 func _apply_skill_cell_visual(slot: int, pressed := false) -> void:
-	var cell := _skill_details.get_node_or_null("SkillCell%d/ButtonContent" % slot) as Control
-	if cell == null:
-		return
 	var filled := _skill_slot(slot) != null
 	if _replay_client != null and _replay_skill_click_slot == slot and _replay_skill_click_phase != ReplaySkillClickPhase.IDLE and filled:
 		var is_highlight := _replay_skill_click_phase == ReplaySkillClickPhase.HIGHLIGHT
 		var is_pressed := _replay_skill_click_phase == ReplaySkillClickPhase.PRESSED
-		(cell.get_node("Source12") as Control).visible = is_highlight
-		(cell.get_node("Source13") as Control).visible = is_pressed
-		(cell.get_node("Artwork") as Control).visible = false
+		if _flash_style:
+			if _flash_ui != null:
+				_flash_ui.set_skill_interaction(slot, is_highlight, is_pressed, true)
+			return
+		var replay_cell := _skill_details.get_node_or_null("SkillCell%d/ButtonContent" % slot) as Control if _skill_details != null else null
+		if replay_cell != null:
+			(replay_cell.get_node("Source12") as Control).visible = is_highlight
+			(replay_cell.get_node("Source13") as Control).visible = is_pressed
+			(replay_cell.get_node("Artwork") as Control).visible = false
 		return
-	var card: RocoEdgeOfficialTextureButton = _skill_cards.get(slot, null)
-	var interactive := card != null and not card.disabled
+	var interactive := slot >= 0 and slot < _skill_slot_disabled.size() and not _skill_slot_disabled[slot]
 	var down := pressed and interactive
 	var highlighted := not down and _hovered_skill_slot == slot and interactive
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.set_skill_interaction(slot, highlighted, down, _skill_simulating_click(slot))
+		return
+	var cell := _skill_details.get_node_or_null("SkillCell%d/ButtonContent" % slot) as Control if _skill_details != null else null
+	if cell == null:
+		return
 	(cell.get_node("Source12") as Control).visible = highlighted
 	(cell.get_node("Source13") as Control).visible = down
 	(cell.get_node("Artwork") as Control).visible = filled and not highlighted and not down
 
 
+func _skill_anchor(slot: int) -> Control:
+	if _flash_style and _flash_ui != null:
+		return _flash_ui.skill_anchor(slot)
+	return _skill_cards.get(slot) as Control
+
+
+func _skill_cards_shown() -> bool:
+	if _flash_style:
+		return _skills_visible
+	return _skill_details != null and _skill_details.visible
+
+
 func _skill_extra_hover(slot: int, hovered: bool) -> void:
 	if not combat_input_context().battle_controls(): return
-	if _panel != CombatPanel.SKILLS or not _skill_details.visible or _result_panel.visible:
+	if _panel != CombatPanel.SKILLS or not _skill_cards_shown() or _result_panel.visible:
 		return
 	_hovered_skill_slot = slot if hovered else -1
 	_apply_skill_cell_visual(slot)
@@ -2755,13 +3487,17 @@ func _skill_extra_hover(slot: int, hovered: bool) -> void:
 
 
 func _scroll_skill_tooltip(event: InputEvent, slot: int) -> void:
-	var card: Control = _skill_cards[slot]
-	if _skill_tooltip.is_for(card) and _skill_tooltip.scroll_from(event):
+	if event is InputEventMouseMotion and (event as InputEventMouseMotion).button_mask == 0:
+		if _hovered_skill_slot != slot:
+			_skill_extra_hover(slot, true)
+		return
+	var card := _skill_anchor(slot)
+	if card != null and _skill_tooltip.is_for(card) and _skill_tooltip.scroll_from(event):
 		card.accept_event()
 
 
 func _skill_extra_pressed(slot: int, pressed: bool) -> void:
-	if _panel != CombatPanel.SKILLS or not _skill_details.visible:
+	if _panel != CombatPanel.SKILLS or not _skill_cards_shown():
 		return
 	_apply_skill_cell_visual(slot, pressed)
 
@@ -2832,7 +3568,13 @@ func _show_skill_cards(shown: bool) -> void:
 		_hovered_skill_slot = -1
 		if _skill_tooltip != null:
 			_skill_tooltip.visible = false
-	_skill_details.visible = shown
+	_skills_visible = shown
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.set_skills_visible(shown)
+		return
+	if _skill_details != null:
+		_skill_details.visible = shown
 	for slot in range(4):
 		if _skill_cards.has(slot):
 			_skill_cards[slot].visible = shown
@@ -2841,6 +3583,15 @@ func _show_skill_cards(shown: bool) -> void:
 			var label := _labels.get(key) as Label
 			if label != null:
 				label.visible = shown
+
+
+static func _skill_for_slot(
+	skills: Array[RocoEdgeCombatReadView.Skill], slot: int
+) -> RocoEdgeCombatReadView.Skill:
+	for skill: RocoEdgeCombatReadView.Skill in skills:
+		if skill != null and skill.slot == slot:
+			return skill
+	return null
 
 
 func _skill_slot(slot: int) -> RocoEdgeCombatReadView.Skill:
@@ -2866,11 +3617,15 @@ func _skill_label(slot: int, suffix: String) -> Label:
 
 func _show_skill_tooltip(slot: int, shown: bool) -> void:
 	if shown and not combat_input_context().battle_controls(): return
-	if not shown or slot < 0 or not _skill_cards.has(slot) or _result_panel.visible:
+	if not shown or slot < 0 or slot >= 4 or _result_panel.visible:
 		if _skill_tooltip != null:
 			_skill_tooltip.visible = false
 		return
-	var card: RocoEdgeOfficialTextureButton = _skill_cards[slot]
+	var card := _skill_anchor(slot)
+	if card == null:
+		if _skill_tooltip != null:
+			_skill_tooltip.visible = false
+		return
 	var skill := _skill_slot(slot)
 	if skill == null:
 		if _skill_tooltip != null:
@@ -2887,27 +3642,50 @@ func _show_skill_tooltip(slot: int, shown: bool) -> void:
 	_skill_tooltip.show_tip(card, markup, 248.0, 780.0, 116.0)
 
 
-
-
 func _set_status(value: String) -> void:
 	if _status != null:
 		_status.text = value
 		_status.tooltip_text = value
 		_status.visible = false
-	if _original_hud != null:
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.set_status(value)
+	elif _original_hud != null:
 		_original_hud.set_status(value)
 
 
 func _show_round(round_number: int) -> void:
-	_original_hud.show_round(round_number)
+	_flash_round = round_number
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.show_round(round_number)
+	elif _original_hud != null:
+		_original_hud.show_round(round_number)
+
+
+func _show_weather(weather: RocoEdgeCombatReadView.Weather) -> void:
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.show_weather(weather)
+	elif _original_hud != null:
+		_original_hud.show_weather(weather)
+
+
+func _show_combat_log(book: RocoEdgeCombatLogDisplayBook) -> void:
+	if _flash_style:
+		if _flash_ui != null:
+			_flash_ui.set_log_book(book)
+	elif _original_hud != null:
+		_original_hud.show_combat_log(book)
 
 
 func _on_skill_card(slot: int) -> void:
 	if not combat_input_context().battle_controls() or not _content_selection_open():
 		return
-	var card: RocoEdgeOfficialTextureButton = _skill_cards[slot]
-	var skill_id := int(card.get_meta("combat_skill_id", 0))
-	if _panel == CombatPanel.SKILLS and skill_id > 0 and not card.disabled:
+	if slot < 0 or slot >= _skill_slot_ids.size():
+		return
+	var skill_id := _skill_slot_ids[slot]
+	if _panel == CombatPanel.SKILLS and skill_id > 0 and not _skill_slot_disabled[slot]:
 		var submitted_read := _bound_read
 		var scope := submitted_read.action_scope() if submitted_read != null else null
 		if _client.submit_skill(skill_id, scope):
@@ -2938,16 +3716,75 @@ func _confirm_ready(expected_generation: int) -> void:
 			_presenter.log_diagnostic("frontend_ready_blocked", {"readyGeneration": expected_generation})
 			_render()
 			return
-		var accepted: bool = _client.confirm_frontend_ready()
-		_presenter.log_diagnostic("frontend_ready_submitted", {"readyGeneration": expected_generation, "accepted": accepted})
-		if not accepted: _ready_submitted = false
+		var status: int = _client.confirm_frontend_ready()
+		var accepted := status == RocoEdgeRequestAdmission.STATUS_ACCEPTED
+		_presenter.log_diagnostic("frontend_ready_submitted", {"readyGeneration": expected_generation, "accepted": accepted, "status": status})
+		if accepted:
+			_waiting_ready_capacity = false
+			# Admission of the request is not confirmation of the handshake: a
+			# later server failure must still consume the bounded retry budget.
+			# The budget resets only when the phase leaves this ready phase.
+		else:
+			_ready_submitted = false
+			# Only a capacity refusal is resolved by a capacity release. A
+			# permission, pending or cold-host refusal must not wait for a
+			# wake-up that can never arrive.
+			_waiting_ready_capacity = status == RocoEdgeRequestAdmission.STATUS_CAPACITY
+
+func _on_ready_capacity_available() -> void:
+	if not _waiting_ready_capacity or _client == null or _replay_client != null: return
+	if not _frontend_resources_ready or _ready_submitted or _phase_kind() != RocoEdgeCombatPhase.WAITING_FRONTEND_READY:
+		_waiting_ready_capacity = false
+		return
+	_waiting_ready_capacity = false
+	_render()
+
+
+func _reset_ready_retry() -> void:
+	_ready_retry_attempt = 0
+	_ready_retry_exhausted = false
+	if _ready_retry_timer != null: _ready_retry_timer.stop()
+
+
+## A failed COMBAT_READY leaves `_ready_submitted` false; without a gate the
+## client's `changed` emission would resubmit on the same frame and repeat
+## forever on a persistent failure. Retry with bounded backoff and then keep
+## the authored error until the phase changes or a new opening starts.
+func _schedule_ready_retry() -> void:
+	if _ready_retry_pending or not is_inside_tree():
+		return
+	if _client == null or _replay_client != null:
+		return
+	if _phase_kind() != RocoEdgeCombatPhase.WAITING_FRONTEND_READY or not _frontend_resources_ready:
+		return
+	if _ready_retry_attempt >= READY_RETRY_DELAYS_SEC.size():
+		# The immediate changed/render after this failure must not re-enter the
+		# handshake. Only a phase change or a fresh opening clears this latch.
+		_ready_retry_exhausted = true
+		return
+	var delay: float = READY_RETRY_DELAYS_SEC[_ready_retry_attempt]
+	_ready_retry_attempt += 1
+	_ready_retry_generation = _ready_generation
+	_ready_retry_timer.start(delay)
+
+
+func _retry_ready() -> void:
+	if not is_inside_tree() or _ready_retry_generation != _ready_generation:
+		return
+	if _phase_kind() != RocoEdgeCombatPhase.WAITING_FRONTEND_READY or not _frontend_resources_ready or _ready_submitted:
+		return
+	_render()
 
 func _begin_opening_generation() -> void:
 	_ready_generation += 1
 	_frontend_preparation_started = false
 	_frontend_resources_ready = false
 	_ready_submitted = false
+	_waiting_ready_capacity = false
+	_reset_ready_retry()
 	_opening_assets_ready_serial = -1
+	_playing_opening_wait_serial = -1
+	_playing_opening_wait_started_msec = 0
 	_pk_wait_overtimed = false
 	_clear_opening_preparation_error()
 
@@ -2974,8 +3811,10 @@ func _opening_preparation_failed(error: String, expected_generation: int, expect
 		return
 	_frontend_resources_ready = false
 	_ready_submitted = false
-	_presenter.log_diagnostic("frontend_opening_resources_failed", {"message": error}, RocoEdgeCombatDiagnostics.Level.WARN)
-	_loading_error_message = "开场资源加载失败，暂时无法开始战斗。"
+	_waiting_ready_capacity = false
+	_reset_ready_retry()
+	_presenter.log_diagnostic("frontend_opening_resources_failed", {"message": error}, RocoEdgeRuntimeLogLevel.WARN)
+	_loading_error_message = "开场资源加载失败，暂时无法开始战斗。" if error.strip_edges().is_empty() else "开场资源加载失败：%s。暂时无法开始战斗。" % error.strip_edges()
 	_error_status = _loading_error_message
 	_set_status(_error_status)
 	if _loading.visible:
@@ -3000,21 +3839,29 @@ func _prepare_frontend(
 	_render()
 
 
-func _on_request_failed(operation: int, _code: String, message: String) -> void:
+func _on_request_failed(operation: int, _code: String, message: String, retryable: bool) -> void:
 	var has_submission_receipt := operation == RocoEdgeRequestOperation.COMBAT_ACTION and _action_failure_signal_seen
 	if operation == RocoEdgeRequestOperation.COMBAT_ACTION:
 		_action_failure_signal_seen = false
 	var current := _client.snapshot() if _client != null else null
 	var status: RocoEdgeCombatStatusSnapshot = current.status() if current != null else null
-	var phase := RocoEdgeCombatReadView.phase_name(status.phase()) if status != null else "unavailable"
+	var phase := str(status.phase().name()) if status != null else "unavailable"
 	var round_text := str(status.round()) if status != null else "unavailable"
 	var serial := _presenter.display_serial()
 	var operation_name := RocoEdgeRequestOperation.operation_name(operation)
-	_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.REQUEST, "%s/%s/%s/%d/%s/%s" % [operation_name, _code, phase, serial, round_text, message], RocoEdgeCombatDiagnostics.Level.WARN,
+	_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.REQUEST, "%s/%s/%s/%d/%s/%s" % [operation_name, _code, phase, serial, round_text, message], RocoEdgeRuntimeLogLevel.WARN,
 		"request_failed", "operation=%s code=%s phase=%s round=%s displaySerial=%d reason=%s" % [operation_name, _code, phase, round_text, serial, message])
 	if operation == RocoEdgeRequestOperation.COMBAT_ACTION:
 		_escape_confirmation.submission_failed()
 		if has_submission_receipt:
+			return
+	if operation == RocoEdgeRequestOperation.COMBAT_READY:
+		_ready_submitted = false
+		if _phase_kind() != RocoEdgeCombatPhase.WAITING_FRONTEND_READY:
+			# The session already moved past WAITING_FRONTEND_READY (for example
+			# via the Rust fallback confirmation while the UI thread was frozen);
+			# ignore the stale reply instead of painting an error on an active battle.
+			_reset_ready_retry()
 			return
 	_error_status = "%s：%s" % [RocoEdgeRequestOperation.operation_name(operation), message]
 	_set_status(_error_status)
@@ -3022,7 +3869,13 @@ func _on_request_failed(operation: int, _code: String, message: String) -> void:
 		_loading_error_message = message
 		_loading.show_status_message(message)
 	if operation == RocoEdgeRequestOperation.COMBAT_READY:
-		_ready_submitted = false
+		if retryable:
+			_schedule_ready_retry()
+		else:
+			# A permanent refusal keeps the authored error instead of spending
+			# the bounded budget on a request that cannot succeed.
+			_reset_ready_retry()
+			_ready_retry_exhausted = true
 
 
 func _on_action_submission_failed(ticket: RocoEdgeCombatActionSubmissionTicket, code: String, message: String) -> void:
@@ -3033,7 +3886,7 @@ func _on_action_submission_failed(ticket: RocoEdgeCombatActionSubmissionTicket, 
 		_apply_action_waiting_transition(transition)
 		_error_status = "combat_action：%s" % message
 		_set_status(_error_status)
-		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.FAILURE, code, RocoEdgeCombatDiagnostics.Level.WARN,
+		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.FAILURE, code, RocoEdgeRuntimeLogLevel.WARN,
 			"action_submission_failed", "ticketEpoch=%s reason=%s" % [ticket.epoch(), message])
 
 
@@ -3141,7 +3994,7 @@ func _view_for_replay(frame: RocoEdgeReplayStageView) -> RocoEdgeCombatReadView:
 
 func _diagnose_read(snapshot: RocoEdgeCombatReadSnapshot) -> void:
 	if snapshot == null:
-		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.READ, "cleared", RocoEdgeCombatDiagnostics.Level.INFO, "read_cleared", "displaySerial=%d" % _presenter.display_serial())
+		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.READ, "cleared", RocoEdgeRuntimeLogLevel.INFO, "read_cleared", "displaySerial=%d" % _presenter.display_serial())
 		return
 	var status := snapshot.status()
 	var presentation := status.presentation()
@@ -3149,5 +4002,5 @@ func _diagnose_read(snapshot: RocoEdgeCombatReadSnapshot) -> void:
 	var phase := status.phase().kind()
 	var signature := "%d/%d/%s/%d" % [phase, status.round(), status.can_submit_action(), serial]
 	_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.READ, signature,
-		RocoEdgeCombatDiagnostics.Level.INFO if phase in [RocoEdgeCombatPhase.FINISHED, RocoEdgeCombatPhase.ABORTED] else RocoEdgeCombatDiagnostics.Level.DEBUG,
-		"read_state", "phase=%s round=%d decisionOpen=%s readSerial=%d displaySerial=%d desktop=%s replay=%s" % [RocoEdgeCombatReadView.phase_name(status.phase()), status.round(), status.can_submit_action(), serial, _presenter.display_serial(), _uses_desktop_inspector(), _replay_client != null])
+		RocoEdgeRuntimeLogLevel.INFO if phase in [RocoEdgeCombatPhase.FINISHED, RocoEdgeCombatPhase.ABORTED] else RocoEdgeRuntimeLogLevel.DEBUG,
+		"read_state", "phase=%s round=%d decisionOpen=%s readSerial=%d displaySerial=%d desktop=%s replay=%s" % [str(status.phase().name()), status.round(), status.can_submit_action(), serial, _presenter.display_serial(), _uses_desktop_inspector(), _replay_client != null])

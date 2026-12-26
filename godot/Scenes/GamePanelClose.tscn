@@ -1,9 +1,10 @@
 [gd_scene format=3]
-[ext_resource type="Texture2D" path="res://Assets/Official/Ladder/ladder-panels-0.png" id="atlas"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/4fd8451678a0607f21388640b186b2e73c82a362bf2fcdee26b1ff9bfd41edae.tres" id="atlas"]
 [ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
 [ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
 
 [sub_resource type="AtlasTexture" id="close"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas")
 region = Rect2(2, 2443, 77, 78)
 filter_clip = true
@@ -17,6 +18,8 @@ mouse_default_cursor_shape = 2
 script = ExtResource("button")
 hit_uses_full_rect = true
 press_scale = 0.9
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
+
 [node name="ButtonContent" type="Control" parent="."]
 layout_mode = 0
 offset_right = 77.0
@@ -29,5 +32,6 @@ offset_bottom = 78.0
 texture = SubResource("close")
 expand_mode = 1
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Feedback" parent="." instance=ExtResource("button_feedback")]

@@ -23,9 +23,8 @@ func _ready() -> void:
 
 func _on_load_finished() -> void:
 	visible = true
-	_custom_loaded = texture != null
-	if not _custom_loaded:
-		_custom_wanted = false
+	_custom_loaded = has_loaded_artwork()
+	_custom_wanted = _custom_loaded
 	background_state_changed.emit(has_custom_surface(), _opacity, _mask_opacity)
 
 func _on_load_failed(_message: String) -> void:
@@ -38,8 +37,8 @@ func _on_load_failed(_message: String) -> void:
 func has_custom_surface() -> bool:
 	return _custom_loaded and visible and texture != null
 
-## A custom preference exists even while its texture is still loading or after
-## a failed attempt; the stage uses this to stop painting the default backdrop.
+## A pending custom preference hides the default backdrop. A failure reveals
+## it until the actual replacement texture finishes loading.
 func wants_custom_surface() -> bool:
 	return _custom_wanted
 

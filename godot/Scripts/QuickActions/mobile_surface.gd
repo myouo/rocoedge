@@ -2,11 +2,14 @@ extends VBoxContainer
 class_name RocoEdgeMobileQuickActions
 
 enum Module { RECOVERY, HP, PP, MAP, MORE, PRESETS, PREPARATION }
+enum InspectorAction { SHOW_BOTH, SHOW_OWN, SHOW_RIVAL, TOGGLE }
 signal hp_pet_selected(index: int)
 signal pp_pet_selected(index: int)
 signal hp_clear_requested
 signal appearance_requested
+signal inspector_requested(action: InspectorAction)
 signal settings_requested
+signal close_requested
 signal modal_changed
 signal feedback_changed(message: String)
 signal skill_selected(index: int)
@@ -22,6 +25,7 @@ signal recover_requested
 signal jump_requested
 signal theatre_requested
 signal logs_requested
+signal local_replay_requested
 signal background_requested
 signal music_requested
 signal music_mute_toggled(value: bool)
@@ -69,6 +73,9 @@ func _ready() -> void:
 		var button := $Modules.get_node(NAV_NAMES[i]) as Button
 		button.pressed.connect(_select_top_module.bind(i))
 		_modules.append(button)
+	var close_btn := $Modules.get_node_or_null("Close") as Button
+	if close_btn != null:
+		close_btn.pressed.connect(close_requested.emit)
 	for page: String in PAGE_NAMES: _pages.append($Scroll/Body.get_node(page) as Control)
 	for i: int in range(3): ($StateTabs.get_node(["Hp","Pp","Presets"][i]) as Button).pressed.connect(select_module.bind(STATE_MODULES[i]))
 	_presets.set_battle_preparation(_preparation)
@@ -79,6 +86,10 @@ func _ready() -> void:
 	_preparation.manage_requested.connect(select_module.bind(Module.PRESETS))
 	$Scroll/Body/More/QuickRow/Appearance.pressed.connect(appearance_requested.emit)
 	$Scroll/Body/More/Settings.pressed.connect(settings_requested.emit)
+	$Scroll/Body/More/ScopeRow/Both.pressed.connect(inspector_requested.emit.bind(InspectorAction.SHOW_BOTH))
+	$Scroll/Body/More/ScopeRow/Own.pressed.connect(inspector_requested.emit.bind(InspectorAction.SHOW_OWN))
+	$Scroll/Body/More/ScopeRow/Rival.pressed.connect(inspector_requested.emit.bind(InspectorAction.SHOW_RIVAL))
+	$Scroll/Body/More/ScopeRow/Toggle.pressed.connect(inspector_requested.emit.bind(InspectorAction.TOGGLE))
 	$Scroll/Body/Hp/Selection/Clear.pressed.connect(hp_clear_requested.emit)
 	for i in range(6):
 		var hp := _hp.get_node("Pets/Pet%d" % i) as RocoEdgeMobileQuickChoice
@@ -113,6 +124,7 @@ func _ready() -> void:
 	(_hp.get_node("Potions/Pages/Next") as Button).pressed.connect(_page_potions.bind(1))
 	(_map.get_node("Pages/Previous") as Button).pressed.connect(_page_maps.bind(-1))
 	(_map.get_node("Pages/Next") as Button).pressed.connect(_page_maps.bind(1))
+	$Scroll/Body/More/LocalReplay.pressed.connect(func() -> void: local_replay_requested.emit())
 	$Scroll/Body/More/StoreAll.pressed.connect(func() -> void: store_requested.emit())
 	$Scroll/Body/More/QuickRow/Logs.pressed.connect(func() -> void: logs_requested.emit())
 	$Scroll/Body/More/SessionRow/SwitchServer.pressed.connect(func() -> void: switch_server_requested.emit())
@@ -124,6 +136,10 @@ func _ready() -> void:
 func bind_host(host: Variant) -> void: _presets.bind(host)
 func blocks_input() -> bool: return _presets.dialog_is_open()
 func close_dialogs() -> void: _presets.close_dialogs()
+func set_inspector_hidden(hidden: bool) -> void:
+	$Scroll/Body/More/ScopeRow/Toggle.text = "恢复透视" if hidden else "关闭透视"
+
+
 func set_appearance(value: Theme, dark: bool) -> void:
 	theme = value
 	_presets.set_appearance(value,dark)
@@ -205,6 +221,7 @@ func _refresh() -> void:
 	_show_recovery()
 	_show_maps()
 	_presets.refresh()
+	$Scroll/Body/More/LocalReplay.disabled = _view.local_replay.disabled if _view.local_replay != null else _state.external_blocked
 	$Scroll/Body/More/StoreAll.text = _view.store_all.text
 	$Scroll/Body/More/StoreHint.text = _view.store_all.tooltip_text
 	$Scroll/Body/More/StoreAll.disabled = _view.store_all.disabled

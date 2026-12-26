@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3]
+[gd_scene load_steps=38 format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/OfficialSpiritBookCard.tscn" id="card_scene"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/7b5b77b969151169cb25ecfe267848d9fa3ec3c9c863da17b670371ad90ba059.tres" id="rail"]
@@ -31,81 +31,12 @@
 [ext_resource type="Script" path="res://Scripts/official_pet_preview.gd" id="preview"]
 [ext_resource type="PackedScene" path="res://Scenes/GafPlayer.tscn" id="gaf_player"]
 [ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
-[ext_resource type="Shader" path="res://Assets/Shaders/h5_sprite_gray.gdshader" id="gray"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/da2183e6e84336424fb487e7103f8d187cf59c70ca9d469b7574f9d11bc45135.tres" id="title_03"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/a003e348e39a604338ef86cad08f846e040d263b6cfd494a176032f99db57b59.tres" id="title_10"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/062ee2cbaab4d586a0cc41f14690790dbaa1a44c93dd0522f1b9cb9055738080.tres" id="title_11"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/c92ee3bef13cfc94a06cd8e80d1a7b44fcdfd842427a6f5112f966a949b51bc4.tres" id="title_12"]
 
 [ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
-
-[sub_resource type="ShaderMaterial" id="gray_LinkMain0"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkMain1"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkMain2"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkMain3"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkMain4"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkBranch00"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkBranch01"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkBranch02"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkBranch03"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkBranch10"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkBranch11"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkBranch12"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkBranch13"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkBranch20"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkBranch21"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkBranch22"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="gray_LinkBranch23"]
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
 
 [sub_resource type="FontVariation" id="pager_face"]
 base_font = ExtResource("font")
@@ -816,7 +747,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkMain0")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkMain0"]
 layout_mode = 0
@@ -886,7 +816,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkMain1")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkMain1"]
 layout_mode = 0
@@ -956,7 +885,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkMain2")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkMain2"]
 layout_mode = 0
@@ -1026,7 +954,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkMain3")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkMain3"]
 layout_mode = 0
@@ -1096,7 +1023,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkMain4")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkMain4"]
 layout_mode = 0
@@ -1167,7 +1093,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkBranch00")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch00"]
 layout_mode = 0
@@ -1238,7 +1163,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkBranch01")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch01"]
 layout_mode = 0
@@ -1309,7 +1233,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkBranch02")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch02"]
 layout_mode = 0
@@ -1380,7 +1303,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkBranch03")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch03"]
 layout_mode = 0
@@ -1451,7 +1373,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkBranch10")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch10"]
 layout_mode = 0
@@ -1522,7 +1443,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkBranch11")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch11"]
 layout_mode = 0
@@ -1593,7 +1513,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkBranch12")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch12"]
 layout_mode = 0
@@ -1664,7 +1583,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkBranch13")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch13"]
 layout_mode = 0
@@ -1735,7 +1653,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkBranch20")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch20"]
 layout_mode = 0
@@ -1806,7 +1723,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkBranch21")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch21"]
 layout_mode = 0
@@ -1877,7 +1793,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkBranch22")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch22"]
 layout_mode = 0
@@ -1948,7 +1863,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("gray_LinkBranch23")
 
 [node name="Unknown" type="TextureRect" parent="Book/LinkField/LinkBranch23"]
 layout_mode = 0

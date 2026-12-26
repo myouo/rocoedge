@@ -15,8 +15,7 @@ const ICONS := 8
 const TIER := ROOT + "/iconShow2"
 const TIER_FRAMES := 7
 
-## `stateShow`'s two frames: 平日 and 节假日. Which one is up is the reply's `type` and nothing else --
-## the window compares it against 1 rather than reading a meaning out of it, because the client does.
+## `stateShow`'s two frames: 平日 and 节假日. Which one is up is the reply's named day kind.
 const STATE := ROOT + "/stateShow"
 const STATE_ORDINARY := 1
 const STATE_HOLIDAY := 2
@@ -57,11 +56,10 @@ const TIME := ROOT + "/txtOnLineTime"
 const LIMIT := ROOT + "/txtLimit"
 
 
-## One reward icon's 置灰 state: the material and the drawings under the icon it covers. The client
-## hangs a filter on each `iconShow<i>` separately -- `status[i]` grays them one at a time -- so the
-## parameter cannot be shared. `置灰` goes on every drawing rather than on the icon itself, and the
-## scene never changes shape, so the walk belongs to the collection and not to the repaint -- the
-## read behind it runs every five minutes.
+## One reward icon's 置灰 state: the material and the drawings under the icon it covers. Per icon
+## because each slot has its own named display state and the parameter cannot be shared. `置灰` goes
+## on every drawing rather than on the icon itself, and the scene never changes shape, so the walk
+## belongs to the collection and not to the repaint -- the read behind it runs every five minutes.
 class Face:
 	var material: ShaderMaterial
 	var drawings: Array[CanvasItem] = []

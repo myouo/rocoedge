@@ -210,8 +210,11 @@ func _on_command_failed(id: int, operation: int, error: RocoEdgeRuntimeError) ->
 
 func _view_item(item: RocoEdgeShopItem) -> RocoEdgeCatalogItemCard:
 	return RocoEdgeCatalogItemCard.create(
-		_shown(String(item.name()), String(item.tips()), int(item.icon_kind()), int(item.id()),
-			int(item.begin_time()), int(item.end_time()), int(item.hot_flag())),
+		_shown(String(item.name()), String(item.tips()), item.icon_key(), int(item.id()),
+			int(item.begin_time()), int(item.end_time()),
+			int(item.promotion_badge_frame()), bool(item.promotion_vip_exclusive()),
+			bool(item.promotion_limited_time()), bool(item.promotion_show_price()),
+			bool(item.promotion_supported()), int(item.promotion_unsupported_flag())),
 		RocoEdgeCatalogPricing.create(
 			RocoEdgeCatalogPrice.from_projection(item.catalog_price()),
 			ItemCeiling.new(item)),
@@ -223,8 +226,11 @@ func _view_suit(suit: RocoEdgeShopSuit) -> RocoEdgeCatalogSuitCard:
 	for item: RocoEdgeShopItem in suit.items():
 		parts.append(_view_item(item))
 	return RocoEdgeCatalogSuitCard.create(
-		_shown(String(suit.name()), String(suit.tips()), -1, int(suit.suit_id()),
-			int(suit.begin_time()), int(suit.end_time()), int(suit.hot_flag())),
+		_shown(String(suit.name()), String(suit.tips()), null, int(suit.suit_id()),
+			int(suit.begin_time()), int(suit.end_time()),
+			int(suit.promotion_badge_frame()), bool(suit.promotion_vip_exclusive()),
+			bool(suit.promotion_limited_time()), bool(suit.promotion_show_price()),
+			bool(suit.promotion_supported()), int(suit.promotion_unsupported_flag())),
 		RocoEdgeCatalogPricing.create(
 			RocoEdgeCatalogPrice.from_projection(suit.catalog_price()),
 			RocoEdgeCatalogCeiling.one()),
@@ -233,14 +239,13 @@ func _view_suit(suit: RocoEdgeShopSuit) -> RocoEdgeCatalogSuitCard:
 
 func _view_gift(gift: RocoEdgeShopGiftSuit) -> RocoEdgeCatalogGiftCard:
 	var contents := gift.items()
-	var kind := 1
-	if not contents.is_empty():
-		kind = _icon_item_type(contents[0] as RocoEdgeShopBagItem)
 	var index := int(gift.index())
 	return RocoEdgeCatalogGiftCard.create(
-		_shown(String(gift.name()), String(gift.tips()), _icon_kind_of(kind),
+		_shown(String(gift.name()), String(gift.tips()), gift.icon_key(),
 			int(gift.suit_id()), int(gift.begin_time()), int(gift.end_time()),
-			int(gift.hot_flag())),
+			int(gift.promotion_badge_frame()), bool(gift.promotion_vip_exclusive()),
+			bool(gift.promotion_limited_time()), bool(gift.promotion_show_price()),
+			bool(gift.promotion_supported()), int(gift.promotion_unsupported_flag())),
 		RocoEdgeCatalogPricing.create(
 			RocoEdgeCatalogPrice.from_projection(gift.catalog_price()),
 			RocoEdgeCatalogCeiling.one()),
@@ -251,8 +256,11 @@ func _view_gift(gift: RocoEdgeShopGiftSuit) -> RocoEdgeCatalogGiftCard:
 func _view_skin(skin: RocoEdgeShopSkin) -> RocoEdgeCatalogSkinCard:
 	return RocoEdgeCatalogSkinCard.create(
 		_shown(String(skin.name()), String(skin.tips()),
-			RocoEdgeOfficialShop.ICON_SPIRIT_IDOL, int(skin.suit_id()), 0,
-			int(skin.end_time()), int(skin.hot_flag())),
+			skin.icon_key(), int(skin.suit_id()), 0,
+			int(skin.end_time()), int(skin.promotion_badge_frame()),
+			bool(skin.promotion_vip_exclusive()), bool(skin.promotion_limited_time()),
+			bool(skin.promotion_show_price()), bool(skin.promotion_supported()),
+			int(skin.promotion_unsupported_flag())),
 		RocoEdgeCatalogPricing.create(
 			RocoEdgeCatalogPrice.from_projection(skin.catalog_price()),
 			RocoEdgeCatalogCeiling.one()),
@@ -262,23 +270,21 @@ func _view_skin(skin: RocoEdgeShopSkin) -> RocoEdgeCatalogSkinCard:
 func _view_offer(offer: RocoEdgeShopSpiritOffer) -> RocoEdgeCatalogSpiritOfferCard:
 	return RocoEdgeCatalogSpiritOfferCard.create(
 		_shown(String(offer.name()), String(offer.tips()),
-			RocoEdgeOfficialShop.ICON_SPIRIT_IDOL, int(offer.id()),
-			int(offer.begin_time()), int(offer.end_time()), int(offer.hot_flag())),
+			offer.icon_key(), int(offer.id()),
+			int(offer.begin_time()), int(offer.end_time()),
+			int(offer.promotion_badge_frame()), bool(offer.promotion_vip_exclusive()),
+			bool(offer.promotion_limited_time()), bool(offer.promotion_show_price()),
+			bool(offer.promotion_supported()), int(offer.promotion_unsupported_flag())),
 		RocoEdgeCatalogPricing.create(
 			RocoEdgeCatalogPrice.from_projection(offer.catalog_price()),
 			RocoEdgeCatalogCeiling.one()),
 		int(offer.index()))
 
 
-static func _shown(card_name: String, card_tips: String, loader: int, id: int,
-		begin_time: int, end_time: int, hot_flag: int) -> RocoEdgeCatalogPresentation:
-	return RocoEdgeCatalogPresentation.new(card_name, card_tips, loader, id, begin_time,
-		end_time, hot_flag)
-
-
-func _icon_item_type(entry: RocoEdgeShopBagItem) -> int:
-	return int(entry.item_type())
-
-
-func _icon_kind_of(item_type: int) -> int:
-	return RocoEdgeShopItem.icon_kind_for(item_type)
+static func _shown(card_name: String, card_tips: String, key: RocoEdgeResourceKey, id: int,
+		begin_time: int, end_time: int, badge_frame: int, vip_exclusive: bool,
+		limited_time: bool, show_price: bool, promotion_supported: bool,
+		unsupported_hot_flag: int) -> RocoEdgeCatalogPresentation:
+	return RocoEdgeCatalogPresentation.new(card_name, card_tips, key, id, begin_time,
+		end_time, badge_frame, vip_exclusive, limited_time, show_price,
+		promotion_supported, unsupported_hot_flag)

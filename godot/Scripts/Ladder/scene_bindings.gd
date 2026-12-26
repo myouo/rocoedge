@@ -34,6 +34,7 @@ class PageRecord:
 class Pages:
 	var rank: PageRecord
 	var reward: PageRecord
+	var season_reward: PageRecord
 	var banned: PageRecord
 	var history: PageRecord
 	var day_task: PageRecord
@@ -41,8 +42,37 @@ class Pages:
 	var match_fail: PageRecord
 
 	func all() -> Array[PageRecord]:
-		var records: Array[PageRecord] = [rank, reward, banned, history, day_task, exchange, match_fail]
+		var records: Array[PageRecord] = [rank, reward, season_reward, banned, history, day_task, exchange, match_fail]
 		return records
+
+
+## One authored RewardItem cell on the season popup: the remote item icon, the
+## border art and the count the official `RewardIcon` writes.
+class SeasonRewardSlot:
+	var root: Control
+	var icon: RocoEdgeOfficialRemoteImage
+	var count: Label
+
+	func _init(slot_root: Control, slot_icon: RocoEdgeOfficialRemoteImage, slot_count: Label) -> void:
+		root = slot_root
+		icon = slot_icon
+		count = slot_count
+
+
+## The season popup's dynamic content: the rich message, the five normal and two
+## peak cells, the peak label and the five authored badge states.
+class SeasonRewardView:
+	var message: RichTextLabel
+	var peak_label: Label
+	var badges: Array[TextureRect] = []
+	var normal: Array[SeasonRewardSlot] = []
+	var peak: Array[SeasonRewardSlot] = []
+
+	func slots() -> Array[SeasonRewardSlot]:
+		var all_slots: Array[SeasonRewardSlot] = []
+		all_slots.append_array(normal)
+		all_slots.append_array(peak)
+		return all_slots
 
 
 ## The five columns of one rank line: a leaderboard row or the player's own footer line.
@@ -201,6 +231,7 @@ class HistoryCell:
 
 var pages: Pages
 var rule: PageRecord
+var season_reward: SeasonRewardView
 var mask: ColorRect
 var confirmation: RocoEdgeOfficialCommonAlert
 var score_confirmation: RocoEdgeOfficialCommonAlert
@@ -243,6 +274,7 @@ static func bind(root: Control) -> RocoEdgeOfficialLadderSceneBindings:
 	view._bind_exchange_chrome()
 	view._bind_exchange_cells()
 	view._bind_history_cells()
+	view._bind_season_reward(root)
 	return view
 
 
@@ -250,6 +282,7 @@ func _bind_pages(root: Control) -> void:
 	pages = Pages.new()
 	pages.rank = _bind_page(root.get_node("RankPage") as Control)
 	pages.reward = _bind_page(root.get_node("RewardPage") as Control)
+	pages.season_reward = _bind_page(root.get_node("SeasonRewardPage") as Control)
 	pages.banned = _bind_page(root.get_node("BannedPage") as Control)
 	pages.history = _bind_page(root.get_node("HistoryPage") as Control)
 	pages.day_task = _bind_page(root.get_node("DayTaskPage") as Control)
@@ -339,6 +372,28 @@ func _bind_history_cells() -> void:
 				node.get_node("OpponentBackdrop%d" % index) as TextureRect
 			))
 		history_cells.append(HistoryCell.from_root(node, own, opponent))
+
+
+func _bind_season_reward(root: Control) -> void:
+	season_reward = SeasonRewardView.new()
+	var page := pages.season_reward.node
+	season_reward.message = page.get_node("SeasonRewardMessage") as RichTextLabel
+	season_reward.peak_label = page.get_node("SeasonRewardPeakLabel") as Label
+	for tier in range(1, 6):
+		season_reward.badges.append(page.get_node("SeasonRewardBadge%d" % tier) as TextureRect)
+	for index in range(5):
+		season_reward.normal.append(_season_slot(page, "SeasonRewardNormal%d" % index))
+	for index in range(2):
+		season_reward.peak.append(_season_slot(page, "SeasonRewardPeak%d" % index))
+
+
+func _season_slot(page: Node, name: String) -> SeasonRewardSlot:
+	var root := page.get_node(name) as Control
+	return SeasonRewardSlot.new(
+		root,
+		root.get_node("Icon") as RocoEdgeOfficialRemoteImage,
+		root.get_node("Count") as Label
+	)
 
 
 func _cells(group: Control) -> Array[Control]:

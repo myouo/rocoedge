@@ -1,0 +1,457 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scripts/combat_hud_layout_editor.gd" id="1_script"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="2_font"]
+
+[sub_resource type="StyleBoxFlat" id="handle_style"]
+bg_color = Color(0.11, 0.42, 0.88, 0.26)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.82, 1.0, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="toolbar_style"]
+bg_color = Color(0.08, 0.11, 0.18, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.35, 0.65, 1.0, 0.7)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="toggle_btn_style"]
+bg_color = Color(0.08, 0.13, 0.22, 0.86)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.55, 0.82, 1.0, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 8.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+
+[node name="BattleHudLayoutEditor" type="Control"]
+visible = false
+z_index = 80
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 0
+script = ExtResource("1_script")
+
+[node name="DimBackdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.03, 0.05, 0.10, 0.34)
+
+[node name="Group0" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 180.0
+offset_bottom = 160.0
+mouse_filter = 0
+mouse_default_cursor_shape = 13
+theme_override_styles/panel = SubResource("handle_style")
+
+[node name="Label" type="Label" parent="Group0"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.14, 1)
+theme_override_constants/outline_size = 3
+text = "我方角色 (0, 0)"
+
+[node name="Toggle" type="Button" parent="Group0"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -30.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("toggle_btn_style")
+text = "显示"
+
+[node name="Group1" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1410.0
+offset_top = 10.0
+offset_right = 1590.0
+offset_bottom = 160.0
+mouse_filter = 0
+mouse_default_cursor_shape = 13
+theme_override_styles/panel = SubResource("handle_style")
+
+[node name="Label" type="Label" parent="Group1"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.14, 1)
+theme_override_constants/outline_size = 3
+text = "对手角色 (0, 0)"
+
+[node name="Toggle" type="Button" parent="Group1"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -30.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("toggle_btn_style")
+text = "显示"
+
+[node name="Group2" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 130.0
+offset_right = 560.0
+offset_bottom = 210.0
+mouse_filter = 0
+mouse_default_cursor_shape = 13
+theme_override_styles/panel = SubResource("handle_style")
+
+[node name="Label" type="Label" parent="Group2"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.14, 1)
+theme_override_constants/outline_size = 3
+text = "我方强化/异常 (0, 0)"
+
+[node name="Toggle" type="Button" parent="Group2"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -30.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("toggle_btn_style")
+text = "显示"
+
+[node name="Group3" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 1040.0
+offset_top = 130.0
+offset_right = 1420.0
+offset_bottom = 210.0
+mouse_filter = 0
+mouse_default_cursor_shape = 13
+theme_override_styles/panel = SubResource("handle_style")
+
+[node name="Label" type="Label" parent="Group3"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.14, 1)
+theme_override_constants/outline_size = 3
+text = "对手强化/异常 (0, 0)"
+
+[node name="Toggle" type="Button" parent="Group3"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -30.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("toggle_btn_style")
+text = "显示"
+
+[node name="Group4" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 680.0
+offset_top = 10.0
+offset_right = 920.0
+offset_bottom = 150.0
+mouse_filter = 0
+mouse_default_cursor_shape = 13
+theme_override_styles/panel = SubResource("handle_style")
+
+[node name="Label" type="Label" parent="Group4"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.14, 1)
+theme_override_constants/outline_size = 3
+text = "顶部天气/倒计时 (0, 0)"
+
+[node name="Toggle" type="Button" parent="Group4"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -30.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("toggle_btn_style")
+text = "显示"
+
+[node name="Group5" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 600.0
+offset_right = 460.0
+offset_bottom = 860.0
+mouse_filter = 0
+mouse_default_cursor_shape = 13
+theme_override_styles/panel = SubResource("handle_style")
+
+[node name="Label" type="Label" parent="Group5"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.14, 1)
+theme_override_constants/outline_size = 3
+text = "左下角回合摘要 (0, 0)"
+
+[node name="Toggle" type="Button" parent="Group5"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -30.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("toggle_btn_style")
+text = "显示"
+
+[node name="Group6" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 252.0
+offset_right = 638.0
+offset_bottom = 316.0
+mouse_filter = 0
+mouse_default_cursor_shape = 13
+theme_override_styles/panel = SubResource("handle_style")
+
+[node name="Label" type="Label" parent="Group6"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.14, 1)
+theme_override_constants/outline_size = 3
+text = "我方战斗标记 (0, 0)"
+
+[node name="Toggle" type="Button" parent="Group6"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -30.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("toggle_btn_style")
+text = "显示"
+
+[node name="Group7" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 962.0
+offset_top = 252.0
+offset_right = 1384.0
+offset_bottom = 316.0
+mouse_filter = 0
+mouse_default_cursor_shape = 13
+theme_override_styles/panel = SubResource("handle_style")
+
+[node name="Label" type="Label" parent="Group7"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.08, 0.14, 1)
+theme_override_constants/outline_size = 3
+text = "对手战斗标记 (0, 0)"
+
+[node name="Toggle" type="Button" parent="Group7"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -30.0
+offset_right = -6.0
+offset_bottom = -6.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("toggle_btn_style")
+text = "显示"
+
+[node name="Toolbar" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 18.0
+offset_right = 1240.0
+offset_bottom = 76.0
+theme_override_styles/panel = SubResource("toolbar_style")
+
+[node name="Row" type="HBoxContainer" parent="Toolbar"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Hint" type="Label" parent="Toolbar/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.92, 0.96, 1.0, 1)
+text = "拖拽蓝色框调整 HUD 位置 · 点击「显示/隐藏」切换开关 · Esc 取消"
+vertical_alignment = 1
+
+[node name="ResetBtn" type="Button" parent="Toolbar/Row"]
+custom_minimum_size = Vector2(104, 34)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+text = "全部重置"
+
+[node name="CancelBtn" type="Button" parent="Toolbar/Row"]
+custom_minimum_size = Vector2(76, 34)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+text = "取消"
+
+[node name="DoneBtn" type="Button" parent="Toolbar/Row"]
+custom_minimum_size = Vector2(108, 34)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 15
+text = "保存并退出"

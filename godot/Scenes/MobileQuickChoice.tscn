@@ -4,7 +4,7 @@
 
 [node name="MobileChoice" type="Button"]
 layout_mode = 3
-custom_minimum_size = Vector2(0, 66)
+custom_minimum_size = Vector2(0, 46)
 toggle_mode = true
 mouse_filter = 1
 script = ExtResource("script")
@@ -14,13 +14,13 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 14.0
-offset_top = 7.0
-offset_right = -14.0
-offset_bottom = -7.0
+offset_left = 9.0
+offset_top = 4.0
+offset_right = -9.0
+offset_bottom = -4.0
 mouse_filter = 2
 alignment = 1
-theme_override_constants/separation = 2
+theme_override_constants/separation = 1
 
 [node name="Name" type="Label" parent="Content"]
 layout_mode = 2
@@ -28,7 +28,6 @@ text = ""
 mouse_filter = 2
 clip_text = true
 text_overrun_behavior = 3
-theme_override_font_sizes/font_size = 19
 theme_type_variation = &"ChoiceName"
 
 [node name="Detail" type="Label" parent="Content"]

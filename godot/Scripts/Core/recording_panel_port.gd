@@ -33,6 +33,13 @@ func is_open() -> bool:
 	return false
 
 
+## True while the panel owns any visible surface. `is_open()` is the narrower
+## modal-library test used by the input gate; idle reclamation must also count
+## the direct-replay reader, which is visible while `is_open()` is false.
+func is_engaged() -> bool:
+	return is_open()
+
+
 func close() -> void:
 	pass
 

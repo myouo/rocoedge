@@ -94,12 +94,12 @@ func _select_method(method: int) -> void:
 		_passwordless.grab_focus()
 
 
-func route() -> RocoEdgeOfficialLoginRoute:
+func route() -> int:
 	match _route.selected:
-		1: return RocoEdgeOfficialLoginRoute.new("flash", "qq_game_hall")
-		2: return RocoEdgeOfficialLoginRoute.new("flash", "official")
-		3: return RocoEdgeOfficialLoginRoute.new("h5", "official")
-	return RocoEdgeOfficialLoginRoute.new("auto", "official")
+		1: return RocoEdgeAuthRoute.FLASH_QQ_GAME_HALL
+		2: return RocoEdgeAuthRoute.FLASH_OFFICIAL
+		3: return RocoEdgeAuthRoute.H5
+	return RocoEdgeAuthRoute.AUTO
 
 
 func render(auth_phase: int, local_accounts: Array[RocoEdgeLocalQqAccount], error_message := "", local_probe_pending := false) -> void:
@@ -138,14 +138,21 @@ func _update_local_accounts(accounts: Array[RocoEdgeLocalQqAccount]) -> void:
 		_local_accounts.text = "请先读取本机 QQ"
 
 
-func set_local_probe_status(status: String) -> void:
-	_local_status.text = {
-		"available": "选择一个 QQ 账号，再点击下方按钮登录。",
-		"unsupported": "当前系统不支持本机 QQ 登录，请使用扫码或免密登录。",
-		"not_found": "未找到本机 QQ，请先打开 QQ 再重试。",
-		"no_accounts": "本机 QQ 尚未登录账号，请登录 QQ 后重新读取。",
-		"error": "读取本机 QQ 失败，可重新读取或选择其他登录方式。",
-	}.get(status, "请先打开并登录本机 QQ，再读取账号。")
+func set_local_probe_status(status: int) -> void:
+	match status:
+		RocoEdgeLocalQqProbeStatus.AVAILABLE:
+			_local_status.text = "选择一个 QQ 账号，再点击下方按钮登录。"
+		RocoEdgeLocalQqProbeStatus.UNSUPPORTED:
+			_local_status.text = "当前系统不支持本机 QQ 登录，请使用扫码或免密登录。"
+		RocoEdgeLocalQqProbeStatus.NOT_FOUND:
+			_local_status.text = "未找到本机 QQ，请先打开 QQ 再重试。"
+		RocoEdgeLocalQqProbeStatus.NO_ACCOUNTS:
+			_local_status.text = "本机 QQ 尚未登录账号，请登录 QQ 后重新读取。"
+		RocoEdgeLocalQqProbeStatus.ERROR:
+			_local_status.text = "读取本机 QQ 失败，可重新读取或选择其他登录方式。"
+		_:
+			push_warning("Unknown local QQ probe status: %d" % status)
+			_local_status.text = "读取本机 QQ 返回了未知状态（%d），请重新读取。" % status
 
 
 ## Android 用手机 QQ 一键登录替换本机 QQ 探测：同一页、同一组按钮，只有行为和文案不同。
@@ -190,7 +197,8 @@ func set_qr_message(message: String) -> void:
 func set_qr_bytes(bytes: PackedByteArray) -> void:
 	# The QR panel owns no decode: the remote-image port turns the payload's PNG bytes
 	# into the texture this authored node shows.
-	_qr.show_png_bytes(bytes)
+	if not _qr.show_png_bytes(bytes):
+		_qr_status.text = "登录二维码图片无法显示，请刷新二维码重试"
 	_update_controls()
 
 

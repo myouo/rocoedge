@@ -128,6 +128,10 @@ func filtered(
 		return filtered
 	var source_spirits: Array[RocoEdgeOfficialStorageRoster.Row] = rows_provider.call()
 	var needs_definition := _element_filter != 0
+	# Search repeats for every stored instance, but the answer depends only on the
+	# species and the query. Cache within this pass so M rows sharing K species
+	# perform K name lookups instead of M.
+	var search_matches_by_id: Dictionary[int, bool] = {}
 	# One equipment pass per filter computation; retain no inventory copy or index
 	# between computations. Keys include the exact owner's instance identity.
 	if _equipment_filter != 0:
@@ -147,9 +151,11 @@ func filtered(
 			continue
 		var spirit_id := spirit.identity.id
 		if not query.is_empty():
-			var name: String = lookups.pet_name.call(spirit_id)
-			var matches_search: bool = lookups.search_matches.call(name, spirit_id, query)
-			if not matches_search:
+			if not search_matches_by_id.has(spirit_id):
+				var name: String = lookups.pet_name.call(spirit_id)
+				search_matches_by_id[spirit_id] = lookups.search_matches.call(
+					name, spirit_id, query)
+			if not search_matches_by_id[spirit_id]:
 				continue
 		if _sex_filter != 0 and spirit.sex != (RocoEdgeSpiritSex.MALE if _sex_filter == 1 else RocoEdgeSpiritSex.FEMALE):
 			continue

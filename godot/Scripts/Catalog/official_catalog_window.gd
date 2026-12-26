@@ -23,9 +23,6 @@ const GRID_SLOTS := 6
 const BAY_SLOTS := 2
 const CELL_SLOTS := 8
 
-## `mc_hotNew`'s seven drawn frames. Frame 8 is the empty one the client stops on for flag 0.
-const RIBBON_FRAMES := 7
-
 ## Which page the charge layer's one entry button sends the player to, and the cashier's own
 ## default quantity (`ActivityAPI.navigateToRocoDiamond`).
 const CHARGE_VIP := 0
@@ -35,8 +32,8 @@ const RECHARGE_QUANTITY := 100
 ## What a link the system would not open leaves behind.
 const CHARGE_LINK_NOTE := "无法打开充值页面，请检查系统浏览器设置。"
 
-## The server clock the countdowns count against. Zero until a reply carries one, which is what a
-## shelf opened straight onto a CGI leg counts down against -- the client has no fallback at all.
+## The server clock the countdowns count against. Zero until a reply carries one; a shelf without
+## a server clock draws no countdown instead of estimating one from the local machine clock.
 var _server_now := 0
 
 ## The open dialogs and the purchase flow they share. The parts themselves stay in the window:
@@ -84,12 +81,11 @@ func _send_shelf() -> bool:
 	return false
 
 
-## The countdown counts against the server's clock wherever a reply carried one, because a machine
-## whose clock is off would otherwise expire different cards than the server does.
+## The countdown counts against the server's clock carried by the reply. A machine whose clock is
+## off would otherwise expire different cards than the server does, so a missing server clock
+## leaves the countdown unavailable (0) rather than reading the local clock.
 func _now() -> int:
-	if _server_now > 0:
-		return _server_now
-	return int(Time.get_unix_time_from_system())
+	return _server_now
 
 
 func _is_vip() -> bool:
@@ -98,10 +94,6 @@ func _is_vip() -> bool:
 
 func _alert_title() -> String:
 	return ""
-
-
-func _icon_key(icon_kind: int, icon_id: int) -> RocoEdgeResourceKey:
-	return null
 
 
 func _purchase_balance() -> int:
@@ -180,10 +172,6 @@ func _at(entries: Array[RocoEdgeCatalogCard],
 	return null if index >= entries.size() else entries[index]
 
 
-func _label(path: String, text: String) -> void:
-	RocoEdgeOfficialNodes.set_label(self, path, text)
-
-
 ## The arcade's modal ownership: a layer that covers the window has to answer the pointer across
 ## it, or hovering the dialog also lights the card underneath. The roster is the scene's own
 ## children rather than a list here -- adding a layer used to mean editing the presenter, the test
@@ -214,6 +202,15 @@ func _hide_dialogs() -> void:
 	if alert != null:
 		alert.close()
 	_reset_flow()
+
+
+func back() -> bool:
+	if super.back():
+		return true
+	if not _panel.is_empty():
+		_hide_dialogs()
+		return true
+	return false
 
 
 func _show_dialog(name: String) -> void:
@@ -250,23 +247,6 @@ func _count_ceiling() -> RocoEdgeCatalogBuyLimit:
 	return _buy.max_buy_count(_is_vip(), _purchase_balance())
 
 
-# --- icons --------------------------------------------------------------------
-
-func _load_icon(slot_index: int, icons: Array[RocoEdgeOfficialRemoteImage],
-		view: RocoEdgeCatalogCard) -> void:
-	_load_icon_into(icons[slot_index], view)
-
-
-func _load_icon_into(icon: RocoEdgeOfficialRemoteImage, view: RocoEdgeCatalogCard) -> void:
-	icon.visible = true
-	var shown := view.presentation()
-	var key := _icon_key(shown.icon_kind, shown.icon_id)
-	if key == null:
-		icon.show_placeholder()
-		return
-	icon.load_key(key)
-
-
 # --- the quantity dialog and the parts sheet ----------------------------------
 
 func _show_buy(view: RocoEdgeCatalogCard) -> void:
@@ -287,7 +267,7 @@ func _step_count(step: int) -> void:
 	if not ceiling.is_available():
 		_tell(ceiling.reason())
 		return
-	_count = clampi(mini(ceiling.amount(), _count + step), 1, 999)
+	_count = clampi(_count + step, 1, maxi(1, ceiling.amount()))
 	_render_buy()
 
 

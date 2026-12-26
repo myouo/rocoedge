@@ -80,11 +80,23 @@ func account_vip() -> bool:
 
 
 func spirit_name(spirit_id: int) -> String:
-	return String(_host.pet_definition(spirit_id).name()) if _host != null else ""
+	if _host == null:
+		return ""
+	var definition: RocoEdgePetDefinition = _host.pet_definition(spirit_id)
+	if definition == null or int(definition.status()) != RocoEdgePetDefinition.FOUND:
+		return ""
+	var raw_name: Variant = definition.name()
+	return str(raw_name) if raw_name is String else ""
 
 
 func skill_name(skill_id: int) -> String:
-	return String(_host.skill_definition(skill_id).name()) if _host != null else ""
+	if _host == null:
+		return ""
+	var definition: RocoEdgeSkillDefinition = _host.skill_definition(skill_id)
+	if definition == null or int(definition.status()) != RocoEdgePetDefinition.FOUND:
+		return ""
+	var raw_name: Variant = definition.name()
+	return str(raw_name) if raw_name is String else ""
 
 
 func _on_info(info: RefCounted) -> void:

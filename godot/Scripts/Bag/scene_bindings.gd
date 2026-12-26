@@ -279,21 +279,28 @@ class Panels:
 	var compact_stats: RocoEdgeBagCompactStatsPanel
 	var skill_cards: RocoEdgeBagSkillCards
 	var bloodline: RocoEdgeBagBloodlinePanel
-	var training: RocoEdgeBagTrainingPanel
-	var talent_assistant: RocoEdgeBagTalentRefreshAssistantPanel
-	var paradise: RocoEdgeBagParadiseCultivationPanel
-	var intimacy_allocation: RocoEdgeBagIntimacyAllocationPanel
-	var skill_stone: RocoEdgeBagSkillStonePanel
+	var training_slot: RocoEdgeViewSlot
+	var training: RocoEdgeBagTrainingPanel = null
+	var talent_assistant_slot: RocoEdgeViewSlot
+	var talent_assistant: RocoEdgeBagTalentRefreshAssistantPanel = null
+	var paradise_slot: RocoEdgeViewSlot
+	var paradise: RocoEdgeBagParadiseCultivationPanel = null
+	var intimacy_allocation_slot: RocoEdgeViewSlot
+	var intimacy_allocation: RocoEdgeBagIntimacyAllocationPanel = null
+	var skill_stone_slot: RocoEdgeViewSlot
+	var skill_stone: RocoEdgeBagSkillStonePanel = null
 	var skill_chooser: RocoEdgeBagSkillChooser
 	var skin_panel: RocoEdgeBagAppearancePanel
 	var preview: RocoEdgeOfficialPetPreview
-	var equipment_storage: RocoEdgeBagEquipmentStoragePanel
-	var equipment_attributes: RocoEdgeBagEquipmentFilterPanel
+	var equipment_storage_slot: RocoEdgeViewSlot
+	var equipment_storage: RocoEdgeBagEquipmentStoragePanel = null
 	var talent_refresh: RocoEdgeOfficialTalentRefreshResultPanel
 	var auto_recovery: RocoEdgeOfficialTextureButton
 	var auto_recovery_tip: RocoEdgeOfficialItemTooltip
-	var guardian: RocoEdgeOfficialGuardianPet
-	var fix_temper: RocoEdgeOfficialFixTemper
+	var guardian_slot: RocoEdgeViewSlot
+	var guardian: RocoEdgeOfficialGuardianPet = null
+	var fix_temper_slot: RocoEdgeViewSlot
+	var fix_temper: RocoEdgeOfficialFixTemper = null
 	var rebirth_layout: AnimationPlayer
 
 
@@ -533,21 +540,20 @@ static func _bind_panels(canvas_control: Control, rebirth_layout: AnimationPlaye
 	record.compact_stats = canvas_control.get_node("BagCompactStatsPanel") as RocoEdgeBagCompactStatsPanel
 	record.skill_cards = canvas_control.get_node("BagSkillCards") as RocoEdgeBagSkillCards
 	record.bloodline = canvas_control.get_node("BagBloodlinePanel") as RocoEdgeBagBloodlinePanel
-	record.training = canvas_control.get_node("BagTrainingPanel") as RocoEdgeBagTrainingPanel
-	record.talent_assistant = canvas_control.get_node("TalentRefreshAssistantPanel") as RocoEdgeBagTalentRefreshAssistantPanel
-	record.intimacy_allocation = canvas_control.get_node("BagIntimacyAllocationPanel") as RocoEdgeBagIntimacyAllocationPanel
-	record.paradise = canvas_control.get_node("BagParadiseCultivationPanel") as RocoEdgeBagParadiseCultivationPanel
-	record.skill_stone = canvas_control.get_node("SkillStonePanel") as RocoEdgeBagSkillStonePanel
+	record.training_slot = canvas_control.get_node("BagTrainingPanel") as RocoEdgeViewSlot
+	record.talent_assistant_slot = canvas_control.get_node("TalentRefreshAssistantPanel") as RocoEdgeViewSlot
+	record.intimacy_allocation_slot = canvas_control.get_node("BagIntimacyAllocationPanel") as RocoEdgeViewSlot
+	record.paradise_slot = canvas_control.get_node("BagParadiseCultivationPanel") as RocoEdgeViewSlot
+	record.skill_stone_slot = canvas_control.get_node("SkillStonePanel") as RocoEdgeViewSlot
 	record.skill_chooser = canvas_control.get_node("BagSkillChooser") as RocoEdgeBagSkillChooser
 	record.skin_panel = canvas_control.get_node("BagAppearancePanel") as RocoEdgeBagAppearancePanel
 	record.preview = canvas_control.get_node("OwnedPetPreview") as RocoEdgeOfficialPetPreview
-	record.equipment_storage = canvas_control.get_node("EquipmentStoragePanel") as RocoEdgeBagEquipmentStoragePanel
-	record.equipment_attributes = canvas_control.get_node("EquipmentAttributeFilter") as RocoEdgeBagEquipmentFilterPanel
+	record.equipment_storage_slot = canvas_control.get_node("EquipmentStoragePanel") as RocoEdgeViewSlot
 	record.talent_refresh = canvas_control.get_node("TalentRefreshResultPanel") as RocoEdgeOfficialTalentRefreshResultPanel
 	record.auto_recovery = canvas_control.get_node("Artwork/AutoRecovery") as RocoEdgeOfficialTextureButton
 	record.auto_recovery_tip = canvas_control.get_node("AutoRecoveryTooltip") as RocoEdgeOfficialItemTooltip
-	record.guardian = canvas_control.get_node("GuardianPet") as RocoEdgeOfficialGuardianPet
-	record.fix_temper = canvas_control.get_node("FixTemper") as RocoEdgeOfficialFixTemper
+	record.guardian_slot = canvas_control.get_node("GuardianPet") as RocoEdgeViewSlot
+	record.fix_temper_slot = canvas_control.get_node("FixTemper") as RocoEdgeViewSlot
 	record.rebirth_layout = rebirth_layout
 	return record
 

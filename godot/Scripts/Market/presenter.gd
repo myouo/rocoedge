@@ -111,7 +111,7 @@ func _render_card(card: RocoEdgeOfficialMarketSceneBindings.Card,
 	card.price.text = price
 	card.vip.text = vip
 	_load_icon(card.icon, view)
-	card.ribbon.paint(view.presentation().hot)
+	card.ribbon.paint(view.presentation().badge_frame)
 	card.diamond.visible = not price.is_empty()
 	card.vip_diamond.visible = not vip.is_empty()
 	var sold_out := view.is_sold_out()
@@ -145,7 +145,7 @@ func _render_suit(suit: RocoEdgeOfficialMarketSceneBindings.Suit,
 	suit.vip.text = "" if priced == null else "VIP:%d" % priced.wire_vip()
 	suit.diamond.visible = not price.is_empty()
 	suit.vip_diamond.visible = true
-	suit.ribbon.paint(view.presentation().hot)
+	suit.ribbon.paint(view.presentation().badge_frame)
 	var key := RocoEdgeResourceKey.market_suit_poster(view.presentation().icon_id)
 	if key != null:
 		suit.poster.load_key(key)
@@ -155,8 +155,9 @@ func _render_suit(suit: RocoEdgeOfficialMarketSceneBindings.Suit,
 func _load_icon(icon: RocoEdgeOfficialRemoteImage, view: RocoEdgeCatalogCard) -> void:
 	icon.visible = true
 	var shown := view.presentation()
-	var key := RocoEdgeMarketRoutes.icon_key(shown.icon_kind, shown.icon_id)
+	var key := shown.icon_key
 	if key == null:
+		push_warning("Catalog card '%s' has no icon key (id %d)" % [shown.name, shown.icon_id])
 		icon.show_placeholder()
 		return
 	icon.load_key(key)

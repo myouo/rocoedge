@@ -369,9 +369,9 @@ metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="giftBtn" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 1395
+offset_left = 1396
 offset_top = 18.5
-offset_right = 1486
+offset_right = 1487
 offset_bottom = 101.5
 texture_normal = SubResource("frame5")
 ignore_texture_size = true
@@ -446,9 +446,9 @@ metadata/deferred_ui_properties = PackedStringArray("texture")
 [node name="mailBtn" type="TextureButton" parent="."]
 layout_mode = 0
 offset_left = 1495
-offset_top = 18.5
+offset_top = 17.5
 offset_right = 1586
-offset_bottom = 101.5
+offset_bottom = 100.5
 texture_normal = SubResource("frame7")
 ignore_texture_size = true
 stretch_mode = 0

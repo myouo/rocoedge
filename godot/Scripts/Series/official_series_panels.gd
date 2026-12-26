@@ -63,15 +63,6 @@ const WARM_OFFSET := Vector2(-20000, 0)
 ## One page per tick; the interval leaves room for its first rendered frame.
 const WARM_TICK_SECONDS := 0.05
 
-const ELIGIBILITY_TOOLTIPS: Array[String] = [
-	"",
-	"重伤宠物不能上阵！",
-	"需要六只100级以上宠物方可参与！",
-	"宠物系别不符不能上阵！",
-	"禁用的宠物不能上阵！",
-]
-
-
 class ExchangeEntry extends RefCounted:
 	var kind: int
 	var category_index: int
@@ -113,12 +104,15 @@ var _port: RocoEdgeSeriesPort = null
 var _catalog: RocoEdgeOfficialCatalog = null
 var _base_page: int = Page.MAIN
 var _overlay_page: int = -1
+var _deferred_ui: RocoEdgeDeferredUiImages = null
 var _matching_active := false
 var _matching_dismissed := false
 var _match_elapsed := 0
 var _account_vip := true
 var _account_display_name := ""
 var _season_prompted := false
+var _season_query_pending := false
+var _season_preview_pending := false
 var _season_claim_pending := false
 
 var _snapshot: RocoEdgeTypeLadderSnapshot = null
@@ -149,6 +143,7 @@ var _warm_page_name := ""
 var _warm_page_origin := Vector2.ZERO
 var _warm_index := 0
 var _warming := false
+var _warmup_suspended := false
 ## Pages the current warm actually showed. The layout counts ready pages from
 ## this, so a check can prove every hidden page was prepared.
 var _warmed_pages: PackedStringArray = []
@@ -175,6 +170,16 @@ func _collect_frames() -> void:
 	_elements = _frame_column("Element", 21, 1)
 	_result_titles = _frame_column("ResultTitle", 5)
 	_result_faces = _frame_column("ResultFace", 2)
+
+
+func set_deferred_images(deferred: RocoEdgeDeferredUiImages) -> void:
+	_deferred_ui = deferred
+
+
+func _set_frame_texture(target: TextureRect, tex: Texture2D) -> void:
+	target.texture = tex
+	if _deferred_ui != null:
+		_deferred_ui.sync_node_texture(target, tex)
 
 
 func _frame_texture(name: String) -> Texture2D:
@@ -231,6 +236,12 @@ func bind(port: RocoEdgeSeriesPort) -> void:
 	_lineup_pending = false
 	_pending_exchange = null
 	_pending_lineup = null
+	_season_prompted = false
+	_season_query_pending = false
+	_season_preview_pending = false
+	_season_claim_pending = false
+	_rank_dragging = false
+	_record_dragging = false
 	_matching_active = false
 	_matching_dismissed = false
 	_match_elapsed = 0
@@ -276,6 +287,8 @@ func reset_presentation() -> void:
 	_score_preview = null
 	_battle_result = null
 	_season_prompted = false
+	_season_query_pending = false
+	_season_preview_pending = false
 	_season_claim_pending = false
 	_matching_active = false
 	_matching_dismissed = false
@@ -283,6 +296,8 @@ func reset_presentation() -> void:
 	_lineup_pending = false
 	_pending_exchange = null
 	_pending_lineup = null
+	_rank_dragging = false
+	_record_dragging = false
 	_selected_offer = null
 	_rank_page_idx = 0
 	_record_page_idx = 0
@@ -300,6 +315,8 @@ func open(page_id: int = Page.MAIN) -> void:
 	_base_page = Page.MAIN if page_id not in [Page.RANK, Page.RECORD, Page.EXCHANGE, Page.REWARD_RULE] else page_id
 	_overlay_page = -1
 	_season_prompted = false
+	_season_query_pending = false
+	_season_preview_pending = false
 	if _battle_result != null:
 		_render_battle_result(_battle_result)
 		_overlay_page = Page.RESULT
@@ -330,6 +347,8 @@ func close(silent := false) -> void:
 	_overlay_page = -1
 	_pending_exchange = null
 	_pending_lineup = null
+	_rank_dragging = false
+	_record_dragging = false
 	var match_timer := get_node_or_null("MatchingPopup/MatchCountdownTimer") as Timer
 	if match_timer != null:
 		match_timer.stop()
@@ -492,6 +511,34 @@ func _update_view_visibility() -> void:
 	# off-screen tick early; the page is still being prepared.
 	if not state_changed and _warming and is_instance_valid(_warm_page_node):
 		_warm_page_node.visible = true
+	# A `cmd=1` reply that arrived behind another page waits here until the
+	# stack returns to the main page, instead of being dropped or stealing the
+	# page the player deliberately opened.
+	if _season_preview_pending:
+		_present_pending_season_reward()
+
+
+## The guarded hand-off from a retained `cmd=1` preview to the authored popup.
+func _present_pending_season_reward() -> void:
+	if not visible or _overlay_page != -1 or _base_page != Page.MAIN:
+		return
+	var status := _status()
+	if status == null or not status.season_reward_available:
+		_season_preview_pending = false
+		return
+	if _snapshot == null or not _snapshot.season_rewards_ready:
+		_season_preview_pending = false
+		return
+	_season_preview_pending = false
+	_render_season_reward()
+	_overlay_page = Page.SEASON_REWARD
+	_update_view_visibility()
+
+
+func set_warmup_suspended(suspended: bool) -> void:
+	_warmup_suspended = suspended
+	if suspended:
+		_cancel_page_warm()
 
 
 ## Show each hidden page once, far off-screen, one timer tick at a time. The
@@ -499,7 +546,7 @@ func _update_view_visibility() -> void:
 ## and position move for the duration of one tick. A page the player already
 ## has on screen is skipped because its first draw has happened.
 func _start_page_warm() -> void:
-	if _warming or not visible or _warm_timer == null:
+	if _warmup_suspended or _warming or not visible or _warm_timer == null:
 		return
 	_warming = true
 	_warm_index = 0
@@ -637,6 +684,8 @@ func _open_record_page() -> void:
 	_base_page = Page.RECORD
 	_overlay_page = -1
 	_update_view_visibility()
+	if _port != null:
+		_port.refresh()
 
 
 func _open_exchange_page() -> void:
@@ -660,33 +709,11 @@ func _is_matching() -> bool:
 func _on_start_match() -> void:
 	if _port == null or _is_matching():
 		return
-	var status := _status()
-	if status == null or status.spirits.size() < PET_SLOTS:
-		alert_requested.emit("提示", "上阵宠物数量不足，需要携带6只宠物")
-		return
-	if status.left_play_times <= 0:
-		alert_requested.emit("提示", "今日系别赛挑战次数已用完")
-		return
-	var seen_ids: Dictionary[int, bool] = {}
-	for spirit: RocoEdgeTypeLadderSpirit in status.spirits:
-		if spirit == null:
-			continue
-		var code := int(spirit.eligibility_code)
-		if code != 0:
-			var reason := (
-				ELIGIBILITY_TOOLTIPS[code]
-				if code > 0 and code < ELIGIBILITY_TOOLTIPS.size()
-				else "当前阵容存在不可参赛的宠物，请调整后再试。"
-			)
-			alert_requested.emit("提示", reason)
-			return
-		var sid := int(spirit.spirit_id)
-		if sid > 0 and seen_ids.has(sid):
-			alert_requested.emit("提示", "相同的宠物不能一起上阵！")
-			return
-		if sid > 0:
-			seen_ids[sid] = true
-	_port.start_match(false)
+	# Lineup eligibility and remaining attempts are validated by the shared
+	# backend against the latest status snapshot. A validation refusal arrives
+	# through request_failed with the authoritative message.
+	if not _port.start_match(false):
+		alert_requested.emit("提示", "暂时无法提交匹配请求，请稍后重试。")
 
 
 func _on_spirit_storage() -> void:
@@ -699,7 +726,8 @@ func _on_spirit_storage() -> void:
 func _on_recovery() -> void:
 	if _port == null:
 		return
-	_port.recover_spirits()
+	if not _port.recover_spirits():
+		alert_requested.emit("提示", "一键恢复请求未能提交，请稍后重试。")
 
 
 func _on_protect_entered() -> void:
@@ -718,9 +746,10 @@ func _dismiss_matching() -> void:
 
 
 func _cancel_matching() -> void:
+	if _port != null and not _port.cancel_match():
+		alert_requested.emit("提示", "取消匹配请求未能提交，请稍后重试。")
+		return
 	_matching_dismissed = true
-	if _port != null:
-		_port.cancel_match()
 	($MatchingPopup/MatchCountdownTimer as Timer).stop()
 	if _overlay_page == Page.MATCHING:
 		_overlay_page = -1
@@ -733,7 +762,8 @@ func _on_match_timer() -> void:
 
 
 func _update_matching_display() -> void:
-	($MatchingPopup/txtTime_0 as Label).text = "30"
+	if _snapshot != null:
+		($MatchingPopup/txtTime_0 as Label).text = str(int(_snapshot.match_wait_seconds))
 	($MatchingPopup/txtTime_1 as Label).text = str(_match_elapsed)
 
 
@@ -759,6 +789,7 @@ func _on_state_changed() -> void:
 
 func _on_request_failed(failure: RocoEdgeTypeLadderFailure) -> void:
 	_pending_exchange = null
+	_season_query_pending = false
 	_season_claim_pending = false
 	if failure == null or not visible:
 		return
@@ -824,7 +855,12 @@ func _on_battle_result_received(result: RocoEdgeTypeLadderBattleResult) -> void:
 
 func _on_season_reward_received() -> void:
 	_sync_snapshot()
-	if _season_claim_pending:
+	# The host clears the preview list on a completed claim, so a season reply
+	# without a ready list is the `cmd=0` claim result. A `cmd=1` preview reply
+	# always carries a list, even an empty one.
+	var rewards_ready := _snapshot != null and _snapshot.season_rewards_ready
+	if not rewards_ready:
+		_season_query_pending = false
 		_season_claim_pending = false
 		if _overlay_page == Page.SEASON_REWARD:
 			_overlay_page = -1
@@ -833,7 +869,18 @@ func _on_season_reward_received() -> void:
 		if _port != null:
 			_port.refresh()
 		return
+	_season_query_pending = false
+	if not _season_prompted:
+		return
+	# The official `SeriesCGI.onDataSeasonReceived` opens the reward view only
+	# after the `cmd=1` reply; opening on admission would paint the authored
+	# empty cells before the server list exists.
+	if not visible or _overlay_page != -1 or _base_page != Page.MAIN:
+		_season_preview_pending = true
+		return
 	_render_season_reward()
+	_overlay_page = Page.SEASON_REWARD
+	_update_view_visibility()
 
 
 func _sync_snapshot() -> void:
@@ -868,12 +915,12 @@ func _render_main_page() -> void:
 	($MainPage/SeasonValue as Label).text = "第%d赛季" % status.season
 	($MainPage/WinValue as Label).text = str(status.wins)
 	($MainPage/RateValue as Label).text = "%d%%" % int(status.win_rate_percent())
-	($MainPage/MatchTimes as Label).text = "%d/10" % status.left_play_times
-	($MainPage/IntegralValue as Label).text = "%d/3" % mini(3, int(status.proxy / 100))
+	($MainPage/MatchTimes as Label).text = "%d/%d" % [status.left_play_times, status.daily_play_limit]
+	($MainPage/IntegralValue as Label).text = "%d/3" % int(status.proxy_shields())
 	var energy := $MainPage/EnergyRing as TextureProgressBar
-	energy.value = 100.0 if status.proxy > 300 else float(status.proxy % 100)
-	energy.tooltip_text = (
-		"  100  " if status.proxy > 300 else "  %d  " % int(status.proxy % 100))
+	var fill_percent := int(round(status.proxy_current_fill() * 100.0))
+	energy.value = float(fill_percent)
+	energy.tooltip_text = "  %d  " % fill_percent
 
 	var top := status.max_rank
 	($MainPage/TopValue as Label).text = (
@@ -886,15 +933,13 @@ func _render_main_page() -> void:
 
 func _render_rank_visual(status: RocoEdgeTypeLadderStatus) -> void:
 	var current := status.current_rank
-	var rank_value := int(current.rank) if current != null else 0
-	var stars := int(current.star) if current != null else 0
 	var icon := $MainPage/achieveIcon as TextureRect
 	var stars_box := $MainPage/achieveStar as Control
 	var overflow := $MainPage/StarOverflow as Control
 
 	if status.grade != 0:
 		_set_achieve_name("证明你的实力")
-		icon.texture = _badges[0]
+		_set_frame_texture(icon, _badges[0])
 		stars_box.visible = false
 		overflow.visible = false
 		($MainPage/btnFind as TextureButton).visible = false
@@ -902,25 +947,31 @@ func _render_rank_visual(status: RocoEdgeTypeLadderStatus) -> void:
 		($MainPage/TopValue as Label).text = "未定级"
 		return
 
-	_set_achieve_name(current.display_name() if current != null else "证明你的实力")
-	icon.texture = _badges[clampi(rank_value + 1, 1, _badges.size() - 1)]
 	($MainPage/btnFind as TextureButton).visible = true
 	($MainPage/btnStart as TextureButton).visible = false
-
-	if rank_value > 4:
+	if current == null:
+		push_warning("Series panel received a ranked status without a current rank")
+		_set_achieve_name("证明你的实力")
+		_set_frame_texture(icon, _badges[0])
 		stars_box.visible = false
-		overflow.visible = true
-		($MainPage/StarOverflow/Count as Label).text = "*%d" % stars
+		overflow.visible = false
 		return
 
-	stars_box.visible = true
-	overflow.visible = false
-	var visible_stars := 3 if rank_value < 3 else 4
+	_set_achieve_name(current.display_name())
+	_set_frame_texture(icon, _badges[int(current.badge_index())])
+	stars_box.visible = current.show_stars()
+	if current.show_star_overflow():
+		overflow.visible = true
+		($MainPage/StarOverflow/Count as Label).text = str(current.overflow_text())
+	else:
+		overflow.visible = false
+	var visible_stars := int(current.visible_stars())
+	var bright_stars := int(current.bright_stars())
 	for index: int in range(4):
 		var star := get_node(str("MainPage/achieveStar/star", index)) as TextureRect
 		star.visible = index < visible_stars
 		if star.visible:
-			star.texture = _star_bright if index < stars else _star_dim
+			_set_frame_texture(star, _star_bright if index < bright_stars else _star_dim)
 
 
 func _set_achieve_name(value: String) -> void:
@@ -949,11 +1000,8 @@ func _render_pet_slots(status: RocoEdgeTypeLadderStatus) -> void:
 		icon.load_spirit_icon(int(RocoEdgeResourceKey.spirit_visual_id(
 			spirit.spirit_id, spirit.skin)))
 		level.text = "lv.%d" % spirit.level
-		var code := int(spirit.eligibility_code)
-		invalid.visible = code != 0
-		slot.tooltip_text = (
-			ELIGIBILITY_TOOLTIPS[code] if code >= 0 and code < ELIGIBILITY_TOOLTIPS.size()
-			else str(spirit.eligibility))
+		invalid.visible = not spirit.eligible
+		slot.tooltip_text = str(spirit.eligibility_reason)
 
 
 func _render_join_types(status: RocoEdgeTypeLadderStatus) -> void:
@@ -966,7 +1014,7 @@ func _render_join_types(status: RocoEdgeTypeLadderStatus) -> void:
 			continue
 		var value := int(attributes[index])
 		attr.visible = true
-		attr.texture = _elements[clampi(value - 1, 0, _elements.size() - 1)]
+		_set_frame_texture(attr, _elements[clampi(value - 1, 0, _elements.size() - 1)])
 		attr.tooltip_text = (
 			PET_TYPE_NAMES[value - 1] if value >= 1 and value <= PET_TYPE_NAMES.size() else "")
 
@@ -1342,7 +1390,14 @@ func _pet_attribute(spirit_id: int) -> int:
 	var definition: RocoEdgePetDefinition = _port.pet_definition(spirit_id)
 	if definition == null:
 		return -1
-	var features: PackedInt32Array = definition.features()
+	if int(definition.status()) != RocoEdgePetDefinition.FOUND:
+		push_warning("series exchange: pet %d definition unavailable for attribute filter" % spirit_id)
+		return -1
+	var raw_features: Variant = definition.features()
+	if not (raw_features is PackedInt32Array):
+		push_warning("series exchange: pet %d definition has no feature list" % spirit_id)
+		return -1
+	var features: PackedInt32Array = raw_features
 	return features[0] if features.size() > 0 else -1
 
 
@@ -1385,10 +1440,10 @@ func _render_exchange_shop() -> void:
 		selected.visible = index == _exchange_pet_type
 		var icon := button.get_node("ButtonContent/Icon") as TextureRect
 		if index == 0:
-			icon.texture = _all_types
+			_set_frame_texture(icon, _all_types)
 			button.tooltip_text = "全部"
 		else:
-			icon.texture = _elements[clampi(index - 1, 0, _elements.size() - 1)]
+			_set_frame_texture(icon, _elements[clampi(index - 1, 0, _elements.size() - 1)])
 			button.tooltip_text = (
 				PET_TYPE_NAMES[index - 1] if index <= PET_TYPE_NAMES.size() else "")
 	RocoEdgeOfficialTextureButton.set_disabled_state(
@@ -1487,8 +1542,8 @@ func _on_exchange_confirmed() -> void:
 		return
 	var exchange := _pending_exchange
 	_pending_exchange = null
-	_port.exchange_item(
-		exchange.kind, exchange.category_index)
+	if not _port.exchange_item(exchange.kind, exchange.category_index):
+		alert_requested.emit("提示", "兑换请求未能提交，请稍后重试。")
 
 
 func _on_exchange_cancelled() -> void:
@@ -1497,15 +1552,16 @@ func _on_exchange_cancelled() -> void:
 
 
 func _on_score_exchange_pressed() -> void:
-	if _port != null:
-		_port.query_score_exchange()
+	if _port != null and not _port.query_score_exchange():
+		alert_requested.emit("提示", "积分兑换查询未能提交，请稍后重试。")
 
 
 func _on_score_exchange_confirmed() -> void:
-	if _port != null and _score_preview != null:
-		_port.exchange_score(
-			_score_preview.medal_count, _score_preview.mark_balance)
+	var preview := _score_preview
 	_score_preview = null
+	if _port != null and preview != null:
+		if not _port.exchange_score(preview.medal_count, preview.mark_balance):
+			alert_requested.emit("提示", "积分兑换请求未能提交，请稍后重试。")
 
 
 func _change_exchange_page(delta: int) -> void:
@@ -1519,10 +1575,10 @@ func _pet_name(spirit_id: int) -> String:
 		return _catalog.pet_name(spirit_id)
 	if _port != null:
 		var definition: RocoEdgePetDefinition = _port.pet_definition(spirit_id)
-		if definition != null:
-			var display := str(definition.name())
-			if not display.is_empty():
-				return display
+		if definition != null and int(definition.status()) == RocoEdgePetDefinition.FOUND:
+			var raw_name: Variant = definition.name()
+			if raw_name is String and not str(raw_name).is_empty():
+				return str(raw_name)
 	push_warning("series exchange: missing pet name for %d" % spirit_id)
 	return "未知宠物"
 
@@ -1565,22 +1621,30 @@ func _render_bans() -> void:
 
 
 func _maybe_prompt_season_reward() -> void:
-	if _season_prompted or _port == null or not visible:
+	if _season_preview_pending:
+		_present_pending_season_reward()
+		return
+	if _season_prompted or _season_query_pending or _port == null or not visible:
 		return
 	var status := _status()
 	if status == null or not status.season_reward_available:
 		return
 	if _overlay_page != -1 or _base_page != Page.MAIN:
 		return
+	# Ask for the typed `cmd=1` preview first. The popup is opened from its
+	# reply, so an unavailable or failed preview never shows empty reward cells.
+	# The in-flight state is recorded before dispatch so even a synchronous
+	# adapter reply is recognised as the answer to this request.
 	_season_prompted = true
-	_overlay_page = Page.SEASON_REWARD
-	_update_view_visibility()
-	_port.query_season_reward()
+	_season_query_pending = true
+	if not _port.query_season_reward():
+		_season_prompted = false
+		_season_query_pending = false
 
 
 func _render_season_reward() -> void:
 	var status := _status()
-	if status == null or _snapshot == null:
+	if status == null or _snapshot == null or not _snapshot.season_rewards_ready:
 		return
 	var current := status.current_rank
 	var top := status.max_rank
@@ -1604,15 +1668,23 @@ func _render_season_reward() -> void:
 func _load_reward_icon(icon: RocoEdgeOfficialRemoteImage, reward: RocoEdgeTypeLadderRewardItem) -> void:
 	match int(reward.kind):
 		RocoEdgeTypeLadderRewardKind.SPIRIT:
-			icon.load_spirit_icon(reward.reward_id)
+			icon.load_spirit_icon(int(reward.reward_id))
 		RocoEdgeTypeLadderRewardKind.FURNITURE:
-			icon.load_furniture_icon(reward.reward_id)
+			icon.load_furniture_icon(int(reward.reward_id))
 		RocoEdgeTypeLadderRewardKind.SPIRIT_EQUIPMENT:
-			icon.load_equipment_icon(reward.reward_id)
+			icon.load_equipment_icon_from_server_id(int(reward.reward_id))
+		RocoEdgeTypeLadderRewardKind.ITEM, RocoEdgeTypeLadderRewardKind.TIMED_DRESS:
+			icon.load_item_icon(int(reward.reward_id))
 		RocoEdgeTypeLadderRewardKind.MONEY, RocoEdgeTypeLadderRewardKind.ASSIGNABLE_EXP:
 			icon.show_local(null)
+		RocoEdgeTypeLadderRewardKind.UNMAPPED:
+			push_warning(
+				"Series reward kind is unmapped; hiding icon for reward %d"
+				% int(reward.reward_id))
+			icon.show_local(null)
 		_:
-			icon.load_item_icon(reward.reward_id)
+			push_warning("Series reward kind is unknown: %d" % int(reward.kind))
+			icon.show_local(null)
 
 
 func _on_claim_season_reward_pressed() -> void:
@@ -1623,7 +1695,7 @@ func _on_claim_season_reward_pressed() -> void:
 
 
 func _on_claim_season_reward_confirmed() -> void:
-	if _port == null:
+	if _port == null or _season_claim_pending:
 		return
 	_season_claim_pending = true
 	if not _port.claim_season_reward():
@@ -1634,39 +1706,38 @@ func _on_claim_season_reward_confirmed() -> void:
 func _render_battle_result(result: RocoEdgeTypeLadderBattleResult) -> void:
 	if result == null:
 		return
-	var title := 1
-	if result.is_garde:
-		title = 4
-	elif not result.result_won:
-		title = 3 if result.old_rank != null and result.old_rank.rank == 0 else 2
-	($ResultPage/ResultTxt as TextureRect).texture = _result_titles[title - 1]
-	($ResultPage/ResultFace as TextureRect).visible = title != 4
-	if title != 4:
-		($ResultPage/ResultFace as TextureRect).texture = _result_faces[0 if title == 1 else 1]
-	($ResultPage/ScoreValue as Label).text = "积分+%d" % result.add_proxy
-	if result.magic_mark > 0:
-		alert_requested.emit("提示", "获得魔法师印记*%d" % result.magic_mark)
+	var settlement := result.settlement()
+	if settlement == null:
+		return
+	_set_frame_texture($ResultPage/ResultTxt as TextureRect, _result_titles[int(settlement.title_frame_index)])
+	($ResultPage/ResultFace as TextureRect).visible = settlement.face_visible
+	if settlement.face_visible:
+		_set_frame_texture($ResultPage/ResultFace as TextureRect, _result_faces[int(settlement.face_frame_index)])
+	($ResultPage/ScoreValue as Label).text = str(settlement.score_text)
+	if settlement.has_magic_mark:
+		alert_requested.emit("提示", str(settlement.magic_mark_text))
 
 	_clear_result_variants()
 	var old_rank := result.old_rank
 	var new_rank := result.new_rank
-	if result.is_garde:
-		($ResultPage/GradingResult as Control).visible = true
-		_render_result_card("Grading", new_rank)
-	elif not result.result_won and old_rank != null and old_rank.rank == 0:
-		($ResultPage/ShieldResult as Control).visible = true
-		_render_result_card("Shield", old_rank)
-		($ResultPage/ShieldResult/ShieldDes as Label).text = (
-			"%s失败不掉星，请继续努力哟~" % old_rank.display_name())
-	elif not result.result_won and result.used_proxy:
-		($ResultPage/ProtectResult as Control).visible = true
-		_render_result_card("Protect", old_rank)
-	else:
-		($ResultPage/NormalResult as Control).visible = true
-		_render_result_card("NormalLeft", old_rank)
-		_render_result_card("NormalRight", new_rank)
-		($ResultPage/NormalResult/Message as Label).text = _result_message(
-			result, old_rank, new_rank)
+	match int(settlement.kind):
+		RocoEdgeTypeLadderSettlementKind.GRADING:
+			($ResultPage/GradingResult as Control).visible = true
+			_render_result_card("Grading", new_rank)
+		RocoEdgeTypeLadderSettlementKind.SHIELD:
+			($ResultPage/ShieldResult as Control).visible = true
+			_render_result_card("Shield", old_rank)
+			($ResultPage/ShieldResult/ShieldDes as Label).text = str(settlement.shield_description)
+		RocoEdgeTypeLadderSettlementKind.PROTECT:
+			($ResultPage/ProtectResult as Control).visible = true
+			_render_result_card("Protect", old_rank)
+		RocoEdgeTypeLadderSettlementKind.VICTORY, RocoEdgeTypeLadderSettlementKind.DEFEAT:
+			($ResultPage/NormalResult as Control).visible = true
+			_render_result_card("NormalLeft", old_rank)
+			_render_result_card("NormalRight", new_rank)
+			($ResultPage/NormalResult/Message as Label).text = str(settlement.message)
+		_:
+			push_warning("Series settlement kind is unknown: %d" % int(settlement.kind))
 
 
 func _clear_result_variants() -> void:
@@ -1693,51 +1764,29 @@ func _render_result_card(prefix: String, rank: RocoEdgeTypeLadderRank) -> void:
 		parent = "ResultPage/ProtectResult"
 		card = "ProtectLeft"
 	var icon := get_node(str(parent, "/", card, "Icon")) as TextureRect
-	icon.texture = _badges[clampi(int(rank.rank) + 1, 1, _badges.size() - 1)]
+	_set_frame_texture(icon, _badges[int(rank.badge_index())])
 	var name_label := get_node(str(parent, "/", card, "Name")) as Label
 	name_label.text = rank.tier_name()
 	var small := get_node_or_null(str(parent, "/", card, "Small")) as Label
 	if small != null:
-		small.text = ("%d段" % (rank.small_rank + 1)) if rank.rank < 5 else ""
+		small.text = rank.small_rank_text()
 	var stars_parent := str(parent, "/", card, "Stars")
 	var stars_box := get_node(stars_parent) as Control
 	var overflow := get_node_or_null(str(parent, "/", card, "Overflow")) as Control
-	var stars := int(rank.star)
-	if rank.rank > 4:
-		stars_box.visible = false
+	stars_box.visible = rank.show_stars()
+	if rank.show_star_overflow():
 		if overflow != null:
 			overflow.visible = true
-			(overflow.get_node("Count") as Label).text = "*%d" % stars
-		return
-	stars_box.visible = true
-	if overflow != null:
-		overflow.visible = false
-	var visible_stars := 3 if rank.rank < 3 else 4
+			(overflow.get_node("Count") as Label).text = str(rank.overflow_text())
+	else:
+		if overflow != null:
+			overflow.visible = false
+	var visible_stars := int(rank.visible_stars())
+	var bright_stars := int(rank.bright_stars())
 	for index: int in range(4):
 		var star := get_node(str(stars_parent, "/Star", index)) as TextureRect
 		star.visible = index < visible_stars
-		star.texture = _star_bright if index < stars else _star_dim
-
-
-func _result_message(
-	result: RocoEdgeTypeLadderBattleResult,
-	old_rank: RocoEdgeTypeLadderRank,
-	new_rank: RocoEdgeTypeLadderRank
-) -> String:
-	if old_rank != null and new_rank != null:
-		if new_rank.rank > old_rank.rank:
-			return "段位提升"
-		if new_rank.rank < old_rank.rank:
-			return "段位下降"
-		if new_rank.small_rank > old_rank.small_rank:
-			return "段位提升"
-		if new_rank.small_rank < old_rank.small_rank:
-			return "段位下降"
-		var delta := int(new_rank.star) - int(old_rank.star)
-		if delta >= 0:
-			return "星级+%d" % delta
-		return "星级%d" % delta
-	return "胜利" if result.result_won else "失败"
+		_set_frame_texture(star, _star_bright if index < bright_stars else _star_dim)
 
 
 func _finish_result() -> void:

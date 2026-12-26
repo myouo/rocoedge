@@ -9,128 +9,128 @@
 [ext_resource type="Theme" path="res://Themes/GamePanels.tres" id="history_controls"]
 [ext_resource type="Texture2D" path="res://Assets/Official/Shop/button.png" id="history_button_gold"]
 [ext_resource type="Texture2D" path="res://Assets/Official/Shop/button-over.png" id="history_button_over"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/f3ebc8dd-320c-40f1-8bf2-c1bd300d7a58.png" id="tex_0"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/1bed3ecd-12f9-4328-bc84-fc61f1813143.png" id="tex_1"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/c43d40cb-2a73-4e0b-8231-89668c45f359.png" id="tex_2"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/f5d7e711-b5f8-46ad-85fa-5c8897c55256.png" id="tex_3"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/d35e290e-5595-41ab-a308-aa25e9b47ecc.png" id="tex_4"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/037c1f8d-63a6-40dd-bf22-9cb09c6910c9.png" id="tex_5"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/d7583890-d043-46e5-8f23-2f0a1e09519e.png" id="tex_6"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/90b132d8-cba9-432f-bb4c-b55ebf75b284.png" id="tex_7"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/b50246a4-5022-4080-8cd9-995e604fb549.png" id="tex_8"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/81c92b89-23e4-4a03-8a5b-7e0af3174e54.png" id="tex_9"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/1b7b4316-e383-4796-9ea6-e2f63be95e92.png" id="tex_10"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/7f715d81-9e25-43d2-85f3-9598e40d1faf.png" id="tex_11"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/28ccd6a3-895f-4a95-9ba8-1b480fd3476d.png" id="tex_12"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/62fc060e-670c-4f86-8864-3dabe1af9326.png" id="tex_13"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/9ff79d38-9831-4e0b-97b3-7522c49487f9.png" id="tex_14"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_1.png" id="tex_15"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_2.png" id="tex_16"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_3.png" id="tex_17"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_4.png" id="tex_18"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_5.png" id="tex_19"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_6.png" id="tex_20"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_7.png" id="tex_21"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_8.png" id="tex_22"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_9.png" id="tex_23"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_10.png" id="tex_24"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_11.png" id="tex_25"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_12.png" id="tex_26"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_13.png" id="tex_27"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_14.png" id="tex_28"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_15.png" id="tex_29"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_16.png" id="tex_30"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_17.png" id="tex_31"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_18.png" id="tex_32"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_19.png" id="tex_33"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_20.png" id="tex_34"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Elements/ICON_21.png" id="tex_35"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/dac19dcc-5563-4b02-9c83-5e9cc1dace60.png" id="tex_36"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/9e0c656e-a352-4f2a-96ab-a620bf954810.png" id="tex_37"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/9c228280-83fe-4617-afe6-374f5f80c264.png" id="tex_38"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/a8889dfd-6dec-44fa-b9c9-a83cfbb7d755.png" id="tex_39"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/75e5bc82-0a5f-4911-8c7a-e6ba81b2840e.png" id="tex_40"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/51631fd1-d61a-42e4-854b-4780b1bc9cfb.png" id="tex_41"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/80f90222-7ba2-43df-970e-3ba105bed86f.png" id="tex_42"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/48f0c266-43c3-4182-8b2d-9f4b57b73ffb.png" id="tex_43"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/ec125eea-0fdc-490e-aa5c-e0669f2cc679.png" id="tex_44"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/7258e2ec-592e-4455-9340-fe295aa1ab31.png" id="tex_45"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/491513bf-8d7a-49ca-aa5f-2b5fb752d914.png" id="tex_46"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/f272d250-d788-4455-8731-f973f3ac31f3.png" id="tex_47"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/3ef6b779-c408-4173-b1ba-83de8121f6f9.png" id="tex_48"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/4259ca9c-3e6e-4a71-97c1-03137c1a5ac4.png" id="tex_49"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/6b6bea0f-7277-410d-add7-32ec7b2cebc3.png" id="tex_50"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/784f3ae0-5252-4bc7-abf2-dae342955f08.png" id="tex_51"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/a7def5fe-2c50-4178-9ffb-19cd5ac817bb.png" id="tex_52"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/4a6a55a5-9f3e-4a77-beb3-52624cacfe21.png" id="tex_53"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/cbf5bb47-66ac-474c-a387-544a3548467d.png" id="tex_54"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/60d68c48-5fab-4c29-933f-98f791a290a1.png" id="tex_55"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/8fbba140-b740-4f08-8c13-a25c833413fa.png" id="tex_56"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/ce8fbc1e-17ae-4b57-8428-37c35e81f880.png" id="tex_57"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/d3906409-e387-418e-bd5d-8f4d26247782.png" id="tex_58"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/2e4ba456-bd8e-433b-b042-53e614fc7ce1.png" id="tex_59"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/7bafd957-d474-4f1a-a6be-d363572d820e.png" id="tex_60"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/a3774280-f77f-4864-a2d6-97a58b68b710.png" id="tex_61"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/13e64734-eac7-4406-8455-7982ff7bb0fd.png" id="tex_62"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/f49d1854-c6f5-4b09-81ff-835301229a0c.png" id="tex_63"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/f100e1b8-ed54-4210-a913-d51c01c56c70.png" id="tex_64"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/85395dac-9a21-4a37-949f-b4f884718955.png" id="tex_65"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/c236d329-948e-4c5c-888d-b169435e3b84.png" id="tex_66"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/8c3f7da7-0c4f-4840-82fb-fd306cb3c161.png" id="tex_67"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/5c41eb6c-80e9-420d-94ae-b59310505202.png" id="tex_68"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/e10af6a7-78f9-4966-8112-ac12e08cbd93.png" id="tex_69"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/6ecfe4ff-96e2-41b6-b152-f82fe37b7f04.png" id="tex_70"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/6782f282-5716-4175-9db4-c640ca07a7ab.png" id="tex_71"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/5e218e88-cde2-4619-bcc2-d11de6259dd7.png" id="tex_72"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/92a74cab-a333-41b4-a24c-8035d17e57be.png" id="tex_73"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/b60920bc-625d-4e3b-a5ed-6ec98075362b.png" id="tex_74"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/fd2679eb-2c17-4016-8f72-4dbcb4e49a18.png" id="tex_75"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/61f66a6f-206e-4371-839f-a48e973a377b.png" id="tex_76"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/c0afb504-33be-4d8c-b9fd-89acb3bf8a24.png" id="tex_77"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/e5e9cd32-7cbf-46e4-943f-8ad05e4f834e.png" id="tex_78"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/310a0029-332b-4862-99c1-234aafd9daff.png" id="tex_79"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/f13364fd-a816-46cb-bd2e-49eeb9e5a956.png" id="tex_80"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/20ace6ab-f321-4fb4-ab02-eaf5a5bacc87.png" id="tex_81"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/fae9c0a4-bd29-40d0-9d00-2bd39ba18f46.png" id="tex_82"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/aba8c597-885b-4a2d-8038-81e04f6a86ba.png" id="tex_83"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/3e6707a3-6747-468b-995f-ca5e1f3b6847.png" id="tex_84"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/4a73e133-61e4-4a86-91c2-a62e800897d4.png" id="tex_85"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/5e8e5f67-83a0-4d06-aeb7-869249615336.png" id="tex_86"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/aded0f46-0451-47f8-a88d-090b3b5bce21.png" id="tex_87"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/218e6af7-1f37-4d91-8349-5dc8fd512d71.png" id="tex_88"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/9599c449-831e-4b77-992e-11794dbe3df9.png" id="tex_89"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/f79a3d1e-c9a1-4783-aa5d-aeea59e1153f.png" id="tex_90"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/111586d8-0e3e-45b1-ae44-ba62fc6b571a.png" id="tex_91"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/72949c4e-9c3d-4508-8da5-9502d6c1adb1.png" id="tex_92"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/8878a7a4-0194-4686-9154-7ce349aac4a0.png" id="tex_93"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/c46b2cae-18e8-4270-89f0-4e3787a15fcd.png" id="tex_94"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/b223c0b3-bd86-4da2-acc0-af7faa6e9bff.png" id="tex_95"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/16fb6865-9447-4196-b9e3-3eb6926ce761.png" id="tex_96"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/73c06809-90cd-4a0b-b06e-6ed860869d50.png" id="tex_97"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/ab104025-61fe-42ac-96f0-2745f4834c82.png" id="tex_98"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/5676b8b0-c6ef-431b-b79c-730bf8af03e2.png" id="tex_99"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/8ee2230e-b7d9-48c0-a7de-98d54920c418.png" id="tex_100"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/c3379513-10b4-4716-8111-b66785f86acf.png" id="tex_101"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/bd96faf1-f80e-4a27-9029-73b78294d9b3.png" id="tex_102"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/ec6a8624-2005-4d8e-bce8-9de4f5290f1e.png" id="tex_103"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/054833cf-6629-4fb4-9e80-1e1e52b8f2b0.png" id="tex_104"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/3ec7ee1a-4d36-4466-af75-3b12602e2a59.png" id="tex_105"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/002cac59-b406-4002-b664-fb7f73ccb9b1.png" id="tex_106"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/e5f1d73c-4176-4907-a938-a4f9b8676fb3.png" id="tex_107"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/68b2e8a6-0584-4884-a49a-03bab273ec08.png" id="tex_108"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/7bf7dd7c-f9cb-443a-b784-c5c2d2c706db.png" id="tex_109"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/73b194ef-6891-41a4-8faa-2826cda14176.png" id="tex_110"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/7289e332-fbf2-448a-9ed1-1b75546df62b.png" id="tex_111"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/9c458e04-707e-4041-abbd-5ab6a7f4fe64.png" id="tex_112"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/dcf480e4-4446-47e9-af04-66af39775ee0.png" id="tex_113"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/22563687-c338-4696-a0f7-6bb291fe6d33.png" id="tex_114"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/41573ffd-4f09-44bd-93bf-f8185c5010d5.png" id="tex_115"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/01ae6a8f-e85e-4cc9-b577-d1764a4383ff.png" id="tex_116"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/cdd7b646-4e6d-460a-a9ab-c37670ab62bb.png" id="tex_117"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/b0e78f07-642b-4bff-86c2-1def84027fbf.png" id="tex_118"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/49a70ecb-cd04-4a96-81be-efc4f365655a.png" id="tex_119"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/f3d51d26-8d5e-4697-9696-a851294248f4.png" id="tex_120"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Series/9c8cd2d2-88c0-4c64-b401-116e2c608131.png" id="tex_121"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a4d6a80b1850f8ba66f589735d62fd85b3f293e56c17b852ad703e8fa2935231.tres" id="tex_0"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/96f3a11605348aef89487ccec96ff4c1bd83b3d763b7c271f14e43d973e51eea.tres" id="tex_1"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/3e6a5b953ae7c2d3eb7bd131a099c155f20f79901c8e40104a35d87dd6e4cd2f.tres" id="tex_2"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f62f11730a849bfed2a282cd54160481a85f4a7ab040035b07ca5b20de79f035.tres" id="tex_3"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b96cd50478fb6338482a7cba15cf414d198a75143b18903bc2f0c2f87f1fe757.tres" id="tex_4"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c8882e86268df5171a1e258e8700892bc96fcbf2f23c0475a06e86ec6143b688.tres" id="tex_5"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/5a8e16d58684bcc01bef441dd3817c5cc75269589444d47288161be0a08a5ac3.tres" id="tex_6"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9990ca09c6b9ec8f487217f79232b88ff580bf5171c057cdb646516aa997e420.tres" id="tex_7"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/5aa36105a2845800193a37ac06f0baf58a7aa754fd98ab3f1a243718ef97834b.tres" id="tex_8"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6b2ac2424527dba2435f81df2172c71a88869ed2bec88005ae6a23465fef9ce8.tres" id="tex_9"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e4ccaf866d358a118d8e1c71d24896adc750b5410c046db5aa5dc51c4965c9d4.tres" id="tex_10"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e03d8edb62338892b17d2f56a9a0bdfc75fe9bea903936f8466efb219f00e6fa.tres" id="tex_11"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a96f3246364e1b3998e3790200972d67fa713784de4cf35b1fcad02d17f520f5.tres" id="tex_12"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9dfb3b3e9bdeb18709ea49eefeddc56296bd96a1e91c2f4d7a3fb4fa38b22921.tres" id="tex_13"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/445dde45d55251b1eee9ecf2c503c2089717b16206130fd31f74795bf0b78e94.tres" id="tex_14"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/92cc7fff075d6cb8cbeb6cb28e243ee3d6dfb3a3667e4335e3fee57c846e545f.tres" id="tex_15"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/394a23c726f421a12f4be6043f17fa245bf82e9d93146de9a9a1f2bb3461187f.tres" id="tex_16"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9139d15139b023102b75f1b586f741d8f227d9bf814798b0b2e254761e18e9ac.tres" id="tex_17"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0f372a9711d1f7dde3718a9e398a4ab5e19a34e6130677389da069065816958c.tres" id="tex_18"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c8c0f05b0d696f77d3451de3cc70dbcd2f72e0de853cb4d57e4e931a9156e0a2.tres" id="tex_19"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0516cac6deda194179f8febac373aef8366a15e6a3b4dc662e6efbe2e89d26e1.tres" id="tex_20"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a43df4a0de41415b4445d3a699fbaceaa87f6d01b06eece7815d1f53b2ef5dd7.tres" id="tex_21"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/30ccf8b07c63c371e32ffd53a26c07239d035862fc9a6981ab11b619cbd3ce36.tres" id="tex_22"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/afe5f3772198ad5d195f0f3507bcfa983c7491a4daf1c98d310c492d083be601.tres" id="tex_23"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6c3046244927906e09b3d155cd47f4cab4be8e8c68a85af369101a4f7ec1b103.tres" id="tex_24"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/8e63593642706145f04b61e50c6f3395efe7f03d1dee9313f1c6dbeb201b4717.tres" id="tex_25"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2677e2a4d1730ad645c0debc1637e9b89e4c03c42b16446eb77c3f395070bff9.tres" id="tex_26"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2d30d01a58cb79d36f945f18e84d3c7881dc3fccb4a5bb6520fa33336107892d.tres" id="tex_27"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9cb0f364c0dc12abdd021fe20b6434356b603a6d7a4011a443410f6864bb3525.tres" id="tex_28"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/519f5f88337ac038cc1de6c242bef034847afb039bdd9cacb3b560ce3a238d83.tres" id="tex_29"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9e9df58c72317001d675ce293c603691cfe96fd337ffcba11080abd9edbbd82c.tres" id="tex_30"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/dc446aa831264c8cefa286a9ab69dec8cd69df644e57c290cba069ed647ddb6b.tres" id="tex_31"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ea44da7f5527814177bd2f64dc8c64199379680e4ececed4b90f37a7a0603c2f.tres" id="tex_32"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c068c70932cdce99aae32c1ee14ee54110c08031f6b805b22636f2fc2eefc025.tres" id="tex_33"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b263aff876cd1982d316ca406949b752936f010caad7bed54daef95645953815.tres" id="tex_34"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/63bd5dbcc696cfef5ed08768ed4915c1bd0ad746a1105388c2767dff969f2f36.tres" id="tex_35"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/4bfb894724bdbb75ae0c098dd4e607f90441582884bc7832114501436c3234f6.tres" id="tex_36"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/20ec9b818feb29037255668cf8c3d2e81dbf08bca664873bfbd15f7ea505afa0.tres" id="tex_37"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/40e52e1e29c863b84fc22798fea76d745b14c6bf5fd66266420cdb611e49c191.tres" id="tex_38"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1ce525f5d9c344f0d8deb201354747bc4b2d80d0f366552271ad8aa72df2e7dd.tres" id="tex_39"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/3b40c6bccb42069bbbd7dc42d21225bc6353d968887e713aec439f1f3900ca02.tres" id="tex_40"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d254f2d58458822c5b571b0a85f31a6e314c75dd4e07cd4868d1a71dcd130a7a.tres" id="tex_41"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/444fb272499d95918e1012643f8f7bbd9c3e036d2096466db58bcd69bab54ec8.tres" id="tex_42"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9a5c573e6d6d80796795144def43c72c4c6c1d27f9df1b4d18d419117d40c450.tres" id="tex_43"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9cf2ad8ee3b39824dc657000635ed23667f4bbbb787778ffee151af9996e281b.tres" id="tex_44"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a2306adbbfd671588d1a9c2b9b3d6bdf0e175729d3d97a81da653f7e82e2e12d.tres" id="tex_45"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/5a8ac3f9932737624fffe892b9e6e60f8f73336c10a590292f2e7eef13c74db7.tres" id="tex_46"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b8a84119af0073f0296c43e01f759ea7a682b608b474e245db6e8556b4a6399c.tres" id="tex_47"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0deafcf61694971028a07e9ea9786214b0a3f884257bd5591bda5531ec9b06c4.tres" id="tex_48"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9b4095a73747029441e1ebd889eb84432e15b50c35848fbe9c7c7049ff0d2e8b.tres" id="tex_49"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/4830c7f4d67c1656e93edd07a0817b8ead84e3a588b6e8d21c2a6f9e67146db1.tres" id="tex_50"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f79e7ae97b6f38aca19f06bef8a907b7c6dd8babfe1f81bff1586ba5abd490c0.tres" id="tex_51"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a66f5e57c19b27789f84c7fede38f0d7355a76fa98e8575632a3a70a0cf811c2.tres" id="tex_52"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7261920b7a0d7751e7e1f5888e3c07e3556b3a69bae43ac332851a064d1257fb.tres" id="tex_53"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/4aa7ce72ae692088253bd490ce91f68d066bf229e2840014a9fcf347c300ee47.tres" id="tex_54"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f8b1f5273b3b0bf0ab43113a529bb602e84022196cf2e4b2f23f062f57587bfb.tres" id="tex_55"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/80f4625ebd517c19d0b6d3dbd5009a7ea4fca8a6ba00926848615e5c55171881.tres" id="tex_56"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ca41d7d8ccf86ef61c53e658d19686b075c1da23a9bd9ff654ab4dc59a7841ee.tres" id="tex_57"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/76e4242b2bf8bdd76a4376fe2655cb31e8deedc8b98c95bb0087e60c6473e02d.tres" id="tex_58"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a6063e8e7f67e5e20312ba3dc85b0370abaabd600e753d0e326e3b3ee6ca529b.tres" id="tex_59"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/eac559185f1e0e8a1569b3bba05f4136a3dec56b92e1dc12c436d0617073a6dd.tres" id="tex_60"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d81ca10e1833e537c41446182170e961c0363aa2afffc3e995676cb57ac74d97.tres" id="tex_61"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2c604ef3db4375d66f835396fbea7bfc686973d216b15814902ce149d5052dce.tres" id="tex_62"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/92438836b5700a8190b9d9f099358c783af8ec557c347622baf6376d2417e07c.tres" id="tex_63"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/463b69e1820666ecf06ce18604bab25773eaacc00d668dda9aa87303688d73e3.tres" id="tex_64"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d2ab990a7151a207841d63a72ce211cd52fbcbf724faf03ae0446a9806dcf287.tres" id="tex_65"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c13aa0cb5c4ccf076f462b6a9fcc1797e135607e3840a3cba75c918d1aba8ab1.tres" id="tex_66"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/262b91a46ba03e016e7e6d6d17fff1602d6f75c47c3cedd3a38f13d55f76ae9a.tres" id="tex_67"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/97ff3eccfccd31068a824fd6f04ae871a54b8505e81c64f550c9b4d2a587fc54.tres" id="tex_68"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2d210b7ee6cd52ff917d633140220c387ec16b4be8e0003de4bdda83b8d4a47a.tres" id="tex_69"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0f62f157a140424623c107210889d9fe939f67ddff95a8c5c3d2df399f901f12.tres" id="tex_70"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/29f62b30806986d034d2cbf523eb074a944ba3a55e574c2f221dc94e6a51ff7c.tres" id="tex_71"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/128f567aa35489a64984a4fd03c318c2626c22a53220b4be4e643cbbfac0acd3.tres" id="tex_72"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/fa44510e67d8587b7ee1b8d3fbca4cc98578b8571717917c6d88f34c5d05e08d.tres" id="tex_73"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d4f2d2cefabb58ab4409b60236e8fc28072f845ed0cfe015daa887aefb0f1906.tres" id="tex_74"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c21efdef1f37641c3b3c63ab1f4932945c15ffc7dee537a03a9eded22465ac25.tres" id="tex_75"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/fa44510e67d8587b7ee1b8d3fbca4cc98578b8571717917c6d88f34c5d05e08d.tres" id="tex_76"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/20ec9b818feb29037255668cf8c3d2e81dbf08bca664873bfbd15f7ea505afa0.tres" id="tex_77"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2ca36564ae59ec7f7d75b4c2a0e53052d75ca720ff1ceee6d2fe08e76fbb2885.tres" id="tex_78"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/87f13600e35856610d067e72641da2440e795293d562ec27ec5e58a2e94c16d4.tres" id="tex_79"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/04d59071ac2c8abda75200a20c3189f3a0c86d7a61ae2f6da3f3b3e980adc109.tres" id="tex_80"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/20ec9b818feb29037255668cf8c3d2e81dbf08bca664873bfbd15f7ea505afa0.tres" id="tex_81"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/07ef10c2c31342b303e8c9acca0d0cf52313909d4941f75b86541508f41f75b4.tres" id="tex_82"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/04d59071ac2c8abda75200a20c3189f3a0c86d7a61ae2f6da3f3b3e980adc109.tres" id="tex_83"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e4c1cbdb0319ccf606517b9845f046aad4767ed629d6a9274ffd3d7d4cce8fdd.tres" id="tex_84"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b31d9b3604e249f7bfb0b94015970225df6da68e89c05ad00b1743c973fe122d.tres" id="tex_85"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d998b540043044a02270c4c64ef84eb8304c47e4a231843f92bd268a6dec4ae5.tres" id="tex_86"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0f78ff75197d82eef52ede01473bdcf037fc822156c6ff572135059aae79dfef.tres" id="tex_87"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/22360bdb42faff9a88415f488befeccca8b8c37ffecdab9665133670e3e6875a.tres" id="tex_88"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/20ec9b818feb29037255668cf8c3d2e81dbf08bca664873bfbd15f7ea505afa0.tres" id="tex_89"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/cc92e27c3911792c605678198041ea8b6ae8c322fc763f6bce7d51b1123821fd.tres" id="tex_90"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/377cd6057edbb0d3ea199ffd9694998720a4263fe0e5d249f519d6cda9851aee.tres" id="tex_91"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/30497bfb7074367d73db4bebc9c554b9b6c81ec149db0cefd1aff73185716ac3.tres" id="tex_92"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/20ec9b818feb29037255668cf8c3d2e81dbf08bca664873bfbd15f7ea505afa0.tres" id="tex_93"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f6e4de3af94692fe265d842ee7614ebd3254a6f5433f39d7c2dbe996a2fcbfd5.tres" id="tex_94"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/383173bbca2f8b70409d09dd566c79638ef21917a332332170a872798fffe178.tres" id="tex_95"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d487708e6f8bb0cd4d0acd33e2998472c6af42a869063df0539c8e95b4ff1e5e.tres" id="tex_96"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c73790650cc40f1689b35c097c0a4abda7c86bf338b46ef81bf71273dfc7a373.tres" id="tex_97"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e6582f50eb5aa4c05eaa373a60e1052a2d8fdd99878e5f934bb6da9b4d2ccd1f.tres" id="tex_98"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1b449676d5c77208b20fba32d704f47daa89ab14b2c611f5d1b4418ce0a35aa1.tres" id="tex_99"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0b1341933b6fa3a204221126e52869ba789335d7eb78349f47abcd340095626b.tres" id="tex_100"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c56b329b64ed7442dbcd09de10e01a5a9f3c5f7179fe0dafb5242d58bf381fb2.tres" id="tex_101"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/471988596099ccf8aedec407300e7df79e91f7a5d64cba01937387495cf4e263.tres" id="tex_102"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b9062a2f714b92770e654921ab9946c0d7332ea43b2438c632849cc95771064c.tres" id="tex_103"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/24ec13bedaf74aa5bc17ce65b6edc72cd7b76cede5a1ea29f00d5eb694c7ac77.tres" id="tex_104"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/19bcf0d8d41f3b0219cb68b617eb78f8aa8a0bcd5b869a9b15281db0e7abdd26.tres" id="tex_105"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d07e734633d1d4589052b8d42b311680cb3887059e820c94fae58ca50192226e.tres" id="tex_106"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ebd2f61be4f569328f894c1983e6ca2fe4a393b69de6bf440f555a3d6e69fb2c.tres" id="tex_107"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/781a6200d6fb682cb857efd9752ad7e62a79e42926bc732150dff000c461c2a7.tres" id="tex_108"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1dd447c4f5ed30a1f3c2ea04205f8c9ae33f2d55352cc9c636aa55bf9c307aac.tres" id="tex_109"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/416d78ac7339b79576923fdd9c6436d71bd1430ac393da0f5d9bdbe61d466a27.tres" id="tex_110"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/fa852efb2660e32cefe6f269dc9bda5c7b63397f06c116a39863b0cdc925e30f.tres" id="tex_111"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/6e1690cf7d6020985dc1ae40bf697d81955453b033f0f482b862baea4134cb9f.tres" id="tex_112"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2c623b577e4f335a077f6b8dd60715b1585e402935d1e9efa0495bf93171438c.tres" id="tex_113"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/74b347e9ece2db3b4e6fd9be5047de5070d1b00f99a50265819a57eaf1d80a5c.tres" id="tex_114"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/97beaa9c38040c5edd9d15e63cdb79b6e7b317e89646d82918fc66d0b83e2c84.tres" id="tex_115"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/dfc760cf5740d78239c33202f8b12018f9388231ffa75933a16bebcce209cc8d.tres" id="tex_116"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ada409a862db656373a1ef1f3420da81d6f22e94de0d08390ac9d774c777740a.tres" id="tex_117"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ab65a5f08678a85cb64d5b8104db1ef79bb525a79487d0358c5c03bd989bee4a.tres" id="tex_118"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ceb177fcc403a27ef383ecfc8bb646441ffd11122c460bd8439390f48d0280f9.tres" id="tex_119"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/81b42a6af55175bedbf763efa1e71c4d12538a3dd2eb081f4557a3c79f97e565.tres" id="tex_120"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/3a50122ca0911f3d371e4c8c9738d7852914f534b1deca70ac000741efbb254b.tres" id="tex_121"]
 
 [ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
 
@@ -261,6 +261,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameBadge1" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -271,6 +272,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameBadge2" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -281,6 +283,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameBadge3" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -291,6 +294,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameBadge4" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -301,6 +305,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameBadge5" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -311,6 +316,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameBadge6" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -321,6 +327,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameStar0" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -331,6 +338,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameStar1" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -341,6 +349,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameResultTitle0" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -351,6 +360,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameResultTitle1" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -361,6 +371,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameResultTitle2" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -371,6 +382,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameResultTitle3" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -381,6 +393,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameResultTitle4" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -391,6 +404,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameResultFace0" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -401,6 +415,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameResultFace1" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -411,6 +426,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement1" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -421,6 +437,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement2" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -431,6 +448,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement3" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -441,6 +459,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement4" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -451,6 +470,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement5" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -461,6 +481,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement6" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -471,6 +492,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement7" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -481,6 +503,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement8" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -491,6 +514,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement9" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -501,6 +525,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement10" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -511,6 +536,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement11" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -521,6 +547,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement12" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -531,6 +558,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement13" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -541,6 +569,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement14" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -551,6 +580,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement15" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -561,6 +591,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement16" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -571,6 +602,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement17" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -581,6 +613,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement18" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -591,6 +624,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement19" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -601,6 +635,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement20" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -611,6 +646,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameElement21" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -621,6 +657,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="FrameAllTypes" type="TextureRect" parent="Frames"]
 layout_mode = 0
@@ -631,6 +668,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="MainPage" type="Control" parent="."]
 layout_mode = 0
@@ -649,6 +687,7 @@ texture = ExtResource("tex_37")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="title" type="TextureRect" parent="MainPage"]
 layout_mode = 0
@@ -660,6 +699,7 @@ texture = ExtResource("tex_38")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Diwen" type="TextureRect" parent="MainPage"]
 layout_mode = 0
@@ -671,6 +711,7 @@ texture = ExtResource("tex_39")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="infoBg" type="TextureRect" parent="MainPage"]
 layout_mode = 0
@@ -682,6 +723,7 @@ texture = ExtResource("tex_40")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="SeasonCaption" type="Label" parent="MainPage"]
 layout_mode = 0
@@ -837,6 +879,7 @@ texture = ExtResource("tex_41")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="JoinNotice" type="Label" parent="MainPage"]
 layout_mode = 0
@@ -916,6 +959,7 @@ texture = ExtResource("tex_42")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="UpdateNotice" type="RichTextLabel" parent="MainPage"]
 layout_mode = 0
@@ -946,6 +990,7 @@ texture = ExtResource("tex_43")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="attr0" type="TextureRect" parent="MainPage"]
 layout_mode = 0
@@ -958,6 +1003,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="attrBg1" type="TextureRect" parent="MainPage"]
 layout_mode = 0
@@ -969,6 +1015,7 @@ texture = ExtResource("tex_43")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="attr1" type="TextureRect" parent="MainPage"]
 layout_mode = 0
@@ -981,6 +1028,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="attrBg2" type="TextureRect" parent="MainPage"]
 layout_mode = 0
@@ -992,6 +1040,7 @@ texture = ExtResource("tex_43")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="attr2" type="TextureRect" parent="MainPage"]
 layout_mode = 0
@@ -1004,6 +1053,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="achieveIcon" type="TextureRect" parent="MainPage"]
 layout_mode = 0
@@ -1015,6 +1065,7 @@ texture = ExtResource("tex_0")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="AchieveName002" type="Label" parent="MainPage"]
 layout_mode = 0
@@ -1094,6 +1145,7 @@ texture = ExtResource("tex_7")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="star1" type="TextureRect" parent="MainPage/achieveStar"]
 layout_mode = 0
@@ -1105,6 +1157,7 @@ texture = ExtResource("tex_7")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="star2" type="TextureRect" parent="MainPage/achieveStar"]
 layout_mode = 0
@@ -1116,6 +1169,7 @@ texture = ExtResource("tex_7")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="star3" type="TextureRect" parent="MainPage/achieveStar"]
 layout_mode = 0
@@ -1127,6 +1181,7 @@ texture = ExtResource("tex_7")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="StarOverflow" type="Control" parent="MainPage"]
 layout_mode = 0
@@ -1147,6 +1202,7 @@ texture = ExtResource("tex_8")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Count" type="Label" parent="MainPage/StarOverflow"]
 layout_mode = 0
@@ -1182,6 +1238,7 @@ value = 0.0
 mouse_filter = 0
 metadata/source_prefab = "prefabs/series_1600/SeriesMainView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMainView\", 57]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_under", "texture_progress")
 
 [node name="IntegralValue" type="Label" parent="MainPage"]
 layout_mode = 0
@@ -1211,6 +1268,7 @@ texture = ExtResource("tex_46")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 0
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="tips" type="Control" parent="MainPage"]
 layout_mode = 0
@@ -1233,6 +1291,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_prefab = "prefabs/series_1600/SeriesMainView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMainView\", 20]]"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="tipsDes" type="Label" parent="MainPage/tips"]
 layout_mode = 0
@@ -1268,6 +1327,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMainView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMainView\", 16]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="MainPage/btnFind"]
 layout_mode = 0
@@ -1283,6 +1343,7 @@ offset_bottom = 84
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnStart" type="TextureButton" parent="MainPage"]
 layout_mode = 0
@@ -1298,6 +1359,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMainView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMainView\", 17]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="MainPage/btnStart"]
 layout_mode = 0
@@ -1313,6 +1375,7 @@ offset_bottom = 84
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="MatchCaption" type="Label" parent="MainPage"]
 layout_mode = 0
@@ -1398,6 +1461,7 @@ texture = ExtResource("tex_50")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Flower" type="TextureRect" parent="MainPage/PetList/PetSlot0"]
 layout_mode = 0
@@ -1409,6 +1473,7 @@ texture = ExtResource("tex_51")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Portrait" type="Control" parent="MainPage/PetList/PetSlot0"]
 layout_mode = 0
@@ -1441,6 +1506,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Level" type="Label" parent="MainPage/PetList/PetSlot0"]
 layout_mode = 0
@@ -1478,6 +1544,7 @@ texture = ExtResource("tex_50")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Flower" type="TextureRect" parent="MainPage/PetList/PetSlot1"]
 layout_mode = 0
@@ -1489,6 +1556,7 @@ texture = ExtResource("tex_51")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Portrait" type="Control" parent="MainPage/PetList/PetSlot1"]
 layout_mode = 0
@@ -1521,6 +1589,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Level" type="Label" parent="MainPage/PetList/PetSlot1"]
 layout_mode = 0
@@ -1558,6 +1627,7 @@ texture = ExtResource("tex_50")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Flower" type="TextureRect" parent="MainPage/PetList/PetSlot2"]
 layout_mode = 0
@@ -1569,6 +1639,7 @@ texture = ExtResource("tex_51")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Portrait" type="Control" parent="MainPage/PetList/PetSlot2"]
 layout_mode = 0
@@ -1601,6 +1672,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Level" type="Label" parent="MainPage/PetList/PetSlot2"]
 layout_mode = 0
@@ -1638,6 +1710,7 @@ texture = ExtResource("tex_50")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Flower" type="TextureRect" parent="MainPage/PetList/PetSlot3"]
 layout_mode = 0
@@ -1649,6 +1722,7 @@ texture = ExtResource("tex_51")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Portrait" type="Control" parent="MainPage/PetList/PetSlot3"]
 layout_mode = 0
@@ -1681,6 +1755,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Level" type="Label" parent="MainPage/PetList/PetSlot3"]
 layout_mode = 0
@@ -1718,6 +1793,7 @@ texture = ExtResource("tex_50")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Flower" type="TextureRect" parent="MainPage/PetList/PetSlot4"]
 layout_mode = 0
@@ -1729,6 +1805,7 @@ texture = ExtResource("tex_51")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Portrait" type="Control" parent="MainPage/PetList/PetSlot4"]
 layout_mode = 0
@@ -1761,6 +1838,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Level" type="Label" parent="MainPage/PetList/PetSlot4"]
 layout_mode = 0
@@ -1798,6 +1876,7 @@ texture = ExtResource("tex_50")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Flower" type="TextureRect" parent="MainPage/PetList/PetSlot5"]
 layout_mode = 0
@@ -1809,6 +1888,7 @@ texture = ExtResource("tex_51")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Portrait" type="Control" parent="MainPage/PetList/PetSlot5"]
 layout_mode = 0
@@ -1841,6 +1921,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Level" type="Label" parent="MainPage/PetList/PetSlot5"]
 layout_mode = 0
@@ -1894,6 +1975,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMainView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMainView\", 15]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="MainPage/btnTab_3"]
 layout_mode = 0
@@ -1909,6 +1991,7 @@ offset_bottom = 95
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnTab_2" type="TextureButton" parent="MainPage"]
 layout_mode = 0
@@ -1924,6 +2007,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMainView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMainView\", 14]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="MainPage/btnTab_2"]
 layout_mode = 0
@@ -1939,6 +2023,7 @@ offset_bottom = 96
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnTab_4" type="TextureButton" parent="MainPage"]
 layout_mode = 0
@@ -1954,6 +2039,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMainView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMainView\", 12]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="MainPage/btnTab_4"]
 layout_mode = 0
@@ -1969,6 +2055,7 @@ offset_bottom = 96
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnTab_1" type="TextureButton" parent="MainPage"]
 layout_mode = 0
@@ -1984,6 +2071,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMainView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMainView\", 13]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="MainPage/btnTab_1"]
 layout_mode = 0
@@ -1999,6 +2087,7 @@ offset_bottom = 96
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnSpiritStorage" type="TextureButton" parent="MainPage"]
 layout_mode = 0
@@ -2014,6 +2103,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMainView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMainView\", 10]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="MainPage/btnSpiritStorage"]
 layout_mode = 0
@@ -2029,6 +2119,7 @@ offset_bottom = 80
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="recoveryButton" type="TextureButton" parent="MainPage"]
 layout_mode = 0
@@ -2044,6 +2135,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMainView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMainView\", 11]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="MainPage/recoveryButton"]
 layout_mode = 0
@@ -2059,6 +2151,7 @@ offset_bottom = 75
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ruleButton" type="TextureButton" parent="MainPage"]
 layout_mode = 0
@@ -2074,6 +2167,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMainView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMainView\", 28]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="MainPage/ruleButton"]
 layout_mode = 0
@@ -2089,6 +2183,7 @@ offset_bottom = 55
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="closeButton" type="TextureButton" parent="MainPage"]
 layout_mode = 0
@@ -2104,6 +2199,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMainView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMainView\", 27]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="MainPage/closeButton"]
 layout_mode = 0
@@ -2119,6 +2215,7 @@ offset_bottom = 109
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="MatchingPopup" type="Control" parent="."]
 layout_mode = 0
@@ -2138,6 +2235,7 @@ texture = ExtResource("tex_61")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="innerRect" type="TextureRect" parent="MatchingPopup"]
 layout_mode = 0
@@ -2149,6 +2247,7 @@ texture = ExtResource("tex_62")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="title" type="TextureRect" parent="MatchingPopup"]
 layout_mode = 0
@@ -2160,6 +2259,7 @@ texture = ExtResource("tex_63")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="label1" type="Label" parent="MatchingPopup"]
 layout_mode = 0
@@ -2211,6 +2311,7 @@ texture = ExtResource("tex_64")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="label2" type="Label" parent="MatchingPopup"]
 layout_mode = 0
@@ -2266,6 +2367,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMatchingPopUpView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMatchingPopUpView\", 3]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="MatchingPopup/btnQuitMatching"]
 layout_mode = 0
@@ -2281,6 +2383,7 @@ offset_bottom = 60
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnClose" type="TextureButton" parent="MatchingPopup"]
 layout_mode = 0
@@ -2296,6 +2399,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMatchingPopUpView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMatchingPopUpView\", 4]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="MatchingPopup/btnClose"]
 layout_mode = 0
@@ -2311,6 +2415,7 @@ offset_bottom = 109
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="MatchingClock" type="Control" parent="MatchingPopup"]
 layout_mode = 0
@@ -2331,6 +2436,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 pivot_offset = Vector2(13.5, 17.0)
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="node2" type="TextureRect" parent="MatchingPopup/MatchingClock"]
 layout_mode = 0
@@ -2343,6 +2449,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 pivot_offset = Vector2(17.5, 15.0)
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="node3" type="TextureRect" parent="MatchingPopup/MatchingClock"]
 layout_mode = 0
@@ -2355,6 +2462,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 pivot_offset = Vector2(11.5, 17.0)
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="node4" type="TextureRect" parent="MatchingPopup/MatchingClock"]
 layout_mode = 0
@@ -2367,6 +2475,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 pivot_offset = Vector2(12.0, 17.5)
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="node5" type="TextureRect" parent="MatchingPopup/MatchingClock"]
 layout_mode = 0
@@ -2379,6 +2488,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 pivot_offset = Vector2(15.5, 15.0)
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="node6" type="TextureRect" parent="MatchingPopup/MatchingClock"]
 layout_mode = 0
@@ -2391,6 +2501,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 pivot_offset = Vector2(15.5, 14.5)
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="node7" type="TextureRect" parent="MatchingPopup/MatchingClock"]
 layout_mode = 0
@@ -2403,6 +2514,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 pivot_offset = Vector2(15.5, 14.5)
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="MatchingPulse" type="AnimationPlayer" parent="MatchingPopup"]
 libraries = {&"": SubResource("matching_library")}
@@ -2428,6 +2540,7 @@ texture = ExtResource("tex_73")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="closeButton" type="TextureButton" parent="IntroducePage"]
 layout_mode = 0
@@ -2443,6 +2556,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesIntroduceView"
 metadata/source_path = "[[\"prefabs/series_1600/ui/SeriesIntroduceView\", 4]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="IntroducePage/closeButton"]
 layout_mode = 0
@@ -2458,6 +2572,7 @@ offset_bottom = 109
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RulesScroll" type="ScrollContainer" parent="IntroducePage"]
 layout_mode = 0
@@ -2995,6 +3110,7 @@ texture = ExtResource("tex_74")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="PageLabel" type="Label" parent="IntroducePage/RulesPager"]
 layout_mode = 0
@@ -3034,6 +3150,7 @@ texture = ExtResource("tex_75")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="txtTitle" type="Label" parent="BansPage"]
 layout_mode = 0
@@ -3136,6 +3253,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesBansRuleView"
 metadata/source_path = "[[\"prefabs/series_1600/ui/SeriesBansRuleView\", 3]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="BansPage/closeButton"]
 layout_mode = 0
@@ -3151,6 +3269,7 @@ offset_bottom = 109
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="MutualSpPage" type="Control" parent="."]
 layout_mode = 0
@@ -3170,6 +3289,7 @@ texture = ExtResource("tex_76")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Header" type="RichTextLabel" parent="MutualSpPage"]
 layout_mode = 0
@@ -3223,6 +3343,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesMutualSpView"
 metadata/source_path = "[[\"prefabs/series_1600/ui/SeriesMutualSpView\", 12]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="MutualSpPage/closeButton"]
 layout_mode = 0
@@ -3238,6 +3359,7 @@ offset_bottom = 109
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RewardRulePage" type="Control" parent="."]
 layout_mode = 0
@@ -3256,6 +3378,7 @@ texture = ExtResource("tex_77")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="title" type="TextureRect" parent="RewardRulePage"]
 layout_mode = 0
@@ -3267,6 +3390,7 @@ texture = ExtResource("tex_78")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="二级控件底" type="TextureRect" parent="RewardRulePage"]
 layout_mode = 0
@@ -3280,6 +3404,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesRewardIntroduceView"
 metadata/source_path = "[[\"prefabs/series_1600/ui/SeriesRewardIntroduceView\", 35]]"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="一级控件底" type="TextureRect" parent="RewardRulePage"]
 layout_mode = 0
@@ -3293,6 +3418,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesRewardIntroduceView"
 metadata/source_path = "[[\"prefabs/series_1600/ui/SeriesRewardIntroduceView\", 36]]"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="duanweiBg" type="Label" parent="RewardRulePage"]
 layout_mode = 0
@@ -3888,6 +4014,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesRewardIntroduceView"
 metadata/source_path = "[[\"prefabs/series_1600/ui/SeriesRewardIntroduceView\", 5]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="RewardRulePage/closeButton"]
 layout_mode = 0
@@ -3903,6 +4030,7 @@ offset_bottom = 109
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ruleButton" type="TextureButton" parent="RewardRulePage"]
 layout_mode = 0
@@ -3918,6 +4046,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesRewardIntroduceView"
 metadata/source_path = "[[\"prefabs/series_1600/ui/SeriesRewardIntroduceView\", 6]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="RewardRulePage/ruleButton"]
 layout_mode = 0
@@ -3933,6 +4062,7 @@ offset_bottom = 55
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RankPage" type="Control" parent="."]
 layout_mode = 0
@@ -3951,6 +4081,7 @@ texture = ExtResource("tex_81")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="boxBg" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -3962,6 +4093,7 @@ texture = ExtResource("tex_82")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="barBg" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -3973,6 +4105,7 @@ texture = ExtResource("tex_83")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="title" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -3984,6 +4117,7 @@ texture = ExtResource("tex_84")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="rankLableBg" type="Label" parent="RankPage"]
 layout_mode = 0
@@ -4959,6 +5093,7 @@ texture = ExtResource("tex_85")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="tag" type="Label" parent="RankPage/SelfRow"]
 layout_mode = 0
@@ -5090,6 +5225,7 @@ texture = ExtResource("tex_74")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 1
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RankThumb" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -5101,6 +5237,7 @@ texture = ExtResource("tex_86")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 1
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RankLabel" type="Label" parent="RankPage"]
 layout_mode = 0
@@ -5137,6 +5274,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/node/page"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesRankView\", 4], [\"prefabs/series_1600/node/page\", 6]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="RankPage/RankPrev"]
 layout_mode = 0
@@ -5152,6 +5290,7 @@ offset_bottom = 81
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RankNext" type="TextureButton" parent="RankPage"]
 layout_mode = 0
@@ -5168,6 +5307,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/node/page"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesRankView\", 4], [\"prefabs/series_1600/node/page\", 5]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="RankPage/RankNext"]
 layout_mode = 0
@@ -5183,6 +5323,7 @@ offset_bottom = 81
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ruleButton" type="TextureButton" parent="RankPage"]
 layout_mode = 0
@@ -5198,6 +5339,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesRankView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesRankView\", 10]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="RankPage/ruleButton"]
 layout_mode = 0
@@ -5213,6 +5355,7 @@ offset_bottom = 55
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="closeButton" type="TextureButton" parent="RankPage"]
 layout_mode = 0
@@ -5228,6 +5371,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesRankView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesRankView\", 11]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="RankPage/closeButton"]
 layout_mode = 0
@@ -5243,6 +5387,7 @@ offset_bottom = 109
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RecordPage" type="Control" parent="."]
 layout_mode = 0
@@ -5261,6 +5406,7 @@ texture = ExtResource("tex_89")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="title" type="TextureRect" parent="RecordPage"]
 layout_mode = 0
@@ -5272,6 +5418,7 @@ texture = ExtResource("tex_90")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Header" type="Label" parent="RecordPage"]
 layout_mode = 0
@@ -5311,6 +5458,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon0" type="TextureRect" parent="RecordPage/Record0"]
 layout_mode = 0
@@ -5333,6 +5481,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon1" type="TextureRect" parent="RecordPage/Record0"]
 layout_mode = 0
@@ -5355,6 +5504,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon2" type="TextureRect" parent="RecordPage/Record0"]
 layout_mode = 0
@@ -5377,6 +5527,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon3" type="TextureRect" parent="RecordPage/Record0"]
 layout_mode = 0
@@ -5399,6 +5550,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon4" type="TextureRect" parent="RecordPage/Record0"]
 layout_mode = 0
@@ -5421,6 +5573,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon5" type="TextureRect" parent="RecordPage/Record0"]
 layout_mode = 0
@@ -5443,6 +5596,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon0" type="TextureRect" parent="RecordPage/Record0"]
 layout_mode = 0
@@ -5465,6 +5619,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon1" type="TextureRect" parent="RecordPage/Record0"]
 layout_mode = 0
@@ -5487,6 +5642,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon2" type="TextureRect" parent="RecordPage/Record0"]
 layout_mode = 0
@@ -5509,6 +5665,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon3" type="TextureRect" parent="RecordPage/Record0"]
 layout_mode = 0
@@ -5531,6 +5688,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon4" type="TextureRect" parent="RecordPage/Record0"]
 layout_mode = 0
@@ -5553,6 +5711,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon5" type="TextureRect" parent="RecordPage/Record0"]
 layout_mode = 0
@@ -5695,6 +5854,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon0" type="TextureRect" parent="RecordPage/Record1"]
 layout_mode = 0
@@ -5717,6 +5877,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon1" type="TextureRect" parent="RecordPage/Record1"]
 layout_mode = 0
@@ -5739,6 +5900,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon2" type="TextureRect" parent="RecordPage/Record1"]
 layout_mode = 0
@@ -5761,6 +5923,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon3" type="TextureRect" parent="RecordPage/Record1"]
 layout_mode = 0
@@ -5783,6 +5946,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon4" type="TextureRect" parent="RecordPage/Record1"]
 layout_mode = 0
@@ -5805,6 +5969,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon5" type="TextureRect" parent="RecordPage/Record1"]
 layout_mode = 0
@@ -5827,6 +5992,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon0" type="TextureRect" parent="RecordPage/Record1"]
 layout_mode = 0
@@ -5849,6 +6015,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon1" type="TextureRect" parent="RecordPage/Record1"]
 layout_mode = 0
@@ -5871,6 +6038,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon2" type="TextureRect" parent="RecordPage/Record1"]
 layout_mode = 0
@@ -5893,6 +6061,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon3" type="TextureRect" parent="RecordPage/Record1"]
 layout_mode = 0
@@ -5915,6 +6084,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon4" type="TextureRect" parent="RecordPage/Record1"]
 layout_mode = 0
@@ -5937,6 +6107,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon5" type="TextureRect" parent="RecordPage/Record1"]
 layout_mode = 0
@@ -6079,6 +6250,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon0" type="TextureRect" parent="RecordPage/Record2"]
 layout_mode = 0
@@ -6101,6 +6273,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon1" type="TextureRect" parent="RecordPage/Record2"]
 layout_mode = 0
@@ -6123,6 +6296,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon2" type="TextureRect" parent="RecordPage/Record2"]
 layout_mode = 0
@@ -6145,6 +6319,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon3" type="TextureRect" parent="RecordPage/Record2"]
 layout_mode = 0
@@ -6167,6 +6342,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon4" type="TextureRect" parent="RecordPage/Record2"]
 layout_mode = 0
@@ -6189,6 +6365,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon5" type="TextureRect" parent="RecordPage/Record2"]
 layout_mode = 0
@@ -6211,6 +6388,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon0" type="TextureRect" parent="RecordPage/Record2"]
 layout_mode = 0
@@ -6233,6 +6411,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon1" type="TextureRect" parent="RecordPage/Record2"]
 layout_mode = 0
@@ -6255,6 +6434,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon2" type="TextureRect" parent="RecordPage/Record2"]
 layout_mode = 0
@@ -6277,6 +6457,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon3" type="TextureRect" parent="RecordPage/Record2"]
 layout_mode = 0
@@ -6299,6 +6480,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon4" type="TextureRect" parent="RecordPage/Record2"]
 layout_mode = 0
@@ -6321,6 +6503,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon5" type="TextureRect" parent="RecordPage/Record2"]
 layout_mode = 0
@@ -6463,6 +6646,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon0" type="TextureRect" parent="RecordPage/Record3"]
 layout_mode = 0
@@ -6485,6 +6669,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon1" type="TextureRect" parent="RecordPage/Record3"]
 layout_mode = 0
@@ -6507,6 +6692,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon2" type="TextureRect" parent="RecordPage/Record3"]
 layout_mode = 0
@@ -6529,6 +6715,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon3" type="TextureRect" parent="RecordPage/Record3"]
 layout_mode = 0
@@ -6551,6 +6738,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon4" type="TextureRect" parent="RecordPage/Record3"]
 layout_mode = 0
@@ -6573,6 +6761,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon5" type="TextureRect" parent="RecordPage/Record3"]
 layout_mode = 0
@@ -6595,6 +6784,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon0" type="TextureRect" parent="RecordPage/Record3"]
 layout_mode = 0
@@ -6617,6 +6807,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon1" type="TextureRect" parent="RecordPage/Record3"]
 layout_mode = 0
@@ -6639,6 +6830,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon2" type="TextureRect" parent="RecordPage/Record3"]
 layout_mode = 0
@@ -6661,6 +6853,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon3" type="TextureRect" parent="RecordPage/Record3"]
 layout_mode = 0
@@ -6683,6 +6876,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon4" type="TextureRect" parent="RecordPage/Record3"]
 layout_mode = 0
@@ -6705,6 +6899,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon5" type="TextureRect" parent="RecordPage/Record3"]
 layout_mode = 0
@@ -6847,6 +7042,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon0" type="TextureRect" parent="RecordPage/Record4"]
 layout_mode = 0
@@ -6869,6 +7065,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon1" type="TextureRect" parent="RecordPage/Record4"]
 layout_mode = 0
@@ -6891,6 +7088,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon2" type="TextureRect" parent="RecordPage/Record4"]
 layout_mode = 0
@@ -6913,6 +7111,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon3" type="TextureRect" parent="RecordPage/Record4"]
 layout_mode = 0
@@ -6935,6 +7134,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon4" type="TextureRect" parent="RecordPage/Record4"]
 layout_mode = 0
@@ -6957,6 +7157,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon5" type="TextureRect" parent="RecordPage/Record4"]
 layout_mode = 0
@@ -6979,6 +7180,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon0" type="TextureRect" parent="RecordPage/Record4"]
 layout_mode = 0
@@ -7001,6 +7203,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon1" type="TextureRect" parent="RecordPage/Record4"]
 layout_mode = 0
@@ -7023,6 +7226,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon2" type="TextureRect" parent="RecordPage/Record4"]
 layout_mode = 0
@@ -7045,6 +7249,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon3" type="TextureRect" parent="RecordPage/Record4"]
 layout_mode = 0
@@ -7067,6 +7272,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon4" type="TextureRect" parent="RecordPage/Record4"]
 layout_mode = 0
@@ -7089,6 +7295,7 @@ texture = ExtResource("tex_91")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RivalIcon5" type="TextureRect" parent="RecordPage/Record4"]
 layout_mode = 0
@@ -7224,6 +7431,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RecordTrack" type="TextureRect" parent="RecordPage"]
 layout_mode = 0
@@ -7235,6 +7443,7 @@ texture = ExtResource("tex_74")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 1
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RecordThumb" type="TextureRect" parent="RecordPage"]
 layout_mode = 0
@@ -7246,6 +7455,7 @@ texture = ExtResource("tex_86")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 1
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RecordLabel" type="Label" parent="RecordPage"]
 layout_mode = 0
@@ -7282,6 +7492,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/node/page"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMatchInfoView\", 2], [\"prefabs/series_1600/node/page\", 6]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="RecordPage/RecordPrev"]
 layout_mode = 0
@@ -7297,6 +7508,7 @@ offset_bottom = 81
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RecordNext" type="TextureButton" parent="RecordPage"]
 layout_mode = 0
@@ -7313,6 +7525,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/node/page"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMatchInfoView\", 2], [\"prefabs/series_1600/node/page\", 5]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="RecordPage/RecordNext"]
 layout_mode = 0
@@ -7328,6 +7541,7 @@ offset_bottom = 81
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ruleButton" type="TextureButton" parent="RecordPage"]
 layout_mode = 0
@@ -7343,6 +7557,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMatchInfoView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMatchInfoView\", 10]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="RecordPage/ruleButton"]
 layout_mode = 0
@@ -7358,6 +7573,7 @@ offset_bottom = 55
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="closeButton" type="TextureButton" parent="RecordPage"]
 layout_mode = 0
@@ -7373,6 +7589,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesMatchInfoView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesMatchInfoView\", 11]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="RecordPage/closeButton"]
 layout_mode = 0
@@ -7388,6 +7605,7 @@ offset_bottom = 109
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangePage" type="Control" parent="."]
 layout_mode = 0
@@ -7406,6 +7624,7 @@ texture = ExtResource("tex_93")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="tabBg" type="TextureRect" parent="ExchangePage"]
 layout_mode = 0
@@ -7417,6 +7636,7 @@ texture = ExtResource("tex_94")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="attrBg" type="TextureRect" parent="ExchangePage"]
 layout_mode = 0
@@ -7428,6 +7648,7 @@ texture = ExtResource("tex_95")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="title" type="TextureRect" parent="ExchangePage"]
 layout_mode = 0
@@ -7439,6 +7660,7 @@ texture = ExtResource("tex_96")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="badge" type="TextureRect" parent="ExchangePage"]
 layout_mode = 0
@@ -7450,6 +7672,7 @@ texture = ExtResource("tex_97")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Tab0" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -7463,6 +7686,7 @@ stretch_mode = 0
 script = ExtResource("button")
 metadata/source_prefab = "prefabs/series_1600/SeriesExchangeShopView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 7]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/Tab0"]
 layout_mode = 0
@@ -7478,6 +7702,7 @@ offset_bottom = 51
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TabSelected0" type="TextureRect" parent="ExchangePage"]
 layout_mode = 0
@@ -7490,6 +7715,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = true
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Tab1" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -7503,6 +7729,7 @@ stretch_mode = 0
 script = ExtResource("button")
 metadata/source_prefab = "prefabs/series_1600/SeriesExchangeShopView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 8]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/Tab1"]
 layout_mode = 0
@@ -7518,6 +7745,7 @@ offset_bottom = 51
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TabSelected1" type="TextureRect" parent="ExchangePage"]
 layout_mode = 0
@@ -7530,6 +7758,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="PetTypes" type="Control" parent="ExchangePage"]
 layout_mode = 0
@@ -7554,6 +7783,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 19], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type0"]
 layout_mode = 0
@@ -7569,6 +7799,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type0/ButtonContent"]
 layout_mode = 0
@@ -7581,6 +7812,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type0/ButtonContent"]
 layout_mode = 0
@@ -7592,6 +7824,7 @@ texture = ExtResource("tex_36")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Type1" type="TextureButton" parent="ExchangePage/PetTypes"]
 layout_mode = 0
@@ -7608,6 +7841,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 21], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type1"]
 layout_mode = 0
@@ -7623,6 +7857,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type1/ButtonContent"]
 layout_mode = 0
@@ -7635,6 +7870,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type1/ButtonContent"]
 layout_mode = 0
@@ -7661,6 +7897,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 23], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type2"]
 layout_mode = 0
@@ -7676,6 +7913,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type2/ButtonContent"]
 layout_mode = 0
@@ -7688,6 +7926,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type2/ButtonContent"]
 layout_mode = 0
@@ -7714,6 +7953,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 25], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type3"]
 layout_mode = 0
@@ -7729,6 +7969,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type3/ButtonContent"]
 layout_mode = 0
@@ -7741,6 +7982,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type3/ButtonContent"]
 layout_mode = 0
@@ -7767,6 +8009,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 27], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type4"]
 layout_mode = 0
@@ -7782,6 +8025,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type4/ButtonContent"]
 layout_mode = 0
@@ -7794,6 +8038,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type4/ButtonContent"]
 layout_mode = 0
@@ -7820,6 +8065,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 29], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type5"]
 layout_mode = 0
@@ -7835,6 +8081,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type5/ButtonContent"]
 layout_mode = 0
@@ -7847,6 +8094,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type5/ButtonContent"]
 layout_mode = 0
@@ -7873,6 +8121,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 31], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type6"]
 layout_mode = 0
@@ -7888,6 +8137,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type6/ButtonContent"]
 layout_mode = 0
@@ -7900,6 +8150,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type6/ButtonContent"]
 layout_mode = 0
@@ -7926,6 +8177,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 33], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type7"]
 layout_mode = 0
@@ -7941,6 +8193,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type7/ButtonContent"]
 layout_mode = 0
@@ -7953,6 +8206,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type7/ButtonContent"]
 layout_mode = 0
@@ -7979,6 +8233,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 35], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type8"]
 layout_mode = 0
@@ -7994,6 +8249,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type8/ButtonContent"]
 layout_mode = 0
@@ -8006,6 +8262,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type8/ButtonContent"]
 layout_mode = 0
@@ -8032,6 +8289,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 37], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type9"]
 layout_mode = 0
@@ -8047,6 +8305,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type9/ButtonContent"]
 layout_mode = 0
@@ -8059,6 +8318,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type9/ButtonContent"]
 layout_mode = 0
@@ -8085,6 +8345,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 39], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type10"]
 layout_mode = 0
@@ -8100,6 +8361,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type10/ButtonContent"]
 layout_mode = 0
@@ -8112,6 +8374,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type10/ButtonContent"]
 layout_mode = 0
@@ -8138,6 +8401,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 41], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type11"]
 layout_mode = 0
@@ -8153,6 +8417,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type11/ButtonContent"]
 layout_mode = 0
@@ -8165,6 +8430,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type11/ButtonContent"]
 layout_mode = 0
@@ -8191,6 +8457,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 43], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type12"]
 layout_mode = 0
@@ -8206,6 +8473,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type12/ButtonContent"]
 layout_mode = 0
@@ -8218,6 +8486,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type12/ButtonContent"]
 layout_mode = 0
@@ -8244,6 +8513,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 45], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type13"]
 layout_mode = 0
@@ -8259,6 +8529,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type13/ButtonContent"]
 layout_mode = 0
@@ -8271,6 +8542,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type13/ButtonContent"]
 layout_mode = 0
@@ -8297,6 +8569,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/ui/SeriesPetTypeItem"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 47], [\"prefabs/series_1600/ui/SeriesPetTypeItem\", 1]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/PetTypes/Type14"]
 layout_mode = 0
@@ -8312,6 +8585,7 @@ offset_bottom = 78
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Selected" type="TextureRect" parent="ExchangePage/PetTypes/Type14/ButtonContent"]
 layout_mode = 0
@@ -8324,6 +8598,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="ExchangePage/PetTypes/Type14/ButtonContent"]
 layout_mode = 0
@@ -8350,6 +8625,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/SeriesExchangeShopView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 49]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/btnTopLeft"]
 layout_mode = 0
@@ -8365,6 +8641,7 @@ offset_bottom = 69
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnTopRight" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -8381,6 +8658,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/SeriesExchangeShopView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 50]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/btnTopRight"]
 layout_mode = 0
@@ -8396,6 +8674,7 @@ offset_bottom = 69
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="exchangeBtn" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -8411,6 +8690,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesExchangeShopView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 10]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/exchangeBtn"]
 layout_mode = 0
@@ -8426,6 +8706,7 @@ offset_bottom = 70
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnExchangeScore" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -8441,6 +8722,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesExchangeShopView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 14]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/btnExchangeScore"]
 layout_mode = 0
@@ -8456,6 +8738,7 @@ offset_bottom = 55
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="MarkCaption" type="Label" parent="ExchangePage"]
 layout_mode = 0
@@ -8534,6 +8817,7 @@ texture = ExtResource("tex_107")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="SelectedFrame" type="TextureRect" parent="ExchangePage/Offer0/ButtonContent"]
 layout_mode = 0
@@ -8546,6 +8830,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Name" type="Label" parent="ExchangePage/Offer0/ButtonContent"]
 layout_mode = 0
@@ -8616,6 +8901,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Offer1" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -8654,6 +8940,7 @@ texture = ExtResource("tex_107")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="SelectedFrame" type="TextureRect" parent="ExchangePage/Offer1/ButtonContent"]
 layout_mode = 0
@@ -8666,6 +8953,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Name" type="Label" parent="ExchangePage/Offer1/ButtonContent"]
 layout_mode = 0
@@ -8736,6 +9024,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Offer2" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -8774,6 +9063,7 @@ texture = ExtResource("tex_107")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="SelectedFrame" type="TextureRect" parent="ExchangePage/Offer2/ButtonContent"]
 layout_mode = 0
@@ -8786,6 +9076,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Name" type="Label" parent="ExchangePage/Offer2/ButtonContent"]
 layout_mode = 0
@@ -8856,6 +9147,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Offer3" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -8894,6 +9186,7 @@ texture = ExtResource("tex_107")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="SelectedFrame" type="TextureRect" parent="ExchangePage/Offer3/ButtonContent"]
 layout_mode = 0
@@ -8906,6 +9199,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Name" type="Label" parent="ExchangePage/Offer3/ButtonContent"]
 layout_mode = 0
@@ -8976,6 +9270,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Offer4" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -9014,6 +9309,7 @@ texture = ExtResource("tex_107")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="SelectedFrame" type="TextureRect" parent="ExchangePage/Offer4/ButtonContent"]
 layout_mode = 0
@@ -9026,6 +9322,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Name" type="Label" parent="ExchangePage/Offer4/ButtonContent"]
 layout_mode = 0
@@ -9096,6 +9393,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Offer5" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -9134,6 +9432,7 @@ texture = ExtResource("tex_107")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="SelectedFrame" type="TextureRect" parent="ExchangePage/Offer5/ButtonContent"]
 layout_mode = 0
@@ -9146,6 +9445,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Name" type="Label" parent="ExchangePage/Offer5/ButtonContent"]
 layout_mode = 0
@@ -9216,6 +9516,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Offer6" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -9254,6 +9555,7 @@ texture = ExtResource("tex_107")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="SelectedFrame" type="TextureRect" parent="ExchangePage/Offer6/ButtonContent"]
 layout_mode = 0
@@ -9266,6 +9568,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Name" type="Label" parent="ExchangePage/Offer6/ButtonContent"]
 layout_mode = 0
@@ -9336,6 +9639,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Offer7" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -9374,6 +9678,7 @@ texture = ExtResource("tex_107")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="SelectedFrame" type="TextureRect" parent="ExchangePage/Offer7/ButtonContent"]
 layout_mode = 0
@@ -9386,6 +9691,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Name" type="Label" parent="ExchangePage/Offer7/ButtonContent"]
 layout_mode = 0
@@ -9456,6 +9762,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Offer8" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -9494,6 +9801,7 @@ texture = ExtResource("tex_107")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="SelectedFrame" type="TextureRect" parent="ExchangePage/Offer8/ButtonContent"]
 layout_mode = 0
@@ -9506,6 +9814,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Name" type="Label" parent="ExchangePage/Offer8/ButtonContent"]
 layout_mode = 0
@@ -9576,6 +9885,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Offer9" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -9614,6 +9924,7 @@ texture = ExtResource("tex_107")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="SelectedFrame" type="TextureRect" parent="ExchangePage/Offer9/ButtonContent"]
 layout_mode = 0
@@ -9626,6 +9937,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Name" type="Label" parent="ExchangePage/Offer9/ButtonContent"]
 layout_mode = 0
@@ -9696,6 +10008,7 @@ expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeTrack" type="TextureRect" parent="ExchangePage"]
 layout_mode = 0
@@ -9707,6 +10020,7 @@ texture = ExtResource("tex_74")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 1
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeThumb" type="TextureRect" parent="ExchangePage"]
 layout_mode = 0
@@ -9718,6 +10032,7 @@ texture = ExtResource("tex_86")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 1
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeLabel" type="Label" parent="ExchangePage"]
 layout_mode = 0
@@ -9754,6 +10069,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/node/page"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 6], [\"prefabs/series_1600/node/page\", 6]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/ExchangePrev"]
 layout_mode = 0
@@ -9769,6 +10085,7 @@ offset_bottom = 81
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeNext" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -9785,6 +10102,7 @@ duration = 0.1
 hit_uses_full_rect = true
 metadata/source_prefab = "prefabs/series_1600/node/page"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 6], [\"prefabs/series_1600/node/page\", 5]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/ExchangeNext"]
 layout_mode = 0
@@ -9800,6 +10118,7 @@ offset_bottom = 81
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ruleButton" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -9815,6 +10134,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesExchangeShopView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 15]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/ruleButton"]
 layout_mode = 0
@@ -9830,6 +10150,7 @@ offset_bottom = 55
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="closeButton" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -9845,6 +10166,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesExchangeShopView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesExchangeShopView\", 16]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/closeButton"]
 layout_mode = 0
@@ -9860,6 +10182,7 @@ offset_bottom = 109
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="SeasonRewardPage" type="Control" parent="."]
 layout_mode = 0
@@ -9879,6 +10202,7 @@ texture = ExtResource("tex_61")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="innerRect" type="TextureRect" parent="SeasonRewardPage"]
 layout_mode = 0
@@ -9890,6 +10214,7 @@ texture = ExtResource("tex_62")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="title" type="TextureRect" parent="SeasonRewardPage"]
 layout_mode = 0
@@ -9901,6 +10226,7 @@ texture = ExtResource("tex_110")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CurrentCaption" type="Label" parent="SeasonRewardPage"]
 layout_mode = 0
@@ -10020,6 +10346,7 @@ texture = ExtResource("tex_111")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="SeasonRewardPage/Reward0"]
 layout_mode = 0
@@ -10066,6 +10393,7 @@ texture = ExtResource("tex_111")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="SeasonRewardPage/Reward1"]
 layout_mode = 0
@@ -10112,6 +10440,7 @@ texture = ExtResource("tex_111")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="SeasonRewardPage/Reward2"]
 layout_mode = 0
@@ -10158,6 +10487,7 @@ texture = ExtResource("tex_111")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="SeasonRewardPage/Reward3"]
 layout_mode = 0
@@ -10204,6 +10534,7 @@ texture = ExtResource("tex_111")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="SeasonRewardPage/Reward4"]
 layout_mode = 0
@@ -10250,6 +10581,7 @@ texture = ExtResource("tex_111")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Icon" type="TextureRect" parent="SeasonRewardPage/Reward5"]
 layout_mode = 0
@@ -10292,6 +10624,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesCanGetRewardView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesCanGetRewardView\", 10]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="SeasonRewardPage/btnSureCanGetReward"]
 layout_mode = 0
@@ -10307,6 +10640,7 @@ offset_bottom = 60
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnClose" type="TextureButton" parent="SeasonRewardPage"]
 layout_mode = 0
@@ -10322,6 +10656,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesCanGetRewardView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesCanGetRewardView\", 11]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="SeasonRewardPage/btnClose"]
 layout_mode = 0
@@ -10337,6 +10672,7 @@ offset_bottom = 109
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ResultPage" type="Control" parent="."]
 layout_mode = 0
@@ -10356,6 +10692,7 @@ texture = ExtResource("tex_61")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="innerRect" type="TextureRect" parent="ResultPage"]
 layout_mode = 0
@@ -10367,6 +10704,7 @@ texture = ExtResource("tex_62")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ResultFace" type="TextureRect" parent="ResultPage"]
 layout_mode = 0
@@ -10378,6 +10716,7 @@ texture = ExtResource("tex_13")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ResultTxt" type="TextureRect" parent="ResultPage"]
 layout_mode = 0
@@ -10389,6 +10728,7 @@ texture = ExtResource("tex_9")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ScoreIcon" type="TextureRect" parent="ResultPage"]
 layout_mode = 0
@@ -10400,6 +10740,7 @@ texture = ExtResource("tex_46")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ScoreValue" type="Label" parent="ResultPage"]
 layout_mode = 0
@@ -10467,6 +10808,7 @@ texture = ExtResource("tex_113")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="NormalLeftIcon" type="TextureRect" parent="ResultPage/NormalResult"]
 layout_mode = 0
@@ -10478,6 +10820,7 @@ texture = ExtResource("tex_0")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="NormalLeftName" type="Label" parent="ResultPage/NormalResult"]
 layout_mode = 0
@@ -10537,6 +10880,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star1" type="TextureRect" parent="ResultPage/NormalResult/NormalLeftStars"]
 layout_mode = 0
@@ -10548,6 +10892,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star2" type="TextureRect" parent="ResultPage/NormalResult/NormalLeftStars"]
 layout_mode = 0
@@ -10559,6 +10904,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star3" type="TextureRect" parent="ResultPage/NormalResult/NormalLeftStars"]
 layout_mode = 0
@@ -10570,6 +10916,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="NormalLeftOverflow" type="Control" parent="ResultPage/NormalResult"]
 layout_mode = 0
@@ -10590,6 +10937,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Count" type="Label" parent="ResultPage/NormalResult/NormalLeftOverflow"]
 layout_mode = 0
@@ -10619,6 +10967,7 @@ texture = ExtResource("tex_113")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="NormalRightIcon" type="TextureRect" parent="ResultPage/NormalResult"]
 layout_mode = 0
@@ -10630,6 +10979,7 @@ texture = ExtResource("tex_0")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="NormalRightName" type="Label" parent="ResultPage/NormalResult"]
 layout_mode = 0
@@ -10689,6 +11039,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star1" type="TextureRect" parent="ResultPage/NormalResult/NormalRightStars"]
 layout_mode = 0
@@ -10700,6 +11051,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star2" type="TextureRect" parent="ResultPage/NormalResult/NormalRightStars"]
 layout_mode = 0
@@ -10711,6 +11063,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star3" type="TextureRect" parent="ResultPage/NormalResult/NormalRightStars"]
 layout_mode = 0
@@ -10722,6 +11075,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="NormalRightOverflow" type="Control" parent="ResultPage/NormalResult"]
 layout_mode = 0
@@ -10742,6 +11096,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Count" type="Label" parent="ResultPage/NormalResult/NormalRightOverflow"]
 layout_mode = 0
@@ -10771,6 +11126,7 @@ texture = ExtResource("tex_115")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Message" type="Label" parent="ResultPage/NormalResult"]
 layout_mode = 0
@@ -10802,6 +11158,7 @@ texture = ExtResource("tex_113")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ProtectLeftIcon" type="TextureRect" parent="ResultPage/ProtectResult"]
 layout_mode = 0
@@ -10813,6 +11170,7 @@ texture = ExtResource("tex_0")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ProtectLeftName" type="Label" parent="ResultPage/ProtectResult"]
 layout_mode = 0
@@ -10872,6 +11230,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star1" type="TextureRect" parent="ResultPage/ProtectResult/ProtectLeftStars"]
 layout_mode = 0
@@ -10883,6 +11242,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star2" type="TextureRect" parent="ResultPage/ProtectResult/ProtectLeftStars"]
 layout_mode = 0
@@ -10894,6 +11254,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star3" type="TextureRect" parent="ResultPage/ProtectResult/ProtectLeftStars"]
 layout_mode = 0
@@ -10905,6 +11266,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ProtectLeftOverflow" type="Control" parent="ResultPage/ProtectResult"]
 layout_mode = 0
@@ -10925,6 +11287,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Count" type="Label" parent="ResultPage/ProtectResult/ProtectLeftOverflow"]
 layout_mode = 0
@@ -10954,6 +11317,7 @@ texture = ExtResource("tex_113")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ProtectShieldIcon" type="TextureRect" parent="ResultPage/ProtectResult"]
 layout_mode = 0
@@ -10965,6 +11329,7 @@ texture = ExtResource("tex_116")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ProtectShieldText" type="TextureRect" parent="ResultPage/ProtectResult"]
 layout_mode = 0
@@ -10976,6 +11341,7 @@ texture = ExtResource("tex_117")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ShieldLeftBg" type="TextureRect" parent="ResultPage/ShieldResult"]
 layout_mode = 0
@@ -10987,6 +11353,7 @@ texture = ExtResource("tex_113")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ShieldLeftIcon" type="TextureRect" parent="ResultPage/ShieldResult"]
 layout_mode = 0
@@ -10998,6 +11365,7 @@ texture = ExtResource("tex_0")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ShieldLeftName" type="Label" parent="ResultPage/ShieldResult"]
 layout_mode = 0
@@ -11057,6 +11425,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star1" type="TextureRect" parent="ResultPage/ShieldResult/ShieldLeftStars"]
 layout_mode = 0
@@ -11068,6 +11437,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star2" type="TextureRect" parent="ResultPage/ShieldResult/ShieldLeftStars"]
 layout_mode = 0
@@ -11079,6 +11449,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star3" type="TextureRect" parent="ResultPage/ShieldResult/ShieldLeftStars"]
 layout_mode = 0
@@ -11090,6 +11461,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ShieldLeftOverflow" type="Control" parent="ResultPage/ShieldResult"]
 layout_mode = 0
@@ -11110,6 +11482,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Count" type="Label" parent="ResultPage/ShieldResult/ShieldLeftOverflow"]
 layout_mode = 0
@@ -11167,6 +11540,7 @@ texture = ExtResource("tex_118")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ProgressFill" type="TextureRect" parent="ResultPage/GradingResult"]
 layout_mode = 0
@@ -11178,6 +11552,7 @@ texture = ExtResource("tex_119")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ProgressBorder" type="TextureRect" parent="ResultPage/GradingResult"]
 layout_mode = 0
@@ -11189,6 +11564,7 @@ texture = ExtResource("tex_120")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="GradingLeftBg" type="TextureRect" parent="ResultPage/GradingResult"]
 layout_mode = 0
@@ -11200,6 +11576,7 @@ texture = ExtResource("tex_113")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="GradingLeftIcon" type="TextureRect" parent="ResultPage/GradingResult"]
 layout_mode = 0
@@ -11211,6 +11588,7 @@ texture = ExtResource("tex_0")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="GradingLeftName" type="Label" parent="ResultPage/GradingResult"]
 layout_mode = 0
@@ -11270,6 +11648,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star1" type="TextureRect" parent="ResultPage/GradingResult/GradingLeftStars"]
 layout_mode = 0
@@ -11281,6 +11660,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star2" type="TextureRect" parent="ResultPage/GradingResult/GradingLeftStars"]
 layout_mode = 0
@@ -11292,6 +11672,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Star3" type="TextureRect" parent="ResultPage/GradingResult/GradingLeftStars"]
 layout_mode = 0
@@ -11303,6 +11684,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="GradingLeftOverflow" type="Control" parent="ResultPage/GradingResult"]
 layout_mode = 0
@@ -11323,6 +11705,7 @@ texture = ExtResource("tex_114")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="Count" type="Label" parent="ResultPage/GradingResult/GradingLeftOverflow"]
 layout_mode = 0
@@ -11396,6 +11779,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesResultView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesResultView\", 46]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ResultPage/btnSure"]
 layout_mode = 0
@@ -11411,6 +11795,7 @@ offset_bottom = 60
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnClose" type="TextureButton" parent="ResultPage"]
 layout_mode = 0
@@ -11426,6 +11811,7 @@ press_scale = 1.2
 duration = 0.1
 metadata/source_prefab = "prefabs/series_1600/SeriesResultView"
 metadata/source_path = "[[\"prefabs/series_1600/SeriesResultView\", 45]]"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="ResultPage/btnClose"]
 layout_mode = 0
@@ -11441,6 +11827,7 @@ offset_bottom = 109
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeConfirmation" parent="." instance=ExtResource("alert_dialog")]
 visible = false

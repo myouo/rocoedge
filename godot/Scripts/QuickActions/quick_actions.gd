@@ -6,6 +6,7 @@ class_name RocoEdgeQuickActions
 signal appearance_changed(dark: bool)
 signal appearance_requested
 signal settings_requested
+signal inspector_requested(action: RocoEdgeMobileQuickActions.InspectorAction)
 signal input_blocked_changed(blocked: bool)
 signal runtime_logs_requested
 signal local_replay_requested
@@ -22,7 +23,6 @@ var _mobile_dark := false
 enum Section { ALL, MAINTENANCE, TRAVEL, ACCOUNT, RECOVERY, HP_DRAIN, PP_DRAIN, TOOLS }
 enum HpMode { SINGLE, PAIR }
 enum Pointer { NONE, MOUSE, TOUCH }
-enum RecoveryMethod { OFF, AUTO, VIP, HOSPITAL, MONEY }
 const DRAG_THRESHOLD := 8.0
 
 # 场景投影与绘制协作对象。节点引用全部在 `_view` 里，协调器不直接持有控件名。
@@ -52,6 +52,8 @@ var _identity := 0
 # 恢复流程用它避免刷新覆盖刚改过的选择。偏好只有端口那一份，这里不再留副本。
 var _restoring_choices := false
 var _recovery_restored := false
+var _hp_drain_submission_pending := false
+var _runtime_failure: RocoEdgeRuntimeError = null
 
 # 独占输入观察（业务弹窗、控制设置捕获）以及第二块捕获面板。
 var _input_gate := RocoEdgeQuickActionsInputGate.new()
@@ -66,6 +68,8 @@ var _previous_focus: WeakRef
 
 # 物理屏幕上的悬浮几何与快捷键。
 var _overlay := RocoEdgeQuickActionsOverlayLayout.new()
+var _mobile_profile: RocoEdgeMobileLayoutProfile = RocoEdgeMobileLayoutProfile.default_profile()
+var _floating_entry_enabled := true
 var _keycode := KEY_F2
 var _fit_tree: SceneTree
 
@@ -123,8 +127,8 @@ func _ready() -> void:
 	_view.pet_choice.item_selected.connect(_on_hp_pet_changed)
 	_view.skill_choice.item_selected.connect(_select_skill)
 	_view.target_pp.value_changed.connect(func(_value: float) -> void: _update_actions(); _remember_pp())
-	_view.hp_button.pressed.connect(_run_maintenance.bind(0))
-	_view.pp_button.pressed.connect(_run_maintenance.bind(1))
+	_view.hp_button.pressed.connect(_run_maintenance.bind(RocoEdgePetMaintenance.HP))
+	_view.pp_button.pressed.connect(_run_maintenance.bind(RocoEdgePetMaintenance.PP))
 	if _view.cancel_maintenance != null: _view.cancel_maintenance.pressed.connect(_cancel_running_maintenance)
 	if _view.store_all != null: _view.store_all.pressed.connect(_store_all)
 	if _view.recover_all != null: _view.recover_all.pressed.connect(_recover_all)
@@ -136,6 +140,7 @@ func _ready() -> void:
 	if _preparation != null:
 		_bind_preparation()
 	_fit()
+	RocoEdgeTextSampling.enable_window_popups(self)
 
 
 ## 分区过滤表：每个分区只列出它要显示的动作控件。这里保存的是节点引用而不是
@@ -176,6 +181,7 @@ func _build_section_groups() -> Array[RocoEdgeQuickActionsSceneBindings.SectionG
 func bind(port: RocoEdgeQuickActionsPort) -> void:
 	_applied_snapshot = null
 	_refresh_again = false
+	_hp_drain_submission_pending = false
 	_binding.disconnect_all()
 	_cancel_interaction()
 	# An adapter is single-bind: replacing it detaches the old host observations. The
@@ -221,7 +227,7 @@ func bind(port: RocoEdgeQuickActionsPort) -> void:
 		_binding.connect_to(_port, &"quick_action_completed", _action_completed)
 		_binding.connect_to(_port, &"session_command_failed", _session_failed)
 		_binding.connect_to(_port, &"control_settings_changed", _apply_preferences)
-		_binding.connect_to(_port, &"control_settings_failed", _show_failure)
+		_binding.connect_to(_port, &"control_settings_failed", _show_runtime_failure)
 		var settings := _port.control_settings()
 		if settings != null: _apply_preferences(settings)
 	if _port != null:
@@ -279,13 +285,16 @@ func _refresh_account() -> void:
 		_cancel_interaction()
 		_identity = identity
 		_maintenance.reset()
+		_hp_drain_submission_pending = false
 		_view.status.text = ""
 		if _mobile != null: _mobile.reset_for_account_change()
 		if _preparation != null: _preparation.reset_for_account_change()
 		_view.hp_mode.select(0)
 		_recovery_restored = false
 		_report_preference_error()
-	if not embedded: visible = true if uses_mobile_surface() else identity > 0
+	if _port == null and _expanded:
+		_cancel_interaction()
+	if not embedded: visible = _port != null and (_floating_entry_enabled or _expanded) and (true if uses_mobile_surface() else identity > 0)
 	elif _port == null: visible = false
 	_sync_priority()
 	_update_actions()
@@ -299,7 +308,9 @@ func _apply_preferences(settings: RocoEdgeControlSettings) -> void:
 		return
 	_overlay.height = value.relative_height()
 	_keycode = value.physical_keycode()
+	_runtime_failure = null
 	_view.status.text = ""
+	_view.status.tooltip_text = ""
 	_view.status.visible = false
 	if _view.hint != null: _view.hint.text = "%s 展开 / 收起 · 拖动入口调整位置" % OS.get_keycode_string(_keycode)
 	_view.entry.tooltip_text = "点击展开或收起，沿左侧拖动" if _mobile != null else "快捷操作（%s）· 点击展开，沿左边拖动" % OS.get_keycode_string(_keycode)
@@ -307,6 +318,7 @@ func _apply_preferences(settings: RocoEdgeControlSettings) -> void:
 
 
 func _show_failure(message: String) -> void:
+	_runtime_failure = null
 	_view.status.text = message
 	_view.status.tooltip_text = message
 	_view.status.visible = not dashboard and not message.is_empty()
@@ -350,8 +362,6 @@ func _retire_unfocused_interaction() -> void:
 		for selector: OptionButton in _view.selectors: selector.get_popup().hide()
 		if _preparation != null: _preparation.retire_input()
 		_cancel_pointer()
-		_menu_touches.clear()
-		_dismiss_mouse = false
 	else: _cancel_interaction()
 
 
@@ -388,11 +398,9 @@ func _on_viewport_resize() -> void:
 
 func _cancel_interaction() -> void:
 	if _mobile != null: _mobile.close_dialogs()
+	if _preparation != null: _preparation.close_dialogs()
 	close(false)
 	_cancel_pointer()
-	_menu_touches.clear()
-	_dismiss_mouse = false
-	_update_blocked()
 
 
 func blocks_input() -> bool:
@@ -402,6 +410,10 @@ func blocks_input() -> bool:
 func back() -> bool:
 	if not is_visible_in_tree():
 		return false
+	if _preparation != null and _preparation.blocks_input():
+		_preparation.close_dialogs()
+		_update_blocked()
+		return true
 	if not _expanded and _pointer == Pointer.NONE and not (_mobile != null and _mobile.blocks_input()):
 		return false
 	cancel_interaction()
@@ -412,13 +424,27 @@ func cancel_interaction() -> void:
 	_cancel_interaction()
 
 
+func _retire_inline_popups() -> void:
+	for selector: OptionButton in _view.selectors:
+		selector.get_popup().hide()
+	if _preparation != null:
+		_preparation.retire_input()
+	_cancel_pointer()
+
+
 func _open_runtime_logs() -> void:
-	cancel_interaction()
+	if dashboard:
+		_retire_inline_popups()
+	else:
+		cancel_interaction()
 	runtime_logs_requested.emit()
 
 
 func _open_local_replay() -> void:
-	cancel_interaction()
+	if dashboard:
+		_retire_inline_popups()
+	else:
+		cancel_interaction()
 	local_replay_requested.emit()
 
 
@@ -528,6 +554,22 @@ func open() -> void:
 	_query_actions()
 
 
+## Opens the touch-friendly mobile QuickActions sheet directly on a specific
+## module even while the floating capsule is hidden (e.g., launched from the
+## ultra-wide CompanionPanel). Closing restores the hidden-capsule state cleanly.
+func open_mobile_module(module: int) -> void:
+	if embedded or _priority_active(): return
+	if not visible:
+		visible = true
+	open()
+	if _expanded and _mobile != null:
+		var target_module := RocoEdgeMobileQuickActions.Module.MORE if _identity <= 0 else module
+		_mobile.select_module(target_module)
+		_mobile.focus_module()
+	if not _floating_entry_enabled:
+		_view.entry.visible = false
+
+
 func close(restore_focus := true) -> void:
 	if not is_node_ready(): return
 	if dashboard:
@@ -544,7 +586,9 @@ func close(restore_focus := true) -> void:
 	_view.menu.visible = false
 	_view.shield.visible = false
 	_view.entry.set_pressed_no_signal(false)
-	_view.entry.visible = not embedded
+	_view.entry.visible = _floating_entry_enabled and not embedded
+	if not embedded and not _floating_entry_enabled:
+		visible = false
 	for selector in _view.selectors:
 		selector.get_popup().hide()
 	if owned_focus:
@@ -560,7 +604,7 @@ func close(restore_focus := true) -> void:
 func _update_blocked() -> void:
 	var task_running: bool = _port != null and _port.quick_actions_running()
 	_view.shield.visible = not embedded and (_expanded or task_running) and not _exclusive_priority_active()
-	var blocked := (_mobile != null and _mobile.blocks_input()) or task_running or (not embedded and (_expanded or _pointer != Pointer.NONE or not _menu_touches.is_empty() or _dismiss_mouse))
+	var blocked := (_mobile != null and _mobile.blocks_input()) or (_preparation != null and _preparation.blocks_input()) or task_running or (not embedded and (_expanded or _pointer != Pointer.NONE or not _menu_touches.is_empty() or _dismiss_mouse))
 	if blocked != _blocked:
 		_blocked = blocked
 		input_blocked_changed.emit(blocked)
@@ -587,6 +631,27 @@ func _screen_rect() -> Rect2:
 	return get_global_transform_with_canvas().affine_inverse() * get_viewport().get_visible_rect()
 
 
+func set_mobile_layout_profile(profile: RocoEdgeMobileLayoutProfile) -> void:
+	var next := profile if profile != null else RocoEdgeMobileLayoutProfile.default_profile()
+	if _mobile_profile.equals(next): return
+	_mobile_profile = next
+	if is_node_ready(): _fit()
+
+
+## Hide the capsule only while the current layout provides another tools entry.
+func set_floating_entry_enabled(enabled: bool) -> void:
+	if _floating_entry_enabled == enabled: return
+	_floating_entry_enabled = enabled
+	if not enabled:
+		close(false)
+		_cancel_pointer()
+	if not embedded:
+		var identity_visible := _port != null and (true if uses_mobile_surface() else _identity > 0)
+		visible = _floating_entry_enabled and identity_visible
+	if is_node_ready():
+		_fit()
+
+
 func _fit() -> void:
 	if not is_node_ready() or not is_inside_tree(): return
 	if embedded:
@@ -605,16 +670,9 @@ func _fit() -> void:
 	if stretch.x <= 0 or stretch.y <= 0: return
 	var screen := _screen_rect()
 	if not screen.has_area(): return
-	# The entry is a screen overlay, not part of the authored battle page. Use the
-	# whole physical window: safe-area insets and edge margins leave a gap on long
-	# phones, while the entry is meant to sit on the real screen edge.
 	var pixels := Rect2(screen.position * stretch, screen.size * stretch)
-	var density := 1.0
-	if OS.has_feature("android"):
-		# Physical window pixels differ from Android touch units on dense screens.
-		var dpi := DisplayServer.screen_get_dpi()
-		if dpi > 0: density = clampf(float(dpi) / 160.0, 1.0, 3.0)
-	_overlay.configure(pixels, density, stretch)
+	var metrics := _mobile_profile.resolve_metrics(pixels)
+	_overlay.configure(metrics.safe_rect_px, metrics.density, stretch)
 	_layout_overlay()
 
 
@@ -624,13 +682,15 @@ func _set_overlay_bounds(pixels: Rect2, density := 1.0) -> void:
 
 
 func _layout_overlay() -> void:
-	# The entry is pinned to the physical screen; the popup keeps a margin so its
-	# rounded panel and touch targets stay clear of the physical edges.
+	# The entry is pinned to the physical screen; when launched without a
+	# floating entry (from the ultra-wide companion card), center the popup.
+	_overlay.centered = not _floating_entry_enabled
 	var placement := _overlay.placement(_expanded, _view.menu.get_combined_minimum_size())
 	_view.entry.scale = placement.entry_scale
 	_view.entry.size = RocoEdgeQuickActionsOverlayLayout.ENTRY_SIZE
-	_view.entry.visible = placement.entry_visible
+	_view.entry.visible = _floating_entry_enabled and placement.entry_visible
 	_view.entry.position = placement.entry_position
+	_view.entry.modulate.a = 1.0 if (_expanded or _dragging or _view.entry.has_focus()) else 0.78
 	_view.menu.scale = placement.menu_scale
 	# The VBox/ScrollContainer owns the wrapped feedback's width. Assigning its
 	# child width here fights the scrollbar's layout and requeues minimum sizes.
@@ -666,6 +726,8 @@ func _move_pointer(point: Vector2) -> void:
 	var origin := _overlay.window_pixels.position.y
 	var y := clampf(_press_entry_y + pixel_point.y - _press_point.y, origin, origin + _overlay.travel())
 	_overlay.drag_to(y)
+	if absf(pixel_point.x - _press_point.x) >= RocoEdgeQuickActionsOverlayLayout.ENTRY_SIZE.x * _overlay.density * 1.5:
+		_overlay.snap_side_for_pixel_x(pixel_point.x)
 	_layout_overlay()
 
 
@@ -707,14 +769,36 @@ func _cancel_pointer() -> void:
 	_pointer = Pointer.NONE
 	_touch_index = -1
 	_dragging = false
+	# Retiring the gesture also retires its dismiss bookkeeping; leaving it
+	# behind would keep blocks_input() true after the overlay is gone.
+	_dismiss_mouse = false
+	_menu_touches.clear()
 	if _view.entry != null: _view.entry.set_pressed_no_signal(_expanded)
 	_update_blocked()
+
+
+## The release that dismissed a hidden-capsule sheet still belongs to this
+## overlay. While it is pending, the root must keep consuming pointer events even
+## though close() already hid it.
+func _pointer_state_pending() -> bool:
+	return _pointer != Pointer.NONE or _dismiss_mouse or not _menu_touches.is_empty()
 
 
 func _input(event: InputEvent) -> void:
 	if _preparation != null and _preparation.blocks_input(): return
 	if _mobile != null and _mobile.blocks_input(): return
-	if embedded or not is_visible_in_tree(): return
+	if embedded: return
+	if not is_visible_in_tree():
+		# A hidden-capsule sheet closes on the dismissing pointer press, which
+		# hides this root. The matching release (and the native touch paired with
+		# an emulated mouse press) must still reach the overlay so it is consumed
+		# instead of pressing the control underneath, and so the dismiss
+		# bookkeeping — and the input gate it holds — retires. Node input does
+		# not depend on CanvasItem visibility.
+		if not _pointer_state_pending(): return
+		_dispatch_pointer(event)
+		_update_blocked()
+		return
 	if RocoEdgeTextContextMenu.is_open_in_window(get_window()): return
 	_sync_priority()
 	if _exclusive_priority_active(): return
@@ -723,13 +807,17 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		_handle_key(event)
 		return
+	_dispatch_pointer(event)
+	_update_blocked()
+
+
+func _dispatch_pointer(event: InputEvent) -> void:
 	if event is InputEventMouse:
 		_handle_mouse(event)
 	elif event is InputEventScreenTouch:
 		_handle_touch(event)
 	elif event is InputEventScreenDrag:
 		_handle_drag(event)
-	_update_blocked()
 
 
 func _handle_key(event: InputEventKey) -> void:
@@ -774,8 +862,19 @@ func _handle_mouse(event: InputEventMouse) -> void:
 	if _pointer == Pointer.TOUCH:
 		get_viewport().set_input_as_handled()
 		return
+	if _dismiss_mouse:
+		# The dismissing gesture owns every pointer event until its release, even
+		# if the pointer slides onto the capsule before lifting: consuming it here
+		# retires the dismiss state instead of stranding it (and its input block).
+		get_viewport().set_input_as_handled()
+		if event is InputEventMouseButton and not event.pressed:
+			_dismiss_mouse = false
+			_update_blocked()
+		return
 	# Native touch is handled once below; Godot's emulated mouse must not toggle again.
-	if event.device == InputEvent.DEVICE_ID_EMULATION and _in_control(_view.entry, event.position):
+	# The guard only applies while the capsule that owns the native touch is shown:
+	# a hidden capsule has no native counterpart to defer to.
+	if event.device == InputEvent.DEVICE_ID_EMULATION and _view.entry.visible and _in_control(_view.entry, event.position):
 		get_viewport().set_input_as_handled()
 		return
 	if _pointer == Pointer.MOUSE:
@@ -783,14 +882,13 @@ func _handle_mouse(event: InputEventMouse) -> void:
 		if event is InputEventMouseMotion: _move_pointer(event.position)
 		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed: _end_pointer(event.position)
 		return
-	if _dismiss_mouse:
+	if event is InputEventMouseButton and event.pressed and not is_visible_in_tree() and _pointer_state_pending():
+		# A hidden overlay is still retiring a dismissal; its remaining press
+		# belongs to the dismissed surface, not to the control it was covering.
 		get_viewport().set_input_as_handled()
-		if event is InputEventMouseButton and not event.pressed:
-			_dismiss_mouse = false
-			_update_blocked()
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if _in_control(_view.entry, event.position):
+		if _view.entry.visible and _in_control(_view.entry, event.position):
 			_begin_pointer(Pointer.MOUSE, -1, event.position)
 			get_viewport().set_input_as_handled()
 		elif _expanded and not _in_control(_view.menu, event.position):
@@ -814,7 +912,16 @@ func _handle_touch(event: InputEventScreenTouch) -> void:
 		_menu_touches.erase(event.index)
 		if not _expanded: get_viewport().set_input_as_handled()
 		_update_blocked()
-	elif event.pressed and _in_control(_view.entry, event.position) and _pointer == Pointer.NONE:
+	elif event.pressed and (_dismiss_mouse or not is_visible_in_tree()):
+		# The emulated mouse that dismissed the sheet is dispatched just before
+		# its native touch. While that dismissal is retiring, the overlay owns
+		# the rest of the gesture; consume it here instead of pressing the
+		# control the dismissed sheet was covering. A visible, expanded sheet
+		# still handles second-finger presses through the normal branch below.
+		if not event.index in _menu_touches: _menu_touches.append(event.index)
+		get_viewport().set_input_as_handled()
+		_update_blocked()
+	elif event.pressed and _view.entry.visible and _in_control(_view.entry, event.position) and _pointer == Pointer.NONE:
 		_begin_pointer(Pointer.TOUCH, event.index, event.position)
 		get_viewport().set_input_as_handled()
 	elif _expanded:
@@ -893,7 +1000,7 @@ func _combat_blocks_refresh() -> bool:
 	# A replacement read has not certified an idle state yet, even if the old projection is empty.
 	if _port.pending_operation(RocoEdgeRequestOperation.COMBAT_REFRESH): return true
 	var current: RocoEdgeCombatReadSnapshot = _port.combat_snapshot()
-	return current != null and RocoEdgeCombatClient.phase_is_active(current.status().phase().kind())
+	return current != null and current.status().phase().is_active()
 
 
 func _on_combat_state_changed() -> void:
@@ -949,9 +1056,9 @@ func _apply_actions() -> void:
 		var previous := _maintenance.selected_pet()
 		_maintenance.set_pets(state.pets())
 		_select_pet(_presenter.render_pets(_maintenance.pets(), previous))
-		var method: int = state.recovery_method()
-		_view.recovery.set_pressed_no_signal(method != RecoveryMethod.OFF)
-		if method != RecoveryMethod.OFF: _view.recovery_method.select(_view.recovery_method.get_item_index(method))
+		var method: int = RocoEdgeQuickActionsRules.recovery_method_choice(state.recovery_method())
+		_view.recovery.set_pressed_no_signal(method != RocoEdgeQuickRecoveryMethod.OFF)
+		if method != RocoEdgeQuickRecoveryMethod.OFF: _view.recovery_method.select(_view.recovery_method.get_item_index(method))
 		if _view.pp_pet_choice != null: _restore_pp_selection()
 	_applied_snapshot = state
 	_restoring_choices = false
@@ -1005,7 +1112,8 @@ func _update_actions() -> void:
 	state.dashboard = dashboard
 	state.pair = pair_mode()
 	state.hp_section = _mobile != null or _section in [Section.ALL, Section.MAINTENANCE, Section.HP_DRAIN]
-	_presenter.render_actions(state, _maintenance, _navigation, dashboard or _mobile != null)
+	var multi := dashboard or _mobile != null
+	_presenter.render_actions(state, _maintenance, _navigation, multi, _hp_preview(multi))
 	if _view.pp_pet_choice != null: _view.pp_pet_choice.disabled = _view.pet_choice.disabled
 	if _mobile != null:
 		_mobile.configure(_view, _maintenance, _navigation, _presenter.catalog)
@@ -1033,7 +1141,7 @@ func _bind_section_layout(markers: Node, target: Node) -> void:
 
 
 func _set_recovery(enabled: bool) -> void:
-	var method := RecoveryMethod.OFF
+	var method: int = RocoEdgeQuickRecoveryMethod.OFF
 	if enabled:
 		var index := _view.recovery_method.selected
 		if index < 0 or index >= _view.recovery_method.item_count or _view.recovery_method.is_item_disabled(index):
@@ -1041,11 +1149,11 @@ func _set_recovery(enabled: bool) -> void:
 			_show_failure("请先选择有效的战后恢复方式。")
 			return
 		var selected_method := _view.recovery_method.get_item_id(index)
-		if selected_method not in [RecoveryMethod.AUTO, RecoveryMethod.VIP, RecoveryMethod.HOSPITAL, RecoveryMethod.MONEY]:
+		if RocoEdgeQuickActionsRules.recovery_method_choice(selected_method) == RocoEdgeQuickRecoveryMethod.OFF:
 			_apply_actions()
 			_show_failure("战后恢复方式无效，请重新选择。")
 			return
-		method = selected_method as RecoveryMethod
+		method = selected_method
 	_recovery_restored = true
 	if _port == null or not _port.quick_actions_set_recovery(method):
 		_apply_actions()
@@ -1162,48 +1270,118 @@ func _session_failed(id: int, operation: int, error: RocoEdgeRuntimeError) -> vo
 	if operation in [RocoEdgeRequestOperation.SESSION_DESTROY, RocoEdgeRequestOperation.AUTH_CLEAR_SESSION]: _show_failure(message)
 
 
-func _action_failed(code: String, message: String) -> void:
-	# A busy account owns a local, actionable refusal. Never show the server's
-	# raw "you are in a battle" text as a random quick-action failure.
-	_show_failure("请先结束当前战斗或任务" if code == "quick_actions.busy" else message)
+func _show_runtime_failure(error: RocoEdgeRuntimeError) -> void:
+	if error == null:
+		push_warning("Quick actions received a missing runtime error")
+		_show_failure("快捷操作失败，请稍后重试。")
+		return
+	var message := String(error.message())
+	if message.is_empty():
+		push_warning("Quick actions received a runtime error without a message: %s" % error.code())
+		message = "快捷操作失败，请稍后重试。"
+	if error.retryability() == RocoEdgeRuntimeError.RETRYABILITY_RETRYABLE:
+		message += "（可重试）"
+	_show_failure(message)
+	_runtime_failure = error
+	_view.status.tooltip_text = _failure_diagnostic(error)
+
+
+func _failure_diagnostic(error: RocoEdgeRuntimeError) -> String:
+	var class_text := "未分类"
+	match error.error_class():
+		RocoEdgeRuntimeError.CLASS_BUSINESS_REJECTION: class_text = "业务拒绝"
+		RocoEdgeRuntimeError.CLASS_TASK_LOCAL: class_text = "任务局部失败"
+	var retry_text := "未声明"
+	match error.retryability():
+		RocoEdgeRuntimeError.RETRYABILITY_RETRYABLE: retry_text = "可重试"
+		RocoEdgeRuntimeError.RETRYABILITY_DO_NOT_REPLAY: retry_text = "不可自动重放"
+	var lines := PackedStringArray(["错误：%s" % error.code(), "类别：%s" % class_text, "重试性：%s" % retry_text])
+	var causes: Array[RocoEdgeRuntimeError] = error.causes()
+	for cause: RocoEdgeRuntimeError in causes:
+		if cause != null: lines.append("原因：%s" % _failure_cause_summary(cause))
+	if causes.is_empty(): lines.append("说明：%s" % error.message())
+	return "\n".join(lines)
+
+
+func _failure_cause_summary(error: RocoEdgeRuntimeError) -> String:
+	var summary := "%s（%s）" % [error.message(), error.code()]
+	for cause: RocoEdgeRuntimeError in error.causes():
+		if cause != null: summary += " → " + _failure_cause_summary(cause)
+	return summary
+
+
+func _action_failed(error: RocoEdgeRuntimeError) -> void:
+	_hp_drain_submission_pending = false
+	_show_runtime_failure(error)
 	_update_actions()
 
 
 func _action_completed(message: String) -> void:
+	if _hp_drain_submission_pending:
+		_hp_drain_submission_pending = false
+		_maintenance.clear_hp_targets()
+	_runtime_failure = null
 	_view.status.text = message
+	_view.status.tooltip_text = message
 	_view.status.visible = not dashboard and not message.is_empty()
 	feedback_changed.emit(message)
 	_update_actions()
 	if _refresh_again: _query_actions()
 
 
+## HP-drain admission preview from shared Rust, using the current snapshot and selection.
+func _hp_preview(multi: bool) -> RocoEdgeQuickHpDrainPreview:
+	if _port == null: return null
+	var snapshot: RocoEdgeQuickActionsSnapshot = _port.quick_actions_snapshot()
+	if snapshot == null: return null
+	var index := _view.hp_potion_choice.selected
+	var valid := _maintenance.potion_selection_valid(index)
+	var potion: RocoEdgeQuickHpPotion = _maintenance.potion(index) if valid else null
+	var unavailable := not valid or _maintenance.remembered_potion_missing()
+	if multi:
+		return snapshot.hp_drain_preview(RocoEdgeQuickActionsSnapshot.HP_DRAIN_MANY, _maintenance.hp_targets(), potion, unavailable)
+	var pair := pair_mode()
+	var targets: Array[RocoEdgeQuickPet] = []
+	var pet := _maintenance.selected_pet()
+	if pet != null: targets.append(pet)
+	if pair:
+		var second := _maintenance.selected_second_pet()
+		if second != null: targets.append(second)
+	return snapshot.hp_drain_preview(
+		RocoEdgeQuickActionsSnapshot.HP_DRAIN_PAIR if pair else RocoEdgeQuickActionsSnapshot.HP_DRAIN_SINGLE,
+		targets, potion, unavailable)
+
+
 func _run_maintenance(kind: int) -> void:
 	if not RocoEdgeHostBinding.require_host(_port, self, "_run_maintenance"): return
-	if kind == 0:
-		# 准入规则（存活数量、目标是否落单、药剂够不够）在共享运行时手里
-		# （`validate_hp_selection`），拒单时它自己的那份文案会随 `quick_action_failed` 回来，
-		# 这里不再抄一遍。留下的两道门只跟窗口自己的状态有关：`Gd` 参数收不了 null，
-		# 选项号得能对上药剂列表（弹出框只在有库存时才列药剂）。
-		if dashboard or _mobile != null:
-			var targets := _maintenance.hp_targets()
-			var potion_index := _view.hp_potion_choice.selected
-			var problem := _maintenance.multi_hp_problem(potion_index)
-			if not problem.is_empty():
-				_show_failure(problem)
-				return
-			if not _port.quick_actions_drain_hp_many(targets,_maintenance.potion(potion_index)):
+	if not RocoEdgeQuickActionsRules.maintenance_kind_valid(kind): _show_failure("无法识别宠物维护类型 #%d" % kind); return
+	if kind == RocoEdgePetMaintenance.HP:
+		# 准入规则（目标、存活数量、逃跑宠物、药剂库存）由共享预览给出，提交时后端校验仍是权威；
+		# 这里只把窗口选择映射成宿主参数。
+		var multi := dashboard or _mobile != null
+		var pet: RocoEdgeQuickPet = null
+		var pair := false
+		var second: RocoEdgeQuickPet = null
+		if not multi:
+			pet = _maintenance.selected_pet()
+			if pet == null: return
+			pair = pair_mode()
+			second = _maintenance.selected_second_pet()
+			if pair and second == null: return
+		var preview := _hp_preview(multi)
+		if preview == null:
+			_show_failure("当前无法校验压血选择")
+			return
+		if not preview.ready():
+			_show_failure(String(preview.message()))
+			return
+		var potion := _maintenance.potion(_view.hp_potion_choice.selected)
+		if multi:
+			if not _port.quick_actions_drain_hp_many(_maintenance.hp_targets(), potion):
 				_show_failure("当前无法提交多宠压血任务")
+				return
+			_hp_drain_submission_pending = true
 			return
-		var pet := _maintenance.selected_pet()
-		if pet == null: return
-		var pair := _view.hp_mode.selected == HpMode.PAIR
-		var second := _maintenance.selected_second_pet()
-		if pair and second == null: return
-		var index := _view.hp_potion_choice.selected
-		if not _maintenance.potion_selection_valid(index):
-			_show_failure("药剂选项未就绪")
-			return
-		var potion := _maintenance.potion(index)
 		if pair:
 			if not _port.quick_actions_drain_hp_pair(pet, second, potion): _show_failure("当前无法提交双宠压血任务")
 			return
@@ -1212,7 +1390,7 @@ func _run_maintenance(kind: int) -> void:
 	else:
 		var pp_pet := _maintenance.selected_pp_pet()
 		if pp_pet == null or _maintenance.selected_skill() <= 0: return
-		if not _port.quick_actions_maintain_pet_in_scene(pp_pet, _maintenance.selected_skill(), kind, int(_view.target_pp.value), 0):
+		if not _port.quick_actions_maintain_pet_in_scene(pp_pet, _maintenance.selected_skill(), kind, int(_view.target_pp.value), RocoEdgeMaintenanceRoute.CASTLE):
 			_show_failure("当前无法提交压 PP 任务，请检查所选技能和目标 PP")
 
 
@@ -1297,8 +1475,34 @@ func pair_mode() -> bool:
 
 func _recover_all() -> void:
 	if _port == null or _external_blocked: return
-	if not _port.quick_actions_recover_all(): _show_failure("当前无法恢复，请先结束战斗或任务")
-	else: _action_completed("正在恢复背包宠物…")
+	var admission: RocoEdgeRequestAdmission = _port.quick_actions_recover_all()
+	if admission != null and admission.is_accepted():
+		_action_completed("正在恢复背包宠物…")
+		return
+	_show_failure(_recover_admission_message(admission))
+
+
+func _recover_admission_message(admission: RocoEdgeRequestAdmission) -> String:
+	if admission == null:
+		return "恢复请求未提交，请稍后重试。"
+	match admission.status():
+		RocoEdgeRequestAdmission.STATUS_ALREADY_PENDING:
+			return "上一次恢复操作还在处理中，请稍候。"
+		RocoEdgeRequestAdmission.STATUS_TEMPORARILY_UNAVAILABLE:
+			if _port != null and not _port.account_session_online():
+				return "当前未连接服务器，请登录后重试。"
+			return "恢复请求暂时无法提交，请稍后重试。"
+		RocoEdgeRequestAdmission.STATUS_CAPACITY:
+			var capacity := admission.capacity()
+			if capacity != null:
+				return "当前请求过多（%d/%d），请稍后重试。" % [capacity.in_flight(), capacity.limit()]
+			return "当前请求过多，请稍后重试。"
+		RocoEdgeRequestAdmission.STATUS_REJECTED:
+			var error := admission.error()
+			if error != null and not error.message().is_empty():
+				return error.message()
+			return "恢复请求被拒绝。"
+	return "恢复请求未提交，请稍后重试。"
 
 ## The saved preferences live in the port; a restore reads that one copy instead of
 ## keeping a second ledger of the same fact that can drift from it.
@@ -1314,6 +1518,12 @@ func _report_preference_error() -> void:
 func _choices_changed() -> void:
 	_applied_snapshot = null
 	_recovery_restored = true
+	if _runtime_failure != null and _runtime_failure.retryability() == RocoEdgeRuntimeError.RETRYABILITY_RETRYABLE:
+		_runtime_failure = null
+		_view.status.text = ""
+		_view.status.tooltip_text = ""
+		_view.status.visible = false
+		_fit()
 	_report_preference_error()
 	_apply_actions()
 
@@ -1346,11 +1556,11 @@ func _restore_recovery() -> void:
 	var state: RocoEdgeQuickActionsSnapshot = _port.quick_actions_snapshot()
 	if state == null or state.busy() or _port.quick_actions_pending() or _combat_blocks_refresh(): return
 	_recovery_restored = true
-	var enabled := state.recovery_method() != RecoveryMethod.OFF
+	var enabled := state.recovery_method() != RocoEdgeQuickRecoveryMethod.OFF
 	if enabled == choices.recovery_enabled(): return
 	# The same refusal the manual toggle above reports: it answers nothing at all, and this
 	# restore runs once, so the toggle and the host's snapshot would stay split in silence.
-	var method := RecoveryMethod.AUTO if choices.recovery_enabled() else RecoveryMethod.OFF
+	var method: int = RocoEdgeQuickRecoveryMethod.AUTO if choices.recovery_enabled() else RocoEdgeQuickRecoveryMethod.OFF
 	if not _port.quick_actions_set_recovery(method): _show_failure("当前无法更新战后恢复设置，请稍后重试。")
 
 func _filter_maps(text: String) -> void:
@@ -1386,6 +1596,10 @@ func _apply_mobile_appearance(announce := true) -> void:
 	if _view.music_settings != null: _view.music_settings.theme = value
 	_mobile.set_appearance(value,_mobile_dark)
 	if announce: appearance_changed.emit(_mobile_dark)
+func set_mobile_inspector_hidden(hidden: bool) -> void:
+	if _mobile != null: _mobile.set_inspector_hidden(hidden)
+
+
 ## One shared dark state: the inspector seeds this surface without re-emitting,
 ## so the two presentations cannot ping-pong appearance signals.
 func set_mobile_appearance(dark: bool) -> void:
@@ -1403,6 +1617,8 @@ func _on_mobile_modal_changed() -> void:
 func _bind_mobile() -> void:
 	_mobile.appearance_requested.connect(_toggle_mobile_appearance)
 	_mobile.settings_requested.connect(settings_requested.emit)
+	_mobile.inspector_requested.connect(inspector_requested.emit)
+	_mobile.close_requested.connect(close)
 	_mobile.modal_changed.connect(_on_mobile_modal_changed)
 	_mobile.feedback_changed.connect(feedback_changed.emit)
 	_mobile.hp_pet_selected.connect(_toggle_hp_target)
@@ -1414,13 +1630,14 @@ func _bind_mobile() -> void:
 	_mobile.recovery_toggled.connect(_set_recovery)
 	_mobile.recovery_method_selected.connect(_mobile_recovery_method)
 	_mobile.map_selected.connect(_mobile_map)
-	_mobile.hp_requested.connect(_run_maintenance.bind(0))
-	_mobile.pp_requested.connect(_run_maintenance.bind(1))
+	_mobile.hp_requested.connect(_run_maintenance.bind(RocoEdgePetMaintenance.HP))
+	_mobile.pp_requested.connect(_run_maintenance.bind(RocoEdgePetMaintenance.PP))
 	_mobile.recover_requested.connect(_recover_all)
 	_mobile.store_requested.connect(_store_all)
 	_mobile.jump_requested.connect(_jump_scene)
 	_mobile.theatre_requested.connect(_toggle_theatre)
 	_mobile.logs_requested.connect(_open_runtime_logs)
+	_mobile.local_replay_requested.connect(_open_local_replay)
 	_mobile.background_requested.connect(_show_background_settings)
 	_mobile.music_requested.connect(_show_music_settings)
 	_mobile.music_mute_toggled.connect(_toggle_combat_music_mute)
@@ -1430,11 +1647,13 @@ func _bind_mobile() -> void:
 
 func _toggle_hp_target(index: int) -> void:
 	if _view.pet_choice.disabled: return
+	_hp_drain_submission_pending = false
 	_maintenance.toggle_hp_target(index)
 	_update_actions()
 
 func _clear_hp_targets() -> void:
 	if _view.pet_choice.disabled: return
+	_hp_drain_submission_pending = false
 	_maintenance.clear_hp_targets()
 	_update_actions()
 
@@ -1472,6 +1691,7 @@ func _mobile_map(id: int) -> void:
 
 func _bind_preparation() -> void:
 	_preparation.appearance_requested.connect(appearance_requested.emit)
+	_preparation.modal_changed.connect(_update_blocked)
 	_preparation.manage_presets_requested.connect(state_presets_requested.emit)
 	_preparation.feedback_changed.connect(feedback_changed.emit)
 	_preparation.hp_pet_selected.connect(_toggle_hp_target)
@@ -1480,5 +1700,5 @@ func _bind_preparation() -> void:
 	_preparation.skill_selected.connect(_choose_skill)
 	_preparation.potion_selected.connect(_choose_hp_potion)
 	_preparation.pp_value_changed.connect(_choose_pp_value)
-	_preparation.hp_requested.connect(_run_maintenance.bind(0))
-	_preparation.pp_requested.connect(_run_maintenance.bind(1))
+	_preparation.hp_requested.connect(_run_maintenance.bind(RocoEdgePetMaintenance.HP))
+	_preparation.pp_requested.connect(_run_maintenance.bind(RocoEdgePetMaintenance.PP))

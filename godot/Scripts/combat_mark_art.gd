@@ -125,6 +125,40 @@ static func is_hidden(mark_id: String, value: int) -> bool:
 			return false
 
 
+static func has_art(mark_id: String, value: int) -> bool:
+	match mark_id:
+		"salem.melody":
+			return value >= 0 and value < FRAMES_0.size() and FRAMES_0[value] != null
+		"salem.song":
+			return value >= 0 and value < FRAMES_1.size() and FRAMES_1[value] != null
+		"salem.charm":
+			return value >= 0 and value < FRAMES_2.size() and FRAMES_2[value] != null
+		"pandora.mana":
+			return value >= 0 and value < FRAMES_3.size() and FRAMES_3[value] != null
+		"pandora.shadow":
+			return value >= 0 and value < FRAMES_4.size() and FRAMES_4[value] != null
+		"iris.radiance":
+			return value >= 0 and value < FRAMES_5.size() and FRAMES_5[value] != null
+		"iris.refraction":
+			return value >= 0 and value < FRAMES_6.size() and FRAMES_6[value] != null
+		"qinlan.resonance":
+			return value >= 0 and value < FRAMES_7.size() and FRAMES_7[value] != null
+		"hunter.hunt":
+			return value >= 0 and value < FRAMES_8.size() and FRAMES_8[value] != null
+		"xuangui.qingfu":
+			return value >= 0 and value < FRAMES_9.size() and FRAMES_9[value] != null
+		"xuangui.recovery":
+			return value >= 0 and value < FRAMES_10.size() and FRAMES_10[value] != null
+		"qiankun.karma":
+			return value >= 0 and value < FRAMES_11.size() and FRAMES_11[value] != null
+		"qiankun.delusion":
+			return value >= 0 and value < FRAMES_12.size() and FRAMES_12[value] != null
+		"medea.backlash":
+			return value >= 0 and value < FRAMES_13.size() and FRAMES_13[value] != null
+		_:
+			return false
+
+
 static func texture(mark_id: String, value: int) -> Texture2D:
 	var frames: Array[Texture2D] = []
 	match mark_id:
@@ -171,8 +205,6 @@ static func composed_base(mark_id: String) -> Texture2D:
 			return preload("res://Assets/UI/CombatMarks/hefu.spirit-base.svg")
 		"fire_king.ruin":
 			return preload("res://Assets/UI/CombatMarks/fire_king.ruin-base.svg")
-		"fire_king.power":
-			return preload("res://Assets/UI/CombatMarks/fire_king.power-base.svg")
 		"x-fate.calculation":
 			return preload("res://Assets/UI/CombatMarks/x-fate.calculation-base.svg")
 		"yuxie-empress.firepower":

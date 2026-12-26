@@ -53,6 +53,9 @@ enum Command {
   Verify {
     directory: PathBuf,
   },
+  VerifyPack {
+    directory: PathBuf,
+  },
 }
 #[derive(Args)]
 struct Input {
@@ -78,6 +81,9 @@ struct Input {
   full_timeline_sequence: Option<String>,
   #[arg(long, value_enum, default_value = "strict")]
   filter_policy: CliFilterPolicy,
+  /// Precompose frames with source blend modes into normal-blend flipbooks.
+  #[arg(long)]
+  precompose_source_blends: bool,
 }
 #[derive(Clone, Copy, clap::ValueEnum)]
 enum CliFilterPolicy {
@@ -216,6 +222,7 @@ fn plan(input: Input, context: &BakeContext<'_>) -> Result<roco_swf_bake::BakePl
       filter_policy: input.filter_policy.into(),
       max_xml_bytes: input.max_xml_bytes,
       full_timeline_sequence: input.full_timeline_sequence,
+      precompose_source_blends: input.precompose_source_blends,
     },
     context,
   )
@@ -477,7 +484,134 @@ fn run() -> Result<(), BakeError> {
       write_json(&verify(&output)?)
     }
     Command::Verify { directory } => write_json(&verify(&directory)?),
+    Command::VerifyPack { directory } => write_json(&verify_pack(&directory)?),
   }
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct PackManifestScan {
+  entries: Vec<PackEntryScan>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct PackEntryScan {
+  resource_id: u32,
+  #[serde(default)]
+  preview_idle: bool,
+  model: PackFileScan,
+  #[serde(default)]
+  source_blends: Vec<roco_swf_bake::SourceBlendPlacement>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct PackFileScan {
+  path: String,
+}
+
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+struct PackScanFailure {
+  resource_id: u32,
+  preview_idle: bool,
+  error: String,
+}
+
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+struct PackScanReport {
+  total: usize,
+  passed: usize,
+  failed: Vec<PackScanFailure>,
+}
+
+fn verify_pack(directory: &Path) -> Result<PackScanReport, BakeError> {
+  let manifest: PackManifestScan =
+    serde_json::from_slice(&read(&directory.join("manifest.json"), 32 * 1024 * 1024)?)
+      .map_err(|e| failure(Phase::Verify, directory.display(), e))?;
+  let mut passed = 0usize;
+  let mut failed = Vec::new();
+  for entry in &manifest.entries {
+    let model_path = directory.join(&entry.model.path);
+    let bytes = match read(&model_path, 32 * 1024 * 1024) {
+      Ok(bytes) => bytes,
+      Err(err) => {
+        failed.push(PackScanFailure {
+          resource_id: entry.resource_id,
+          preview_idle: entry.preview_idle,
+          error: err.to_string(),
+        });
+        continue;
+      }
+    };
+    let model = match rocoedge_gaf::GafBinary::read(&bytes) {
+      Ok(model) => model,
+      Err(err) => {
+        failed.push(PackScanFailure {
+          resource_id: entry.resource_id,
+          preview_idle: entry.preview_idle,
+          error: err.to_string(),
+        });
+        continue;
+      }
+    };
+    let model = if entry.source_blends.is_empty() {
+      model
+    } else {
+      let placements: Vec<_> = entry.source_blends.iter().map(|p| (*p).gaf()).collect();
+      match model.with_source_blends(&placements) {
+        Ok(model) => model,
+        Err(err) => {
+          failed.push(PackScanFailure {
+            resource_id: entry.resource_id,
+            preview_idle: entry.preview_idle,
+            error: err.to_string(),
+          });
+          continue;
+        }
+      }
+    };
+    let model = std::rc::Rc::new(model);
+    let linkage = if model.by_name("Spirit").is_ok() {
+      "Spirit"
+    } else {
+      "rootTimeline"
+    };
+    let actions: Vec<String> = match model.by_name(linkage) {
+      Ok(root) => {
+        let mut names: Vec<String> = root.sequences.keys().cloned().collect();
+        names.sort();
+        if names.is_empty() {
+          vec!["Normal".to_string()]
+        } else {
+          names
+        }
+      }
+      Err(err) => {
+        failed.push(PackScanFailure {
+          resource_id: entry.resource_id,
+          preview_idle: entry.preview_idle,
+          error: err.to_string(),
+        });
+        continue;
+      }
+    };
+    match rocoedge_gaf::validate_action_renderability(&model, linkage, &actions, 1.0, None) {
+      Ok(()) => passed += 1,
+      Err(err) => failed.push(PackScanFailure {
+        resource_id: entry.resource_id,
+        preview_idle: entry.preview_idle,
+        error: err.to_string(),
+      }),
+    }
+  }
+  Ok(PackScanReport {
+    total: manifest.entries.len(),
+    passed,
+    failed,
+  })
 }
 fn main() {
   if let Err(error) = run() {

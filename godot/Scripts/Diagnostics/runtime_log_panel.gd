@@ -8,12 +8,6 @@ var _content_bounds: Control
 
 const PAGE_SIZE := 1000
 
-enum RuntimeLogLevel { ERROR, WARN, INFO, DEBUG, TRACE }
-enum RuntimeLogSource { BACKEND, FRONTEND }
-enum RuntimeLogContentKind { MESSAGE, EVENT }
-enum RuntimeLogValueKind { NULL, BOOLEAN, NUMBER, STRING, ARRAY, OBJECT }
-enum RuntimeLogOperation { OPEN, CLOSE, QUERY_BEFORE, QUERY_AFTER, CLEAR }
-
 var _host: RocoEdgeRuntimeHost
 var _binding := RocoEdgeHostBinding.new()
 ## 记录、状态、筛选和翻页都归 `Diagnostics/log_model.gd`；这里只留选择与请求中的标志。
@@ -50,6 +44,7 @@ func _ready() -> void:
 	_touch_scroll = RocoEdgeTouchScroll.new(_list.get_v_scroll_bar() as VScrollBar)
 	_touch_scroll.scrolled.connect(_load_older_if_at_top)
 	_touch_scroll.watch(_list)
+	RocoEdgeTextSampling.enable_window_popups(self)
 
 func _fit_content_bounds() -> void:
 	if _content_bounds == null: return
@@ -75,6 +70,8 @@ func open() -> void:
 		_status_label.text = "当前无法读取日志，请稍后重试。"
 
 func close() -> void:
+	if not _panel.visible and not _opening and not _history_pending and not _clear_pending:
+		return
 	if _touch_scroll != null: _touch_scroll.cancel()
 	if _host != null: _host.close_runtime_logs()
 	_panel.visible = false
@@ -84,6 +81,8 @@ func close() -> void:
 	_history_pending = false
 	_clear_pending = false
 	_opening = false
+	_listed_sequences.clear()
+	_list.clear()
 	_detail.clear()
 
 func _open_diagnostics() -> void:
@@ -114,6 +113,8 @@ func _clear_logs() -> void:
 	if _clear_pending:
 		_history_pending = false
 		_clear_button.disabled = true
+	else:
+		_status_label.text = "当前无法清空日志，请稍后重试。"
 
 func bind(host: RocoEdgeRuntimeHost) -> void:
 	if _host == host:
@@ -158,29 +159,46 @@ func _on_snapshot_ready(snapshot: RocoEdgeRuntimeLogSnapshot) -> void:
 
 func _on_page_ready(operation: int, page: RocoEdgeRuntimeLogPage) -> void:
 	if not _panel.visible: return
-	if operation == RuntimeLogOperation.QUERY_BEFORE:
-		_history_pending = false
-		_model.merge(page.records(), false)
-		_model.set_has_more(page.has_more())
+	match operation:
+		RocoEdgeRuntimeLogOperation.QUERY_BEFORE:
+			_history_pending = false
+			_model.merge(page.records(), false)
+			_model.set_has_more(page.has_more())
+		RocoEdgeRuntimeLogOperation.QUERY_AFTER:
+			pass
+		_:
+			push_warning("Unknown runtime log operation %d" % operation)
+			return
 	_render()
 
 func _on_status_ready(operation: int, status: RocoEdgeRuntimeLogStatus) -> void:
 	if not _panel.visible: return
-	if operation == RuntimeLogOperation.CLEAR:
-		_clear_pending = false
-		_clear_button.disabled = false
-		_model.set_has_more(false)
+	match operation:
+		RocoEdgeRuntimeLogOperation.CLEAR:
+			_clear_pending = false
+			_clear_button.disabled = false
+			_model.set_has_more(false)
+		RocoEdgeRuntimeLogOperation.OPEN, RocoEdgeRuntimeLogOperation.CLOSE, RocoEdgeRuntimeLogOperation.QUERY_BEFORE, RocoEdgeRuntimeLogOperation.QUERY_AFTER:
+			pass
+		_:
+			push_warning("Unknown runtime log operation %d" % operation)
+			return
 	if not _model.accept_status(status): return
 	_update_status(0)
 	_render()
 
 func _on_command_failed(operation: int, error: RocoEdgeRuntimeError) -> void:
 	if not _panel.visible: return
-	if operation == RuntimeLogOperation.QUERY_BEFORE: _history_pending = false
-	if operation == RuntimeLogOperation.CLEAR:
-		_clear_pending = false
-		_clear_button.disabled = false
-	if operation == RuntimeLogOperation.OPEN: _opening = false
+	match operation:
+		RocoEdgeRuntimeLogOperation.QUERY_BEFORE: _history_pending = false
+		RocoEdgeRuntimeLogOperation.CLEAR:
+			_clear_pending = false
+			_clear_button.disabled = false
+		RocoEdgeRuntimeLogOperation.OPEN: _opening = false
+		RocoEdgeRuntimeLogOperation.CLOSE, RocoEdgeRuntimeLogOperation.QUERY_AFTER:
+			pass
+		_:
+			push_warning("Unknown runtime log operation %d" % operation)
 	_status_label.text = error.message()
 
 func _on_level_selected(index: int) -> void:
@@ -249,28 +267,36 @@ func _update_status(dropped: int) -> void:
 	_status_label.text = _model.status_text(dropped)
 
 func _summary(record: RocoEdgeRuntimeLogRecord) -> String:
-	if record.content_kind() == RuntimeLogContentKind.MESSAGE:
-		return record.text()
-	return record.name()
+	var kind: int = record.content_kind()
+	match kind:
+		RocoEdgeRuntimeLogContent.MESSAGE: return record.text()
+		RocoEdgeRuntimeLogContent.EVENT: return record.name()
+		_:
+			push_warning("Unknown runtime log content kind %d" % kind)
+			return "未知日志内容 #%d" % kind
 
 func _time_text(timestamp_ms: int) -> String:
 	return Time.get_time_string_from_unix_time(timestamp_ms / 1000) + ".%03d" % (timestamp_ms % 1000)
 
 func _level_text(level: int) -> String:
 	match level:
-		RuntimeLogLevel.ERROR: return "错误"
-		RuntimeLogLevel.WARN: return "警告"
-		RuntimeLogLevel.INFO: return "信息"
-		RuntimeLogLevel.DEBUG: return "调试"
-		RuntimeLogLevel.TRACE: return "跟踪"
-		_: return "未知"
+		RocoEdgeRuntimeLogLevel.ERROR: return "错误"
+		RocoEdgeRuntimeLogLevel.WARN: return "警告"
+		RocoEdgeRuntimeLogLevel.INFO: return "信息"
+		RocoEdgeRuntimeLogLevel.DEBUG: return "调试"
+		RocoEdgeRuntimeLogLevel.TRACE: return "跟踪"
+		_:
+			push_warning("Unknown runtime log level %d" % level)
+			return "未知级别 #%d" % level
 
 func _value_kind_text(kind: int) -> String:
 	match kind:
-		RuntimeLogValueKind.NULL: return "空"
-		RuntimeLogValueKind.BOOLEAN: return "布尔"
-		RuntimeLogValueKind.NUMBER: return "数字"
-		RuntimeLogValueKind.STRING: return "文本"
-		RuntimeLogValueKind.ARRAY: return "列表"
-		RuntimeLogValueKind.OBJECT: return "对象"
-		_: return "未知"
+		RocoEdgeRuntimeLogValue.NULL: return "空"
+		RocoEdgeRuntimeLogValue.BOOLEAN: return "布尔"
+		RocoEdgeRuntimeLogValue.NUMBER: return "数字"
+		RocoEdgeRuntimeLogValue.STRING: return "文本"
+		RocoEdgeRuntimeLogValue.ARRAY: return "列表"
+		RocoEdgeRuntimeLogValue.OBJECT: return "对象"
+		_:
+			push_warning("Unknown runtime log value kind %d" % kind)
+			return "未知值类型 #%d" % kind

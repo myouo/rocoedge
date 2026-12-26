@@ -16,6 +16,7 @@ const DARK_SURFACE_COLOR := Color(0.035, 0.055, 0.09, 1)
 @export var desktop_surface_path: NodePath
 @onready var _desktop_surface: ColorRect = get_node(desktop_surface_path)
 var _stage_rect_source: RocoEdgeStageRectSource = null
+var _mobile_layout_profile: RocoEdgeMobileLayoutProfile = RocoEdgeMobileLayoutProfile.default_profile()
 var _layout_binding := RocoEdgeHostBinding.new()
 var _fitting := false
 var _light_surface_color := Color.WHITE
@@ -24,6 +25,21 @@ func _ready() -> void:
 	_layout_binding.connect_to(get_parent(), &"resized", _fit)
 	_light_surface_color = _desktop_surface.color
 	_fit()
+
+
+func set_mobile_layout_profile(profile: RocoEdgeMobileLayoutProfile) -> void:
+	var next := profile if profile != null else RocoEdgeMobileLayoutProfile.default_profile()
+	if _mobile_layout_profile.equals(next):
+		return
+	_mobile_layout_profile = next
+	if _stage_rect_source != null:
+		_stage_rect_source.set_mobile_layout_profile(_mobile_layout_profile)
+	if is_node_ready():
+		_fit()
+
+
+func mobile_layout_profile() -> RocoEdgeMobileLayoutProfile:
+	return _mobile_layout_profile
 
 
 ## The game module hands the mounted inspector here through its login-safe
@@ -35,6 +51,7 @@ func set_stage_rect_source(source: RocoEdgeStageRectSource) -> void:
 	_layout_binding.connect_to(get_parent(), &"resized", _fit)
 	_stage_rect_source = source
 	if source != null:
+		source.set_mobile_layout_profile(_mobile_layout_profile)
 		_layout_binding.connect_to(source, &"layout_changed", _fit)
 		_layout_binding.connect_to(source, &"appearance_changed", set_dark_appearance)
 	_fit()
@@ -80,15 +97,27 @@ func _fit() -> void:
 ## must stay exact: `check_desktop_workspace` compares it with the real
 ## `stage_rect()` before and after the inspector mounts.
 func _predicted_stage_rect(available: Rect2) -> Rect2:
-	var design_size := RocoEdgeInspectorPlatform.design_size(inspector_presentation)
-	var stage := RocoEdgeInspectorPlatform.stage_rect(inspector_presentation)
-	var factor := minf(
-		available.size.x / design_size.x,
-		available.size.y / design_size.y)
-	var layout_position := (available.size - design_size * factor) / 2.0
-	return Rect2(
-		available.position + layout_position + stage.position * factor,
-		stage.size * factor)
+	if uses_desktop():
+		var design_size := RocoEdgeInspectorPlatform.design_size(inspector_presentation)
+		var stage := RocoEdgeInspectorPlatform.stage_rect(inspector_presentation)
+		return RocoEdgeMobileLayoutSolver.fit_rect_in_available(available, design_size, stage)
+	var stretch := _viewport_stretch()
+	var window_pixels := Rect2(available.position * stretch, available.size * stretch)
+	var metrics := _mobile_layout_profile.resolve_metrics(window_pixels)
+	var safe_canvas := Rect2(metrics.safe_rect_px.position / stretch, metrics.safe_rect_px.size / stretch)
+	var solution := RocoEdgeMobileLayoutSolver.solve(
+		metrics.safe_rect_px, metrics.density, metrics.short_side_dp, true, true, true, false)
+	return RocoEdgeMobileLayoutSolver.fit_rect_in_available(safe_canvas, solution.design_size, solution.stage_rect)
+
+
+func _viewport_stretch() -> Vector2:
+	if not is_inside_tree():
+		return Vector2.ONE
+	var vp := get_viewport()
+	if vp == null:
+		return Vector2.ONE
+	var stretch := vp.get_stretch_transform().get_scale().abs()
+	return stretch if stretch.x > 0.05 and stretch.y > 0.05 else Vector2.ONE
 
 
 ## Chrome selection, not persistence: mobile is the same workspace without the

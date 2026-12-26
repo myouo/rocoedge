@@ -147,8 +147,16 @@ func pet(id: int) -> RocoEdgeCatalogPet:
 	var live: RocoEdgePetDefinition = _runtime_host.pet_definition(id)
 	if not _definition_ready(key, live.status(), live.error_message()):
 		return RocoEdgeCatalogPet.empty()
+	var raw_features: Variant = live.features()
+	if not (raw_features is PackedInt32Array):
+		_record_failure(key, DefinitionFailure.Kind.UNAVAILABLE, "官方宠物资料缺少元素数据")
+		return RocoEdgeCatalogPet.empty()
+	var resource_value: Variant = live.resource_id()
+	if typeof(resource_value) != TYPE_INT:
+		_record_failure(key, DefinitionFailure.Kind.UNAVAILABLE, "官方宠物资料缺少资源编号")
+		return RocoEdgeCatalogPet.empty()
 	var elements: Array[int] = []
-	elements.assign(live.features())
+	elements.assign(raw_features)
 	var base := RocoEdgeCatalogBaseStats.new(
 		true,
 		int(live.base_hp()),
@@ -158,8 +166,27 @@ func pet(id: int) -> RocoEdgeCatalogPet:
 		int(live.base_magic_defense()),
 		int(live.base_speed())
 	)
-	var details := RocoEdgeCatalogPetDetails.new(live.group_label(), live.height(), live.weight(), live.interest(), live.color(), live.description(), live.evolution_label(), base)
-	return RocoEdgeCatalogPet.new(true, id, live.name(), live.resource_id(), live.movie_source(), live.icon_source(), elements, live.experience_type(), details)
+	var details := RocoEdgeCatalogPetDetails.new(
+		str(live.group_label()),
+		str(live.height()),
+		str(live.weight()),
+		str(live.interest()),
+		str(live.color()),
+		str(live.description()),
+		str(live.evolution_label()),
+		base
+	)
+	return RocoEdgeCatalogPet.new(
+		true,
+		id,
+		str(live.name()),
+		int(resource_value),
+		str(live.movie_source()),
+		str(live.icon_source()),
+		elements,
+		int(live.experience_type()),
+		details
+	)
 
 
 func pet_ids() -> Array[int]:
@@ -183,8 +210,12 @@ func item(id: int) -> RocoEdgeCatalogItem:
 	var live: RocoEdgeItemDefinition = _runtime_host.item_definition(id)
 	match live.status():
 		RocoEdgePetDefinition.FOUND:
+			var use_route: Variant = live.use_route()
+			if typeof(use_route) != TYPE_INT:
+				_record_failure(key, DefinitionFailure.Kind.UNAVAILABLE, "官方道具资料缺少使用方式")
+				return RocoEdgeCatalogItem.unavailable(id, "官方道具资料缺少使用方式")
 			_clear_failure(key)
-			return RocoEdgeCatalogItem.new(RocoEdgeCatalogItem.Status.FOUND, id, live.name(), live.description(), live.item_type(), live.subtype())
+			return RocoEdgeCatalogItem.new(RocoEdgeCatalogItem.Status.FOUND, id, live.name(), live.description(), live.item_type(), live.subtype(), "", int(use_route))
 		RocoEdgePetDefinition.MISSING:
 			_record_failure(key, DefinitionFailure.Kind.MISSING, "官方未收录该道具")
 			return RocoEdgeCatalogItem.missing(id)
@@ -220,7 +251,7 @@ func pet_name(id: int) -> String:
 	match definition.status():
 		RocoEdgePetDefinition.FOUND:
 			_clear_failure(key)
-			return definition.name()
+			return str(definition.name())
 		RocoEdgePetDefinition.MISSING:
 			_record_failure(key, DefinitionFailure.Kind.MISSING, "官方未收录该宠物")
 			return "官方未收录的宠物（编号%d）" % id
@@ -256,8 +287,32 @@ func skill(id: int) -> RocoEdgeCatalogSkill:
 	var live: RocoEdgeSkillDefinition = _runtime_host.skill_definition(id)
 	if not _definition_ready(key, live.status(), live.error_message()):
 		return RocoEdgeCatalogSkill.empty()
+	var resource_value: Variant = live.resource_id()
+	var resource_id := 0
+	if typeof(resource_value) == TYPE_INT:
+		resource_id = int(resource_value)
+	elif typeof(resource_value) != TYPE_NIL:
+		_record_failure(key, DefinitionFailure.Kind.UNAVAILABLE, "官方技能资料资源编号无效")
+		return RocoEdgeCatalogSkill.empty()
+	var description := str(live.description())
+	var description2 := str(live.description2())
+	if not description2.is_empty():
+		description += "\n" + description2
 	var power := str(live.power())
-	return RocoEdgeCatalogSkill.new(true, id, live.name(), live.resource_id(), live.damage_type(), live.attack_type(), true, live.speed(), live.pp_max(), str(live.description()) + ("\n" + str(live.description2()) if not live.description2().is_empty() else ""), live.property(), power)
+	return RocoEdgeCatalogSkill.new(
+		true,
+		id,
+		str(live.name()),
+		resource_id,
+		int(live.damage_type()),
+		int(live.attack_type()),
+		true,
+		int(live.speed()),
+		int(live.pp_max()),
+		description,
+		int(live.property()),
+		power
+	)
 
 
 func bloodline(id: int) -> RocoEdgeCatalogTrait:
@@ -268,7 +323,7 @@ func bloodline(id: int) -> RocoEdgeCatalogTrait:
 	var live: RocoEdgeTalentDefinition = _runtime_host.talent_definition(id)
 	if not _definition_ready(key, live.status(), live.error_message()):
 		return RocoEdgeCatalogTrait.empty()
-	return RocoEdgeCatalogTrait.new(true, id, live.name(), live.description())
+	return RocoEdgeCatalogTrait.new(true, id, str(live.name()), str(live.description()))
 
 
 func skill_name(id: int) -> String:
@@ -297,6 +352,19 @@ func has_temperament(id: int) -> bool:
 	return not str(_runtime_host.temperament_name(id)).is_empty()
 
 
+func temperament_label(id: int) -> String:
+	var key := DefinitionKey.temperament(id)
+	if _runtime_host == null:
+		_record_failure(key, DefinitionFailure.Kind.UNAVAILABLE, "官方性格资料未连接")
+		return "性格资料未就绪"
+	var label: String = _runtime_host.temperament_label(id)
+	if not label.is_empty():
+		_clear_failure(key)
+		return label
+	_record_failure(key, DefinitionFailure.Kind.MISSING, "官方未收录该性格")
+	return "官方未收录的性格"
+
+
 ## Experience required to advance out of `level`, or `-1` when the pet definition is
 ## unavailable/unknown or the level is outside the shared ladder. Callers must not treat
 ## `-1` as zero experience.
@@ -310,7 +378,11 @@ func experience_for_level(pet_id: int, level: int) -> int:
 		return -1
 	if level < 1:
 		return -1
-	return live.experience_for_level(level)
+	var value: Variant = live.experience_for_level(level)
+	if typeof(value) != TYPE_INT:
+		_record_failure(key, DefinitionFailure.Kind.UNAVAILABLE, "官方宠物资料缺少经验曲线")
+		return -1
+	return int(value)
 
 
 ## The generated icon for one element id, or `null` for "no element" and for an id

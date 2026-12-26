@@ -11,14 +11,6 @@ const INTIMACY_FRAMES := {
 	RocoEdgeSpirit.IN_PROGRESS: 0, RocoEdgeSpirit.FRIENDLY: 1, RocoEdgeSpirit.CLOSE: 2,
 	RocoEdgeSpirit.INSEPARABLE: 3, RocoEdgeSpirit.SOULMATE: 4, RocoEdgeSpirit.NEVER_LEAVE: 5,
 }
-const INTIMACY_TOOLTIPS := {
-	RocoEdgeSpirit.FRIENDLY: "普通关系",
-	RocoEdgeSpirit.CLOSE: "精力+10，物防+10",
-	RocoEdgeSpirit.INSEPARABLE: "精力+10，物攻+10",
-	RocoEdgeSpirit.SOULMATE: "精力+10，魔攻+10",
-	RocoEdgeSpirit.NEVER_LEAVE: "精力+10，魔防+10",
-}
-
 var _view: RocoEdgeOfficialStorageSceneBindings.Detail
 var _catalog: Callable
 var _detail_for: Callable
@@ -63,17 +55,8 @@ func render_identity(spirit: RocoEdgeOfficialStorageRoster.Row) -> void:
 		_view.nature_artwork.tooltip_text = "性格：%s" % catalog.temperament(detail.temper())
 		show_state(_view.intimacy_artwork, intimacy_frame(kind))
 		_view.intimacy_value.text = str(closeness) if kind == RocoEdgeSpirit.IN_PROGRESS else ""
-		_view.intimacy_artwork.tooltip_text = intimacy_tooltip(kind, closeness)
-		var worn: Array[RocoEdgeWornEquipment] = detail.equipments()
-		for index in range(_view.equipment_artwork.size()):
-			var equipment: RocoEdgeWornEquipment = worn[index] if index < worn.size() else null
-			if equipment != null:
-				var server_id := equipment.server_id()
-				_view.equipment_artwork[index].load_key(RocoEdgeResourceKey.equipment_icon(server_id & 0xfffff))
-				_view.equipment_artwork[index].tooltip_text = "装备 #%d" % (server_id & 0xfffff)
-			else:
-				_view.equipment_artwork[index].show_local(null)
-				_view.equipment_artwork[index].tooltip_text = ""
+		_view.intimacy_artwork.tooltip_text = intimacy_tooltip(
+			str(detail.intimacy_bonus_text()), kind, closeness)
 	elif spirit is RocoEdgeOfficialStorageRoster.CloudSpiritRow:
 		var cloud := spirit as RocoEdgeOfficialStorageRoster.CloudSpiritRow
 		var temperament := cloud.temperament
@@ -81,17 +64,11 @@ func render_identity(spirit: RocoEdgeOfficialStorageRoster.Row) -> void:
 		_view.nature_artwork.tooltip_text = "性格：%s" % catalog.temperament(temperament)
 		show_state(_view.intimacy_artwork, 0)
 		_view.intimacy_value.text = ""
-		for icon in _view.equipment_artwork:
-			icon.show_local(null)
-			icon.tooltip_text = ""
 	else:
 		show_state(_view.nature_artwork, -1)
 		_view.nature_artwork.tooltip_text = ""
 		show_state(_view.intimacy_artwork, 0)
 		_view.intimacy_value.text = ""
-		for icon in _view.equipment_artwork:
-			icon.show_local(null)
-			icon.tooltip_text = ""
 	render_equipment(spirit)
 	if spirit is RocoEdgeOfficialStorageRoster.SpiritRow:
 		_render_talent(spirit as RocoEdgeOfficialStorageRoster.SpiritRow, catalog)
@@ -103,25 +80,31 @@ func render_identity(spirit: RocoEdgeOfficialStorageRoster.Row) -> void:
 func _render_talent(spirit: RocoEdgeOfficialStorageRoster.SpiritRow, catalog: RocoEdgeOfficialCatalog) -> void:
 	var talent_type := spirit.talent_type
 	var talent_level := spirit.talent_level
-	var talent_state := activation_text(talent_type, talent_level)
-	var trait_definition: RocoEdgeCatalogTrait = catalog.bloodline(talent_type)
-	_view.talent_artwork.visible = talent_type > 0
+	# H5 SpiritInformationBar.setTalent hides this slot for both "no bloodline" (0)
+	# and the cancelled-bloodline sentinel (200); talentDes has no 200 entry, so it
+	# is not a talent to name or draw.
+	var has_bloodline := talent_type > 0 and talent_type != 200
+	var awakened := has_bloodline and talent_level > 0
+	_view.talent_artwork.visible = has_bloodline
 	# H5 SpiritInformationBar.setTalent: dormant bloodlines use icon 201.
 	# Only a negative talent level is grayscale; the image remains fully opaque.
 	(_view.talent_artwork.material as ShaderMaterial).set_shader_parameter("desaturated", talent_level < 0)
-	if talent_type > 0:
-		var icon_id := 201 if talent_type != 200 and talent_level <= 0 else talent_type
+	if has_bloodline:
+		var icon_id := talent_type if talent_level > 0 else 201
 		_view.talent_artwork.load_key(RocoEdgeResourceKey.bloodline_image(icon_id, true))
 	else:
 		_view.talent_artwork.show_local(null)
 		_view.talent_tooltip.visible = false
-	var awakened := talent_type > 0 and talent_type != 200 and talent_level > 0
 	_view.talent_name.visible = awakened
 	_view.talent_description.visible = awakened
-	var trait_name := trait_definition.name if not trait_definition.name.is_empty() else "血脉 %d" % talent_type
-	_view.talent_name.text = "血脉天赋：%s" % trait_name if awakened else ""
-	_view.talent_text.text = trait_definition.description if awakened else ""
-	_view.talent_state.text = talent_state
+	_view.talent_name.text = ""
+	_view.talent_text.text = ""
+	if awakened:
+		var trait_definition: RocoEdgeCatalogTrait = catalog.bloodline(talent_type)
+		var trait_name := trait_definition.name if not trait_definition.name.is_empty() else "血脉 %d" % talent_type
+		_view.talent_name.text = "血脉天赋：%s" % trait_name
+		_view.talent_text.text = trait_definition.description
+	_view.talent_state.text = activation_text(talent_type, talent_level)
 	_view.talent_description.scroll_vertical = 0
 	_view.talent_artwork.tooltip_text = ""
 
@@ -199,7 +182,7 @@ func position_tooltip() -> void:
 
 
 static func activation_text(talent_type: int, talent_level: int) -> String:
-	if talent_type <= 0:
+	if talent_type <= 0 or talent_type == 200:
 		return ""
 	return "已觉醒" if talent_level > 0 else "尚未觉醒"
 
@@ -212,10 +195,12 @@ static func intimacy_frame(kind: int) -> int:
 
 ## A partial intimacy states its closeness; a completed relationship names its bonus and
 ## an Unknown one names nothing.
-static func intimacy_tooltip(kind: int, value: int) -> String:
+static func intimacy_tooltip(bonus_text: String, kind: int, value: int) -> String:
+	if not bonus_text.is_empty():
+		return bonus_text
 	if kind == RocoEdgeSpirit.IN_PROGRESS:
 		return "亲密度 %s" % str(value)
-	return INTIMACY_TOOLTIPS.get(kind, "")
+	return ""
 
 
 static func show_state(slot: Control, index: int) -> bool:

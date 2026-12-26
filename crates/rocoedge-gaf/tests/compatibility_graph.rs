@@ -1,7 +1,7 @@
 //! Mixed-purpose roots, replica clocks and preparation failure containment.
 use rocoedge_gaf::{
-  AnimationFrameStamp, AnimationOutcome, AnimationPlayMode, AnimationRequest,
-  GafCompatibilityAdjustment, GafModel, GafPlaybackController,
+  AnimationFrameStamp, AnimationOutcome, AnimationPlayMode, AnimationRequest, GafCompatibility,
+  GafCompatibilityAdjustment, GafModel, GafPlaybackController, GafRuntime,
 };
 use serde_json::{json, Value};
 use std::{
@@ -394,4 +394,57 @@ fn a_selector_hold_does_not_realize_its_pending_reset_frame() {
     .player
     .player()
     .with_timeline(|a| assert_eq!(a.runtime().showing_frame(a.runtime().root()), Some(0)));
+}
+
+#[test]
+fn child_activity_follows_frame_membership_independent_of_draw_order() {
+  let mut raw = source();
+  let root = &mut raw["tags"][3]["content"]["tags"];
+  root[0]["content"] = json!([
+    {"objectId": 10, "elementAtlasIdRef": 1, "type": 2},
+    {"objectId": 11, "elementAtlasIdRef": 1, "type": 2},
+    {"objectId": 12, "elementAtlasIdRef": 1, "type": 0},
+    {"objectId": 13, "elementAtlasIdRef": 1, "type": 2}
+  ]);
+  let mut front = state(10, 1.0, 10.0);
+  front["depth"] = json!(20);
+  let frames = &mut root[1]["content"];
+  frames[0]["state"] = json!([state(13, 1.0, 13.0), state(12, 1.0, 12.0), front]);
+  frames[1]["state"] = json!([
+    state(10, 0.0, 0.0),
+    state(11, 1.0, 11.0),
+    state(13, 0.0, 0.0)
+  ]);
+  frames[2]["state"] = json!([state(11, 0.0, 0.0), state(12, 0.0, 0.0)]);
+  frames[3]["state"] = json!([
+    state(13, 1.0, 13.0),
+    state(10, 1.0, 10.0),
+    state(10, 1.0, 20.0)
+  ]);
+  let model = Rc::new(GafModel::parse(&raw.to_string()).unwrap());
+  for mode in [
+    GafCompatibility::Corrected,
+    GafCompatibility::OfficialReference,
+  ] {
+    let mut rig = GafRuntime::new(Rc::clone(&model), "Spirit", mode).unwrap();
+    let children = [10, 11, 13].map(|id| rig.child(rig.root(), id).unwrap());
+    rig.play(Some("ATTACK")).unwrap();
+    // A never-shown child is initially active but unscheduled. Removing a
+    // sibling must not change this. Re-entry must not replay first-start events.
+    for (active, draws) in [
+      ([true, true, true], 3),
+      ([false, true, false], 2),
+      ([false, false, false], 0),
+      ([true, false, true], 2),
+      ([true, false, true], 3),
+    ] {
+      rig.tick().unwrap();
+      assert_eq!(children.map(|id| rig.active(id).unwrap()), active);
+      assert_eq!(rig.draw_list().unwrap().len(), draws);
+      if rig.revision() == 2 {
+        assert_eq!(rig.scheduled(children[1]), Some(false));
+        assert_eq!(rig.events().len(), 2);
+      }
+    }
+  }
 }

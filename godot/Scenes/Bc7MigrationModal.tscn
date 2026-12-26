@@ -1,0 +1,90 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Widgets/bc7_migration_modal.gd" id="script"]
+[ext_resource type="Theme" path="res://Themes/CombatInspectorDesktop.tres" id="theme"]
+
+[node name="Bc7MigrationModal" type="ColorRect"]
+visible = false
+z_index = 80
+oversampling_with_scale = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+theme = ExtResource("theme")
+color = Color(0, 0, 0, 0.56)
+script = ExtResource("script")
+
+[node name="PollTimer" type="Timer" parent="."]
+wait_time = 0.15
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+mouse_filter = 0
+theme_type_variation = &"InspectorPreferencesCard"
+
+[node name="Body" type="VBoxContainer" parent="Center/Card"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Card/Body"]
+layout_mode = 2
+mouse_filter = 2
+text = "正在转换本地动画与特效贴图为 BC7"
+vertical_alignment = 1
+theme_type_variation = &"InspectorName"
+theme_override_font_sizes/font_size = 16
+
+[node name="Status" type="Label" parent="Center/Card/Body"]
+layout_mode = 2
+mouse_filter = 2
+text = "正在将本地动画与特效缓存全量转换为 BC7，请稍等…"
+vertical_alignment = 1
+autowrap_mode = 3
+theme_type_variation = &"InspectorToolHint"
+theme_override_font_sizes/font_size = 13
+
+[node name="Bar" type="ProgressBar" parent="Center/Card/Body"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+show_percentage = false
+
+[node name="Actions" type="HBoxContainer" parent="Center/Card/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="BackgroundBtn" type="Button" parent="Center/Card/Body/Actions"]
+custom_minimum_size = Vector2(124, 36)
+layout_mode = 2
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+text = "转到后台继续"
+theme_type_variation = &"InspectorToolSecondary"
+theme_override_font_sizes/font_size = 14
+
+[node name="CancelBtn" type="Button" parent="Center/Card/Body/Actions"]
+custom_minimum_size = Vector2(88, 36)
+layout_mode = 2
+mouse_filter = 1
+mouse_default_cursor_shape = 2
+text = "取消"
+theme_type_variation = &"InspectorToolSecondary"
+theme_override_font_sizes/font_size = 14

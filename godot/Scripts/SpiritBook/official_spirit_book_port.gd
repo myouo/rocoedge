@@ -11,6 +11,7 @@ class_name RocoEdgeSpiritBookPort
 ## mode's answer.
 
 signal spirit_book_states_ready(ownership: RefCounted)
+signal spirit_book_states_failed(message: String)
 signal role_detail_ready(detail: RefCounted)
 
 

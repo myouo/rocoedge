@@ -28,7 +28,7 @@ var _cells: Array[Button] = []
 
 func _ready() -> void:
 	visibility_changed.connect(func() -> void:
-		if not visible:
+		if not is_visible_in_tree():
 			if _hover != null: _hover.hide_tip()
 			_reset_capture_preview(true)
 	)

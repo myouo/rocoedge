@@ -44,8 +44,12 @@ func close() -> void:
 	$Message.text = ""
 
 
+func _can_handle_input() -> bool:
+	return true
+
+
 func back() -> bool:
-	if not is_visible_in_tree():
+	if not is_visible_in_tree() or not _can_handle_input():
 		return false
 	_cancel()
 	return true
@@ -60,6 +64,6 @@ func _cancel() -> void:
 	cancelled.emit()
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if visible and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+	if is_visible_in_tree() and _can_handle_input() and event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		_cancel()
 		get_viewport().set_input_as_handled()

@@ -31,8 +31,15 @@ func secondary_panel() -> RocoEdgeControlSettingsPanel:
 	return _secondary_panel
 
 
+func is_capturing() -> bool:
+	return (
+		(_capture_panel != null and is_instance_valid(_capture_panel) and _capture_panel.is_capturing())
+		or (_secondary_panel != null and is_instance_valid(_secondary_panel) and _secondary_panel.is_capturing())
+	)
+
+
 func exclusive_active() -> bool:
-	if (_capture_panel != null and _capture_panel.is_capturing()) or (_secondary_panel != null and _secondary_panel.is_capturing()):
+	if is_capturing():
 		return true
 	for control in _controls:
 		if control.is_visible_in_tree():

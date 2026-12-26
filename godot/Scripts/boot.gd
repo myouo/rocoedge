@@ -25,11 +25,12 @@ signal close_settled
 @onready var _splash: CanvasLayer = $Splash
 @onready var _art: Control = $Splash/Art
 @onready var _cover: Control = $Splash/Cover
-@onready var _status: Control = $Splash/Status
+@onready var _status: Label = $Splash/Status
 @onready var _pulse: AnimationPlayer = $Splash/Pulse
 
 var _finished := false
 var _request_started := false
+var _request_collected := false
 var _closing := false
 var _close_drained := false
 var _deadline_ms := 0
@@ -39,6 +40,11 @@ var _reveal_deadline_ms := 0
 
 
 func _ready() -> void:
+	# Size the desktop OS window to 1920x1080 (or maximize when the usable
+	# work area cannot fit it) before painting the splash, keeping the 1600x900
+	# logical viewport contract unchanged.
+	RocoEdgeWindowSizing.apply_desktop_startup(get_window())
+	RocoEdgeWindowSizing.apply_mobile_simulation_startup(get_window())
 	# The boot screen owns closing until the entry mounts; the OS close button
 	# must hide the window immediately instead of blocking on a pending load.
 	get_tree().auto_accept_quit = false
@@ -53,8 +59,12 @@ func _notification(what: int) -> void:
 	if _closing:
 		return
 	# After the handoff the entry owns the runtime shutdown path. If it did not
-	# attach, this screen is still the only owner and quits directly.
+	# attach, this screen is still the only owner and quits directly. A pending
+	# reveal must not keep the brand splash above the entry's "正在退出…" so
+	# drop it first; its reveal animation is cosmetic once the window closes.
 	if _finished and _slot.view() != null:
+		if _reveal_pending:
+			_reveal()
 		return
 	_request_close()
 
@@ -96,22 +106,34 @@ func _process(_delta: float) -> void:
 	if not _finished:
 		if _deadline_ms > 0 and Time.get_ticks_msec() >= _deadline_ms:
 			# A stalled background load must not pin the boot screen forever; the
-			# one-time synchronous mount still reaches the app.
+			# one-time synchronous mount still reaches the app, and `_process`
+			# keeps draining the threaded request until it settles.
 			_mount()
 			return
 		var status := ResourceLoader.load_threaded_get_status(ENTRY_SCENE)
 		if status == ResourceLoader.THREAD_LOAD_LOADED:
 			ResourceLoader.load_threaded_get(ENTRY_SCENE)
+			_request_collected = true
 			_mount()
 		elif status in [ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE]:
 			# A broken background load still leaves a working app: fall back to the
 			# synchronous mount once, instead of leaving the boot screen up forever.
+			_request_collected = true
 			_mount()
 		return
-	if not _reveal_pending:
+	if _request_started and not _request_collected:
+		var status := ResourceLoader.load_threaded_get_status(ENTRY_SCENE)
+		if status == ResourceLoader.THREAD_LOAD_LOADED:
+			ResourceLoader.load_threaded_get(ENTRY_SCENE)
+			_request_collected = true
+		elif status != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			_request_collected = true
+	if _reveal_pending:
+		if _entry_ready() or Time.get_ticks_msec() >= _reveal_deadline_ms:
+			_reveal()
 		return
-	if _entry_ready() or Time.get_ticks_msec() >= _reveal_deadline_ms:
-		_reveal()
+	if not _request_started or _request_collected:
+		set_process(false)
 
 
 ## Show the exit on this screen, then own the in-flight request to completion
@@ -131,9 +153,13 @@ func _request_close() -> void:
 
 
 func _finish_close() -> void:
+	if not _request_started or _request_collected:
+		_close_settled()
+		return
 	var status := ResourceLoader.load_threaded_get_status(ENTRY_SCENE)
 	if status == ResourceLoader.THREAD_LOAD_LOADED:
 		ResourceLoader.load_threaded_get(ENTRY_SCENE)
+		_request_collected = true
 		_close_settled()
 		return
 	if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS and Time.get_ticks_msec() < _close_deadline_ms:
@@ -194,7 +220,8 @@ func _reveal() -> void:
 	_reveal_pending = false
 	_pulse.stop()
 	_splash.visible = false
-	set_process(false)
+	if not _request_started or _request_collected:
+		set_process(false)
 
 
 func _prepare_entry(node: Node) -> void:

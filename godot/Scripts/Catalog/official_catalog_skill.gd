@@ -8,6 +8,9 @@ class_name RocoEdgeCatalogSkill
 var found := false
 var id := 0
 var name := ""
+## Zero is never a valid effect asset id; `has_resource_id` distinguishes genuine absence
+## from a present asset route.
+var has_resource_id := false
 var resource_id := 0
 var damage_type := 0
 var attack_type := 0
@@ -36,6 +39,7 @@ func _init(
 	found = skill_found
 	id = skill_id
 	name = skill_name
+	has_resource_id = skill_resource_id > 0
 	resource_id = skill_resource_id
 	damage_type = skill_damage_type
 	attack_type = skill_attack_type

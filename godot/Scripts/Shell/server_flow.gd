@@ -5,9 +5,6 @@ class_name RocoEdgeShellServerFlow
 ## 宿主、目录视图和页面状态仍归 shell 所有；这里只按需读取，不复制一份可失步的引用。
 ## 异步回执和命令提交都落在本流程，shell 只负责把页面切换和渲染交给它。
 
-const PAGE_SIZE := 8
-const H5_FIRST_ROOM := 251
-
 var _servers: RocoEdgeOfficialServersScreen = null
 var _host_provider := Callable()
 var _render := Callable()
@@ -17,6 +14,7 @@ var _selected_room := 1
 var _recommended_room: RocoEdgeOfficialServerRoom = null
 var _recommend_first: Variant = null
 var _requested_directory_first := 1
+var _paging_failure_detail := ""
 
 
 func setup(
@@ -38,12 +36,14 @@ func reset_for_unbind() -> void:
 	_recommended_room = null
 	_recommend_first = null
 	_requested_directory_first = 1
+	_paging_failure_detail = ""
 
 
 ## 身份切换：上一个账号的推荐游标不再属于当前页面，手动选中的房间保留。
 func reset_for_identity_change() -> void:
 	_recommended_room = null
 	_recommend_first = null
+	_paging_failure_detail = ""
 
 
 func selected_room() -> int:
@@ -94,21 +94,33 @@ func on_action(binding: String) -> void:
 		return
 	match binding:
 		"Previous":
-			var begin := int(host.account_server_page_begin())
-			query_directory(249 if begin == H5_FIRST_ROOM else maxi(1, begin - PAGE_SIZE))
+			var previous_paging: RocoEdgeServerDirectoryPaging = _paging(host)
+			if previous_paging != null:
+				query_directory(int(previous_paging.previous_room()))
+			else:
+				_show_paging_notice()
 		"Next":
-			var begin := int(host.account_server_page_begin())
-			query_directory(H5_FIRST_ROOM if begin == 249 else begin + PAGE_SIZE)
+			var next_paging: RocoEdgeServerDirectoryPaging = _paging(host)
+			if next_paging != null:
+				query_directory(int(next_paging.next_room()))
+			else:
+				_show_paging_notice()
 		"ClassicServers":
-			query_directory(1)
+			query_directory(RocoEdgeServerDirectoryPaging.CLASSIC_FIRST_ROOM)
 		"H5Servers":
-			query_directory(H5_FIRST_ROOM)
+			query_directory(RocoEdgeServerDirectoryPaging.H5_FIRST_ROOM)
 		"First":
-			query_directory(1 if int(host.account_server_page_begin()) < H5_FIRST_ROOM else H5_FIRST_ROOM)
+			var first_paging: RocoEdgeServerDirectoryPaging = _paging(host)
+			if first_paging != null:
+				query_directory(int(first_paging.first_room()))
+			else:
+				_show_paging_notice()
 		"Last":
-			var first := 1 if int(host.account_server_page_begin()) < H5_FIRST_ROOM else H5_FIRST_ROOM
-			var total := int(host.account_server_total_rooms())
-			query_directory(first + PAGE_SIZE * maxi(0, (total - 1) / PAGE_SIZE))
+			var last_paging: RocoEdgeServerDirectoryPaging = _paging(host)
+			if last_paging != null:
+				query_directory(int(last_paging.last_room()))
+			else:
+				_show_paging_notice()
 		"Recommend":
 			if _recommend_first == null:
 				var submitted := bool(host.query_server_recommendations(_requested_directory_first))
@@ -155,9 +167,15 @@ func query_directory(room_id: int) -> void:
 		return
 	if host.account_server_directory_pending():
 		return
+	var segment_result: RocoEdgeServerDirectoryRoomResult = RocoEdgeServerDirectoryPaging.segment_first_for_room(room_id)
+	var first_room: RocoEdgeServerDirectoryRoom = segment_result.room()
+	if first_room == null:
+		_report_paging_failure(segment_result.failure())
+		_show_paging_notice()
+		return
 	var submitted: bool = host.query_server_directory(room_id)
 	if submitted:
-		var first := 1 if room_id < H5_FIRST_ROOM else H5_FIRST_ROOM
+		var first := int(first_room.id())
 		if first != _requested_directory_first:
 			_recommended_room = null
 			_recommend_first = null
@@ -168,9 +186,13 @@ func query_directory(room_id: int) -> void:
 
 
 ## 目录回执只更新游标和推荐；页面渲染仍由 shell 统一发起。
-func on_directory(page_begin: int, _total_rooms: int, rooms: Array[RocoEdgeServerRoom]) -> void:
+func on_directory(page_begin: int, total_rooms: int, rooms: Array[RocoEdgeServerRoom]) -> void:
 	var host: Variant = _host()
 	if host == null:
+		return
+	var paging: RocoEdgeServerDirectoryPaging = _paging_for(page_begin, total_rooms)
+	if paging == null:
+		_show_paging_notice()
 		return
 	var selected_visible := false
 	for room in rooms:
@@ -178,7 +200,7 @@ func on_directory(page_begin: int, _total_rooms: int, rooms: Array[RocoEdgeServe
 			selected_visible = true
 	if not selected_visible:
 		_selected_room = rooms[0].id() if not rooms.is_empty() else 0
-	var first := 1 if page_begin < H5_FIRST_ROOM else H5_FIRST_ROOM
+	var first := int(paging.segment_first())
 	if _recommend_first != first and not host.account_server_recommendations_pending_for_room(_requested_directory_first):
 		host.query_server_recommendations(first)
 	_render_now()
@@ -233,7 +255,9 @@ func _confirm_server_id() -> void:
 		return
 	var room_id := _servers.server_id_value()
 	if room_id <= 0:
-		_servers.set_server_id_error("请输入 1-300 的服务器编号。")
+		_servers.set_server_id_error(
+			str(RocoEdgeServerDirectoryPaging.validate_room_id(0).message())
+		)
 		return
 	if host.account_login_pending() or host.account_server_directory_pending() or _loading_visible.call():
 		_servers.set_server_id_error("服务器目录正在读取或正在进入，请稍后重试。")
@@ -253,8 +277,17 @@ func _open_page(binding: String) -> void:
 		return
 	var page := pages[slot]
 	if not page.disabled and page.visible:
-		var first := 1 if int(host.account_server_page_begin()) < H5_FIRST_ROOM else H5_FIRST_ROOM
-		query_directory(first + PAGE_SIZE * (int(page.get_meta("page_number")) - 1))
+		var paging: RocoEdgeServerDirectoryPaging = _paging(host)
+		if paging == null:
+			_show_paging_notice()
+			return
+		var room_result: RocoEdgeServerDirectoryRoomResult = paging.room_for_page(int(page.get_meta("page_number")))
+		var room: RocoEdgeServerDirectoryRoom = room_result.room()
+		if room == null:
+			_report_paging_failure(room_result.failure())
+			_show_paging_notice()
+			return
+		query_directory(int(room.id()))
 
 
 func _open_room(host: Variant, binding: String) -> void:
@@ -268,6 +301,42 @@ func _open_room(host: Variant, binding: String) -> void:
 func _render_now() -> void:
 	if _render.is_valid():
 		_render.call()
+
+
+func _paging(host: Variant) -> RocoEdgeServerDirectoryPaging: # dynamic: the shell's duck-typed host seam.
+	return _paging_for(
+		int(host.account_server_page_begin()),
+		int(host.account_server_total_rooms())
+	)
+
+
+func _paging_for(page_begin: int, total_rooms: int) -> RocoEdgeServerDirectoryPaging:
+	var slots := 0
+	if _servers != null:
+		slots = _servers.server_page_buttons().size()
+	var result: RocoEdgeServerDirectoryPagingResult = RocoEdgeServerDirectoryPaging.compute(page_begin, total_rooms, slots)
+	var paging: RocoEdgeServerDirectoryPaging = result.paging()
+	if paging == null:
+		_report_paging_failure(result.failure())
+	return paging
+
+
+func _report_paging_failure(failure: RocoEdgeRuntimeError) -> void:
+	_paging_failure_detail = RocoEdgeRuntimeErrorText.detail(failure)
+	var warning_detail := _paging_failure_detail if not _paging_failure_detail.is_empty() else "invalid server directory input"
+	push_warning("rocoedge: server directory paging rejected: %s" % warning_detail)
+
+
+func _show_paging_notice() -> void:
+	var detail := _paging_failure_detail
+	_paging_failure_detail = ""
+	_render_now()
+	if _servers != null:
+		_servers.show_notice(
+			"服务器目录参数无效，请稍后重试。"
+			if detail.is_empty()
+			else "服务器目录参数无效：%s，请稍后重试。" % detail
+		)
 
 
 ## 宿主是 shell 拥有的动态端口；这里只按需读取，不复制一份可失步的引用。

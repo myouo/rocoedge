@@ -53,32 +53,72 @@ class BubbleEntry:
 		body = bubble_body
 
 
+## Desktop hover, nearby clicks, and mobile taps resolve to the nearest visible buff
+## icon within this forgiving halo (canvas pixels), keeping the small authored icons easy to hit.
+const BUFF_HIT_SLOP := 24.0
+## Buff hover waits briefly so sweeping across the row does not flash tooltips.
+const BUFF_HOVER_DELAY := 0.15
+
 var _hud: RocoEdgeCombatHudDetails = null
 var _entries: Dictionary[int, Entry] = {}
 var _positions: Dictionary[int, Vector2] = {}
 var _target: Control
 var _pending: Control
+var _buff_targets: Array[Control] = []
+var _pinned := false
+var _pointer_canvas := Vector2.ZERO
+var _pointer_seen := false
+var _sync_queued := false
 @onready var _delay: Timer = $HoverDelay
 
 func bind(hud: RocoEdgeCombatHudDetails) -> void:
 	_hud = hud
-	_delay.timeout.connect(_show_pending)
+	if not _delay.timeout.is_connected(_show_pending):
+		_delay.timeout.connect(_show_pending)
 	for source_id: int in [74, 75, 76, 77, 78, 80, 81, 82, 83, 84, 110, 111, 166, 168, 170]:
 		var node := _hud.source_node(source_id) as Control
+		if node == null:
+			push_error("CombatHover scene is missing hover source node: %d" % source_id)
+			continue
 		node.set_meta("hover_source", source_id)
 		connect_target(node, source_id in [166, 168, 170])
 	for node: Control in _hud._nodes.values():
 		_positions[int(node.get_meta("source_node"))] = node.position
-	_hud.visibility_changed.connect(func() -> void:
-		if not _hud.is_visible_in_tree(): hide_all()
-	)
+	if not _hud.visibility_changed.is_connected(_on_hud_visibility_changed):
+		_hud.visibility_changed.connect(_on_hud_visibility_changed)
+	var bubble := _hud.get_node_or_null("HoverBubble") as Control
+	if bubble != null:
+		_connect_once(bubble.visibility_changed, _on_bubble_visibility_changed)
 
-func connect_target(node: Control, delayed: bool) -> void:
+
+func _on_hud_visibility_changed() -> void:
+	if _hud == null: return
+	if not _hud.is_visible_in_tree():
+		hide_all()
+	else:
+		_queue_pointer_sync()
+
+
+func _on_bubble_visibility_changed() -> void:
+	if _hud == null: return
+	var bubble := _hud.get_node_or_null("HoverBubble") as Control
+	if bubble == null or bubble.visible: return
+	# The shared bubble can dismiss itself (for example after its own leave delay).
+	# Drop the stale buff binding so a later pointer motion can reopen it.
+	if _is_buff_target(_target):
+		_delay.stop()
+		_pending = null
+		_target = null
+		_pinned = false
+
+
+func connect_target(node: Control, delayed: bool, mouse_hover := true) -> void:
 	node.mouse_filter = Control.MOUSE_FILTER_STOP
 	node.tooltip_text = ""
-	_connect_once(node.mouse_entered, _enter.bind(node, 0.15 if delayed else 0.0))
-	_connect_once(node.mouse_exited, _leave.bind(node))
-	_connect_once(node.tree_exiting, _leave.bind(node))
+	if mouse_hover:
+		_connect_once(node.mouse_entered, _enter.bind(node, 0.15 if delayed else 0.0))
+		_connect_once(node.mouse_exited, _leave.bind(node))
+	_connect_once(node.tree_exiting, _retire_target.bind(node))
 	_connect_once(node.gui_input, _on_hover_input.bind(node, delayed))
 	_connect_once(node.visibility_changed, _on_target_visibility.bind(node))
 
@@ -87,11 +127,121 @@ func _connect_once(event: Signal, callback: Callable) -> void:
 	if not event.is_connected(callback): event.connect(callback)
 
 func _on_target_visibility(node: Control) -> void:
-	if not node.is_visible_in_tree(): _leave(node)
+	if not node.is_visible_in_tree(): _retire_target(node)
+
+func _retire_target(node: Control) -> void:
+	if node == _pending or node == _target: hide_all()
 
 func bind_buff(node: Control, text: String) -> void:
 	node.set_meta("official_tip", text)
-	connect_target(node, true)
+	if not _buff_targets.has(node):
+		_buff_targets.append(node)
+	connect_target(node, true, false)
+	_queue_pointer_sync()
+
+
+func _is_buff_target(node: Control) -> bool:
+	return node != null and is_instance_valid(node) and node.has_meta("official_tip")
+
+
+func _queue_pointer_sync() -> void:
+	if _sync_queued: return
+	_sync_queued = true
+	_sync_pointer_after_layout.call_deferred()
+
+
+func _sync_pointer_after_layout() -> void:
+	_sync_queued = false
+	if _hud == null or not is_instance_valid(_hud) or not _hud.is_visible_in_tree():
+		return
+	if not _pointer_seen or _pinned: return
+	if not _hud._input_context().battle_controls(): return
+	_clear_stale_buff_target()
+	var buff := _buff_target_at(_pointer_canvas)
+	if buff != null: _hover_buff(buff)
+
+
+func _clear_stale_buff_target() -> void:
+	if not _is_buff_target(_target) or _bubble_is_for(_target): return
+	_delay.stop()
+	_pending = null
+	_target = null
+	_pinned = false
+
+
+func _update_buff_hover(point: Vector2) -> void:
+	if _pinned: return
+	if not _is_buff_target(_target) and not _is_buff_target(_pending):
+		var buff := _buff_target_at(point)
+		if buff == null: return
+		if not _hud._input_context().battle_controls(): return
+		_hover_buff(buff)
+		return
+	if not _hud._input_context().battle_controls():
+		hide_all()
+		return
+	_clear_stale_buff_target()
+	var buff := _buff_target_at(point)
+	if buff != null:
+		_hover_buff(buff)
+		return
+	if _point_in_bubble(point): return
+	hide_all()
+
+
+func _hover_buff(node: Control) -> void:
+	if _target == node and _bubble_is_for(node): return
+	if _pending == node and not _delay.is_stopped(): return
+	hide_all()
+	_pending = node
+	_delay.start(BUFF_HOVER_DELAY)
+
+
+func _pin_buff(node: Control) -> void:
+	if not _hud._input_context().battle_controls(): return
+	if _pinned and _target == node and _bubble_is_for(node): return
+	var bubble := _hud.get_node_or_null("HoverBubble") as RocoEdgeTooltipBubble
+	if bubble == null or not bubble.is_for(node):
+		show_target(node)
+	else:
+		_target = node
+	if _target == node and _bubble_is_for(node): _pinned = true
+
+
+func _point_in_bubble(point: Vector2) -> bool:
+	var bubble := _hud.get_node_or_null("HoverBubble") as Control
+	return bubble != null and bubble.visible and bubble.get_global_rect().has_point(point)
+
+
+func _dismiss_buff_outside(point: Vector2) -> void:
+	if _is_buff_target(_pending):
+		hide_all()
+		return
+	if not _is_buff_target(_target): return
+	if _point_in_bubble(point): return
+	hide_all()
+
+
+func _canvas_point(viewport_position: Vector2) -> Vector2:
+	return _hud.get_canvas_transform().affine_inverse() * viewport_position
+
+
+func _buff_target_at(point: Vector2) -> Control:
+	var best: Control = null
+	var best_distance := INF
+	for node: Control in _buff_targets:
+		if not is_instance_valid(node) or not node.is_visible_in_tree(): continue
+		var rect := node.get_global_rect()
+		if not rect.has_area() or not rect.grow(BUFF_HIT_SLOP).has_point(point): continue
+		var clamped := Vector2(
+			clampf(point.x, rect.position.x, rect.end.x),
+			clampf(point.y, rect.position.y, rect.end.y)
+		)
+		var distance := point.distance_squared_to(clamped)
+		if distance < best_distance:
+			best_distance = distance
+			best = node
+	return best
 
 
 func set_capture_rate(source_id: int, display: RocoEdgeCombatCaptureRateDisplay) -> void:
@@ -108,7 +258,11 @@ func set_equipment(
 	var body := "无"
 	if equipment != null:
 		title = equipment.name
-		body = "%s：+%d" % [equipment.base_effect.attr_name, equipment.base_effect.value]
+		if equipment.base_effect == null:
+			push_warning("Combat equipment has no base effect: id=%d" % equipment.equipment_id)
+			body = "装备效果不可用"
+		else:
+			body = "%s：+%d" % [equipment.base_effect.attr_name, equipment.base_effect.value]
 		if equipment.special_effect != null and equipment.special_effect.value != 0:
 			body += "\n%s：+%d" % [equipment.special_effect.attr_name, equipment.special_effect.value]
 	_entries[source_id] = EquipmentEntry.new(title, body, slot)
@@ -149,12 +303,8 @@ func set_intimacy(
 	source_id: int, intimacy: RocoEdgeCombatReadView.Intimacy
 ) -> void:
 	var text := "亲密度"
-	if intimacy != null:
-		match intimacy.kind:
-			RocoEdgeCombatHistoryIntimacy.FRIENDLY: text = "精力+10，物防+10"
-			RocoEdgeCombatHistoryIntimacy.CLOSE: text = "精力+10，魔防+10"
-			RocoEdgeCombatHistoryIntimacy.INSEPARABLE: text = "精力+10，物攻+10"
-			RocoEdgeCombatHistoryIntimacy.SOULMATE: text = "精力+10，魔攻+10"
+	if intimacy != null and not intimacy.bonus_text.is_empty():
+		text = intimacy.bonus_text
 	_entries[source_id] = BubbleEntry.new(text)
 	_refresh(source_id)
 
@@ -167,6 +317,9 @@ func _refresh(source_id: int) -> void:
 		show_target(_target)
 
 func _enter(node: Control, delay: float) -> void:
+	# Mobile touch also emits emulated mouse motion/enter events. A pinned touch
+	# tooltip must survive those synthetic hover events until the player taps outside.
+	if _pinned: return
 	hide_all()
 	if not _hud._input_context().battle_controls(): return
 	_pending = node
@@ -175,7 +328,48 @@ func _enter(node: Control, delay: float) -> void:
 	else:
 		_show_pending()
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		var motion := event as InputEventMouseMotion
+		if _hud != null and is_instance_valid(_hud):
+			_pointer_canvas = _canvas_point(motion.position)
+			_pointer_seen = true
+			if _hud.is_visible_in_tree():
+				_update_buff_hover(_pointer_canvas)
+		return
+	if _hud == null or not is_instance_valid(_hud) or not _hud.is_visible_in_tree():
+		return
+	if event is InputEventScreenTouch:
+		var touch := event as InputEventScreenTouch
+		if not touch.pressed: return
+		if not _hud._input_context().battle_controls(): return
+		var point := _canvas_point(touch.position)
+		var buff := _buff_target_at(point)
+		if buff != null:
+			_pin_buff(buff)
+			_hud.get_viewport().set_input_as_handled()
+			return
+		_dismiss_buff_outside(point)
+	elif event is InputEventMouseButton:
+		var mouse := event as InputEventMouseButton
+		if not mouse.pressed or mouse.button_index != MOUSE_BUTTON_LEFT: return
+		if not _hud._input_context().battle_controls(): return
+		var point := _canvas_point(mouse.position)
+		var buff := _buff_target_at(point)
+		if buff != null:
+			if not _bubble_is_for(buff): show_target(buff)
+			_hud.get_viewport().set_input_as_handled()
+			return
+		_dismiss_buff_outside(point)
+
+
+func _bubble_is_for(node: Control) -> bool:
+	var bubble := _hud.get_node_or_null("HoverBubble") as RocoEdgeTooltipBubble
+	return bubble != null and bubble.is_for(node)
+
 func _leave(node: Control) -> void:
+	if _pinned and node == _target:
+		return
 	if node == _pending or node == _target:
 		hide_all()
 
@@ -187,10 +381,23 @@ func _on_hover_input(event: InputEvent, node: Control, delayed: bool) -> void:
 			node.accept_event()
 			return
 	if event is InputEventScreenTouch:
-		if event.pressed: _enter(node, 0.75 if delayed else 0.0)
+		var touch := event as InputEventScreenTouch
+		if _is_buff_target(node):
+			if touch.pressed: _pin_buff(node)
+			node.accept_event()
+			return
+		if touch.pressed: _enter(node, 0.75 if delayed else 0.0)
 		else: _leave(node)
 	elif event is InputEventMouseButton and event.pressed and delayed:
-		_leave(node)
+		var mouse := event as InputEventMouseButton
+		if _is_buff_target(node) and mouse.button_index == MOUSE_BUTTON_LEFT:
+			if not _pinned and not _bubble_is_for(node): show_target(node)
+			node.accept_event()
+		else:
+			_leave(node)
+	elif event is InputEventMouseMotion and (event as InputEventMouseMotion).button_mask == 0:
+		if not _pinned and not _is_buff_target(node) and node != _target and node != _pending:
+			_enter(node, 0.15 if delayed else 0.0)
 
 func _show_pending() -> void:
 	var node := _pending
@@ -201,6 +408,7 @@ func hide_all() -> void:
 	_delay.stop()
 	_pending = null
 	_target = null
+	_pinned = false
 	if _hud == null: return
 	_hud.get_node("HoverBubble").visible = false
 	_hud.get_node("BloodlineTooltip").visible = false
@@ -209,6 +417,9 @@ func hide_all() -> void:
 func clear() -> void:
 	hide_all()
 	_entries.clear()
+	_buff_targets.clear()
+	_pointer_seen = false
+	_pointer_canvas = Vector2.ZERO
 
 func _exit_tree() -> void:
 	_delay.stop()

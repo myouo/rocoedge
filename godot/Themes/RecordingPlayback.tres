@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3]
 
 [ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="bag"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Ladder/ladder-panels-0.png" id="ladder"]
+[ext_resource type="Texture2D" path="res://Assets/UI/GamePanels/recording-slider-knob.png" id="knob_tex"]
 [ext_resource type="Texture2D" path="res://Assets/Official/Battle/16daa1a1a.png" id="battle"]
 [ext_resource type="Texture2D" path="res://Assets/Official/Bag/equipment-storage-menu-atlas.png" id="storage"]
 
@@ -11,8 +11,8 @@ region = Rect2(864, 662, 261, 31)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="knob"]
-atlas = ExtResource("ladder")
-region = Rect2(1780, 2242, 32, 32)
+atlas = ExtResource("knob_tex")
+region = Rect2(0, 0, 32, 32)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="scroll_texture"]

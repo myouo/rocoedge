@@ -12,6 +12,8 @@ signal pk_wait_overtimed(message: String)
 ## Emitted once per bind when the stage first paints its own loading or battle
 ## view, so a pre-mount entry cover can retire without guessing at frame timing.
 signal battle_view_painted
+## Wake a deferred warmup to check whether the upload lane is now idle.
+signal texture_upload_finished
 
 ## Set before the stage enters the tree; the authored battle resolves it in
 ## `_ready`.
@@ -58,11 +60,19 @@ func prime_loading_screen() -> void:
 	pass
 
 
+func can_warm_during_loading() -> bool:
+	return false
+
+
 func unbind() -> void:
 	pass
 
 
 func suspend() -> void:
+	pass
+
+
+func trim_memory_pressure() -> void:
 	pass
 
 

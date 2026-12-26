@@ -47,14 +47,6 @@ class PlaybackRequest:
 class MediaReceipt:
 	extends RefCounted
 
-class ActiveResourceBinding extends RefCounted:
-	var key: String
-	var token: int
-
-	func _init(resource_key: String, resource_token: int) -> void:
-		key = resource_key
-		token = resource_token
-
 class SignalReceipt:
 	extends MediaReceipt
 	var value: RocoEdgeCombatPlaybackSignal
@@ -100,6 +92,10 @@ class SlotAnchor:
 		anchor = slot_anchor
 		side = slot_side
 
+const NOOP_SKILL_EFFECT_FALLBACK_PATH := "gaf/skill/fallback0/fallback0.gaf.bin"
+const BALL_3016_FALLBACK_PATH := "gaf/effect/fallback3016/fallback3016.gaf.bin"
+const SUPERSEDED_MEDIA := "@rocoedge:fallback-superseded"
+
 class MediaOperation:
 	extends RefCounted
 	enum Phase { PREPARED, PLAYING, PRESENTED, DRAINING, EXPIRED, FINISHED }
@@ -115,6 +111,7 @@ class MediaOperation:
 	var emitted: Dictionary[int, bool] = {}
 	var deadline: Timer
 	var phase := Phase.PREPARED
+	var superseded := false
 	var callback: Callable
 	var contact_marker := ""
 	var contacts_reported := 0
@@ -158,15 +155,18 @@ class MediaOperation:
 		return true
 
 	func acknowledge_frame() -> void:
-		if phase == Phase.PLAYING:
+		if not superseded and phase == Phase.PLAYING:
 			first_frame_usec = Time.get_ticks_usec()
 			phase = Phase.PRESENTED
 
+	func supersede() -> void:
+		superseded = true
+
 	func is_playing() -> bool:
-		return phase == Phase.PLAYING or phase == Phase.PRESENTED
+		return not superseded and (phase == Phase.PLAYING or phase == Phase.PRESENTED)
 
 	func is_receiving() -> bool:
-		return phase == Phase.PREPARED or is_playing() or phase == Phase.DRAINING
+		return not superseded and (phase == Phase.PREPARED or is_playing() or phase == Phase.DRAINING)
 
 	func has_presented_frame() -> bool:
 		return phase == Phase.PRESENTED
@@ -240,24 +240,31 @@ class MediaLoadResult:
 	var error: String
 	var released_resource_key: String
 	var retired_actor_asset: RetiredActorAsset
+	var renderer_rejected: bool
 
 	func _init(
 		next_player: Node2D,
 		next_error: String,
 		next_released_resource_key: String = "",
-		next_retired_actor_asset: RetiredActorAsset = null
+		next_retired_actor_asset: RetiredActorAsset = null,
+		next_renderer_rejected: bool = false
 	) -> void:
 		player = next_player
 		error = next_error
 		released_resource_key = next_released_resource_key
 		retired_actor_asset = next_retired_actor_asset
+		renderer_rejected = next_renderer_rejected
 
 	func is_ok() -> bool:
 		return player != null and error.is_empty()
 
 var _host: Variant = null
 var _binding := RocoEdgeHostBinding.new()
+# Playback-session epoch. Media operations and deferred host replies compare it
+# to cancel work that outlived its presentation. Resources owns the separate
+# cache/load epoch it bumps on reset and host rebind.
 var _generation := 0
+var _notifying_retirement := false
 var _active_serial := -1
 var _completed_serial := -1
 var _session_id := -1
@@ -271,8 +278,10 @@ var _flash_actors := ["", ""]
 var _feedback_signals: Dictionary[int, RocoEdgeCombatPlaybackSignal] = {}
 var _actors: Dictionary[String, Node2D] = {}
 var _actor_assets: Dictionary[String, int] = {}
+var _forced_actor_rebinds: Dictionary[String, bool] = {}
+var _pet_render_epochs: Array[int] = [0, 0]
+var _effect_render_epoch := 0
 var _effects: Dictionary[String, Node2D] = {}
-var _active_resource_bindings: Dictionary[int, ActiveResourceBinding] = {}
 # Latest observations, one per cast/effect channel. Retained only for opt-in
 # diagnostics, so a cold-load detail burst cannot hide all timings.
 var _last_cast_timing: MediaTimingObservation = null
@@ -298,6 +307,7 @@ var _cancelled_serial := -1
 var _pending_presentation: RocoEdgeCombatPresentation
 var _pending_owner: RocoEdgeCombatBattleOwner
 var _admission_presentation: RocoEdgeCombatPresentation
+var _active_plan_forecast: RocoEdgeCombatResourceForecast
 var _open_in_flight := false
 var _capacity_wake := false
 var _continuation_candidate := false
@@ -325,6 +335,11 @@ var _opening_preparation_error := ""
 # Actor keys whose opening APPEAR is served by the official D9999 bundle
 # because their exact bundle loaded but lacks a usable APPEAR/IDLE contract.
 var _opening_placeholder_keys: Dictionary[String, bool] = {}
+# Whether the presentation currently being rendered is the authored opening
+# plan those keys belong to. Scoping the override to the admission request
+# cleared it before the opening frame was ever rendered, so the fallback could
+# not be used; a later plan must still rebind the real bundle.
+var _opening_placeholder_active := false
 @onready var _resources: RocoEdgeCombatGafResources = $Resources
 @onready var _signal_flush: Timer = $PlaybackSignals
 @onready var _source_hold_timer: Timer = $SourceHold
@@ -440,6 +455,10 @@ func configure_stage(own_actor: Node2D, rival_actor: Node2D, own_effect: Node2D,
 func display_serial() -> int:
 	return _active_serial
 
+func uploading_textures() -> bool:
+	return _resources.uploading_textures()
+
+
 func opening_resources_ready() -> bool:
 	return _opening_prepared
 
@@ -449,7 +468,7 @@ func opening_preparation_resolved() -> bool:
 	return _opening_prepared or not _opening_preparation_error.is_empty()
 
 # This text is an external diagnostic record, never an in-process game contract.
-func log_diagnostic(event: String, details: Dictionary[String, Variant] = {}, level: int = RocoEdgeCombatDiagnostics.Level.DEBUG) -> void:
+func log_diagnostic(event: String, details: Dictionary[String, Variant] = {}, level: int = RocoEdgeRuntimeLogLevel.DEBUG) -> void:
 	if not _diagnostics.enabled(level): return
 	_diagnostics.write(level, event, "generation=%d serial=%d session=%d revision=%d pendingRequests=%d operations=%d queuedReceipts=%d details=%s" % [_generation, _active_serial, _session_id, _revision, _requests.size(), _operations.size(), _queued_receipts.size(), details])
 
@@ -466,7 +485,7 @@ func forecast_resources(presentation: RocoEdgeCombatPresentation) -> void:
 ## the actual plan. An already-admitted presentation owns a concrete forecast;
 ## never replace it with this prediction.
 func warm_submitted_action(resources: RocoEdgeCombatSubmittedActionResources) -> void:
-	if resources == null or _admission_presentation != null: return
+	if resources == null or _admission_presentation != null or (_active_serial > 0 and _completed_serial != _active_serial and not _failed): return
 	var preparation := resources.resources()
 	if preparation == null or preparation.resources().is_empty(): return
 	var forecast := resources.forecast()
@@ -499,12 +518,16 @@ func prepare_opening(
 		# a battle that could later lose a model to the network.
 		error = await _resources.await_source_contract()
 		if generation != _generation: return "开场资源准备已取消"
-	if not error.is_empty():
+	if error.is_empty():
+		_opening_prepared = true
+		log_diagnostic("opening_prepare_completed", {"actorCount": _actors.size()})
+	else:
+		_opening_prepared = false
 		_opening_preparation_error = error
 		_resources.finish_opening_preparation()
 		_hide_actor_side(RocoEdgeCombatPresentationSide.MY)
 		_hide_actor_side(RocoEdgeCombatPresentationSide.RIVAL)
-		log_diagnostic("opening_media_fallback_selected", {"message": error}, RocoEdgeCombatDiagnostics.Level.WARN)
+		log_diagnostic("opening_media_fallback_selected", {"message": error}, RocoEdgeRuntimeLogLevel.WARN)
 	return error
 
 func _prepare_opening_resources(
@@ -516,6 +539,7 @@ func _prepare_opening_resources(
 	_actor_totals = [1, 1]
 	_actor_completed = [0, 0]
 	preload_started.emit(-1, 1, 1)
+	if generation != _generation: return "开场资源准备已取消"
 	_resources.begin_opening_preparation([actors.my().asset_spirit_id(), actors.rival().asset_spirit_id()], shared_resources)
 	# The source battle loader prepares its catalog-owned common ball before
 	# signalling frontend readiness. It remains separate from event execution.
@@ -539,22 +563,23 @@ func _prepare_opening_resources(
 	if not shared_error.is_empty(): return shared_error
 	for opening: RocoEdgeCombatOpeningActor in [actors.my(), actors.rival()]:
 		var requested_asset_id := opening.asset_spirit_id()
-		var load: MediaLoadResult = await _ensure_actor(opening.actor(), requested_asset_id, generation, "APPEAR", RocoEdgeGafBundle.PET_COMBAT)
-		if generation != _generation: return "开场资源准备已取消"
+		var epoch := _resources.presentation_epoch()
+		var load: MediaLoadResult = await _ensure_actor(opening.actor(), requested_asset_id, generation, "APPEAR")
+		if generation != _generation or epoch != _resources.presentation_epoch(): return "开场资源准备已取消"
 		if not load.is_ok():
 			if requested_asset_id == 9999:
-				log_diagnostic("opening_prepare_failed", {"assetId": requested_asset_id, "message": load.error}, RocoEdgeCombatDiagnostics.Level.WARN)
+				log_diagnostic("opening_prepare_failed", {"assetId": requested_asset_id, "message": load.error}, RocoEdgeRuntimeLogLevel.WARN)
 				return load.error
-			log_diagnostic("opening_placeholder_selected", {"assetId": requested_asset_id, "reason": load.error}, RocoEdgeCombatDiagnostics.Level.WARN)
-			var placeholder: MediaLoadResult = await _ensure_actor(opening.actor(), 9999, generation, "APPEAR", RocoEdgeGafBundle.PET_COMBAT)
+			log_diagnostic("opening_placeholder_selected", {"assetId": requested_asset_id, "reason": load.error}, RocoEdgeRuntimeLogLevel.WARN)
+			var placeholder: MediaLoadResult = await _ensure_actor(opening.actor(), 9999, generation, "APPEAR")
 			if generation != _generation: return "开场资源准备已取消"
 			if not placeholder.is_ok():
 				var error := "开场模型 %d 加载失败且内置占位模型 9999 不可用：%s" % [requested_asset_id, placeholder.error]
-				log_diagnostic("opening_prepare_failed", {"assetId": requested_asset_id, "message": error}, RocoEdgeCombatDiagnostics.Level.WARN)
+				log_diagnostic("opening_prepare_failed", {"assetId": requested_asset_id, "message": error}, RocoEdgeRuntimeLogLevel.WARN)
 				return error
 			if not _opening_action_contract_ok(_media(placeholder.player)):
 				var error := "开场模型 %d 与占位模型 9999 均不支持 APPEAR 或 IDLE 动作" % requested_asset_id
-				log_diagnostic("opening_prepare_failed", {"assetId": requested_asset_id, "message": error}, RocoEdgeCombatDiagnostics.Level.WARN)
+				log_diagnostic("opening_prepare_failed", {"assetId": requested_asset_id, "message": error}, RocoEdgeRuntimeLogLevel.WARN)
 				return error
 			_opening_placeholder_keys[_actor_key(opening.actor())] = true
 			load = placeholder
@@ -564,18 +589,18 @@ func _prepare_opening_resources(
 			# real bundle when a later action names it.
 			if requested_asset_id == 9999:
 				var error := "开场模型 %d 不支持 APPEAR 或 IDLE 动作" % requested_asset_id
-				log_diagnostic("opening_prepare_failed", {"assetId": requested_asset_id, "message": error}, RocoEdgeCombatDiagnostics.Level.WARN)
+				log_diagnostic("opening_prepare_failed", {"assetId": requested_asset_id, "message": error}, RocoEdgeRuntimeLogLevel.WARN)
 				return error
-			log_diagnostic("opening_placeholder_selected", {"assetId": requested_asset_id}, RocoEdgeCombatDiagnostics.Level.WARN)
-			var placeholder: MediaLoadResult = await _ensure_actor(opening.actor(), 9999, generation, "APPEAR", RocoEdgeGafBundle.PET_COMBAT)
+			log_diagnostic("opening_placeholder_selected", {"assetId": requested_asset_id}, RocoEdgeRuntimeLogLevel.WARN)
+			var placeholder: MediaLoadResult = await _ensure_actor(opening.actor(), 9999, generation, "APPEAR")
 			if generation != _generation: return "开场资源准备已取消"
 			if not placeholder.is_ok():
 				var error := "开场模型 %d 与占位模型 9999 均不可用：%s" % [requested_asset_id, placeholder.error]
-				log_diagnostic("opening_prepare_failed", {"assetId": requested_asset_id, "message": error}, RocoEdgeCombatDiagnostics.Level.WARN)
+				log_diagnostic("opening_prepare_failed", {"assetId": requested_asset_id, "message": error}, RocoEdgeRuntimeLogLevel.WARN)
 				return error
 			if not _opening_action_contract_ok(_media(placeholder.player)):
 				var error := "开场模型 %d 与占位模型 9999 均不支持 APPEAR 或 IDLE 动作" % requested_asset_id
-				log_diagnostic("opening_prepare_failed", {"assetId": requested_asset_id, "message": error}, RocoEdgeCombatDiagnostics.Level.WARN)
+				log_diagnostic("opening_prepare_failed", {"assetId": requested_asset_id, "message": error}, RocoEdgeRuntimeLogLevel.WARN)
 				return error
 			_opening_placeholder_keys[_actor_key(opening.actor())] = true
 			load = placeholder
@@ -583,12 +608,10 @@ func _prepare_opening_resources(
 		# Loading prepares the authored player's resources, never its visible life.
 		player.hide()
 	_resources.finish_opening_preparation()
-	_opening_prepared = true
-	log_diagnostic("opening_prepare_completed", {"actorCount": _actors.size()})
 	return ""
 
 func present(presentation: RocoEdgeCombatPresentation, owner: RocoEdgeCombatBattleOwner = null) -> bool:
-	if presentation == null or _host == null: return false
+	if presentation == null or not is_instance_valid(_host): return false
 	if _cancelling:
 		# A decision may settle again while cancellation is in flight. The
 		# authority frontier retires its predecessor; retain only the latest plan.
@@ -605,7 +628,8 @@ func present(presentation: RocoEdgeCombatPresentation, owner: RocoEdgeCombatBatt
 	if serial == _active_serial: return true
 	var previous_snapshot := _snapshot
 	var continuation := previous_snapshot != null and previous_snapshot.status().kind() in [RocoEdgeCombatPlaybackStatus.COMPLETE, RocoEdgeCombatPlaybackStatus.CANCELLED] and previous_snapshot.overlays().number_style().kind() == RocoEdgeCombatPlaybackNumberStyle.ORIGINAL_FLASH and presentation.trigger().kind() != RocoEdgeCombatPresentationTrigger.BATTLE_OPENING
-	_release_execution(false, continuation)
+	if not _release_execution(false, continuation): return false
+	var generation := _generation
 	_owner = owner
 	_continuation_candidate = continuation
 	if continuation: _tokens = _bound_tokens.duplicate()
@@ -613,23 +637,37 @@ func present(presentation: RocoEdgeCombatPresentation, owner: RocoEdgeCombatBatt
 	_session_id = previous_snapshot.session_id() if previous_snapshot != null else -1
 	_snapshot = previous_snapshot
 	_active_serial = serial
-	_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.MEDIA, "%d:opening" % serial, RocoEdgeCombatDiagnostics.Level.INFO, "presentation_started", "generation=%d serial=%d previousSession=%d trigger=%d" % [_generation, serial, _session_id, presentation.trigger().kind()])
+	_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.MEDIA, "%d:opening" % serial, RocoEdgeRuntimeLogLevel.INFO, "presentation_started", "generation=%d serial=%d previousSession=%d trigger=%d" % [_generation, serial, _session_id, presentation.trigger().kind()])
 	_failed = false
+	# The opening placeholder is scoped to the opening plan itself: a later
+	# plan must bind the actor's real asset again, and the keys are populated
+	# before `present()` runs.
+	_opening_placeholder_active = \
+		presentation.trigger().kind() == RocoEdgeCombatPresentationTrigger.BATTLE_OPENING \
+		and not _opening_placeholder_keys.is_empty()
 	if presentation.trigger().kind() == RocoEdgeCombatPresentationTrigger.BATTLE_OPENING:
 		if not opening_preparation_resolved():
 			_clear_players()
 			_resources.reset()
+			# Rust's session fallback may advance into BATTLE_OPENING while the
+			# main thread was frozen (e.g. Win32 modal button/drag loop or
+			# minimized 0 FPS) before `prepare_opening()` ever ran. Ensure the
+			# battle asset lease is open before lazy opening loads begin.
+			_resources.begin_battle_lease()
 	else:
 		_opening_preparation_error = ""
 	_forecast_plan_resources(presentation)
 	_release_inactive_resource_bindings(presentation.initial_state().stage())
+	if generation != _generation: return false
 	# Loading requires shared reactions and both full opening actors. Optional
 	# forecasts never add a whole-plan presentation prerequisite.
 	_actor_totals = [1, 1] if presentation.trigger().kind() == RocoEdgeCombatPresentationTrigger.BATTLE_OPENING and not opening_preparation_resolved() else [0, 0]
 	_actor_completed = [0, 0]
 	preload_started.emit(serial, _actor_totals[0], _actor_totals[1])
+	if generation != _generation: return false
 	if presentation.trigger().kind() == RocoEdgeCombatPresentationTrigger.BATTLE_OPENING and opening_preparation_resolved():
 		preload_finished.emit(serial)
+		if generation != _generation: return false
 	_admission_presentation = presentation
 	return _request_open()
 
@@ -639,7 +677,10 @@ func _forecast_plan_resources(presentation: RocoEdgeCombatPresentation) -> void:
 	# Its pending delivery is owned by this concrete plan, independently of the
 	# later SWITCH_IN cue; forecasts still never form a playback barrier.
 	if presentation.trigger().kind() != RocoEdgeCombatPresentationTrigger.BATTLE_OPENING:
+		_active_plan_forecast = forecast
 		_resources.commit_plan_pet_preparation(forecast)
+	else:
+		_active_plan_forecast = null
 	_resources.forecast_ordered_plan(
 		forecast,
 		presentation.trigger().kind() != RocoEdgeCombatPresentationTrigger.BATTLE_OPENING
@@ -673,6 +714,9 @@ func set_replay_warm_paused(paused: bool) -> void:
 
 func _request_open() -> bool:
 	if _admission_presentation == null or _open_in_flight: return true
+	if not is_instance_valid(_host):
+		_admission_presentation = null
+		return false
 	_open_in_flight = true
 	_capacity_wake = false
 	var ticket: RocoEdgeRequestTicket = _host.combat_playback_open(_admission_presentation, _snapshot, _owner, true, true, true, true, true)
@@ -698,11 +742,17 @@ func _repeat_failed(serial: int, generation: int) -> void:
 			if request.kind in [PlaybackRequestKind.RECOVER, PlaybackRequestKind.RECOVERY_DRAWN]: return
 		presentation_failed.emit(serial, _failure_message)
 
-func _retire_cues() -> void:
-	_cancel_recovery_frame()
-	if _admission_presentation != null:
-		_resources.retire_plan_pet_preparation(RocoEdgeCombatResourceForecast.for_presentation(_admission_presentation))
+## Synchronous progress observers can reset, unbind or install a new plan.
+## Only the generation that finished its own retirement may continue writing.
+func _retire_cues() -> bool:
 	_generation += 1
+	var generation := _generation
+	_cancel_recovery_frame()
+	if _active_plan_forecast != null:
+		_resources.retire_plan_pet_preparation(_active_plan_forecast)
+		_active_plan_forecast = null
+	elif _admission_presentation != null:
+		_resources.retire_plan_pet_preparation(RocoEdgeCombatResourceForecast.for_presentation(_admission_presentation))
 	_last_cast_timing = null
 	_last_effect_timing = null
 	_signal_flush.stop()
@@ -717,9 +767,14 @@ func _retire_cues() -> void:
 		(player.get_node("HitFlash") as AnimationPlayer).play("RESET")
 	for operation: MediaOperation in _operations.duplicate(): _finish_operation(operation)
 	_operations.clear()
+	_forced_actor_rebinds.clear()
 	for player: Node2D in _effects.values(): _media(player).stop(); player.hide()
 	_effect_token = -1
-	media_progress.emit()
+	if not _notifying_retirement:
+		_notifying_retirement = true
+		media_progress.emit()
+		_notifying_retirement = false
+	return generation == _generation
 
 func _clear_feedback() -> void:
 	_cancel_feedback_frame()
@@ -730,8 +785,8 @@ func _clear_feedback() -> void:
 	_consumed_feedback_ids.clear()
 	_pending_dismissals.clear()
 
-func _release_execution(close := true, retain_feedback := false) -> void:
-	_retire_cues()
+func _release_execution(close := true, retain_feedback := false) -> bool:
+	if not _retire_cues(): return false
 	if not retain_feedback:
 		_clear_feedback()
 		for player: Node2D in _actors.values() + _effects.values():
@@ -744,10 +799,12 @@ func _release_execution(close := true, retain_feedback := false) -> void:
 	_tokens = [-1, -1]
 	_open_in_flight = false
 	_admission_presentation = null
+	_opening_placeholder_active = false
 	_continuation_candidate = false
 	_cancelling = false
 	_pending_presentation = null
 	_pending_owner = null
+	return true
 
 func _on_playback_capacity_available() -> void:
 	_capacity_wake = true
@@ -798,7 +855,7 @@ func cancel_through(cancellation: RocoEdgeCombatPresentationCancellation) -> voi
 	var opens: Dictionary[int, PlaybackRequest] = {}
 	for id in _requests:
 		if _requests[id].kind == PlaybackRequestKind.OPEN: opens[id] = _requests[id]
-	_retire_cues()
+	if not _retire_cues(): return
 	_tokens = _bound_tokens.duplicate()
 	for id in opens:
 		opens[id].generation = _generation
@@ -846,9 +903,9 @@ func _flush_dismissals() -> void:
 		if ticket == null: _fail("宿主拒绝关闭飘字反馈 %d" % id); return
 		_track_request(ticket, PlaybackRequestKind.DISMISS, id)
 
-func reset() -> void:
-	_release_execution()
-	_resources.reset()
+func reset(keep_battle_lease := false) -> void:
+	if not _release_execution(): return
+	_resources.reset(true, keep_battle_lease)
 	_clear_players()
 	_active_serial = -1
 	_completed_serial = -1
@@ -857,6 +914,7 @@ func reset() -> void:
 	_opening_prepared = false
 	_opening_preparation_error = ""
 	_opening_placeholder_keys.clear()
+	_opening_placeholder_active = false
 	_owner = null
 	_cancelled_serial = -1
 	_bound_tokens = [-1, -1]
@@ -864,13 +922,15 @@ func reset() -> void:
 
 func clear_unavailable_presentation() -> void:
 	# Retire media/leases while retaining the independently prepared bundles.
-	_release_execution()
+	if not _release_execution(): return
 	_clear_players()
 	_active_serial = -1
 	_completed_serial = -1
 	_opening_prepared = false
 	_opening_preparation_error = ""
 	_opening_placeholder_keys.clear()
+	_opening_placeholder_active = false
+	_resources.clear_rejected_pet_bundles()
 	display_state_changed.emit(null)
 
 func _on_playback_ready(request_id: int, snapshot: RocoEdgeCombatPlaybackSnapshot, origin_host: Variant) -> void:
@@ -924,13 +984,14 @@ func _on_playback_ready(request_id: int, snapshot: RocoEdgeCombatPlaybackSnapsho
 		_wake_queued_receipts_after_advance(request, snapshot)
 	_flush_dismissals()
 	if recovery:
-		log_diagnostic("stage_recovery_accepted", {"failedSerial": _failed_serial, "status": snapshot.status().kind()}, RocoEdgeCombatDiagnostics.Level.INFO)
+		log_diagnostic("stage_recovery_accepted", {"failedSerial": _failed_serial, "status": snapshot.status().kind()}, RocoEdgeRuntimeLogLevel.INFO)
 		if snapshot.serial() == _failed_serial and snapshot.status().kind() == RocoEdgeCombatPlaybackStatus.FAILED:
 			_arm_recovery_frame(snapshot, request.generation)
 		else:
 			presentation_failed.emit(_failed_serial, _failure_message)
 	if request.kind == PlaybackRequestKind.RECOVERY_DRAWN and snapshot.status().kind() == RocoEdgeCombatPlaybackStatus.RECOVERED:
-		log_diagnostic("stage_recovery_drawn", {"serial": snapshot.serial(), "revision": snapshot.revision()}, RocoEdgeCombatDiagnostics.Level.WARN)
+		_resume_visible_idle(snapshot)
+		log_diagnostic("stage_recovery_drawn", {"serial": snapshot.serial(), "revision": snapshot.revision()}, RocoEdgeRuntimeLogLevel.WARN)
 		presentation_recovered.emit(_failed_serial, _failure_message)
 
 func _publish_snapshot(snapshot: RocoEdgeCombatPlaybackSnapshot, generation: int) -> void:
@@ -940,7 +1001,7 @@ func _publish_snapshot(snapshot: RocoEdgeCombatPlaybackSnapshot, generation: int
 	# publication, including that binding, must revoke the old receipt owners.
 	if snapshot.status().kind() == RocoEdgeCombatPlaybackStatus.CANCELLED and not _cancelling and snapshot.serial() == _active_serial and snapshot.serial() > _cancelled_serial:
 		_cancelled_serial = snapshot.serial()
-		_retire_cues()
+		if not _retire_cues(): return
 		_tokens = _bound_tokens.duplicate()
 		_publish_snapshot(snapshot, _generation)
 		_flush_dismissals()
@@ -976,16 +1037,19 @@ func _publish_snapshot(snapshot: RocoEdgeCombatPlaybackSnapshot, generation: int
 	_render_feedback(snapshot.overlays().visual_feedbacks())
 	if generation != _generation: return
 	if snapshot.status().kind() == RocoEdgeCombatPlaybackStatus.COMPLETE and not _cancelling and _active_serial > _cancelled_serial and _completed_serial != _active_serial:
-		if _admission_presentation != null:
+		if _active_plan_forecast != null:
+			_resources.retire_plan_pet_preparation(_active_plan_forecast)
+			_active_plan_forecast = null
+		elif _admission_presentation != null:
 			_resources.retire_plan_pet_preparation(RocoEdgeCombatResourceForecast.for_presentation(_admission_presentation))
 		_completed_serial = _active_serial
 		_resume_visible_idle(snapshot)
-		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.MEDIA, "%d:complete" % _active_serial, RocoEdgeCombatDiagnostics.Level.INFO, "presentation_finished", "generation=%d serial=%d session=%d revision=%d pendingSignals=%d queuedReceipts=%d%s" % [_generation, _active_serial, _session_id, _revision, snapshot.pending_signals().size(), _queued_receipts.size(), _media_timing_summary()])
+		_diagnostics.changed(RocoEdgeCombatDiagnostics.Slot.MEDIA, "%d:complete" % _active_serial, RocoEdgeRuntimeLogLevel.INFO, "presentation_finished", "generation=%d serial=%d session=%d revision=%d pendingSignals=%d queuedReceipts=%d%s" % [_generation, _active_serial, _session_id, _revision, snapshot.pending_signals().size(), _queued_receipts.size(), _media_timing_summary()])
 		presentation_finished.emit(_active_serial)
 
-## The authored result movie may end on a finite reaction. Keep the visible body
-## alive with its IDLE loop while the next authored ROUND/decision interval runs;
-## never leave it frozen on the completed frame.
+## The authored result movie may end on a finite reaction, or a failure recovery
+## may leave surviving actors paused on their held pose. Keep visible surviving
+## bodies alive with their IDLE loop; never resurrect defeated or departing pets.
 func _resume_visible_idle(snapshot: RocoEdgeCombatPlaybackSnapshot) -> void:
 	var resumed := 0
 	var lanes: Array[RocoEdgeCombatPlaybackPetState] = [snapshot.lanes().my_pet(), snapshot.lanes().rival_pet()]
@@ -994,24 +1058,46 @@ func _resume_visible_idle(snapshot: RocoEdgeCombatPlaybackSnapshot) -> void:
 		if lane == null: continue
 		var actor := lane.rendered_actor()
 		if actor == null: continue
-		var motion := lane.motion().kind()
-		# A defeated, departing or blank body must not be resurrected by an idle
-		# loop; only recoverable action poses return to the authored IDLE.
-		if motion in [RocoEdgeCombatPlaybackMotion.DEAD, RocoEdgeCombatPlaybackMotion.BEAT_DOWN, RocoEdgeCombatPlaybackMotion.SWITCH_OUT, RocoEdgeCombatPlaybackMotion.BLANK]: continue
 		var player: Node2D = _actors.get(_actor_key(actor))
-		if player == null or not player.visible: continue
-		var media := _media(player)
-		if not media.supports_action("IDLE"): continue
-		if media.current_action() == "IDLE": continue
-		var retained := false
-		for operation: MediaOperation in _operations:
-			if operation.player == player:
-				retained = true
-				break
-		if retained: continue
-		if media.play_loop("IDLE"): resumed += 1
+		if _resume_actor_idle_if_stopped(player, actor, lane.motion().kind(), snapshot):
+			resumed += 1
 	if resumed > 0:
-		log_diagnostic("presentation_idle_resumed", {"actors": resumed}, RocoEdgeCombatDiagnostics.Level.DEBUG)
+		log_diagnostic("presentation_idle_resumed", {"actors": resumed}, RocoEdgeRuntimeLogLevel.DEBUG)
+
+func _is_actor_defeated(snapshot: RocoEdgeCombatPlaybackSnapshot, actor: RocoEdgeCombatPresentationPetActor) -> bool:
+	if snapshot == null or actor == null:
+		return false
+	var target_key := _actor_key(actor)
+	for hp: RocoEdgeCombatPresentationHpSnapshot in snapshot.projection().hp():
+		if _actor_key(hp.actor()) == target_key:
+			return hp.current_hp() <= 0
+	return false
+
+func _resume_actor_idle_if_stopped(
+	player: Node2D,
+	actor: RocoEdgeCombatPresentationPetActor,
+	motion: int,
+	snapshot: RocoEdgeCombatPlaybackSnapshot
+) -> bool:
+	if player == null or not player.visible:
+		return false
+	# A defeated, departing or blank body must not be resurrected by an idle
+	# loop; only recoverable surviving poses return to the authored IDLE.
+	if motion in [RocoEdgeCombatPlaybackMotion.DEAD, RocoEdgeCombatPlaybackMotion.BEAT_DOWN, RocoEdgeCombatPlaybackMotion.SWITCH_OUT, RocoEdgeCombatPlaybackMotion.BLANK]:
+		return false
+	if _is_actor_defeated(snapshot, actor):
+		return false
+	var media := _media(player)
+	if not media.supports_action("IDLE"):
+		return false
+	# Never interrupt a body that is still actively playing an unsettled movie
+	# (such as a live IDLE loop or a retained attack across cancellation).
+	if not media.current_action().is_empty() and not media.is_settled():
+		return false
+	for operation: MediaOperation in _operations:
+		if operation.player == player:
+			return false
+	return media.play_loop("IDLE")
 
 func _render_source_hold(hold: RocoEdgeCombatPlaybackSourceHold) -> void:
 	if hold == null:
@@ -1053,8 +1139,8 @@ func _on_playback_failed(request_id: int, error: RocoEdgeRuntimeError, origin_ho
 		_request_cancel()
 		return
 	if request.kind in [PlaybackRequestKind.RECOVER, PlaybackRequestKind.RECOVERY_DRAWN]:
-		log_diagnostic("presentation_recovery_failed", {"requestId": request_id, "code": code, "message": message}, RocoEdgeCombatDiagnostics.Level.WARN)
-		_release_execution()
+		log_diagnostic("presentation_recovery_failed", {"requestId": request_id, "code": code, "message": message}, RocoEdgeRuntimeLogLevel.WARN)
+		if not _release_execution(): return
 		_hide_actor_side(RocoEdgeCombatPresentationSide.MY)
 		_hide_actor_side(RocoEdgeCombatPresentationSide.RIVAL)
 		display_state_changed.emit(null)
@@ -1064,14 +1150,15 @@ func _on_playback_failed(request_id: int, error: RocoEdgeRuntimeError, origin_ho
 
 func _fail(message: String) -> void:
 	if _failed: return
-	log_diagnostic("presentation_failed", {"message": message}, RocoEdgeCombatDiagnostics.Level.WARN)
+	log_diagnostic("presentation_failed", {"message": message}, RocoEdgeRuntimeLogLevel.WARN)
 	_failed = true
 	var serial := _active_serial
 	var previous := _snapshot
 	var failed_session := _session_id
 	_failed_serial = serial
 	_failure_message = message
-	_release_execution(false)
+	if not _release_execution(false): return
+	var generation := _generation
 	_session_id = failed_session
 	_snapshot = previous
 	for player: Node2D in _effects.values(): _media(player).stop(); player.hide()
@@ -1079,12 +1166,13 @@ func _fail(message: String) -> void:
 		_media(player).hold_presented_frame()
 		player.hide()
 	display_state_changed.emit(null)
+	if generation != _generation: return
 	if failed_session > 0:
 		var ticket: RocoEdgeRequestTicket = _host.combat_playback_recover(failed_session, serial, message)
 		if ticket != null:
 			_track_request(ticket, PlaybackRequestKind.RECOVER)
 			return
-	_release_execution()
+	if not _release_execution(): return
 	presentation_failed.emit(serial, message)
 
 func _render_recovered_endpoint(snapshot: RocoEdgeCombatPlaybackSnapshot) -> void:
@@ -1096,9 +1184,10 @@ func _render_recovered_endpoint(snapshot: RocoEdgeCombatPlaybackSnapshot) -> voi
 		var actor := state.rendered_actor()
 		var retained: Node2D = _actors.get(_actor_key(actor)) if actor != null else null
 		var asset := state.asset().asset_override_payload()
-		var matches_asset := retained != null and _actor_assets.has(_actor_key(actor)) and (asset == null or int(_actor_assets[_actor_key(actor)]) == asset.spirit_id())
+		var bound_asset_id := int(_actor_assets.get(_actor_key(actor), -1))
+		var matches_asset := retained != null and bound_asset_id > 0 and (asset == null or bound_asset_id == asset.spirit_id() or (bound_asset_id == 9999 and _resources.is_pet_bundle_renderer_rejected(asset.spirit_id(), RocoEdgeGafBundle.PET_COMBAT)))
 		if matches_asset:
-			matches_asset = _is_player_bound_to(retained, _resources.pet_bundle_key(int(_actor_assets[_actor_key(actor)]), RocoEdgeGafBundle.PET_COMBAT))
+			matches_asset = _is_player_bound_to(retained, _resources.pet_bundle_key(bound_asset_id, RocoEdgeGafBundle.PET_COMBAT))
 		var held := false
 		if state.motion().kind() != RocoEdgeCombatPlaybackMotion.BLANK and matches_asset:
 			held = _media(retained).hold_presented_frame()
@@ -1106,7 +1195,7 @@ func _render_recovered_endpoint(snapshot: RocoEdgeCombatPlaybackSnapshot) -> voi
 			if held and player == retained: player.show()
 			else: _media(player).stop(); player.hide()
 		if actor != null and state.motion().kind() != RocoEdgeCombatPlaybackMotion.BLANK and not held:
-			log_diagnostic("recovery_body_unavailable", {"serial": snapshot.serial(), "actor": _actor_key(actor)}, RocoEdgeCombatDiagnostics.Level.WARN)
+			log_diagnostic("recovery_body_unavailable", {"serial": snapshot.serial(), "actor": _actor_key(actor)}, RocoEdgeRuntimeLogLevel.WARN)
 		_tokens[side] = state.token()
 		_bound_tokens[side] = state.token()
 	for player: Node2D in _effects.values(): _media(player).stop(); player.hide()
@@ -1160,9 +1249,10 @@ func _opening_action_contract_ok(media: RocoEdgeCombatGafMediaPort) -> bool:
 ## The opening override is scoped to the active battle-opening presentation.
 ## A later plan always binds the actor's real asset again.
 func _opening_uses_placeholder(key: String) -> bool:
-	if not _opening_placeholder_keys.has(key): return false
-	return _admission_presentation != null \
-		and _admission_presentation.trigger().kind() == RocoEdgeCombatPresentationTrigger.BATTLE_OPENING
+	return _opening_placeholder_active and _opening_placeholder_keys.has(key)
+
+func _pet_render_current(generation: int, side: int, token: int, render_epoch: int) -> bool:
+	return generation == _generation and token == _tokens[side] and render_epoch == _pet_render_epochs[side]
 
 func _render_pet(state: RocoEdgeCombatPlaybackPetState, side: int, generation: int) -> void:
 	var flash_actor := state.rendered_actor()
@@ -1175,13 +1265,24 @@ func _render_pet(state: RocoEdgeCombatPlaybackPetState, side: int, generation: i
 		if bound_actor != null and _actors.has(_actor_key(bound_actor)):
 			_render_hit_flash(state, side, _actors[_actor_key(bound_actor)])
 		return
+	_pet_render_epochs[side] += 1
+	var render_epoch := _pet_render_epochs[side]
+	var forced_rebind := false
+	if state.rendered_actor() != null:
+		var forced_key := _actor_key(state.rendered_actor())
+		if _forced_actor_rebinds.has(forced_key):
+			forced_rebind = true
+			_forced_actor_rebinds.erase(forced_key)
 	var selected_usec := Time.get_ticks_usec()
 	_tokens[side] = state.token()
-	if state.playback() == null and state.rendered_actor() != null:
+	if state.playback() == null and state.rendered_actor() != null and not forced_rebind:
 		var retained_player: Node2D = _actors.get(_actor_key(state.rendered_actor()))
 		for other: Node2D in _actor_slots[side].nodes:
 			if other != retained_player: _media(other).stop(); other.hide()
-		if retained_player != null: _render_hit_flash(state, side, retained_player)
+		if retained_player != null:
+			_render_hit_flash(state, side, retained_player)
+			if _snapshot != null and _snapshot.status().kind() != RocoEdgeCombatPlaybackStatus.CANCELLED:
+				_resume_actor_idle_if_stopped(retained_player, state.rendered_actor(), state.motion().kind(), _snapshot)
 		_bound_tokens[side] = state.token()
 		return
 	var actor := state.rendered_actor()
@@ -1197,7 +1298,8 @@ func _render_pet(state: RocoEdgeCombatPlaybackPetState, side: int, generation: i
 		_bound_tokens[side] = state.token()
 		return
 	var asset := state.asset().asset_override_payload()
-	var asset_id := asset.spirit_id() if asset != null else int(_actor_assets.get(key, actor.spirit_id()))
+	var retained_asset_id := actor.spirit_id() if _opening_placeholder_keys.has(key) and not _opening_uses_placeholder(key) else int(_actor_assets.get(key, actor.spirit_id()))
+	var asset_id := asset.spirit_id() if asset != null else retained_asset_id
 	var retained: Node2D = _actors.get(key)
 	for other: Node2D in _actor_slots[side].nodes:
 		if other != retained: _media(other).stop(); other.hide()
@@ -1205,21 +1307,41 @@ func _render_pet(state: RocoEdgeCombatPlaybackPetState, side: int, generation: i
 	var action := spec.label() if spec != null else "IDLE"
 	if action == "APPEAR" and _opening_uses_placeholder(key):
 		asset_id = 9999
-	var preparation := RocoEdgeGafBundle.PET_COMBAT
+	elif asset_id != 9999 and _resources.is_pet_bundle_renderer_rejected(asset_id):
+		log_diagnostic(
+			"combat_actor_placeholder_reused",
+			{"actor": key, "assetId": asset_id, "action": action},
+			RocoEdgeRuntimeLogLevel.WARN,
+		)
+		asset_id = 9999
 	# Keep the outgoing idle alive while required media is still preparing.
 	# Upgrading an entry-only player retires its movie, so bind it only after
 	# the current skill effect is ready to admit the cast in the same handoff.
 	var effect_preparation := spec.prepare_skill_effect_asset_id() if spec != null else null
 	if effect_preparation != null:
 		var effect_asset := int(effect_preparation.value())
-		var prepared: MediaLoadResult = await _ensure_effect(side, "%d:Effect:%d" % [side, effect_asset], "gaf/skill/%d/%d.gaf.bin" % [effect_asset, effect_asset], "Effect", generation)
-		if generation != _generation or state.token() != _tokens[side]: return
+		var prepared: MediaLoadResult = await _ensure_effect(side, "%d:Effect:%d" % [side, effect_asset], "gaf/skill/%d/%d.gaf.bin" % [effect_asset, effect_asset], "Effect", generation, render_epoch)
+		if not _pet_render_current(generation, side, state.token(), render_epoch): return
 		if not prepared.is_ok(): _fail(prepared.error); return
-	var load: MediaLoadResult = await _ensure_actor(actor, asset_id, generation, action, preparation, state.token())
-	if generation != _generation or state.token() != _tokens[side]: return
+	var epoch := _resources.presentation_epoch()
+	var load: MediaLoadResult = await _ensure_actor(actor, asset_id, generation, action, state.token(), render_epoch)
+	if not _pet_render_current(generation, side, state.token(), render_epoch): return
+	if load.is_ok() and asset_id != 9999 and _opening_placeholder_keys.has(key):
+		_opening_placeholder_keys.erase(key)
+	# A missing model may use D9999. An expired view must not issue another
+	# request or replace the current actor with a placeholder.
+	if not load.is_ok() and asset_id != 9999 and epoch == _resources.presentation_epoch():
+		log_diagnostic(
+			"combat_actor_placeholder_selected",
+			{"actor": key, "assetId": asset_id, "action": action, "reason": load.error, "rendererRejected": load.renderer_rejected},
+			RocoEdgeRuntimeLogLevel.WARN,
+		)
+		asset_id = 9999
+		load = await _ensure_actor(actor, 9999, generation, action, state.token(), render_epoch)
+		if not _pet_render_current(generation, side, state.token(), render_epoch): return
 	if not load.is_ok(): _actor_binding_failed(side, load.error); return
 	var player := load.player
-	if state.token() != _tokens[side]: return
+	if not _pet_render_current(generation, side, state.token(), render_epoch): return
 	for other: Node2D in _actor_slots[side].nodes:
 		if other != player: _media(other).stop(); other.hide()
 	# Actor layer order belongs to the authored side group. Reused player slots
@@ -1228,15 +1350,27 @@ func _render_pet(state: RocoEdgeCombatPlaybackPetState, side: int, generation: i
 	player.show()
 	var latest := _snapshot.lanes().my_pet() if side == RocoEdgeCombatPresentationSide.MY else _snapshot.lanes().rival_pet()
 	_render_hit_flash(latest, side, player)
-	if spec == null: return
+	if spec == null:
+		if forced_rebind and _snapshot != null and _snapshot.status().kind() != RocoEdgeCombatPlaybackStatus.CANCELLED:
+			var resumed := _resume_actor_idle_if_stopped(player, actor, motion, _snapshot)
+			if not resumed and motion not in [RocoEdgeCombatPlaybackMotion.DEAD, RocoEdgeCombatPlaybackMotion.BEAT_DOWN, RocoEdgeCombatPlaybackMotion.SWITCH_OUT, RocoEdgeCombatPlaybackMotion.BLANK] and not _is_actor_defeated(_snapshot, actor) and _media(player).supports_action("IDLE"):
+				_actor_binding_failed(side, "宠物 GAF 拒绝 IDLE actor=%s asset=%d" % [key, asset_id])
+				return
+		_bound_tokens[side] = state.token()
+		return
 	if motion == RocoEdgeCombatPlaybackMotion.IDLE:
-		if not _media(player).play_loop("IDLE"): _actor_binding_failed(side, "宠物 GAF 拒绝 IDLE actor=%s asset=%d" % [key, asset_id]); return
+		if not _media(player).play_loop("IDLE"):
+			var idle_error := "宠物 GAF 拒绝 IDLE actor=%s asset=%d" % [key, asset_id]
+			if _try_playback_fallback(player, "IDLE", idle_error): return
+			_actor_binding_failed(side, idle_error)
+			return
 		_bound_tokens[side] = state.token()
 		return
 	if motion == RocoEdgeCombatPlaybackMotion.MAGIC_FOCUS:
 		# Focus is a held cue. Official controllers may branch or stop on their
 		# focus frame; finite-cycle validation is not a valid capability for it.
 		if not _media(player).play_loop("MAGIC_FOCUS"):
+			if _try_playback_fallback(player, "MAGIC_FOCUS", "GAF 拒绝蓄力动作"): return
 			_fail("GAF 拒绝蓄力动作"); return
 		_bound_tokens[side] = state.token()
 		return
@@ -1244,8 +1378,8 @@ func _render_pet(state: RocoEdgeCombatPlaybackPetState, side: int, generation: i
 	var ball_id := 0
 	if spec.ball_effect_asset_id() != null:
 		ball_id = int(spec.ball_effect_asset_id().value())
-		var ball_load: MediaLoadResult = await _ensure_effect(side, "%d:Ball:%d" % [side, ball_id], "gaf/effect/%d/%d.gaf.bin" % [ball_id, ball_id], "Effect", generation)
-		if generation != _generation or state.token() != _tokens[side]: return
+		var ball_load: MediaLoadResult = await _ensure_effect(side, "%d:Ball:%d" % [side, ball_id], "gaf/effect/%d/%d.gaf.bin" % [ball_id, ball_id], "Effect", generation, render_epoch)
+		if not _pet_render_current(generation, side, state.token(), render_epoch): return
 		if not ball_load.is_ok(): _fail(ball_load.error); return
 		ball = ball_load.player
 		# Unspecified legacy plans retain their compound cue. Sourced Flash
@@ -1253,7 +1387,8 @@ func _render_pet(state: RocoEdgeCombatPlaybackPetState, side: int, generation: i
 		if motion == RocoEdgeCombatPlaybackMotion.SWITCH_IN:
 			player.hide()
 			var appear_error := await _play_auxiliary(ball, ball_id, "BALL_APPEAR2", generation)
-			if generation != _generation or state.token() != _tokens[side]: return
+			if appear_error == SUPERSEDED_MEDIA: return
+			if not _pet_render_current(generation, side, state.token(), render_epoch): return
 			if not appear_error.is_empty(): _fail(appear_error); return
 			player.show()
 	if motion == RocoEdgeCombatPlaybackMotion.SWITCH_OUT: actor_withdrawal_started.emit(side == RocoEdgeCombatPresentationSide.MY)
@@ -1271,7 +1406,9 @@ func _render_pet(state: RocoEdgeCombatPlaybackPetState, side: int, generation: i
 			_finish_operation(ball_operation); _finish_operation(operation); _fail(ball_unresolved); return
 		ball.show()
 		if not _start_until(ball, "BALL_RECIEVE", ball_operation.milestones.complete):
-			_finish_operation(ball_operation); _finish_operation(operation); _fail("换宠球拒绝 BALL_RECIEVE"); return
+			_finish_operation(ball_operation); _finish_operation(operation)
+			if _try_playback_fallback(ball, "BALL_RECIEVE", "换宠球拒绝 BALL_RECIEVE"): return
+			_fail("换宠球拒绝 BALL_RECIEVE"); return
 		if not ball_operation.start(): _finish_operation(ball_operation); _finish_operation(operation); _fail("换宠球缺少播放回执"); return
 	var accepted: bool
 	var continues: bool = spec.continue_after_completion() and _media(player).supports_milestone(action, "MAGIC_START")
@@ -1279,20 +1416,41 @@ func _render_pet(state: RocoEdgeCombatPlaybackPetState, side: int, generation: i
 		accepted = _media(player).play_loop(action)
 	else:
 		accepted = _start_once(player, action)
-	if not accepted: _finish_operation(operation); _fail("GAF 拒绝动作 %s actor=%s asset=%d" % [action, key, asset_id]); return
+	if not accepted:
+		_finish_operation(operation)
+		if ball_operation != null:
+			ball_operation.supersede()
+			_finish_operation(ball_operation)
+			if is_instance_valid(ball): _media(ball).stop(); ball.hide()
+		if _try_playback_fallback(player, action, "GAF 拒绝动作 %s actor=%s asset=%d" % [action, key, asset_id]): return
+		_fail("GAF 拒绝动作 %s actor=%s asset=%d" % [action, key, asset_id]); return
 	if not operation.start(): _finish_operation(operation); _fail("宠物动作缺少播放回执"); return
 	_bound_tokens[side] = state.token()
 	var error := await _wait_release(operation, RocoEdgeCombatPlaybackEvent.MAGIC_START) if continues else await _wait_operation(operation)
+	if error == SUPERSEDED_MEDIA:
+		if ball_operation != null and not ball_operation.superseded:
+			ball_operation.supersede()
+			_finish_operation(ball_operation)
+			if is_instance_valid(ball): _media(ball).stop(); ball.hide()
+		_finish_operation(operation)
+		return
 	if ball_operation != null:
 		var ball_error := await _wait_operation(ball_operation)
+		if ball_error == SUPERSEDED_MEDIA:
+			_finish_operation(operation)
+			return
 		if error.is_empty(): error = ball_error
 		if generation == _generation: ball.hide()
 		_finish_operation(ball_operation)
 	if generation != _generation: _finish_operation(operation); return
+	if not _pet_render_current(generation, side, state.token(), render_epoch):
+		_finish_operation(operation)
+		return
 	if not error.is_empty(): _finish_operation(operation); _fail(error); return
 	if not continues:
 		error = await _drain_completed(operation)
 		if generation != _generation: _finish_operation(operation); return
+		if error == SUPERSEDED_MEDIA: _finish_operation(operation); return
 		if not error.is_empty(): _finish_operation(operation); _fail(error); return
 	_finish_operation(operation)
 
@@ -1313,6 +1471,8 @@ func _render_effect(effect: RocoEdgeCombatPlaybackEffectState, generation: int) 
 	if id == _effect_token: return
 	var selected_usec := Time.get_ticks_usec()
 	_effect_token = id
+	_effect_render_epoch += 1
+	var render_epoch := _effect_render_epoch
 	var side := RocoEdgeCombatPresentationSide.MY if (skill.layout().kind() if skill != null else public.layout().kind()) == RocoEdgeCombatPlaybackLayout.LEFT else RocoEdgeCombatPresentationSide.RIVAL
 	var playback := skill.playback() if skill != null else public.playback()
 	var profile := playback.profile().kind()
@@ -1320,11 +1480,12 @@ func _render_effect(effect: RocoEdgeCombatPlaybackEffectState, generation: int) 
 	var path := "gaf/skill/%d/%d.gaf.bin" % [asset_id, asset_id] if skill != null else "gaf/effect/%d/%d.gaf.bin" % [asset_id, asset_id] if profile == RocoEdgeCombatPlaybackEffectProfile.CAPTURE else "gaf/buff/buffEffects/buffEffects.gaf.bin"
 	var linkage := "Effect" if skill != null or profile == RocoEdgeCombatPlaybackEffectProfile.CAPTURE else "Effect_%d" % asset_id
 	var key := "%d:%s:%d" % [side, linkage, asset_id]
-	var load: MediaLoadResult = await _ensure_effect(side, key, path, linkage, generation)
-	if generation != _generation: return
+	var load: MediaLoadResult = await _ensure_effect(side, key, path, linkage, generation, -1, render_epoch)
+	if generation != _generation or render_epoch != _effect_render_epoch: return
 	if not load.is_ok(): _fail(load.error); return
 	var player := load.player
-	if id != _effect_token: return
+	if id != _effect_token or render_epoch != _effect_render_epoch: return
+	player.set_meta("gaf_effect_lane_key", key)
 	var selector := playback.selector().label_payload()
 	var action := selector.value() if selector != null else "Normal"
 	var cue_id := skill.cue_id() if skill != null else public.cue_id()
@@ -1346,14 +1507,20 @@ func _render_effect(effect: RocoEdgeCombatPlaybackEffectState, generation: int) 
 		if generation != _generation or _failed: _finish_operation(operation); return
 	player.show()
 	var accepted := _start_until(player, action, operation.milestones.complete)
-	if not accepted: _finish_operation(operation); _fail("GAF 特效拒绝 %s/%s" % [linkage, action]); return
+	if not accepted:
+		_finish_operation(operation)
+		if _try_playback_fallback(player, action, "GAF 特效拒绝 %s/%s" % [linkage, action]): return
+		_fail("GAF 特效拒绝 %s/%s" % [linkage, action])
+		return
 	if not operation.start(): _finish_operation(operation); _fail("特效缺少播放回执"); return
 	var error := await _wait_operation(operation)
 	if generation != _generation: _finish_operation(operation); return
+	if error == SUPERSEDED_MEDIA: _finish_operation(operation); return
 	if not error.is_empty(): _finish_operation(operation); _fail(error); return
 	player.hide()
 	error = await _drain_completed(operation)
 	if generation != _generation: _finish_operation(operation); return
+	if error == SUPERSEDED_MEDIA: _finish_operation(operation); return
 	if not error.is_empty(): _finish_operation(operation); _fail(error); return
 	_finish_operation(operation)
 
@@ -1464,12 +1631,104 @@ func _on_settled(_action: String, _outcome: String, _player: Node2D) -> void:
 func _on_player_failed(failure: RocoEdgeGafPlaybackFailure, player: Node2D) -> void:
 	if not is_instance_valid(player): return
 	if not _media(player).matches_failure(failure): return
+	_handle_playback_failure(player, str(failure.action()), str(failure.message()))
+
+func _handle_playback_failure(player: Node2D, action: String, message: String) -> void:
+	if not is_instance_valid(player): return
 	for operation in _operations:
 		if operation.player == player and operation.generation == _generation:
-			_fail("GAF %s：%s" % [failure.action(), failure.message()])
+			if _try_playback_fallback(player, action, message): return
+			_fail("GAF %s：%s" % [action, message])
 			return
 	if player in _actors.values() and player.is_visible_in_tree() and _active_serial > 0:
-		_actor_binding_failed(RocoEdgeCombatPresentationSide.MY if player in _actor_slots[RocoEdgeCombatPresentationSide.MY].nodes else RocoEdgeCombatPresentationSide.RIVAL, "GAF 保持动作 %s：%s" % [failure.action(), failure.message()])
+		if _try_playback_fallback(player, action, message): return
+		_actor_binding_failed(RocoEdgeCombatPresentationSide.MY if player in _actor_slots[RocoEdgeCombatPresentationSide.MY].nodes else RocoEdgeCombatPresentationSide.RIVAL, "GAF 保持动作 %s：%s" % [action, message])
+
+func _try_playback_fallback(player: Node2D, action: String, message: String) -> bool:
+	if _failed or _cancelling or _snapshot == null or _active_serial <= 0: return false
+	for key: String in _actors:
+		if _actors[key] == player: return _fallback_actor_playback(player, key, action, message)
+	for key: String in _effects:
+		if _effects[key] == player: return _fallback_effect_playback(player, key, action, message)
+	return false
+
+func _operations_retryable_for(player: Node2D) -> bool:
+	for operation: MediaOperation in _operations:
+		if operation.player != player or operation.generation != _generation: continue
+		if operation.phase == MediaOperation.Phase.DRAINING: return false
+		if not operation.emitted.is_empty() or operation.contacts_reported > 0: return false
+		if not operation.completed_markers.is_empty(): return false
+	return true
+
+func _supersede_operations_for(player: Node2D) -> void:
+	var changed := false
+	for operation: MediaOperation in _operations.duplicate():
+		if operation.player != player or operation.generation != _generation: continue
+		operation.supersede()
+		_finish_operation(operation)
+		changed = true
+	if changed: media_progress.emit()
+
+func _fallback_actor_playback(player: Node2D, key: String, action: String, message: String) -> bool:
+	if not _operations_retryable_for(player): return false
+	var side := key.get_slice(":", 0).to_int()
+	if side != RocoEdgeCombatPresentationSide.MY and side != RocoEdgeCombatPresentationSide.RIVAL: return false
+	if not _actor_slots.has(side): return false
+	var state: RocoEdgeCombatPlaybackPetState = _snapshot.lanes().my_pet() if side == RocoEdgeCombatPresentationSide.MY else _snapshot.lanes().rival_pet()
+	if state == null or state.rendered_actor() == null or _actor_key(state.rendered_actor()) != key: return false
+	var asset_id := int(_actor_assets.get(key, -1))
+	if asset_id <= 0 or asset_id == 9999: return false
+	if _resources.is_pet_bundle_renderer_rejected(asset_id, RocoEdgeGafBundle.PET_COMBAT): return false
+	log_diagnostic("combat_actor_playback_fallback", {"actor": key, "assetId": asset_id, "action": action, "reason": message}, RocoEdgeRuntimeLogLevel.WARN)
+	_supersede_operations_for(player)
+	var released_key := _release_player(player, true)
+	_resources.evict_rejected_pet_bundle(asset_id)
+	_wake_released_resource(released_key)
+	_forced_actor_rebinds[key] = true
+	_pet_render_epochs[side] += 1
+	_tokens[side] = -1
+	_bound_tokens[side] = -1
+	_render_pet(state, side, _generation)
+	return true
+
+func _fallback_effect_playback(player: Node2D, key: String, action: String, message: String) -> bool:
+	if not _operations_retryable_for(player): return false
+	var source_path := str(player.get_meta("gaf_effect_path", ""))
+	if source_path.is_empty(): return false
+	if source_path == NOOP_SKILL_EFFECT_FALLBACK_PATH or source_path == BALL_3016_FALLBACK_PATH: return false
+	if _resources.is_effect_bundle_renderer_rejected(source_path): return false
+	var lane_key := str(player.get_meta("gaf_effect_lane_key", ""))
+	var lane_effect: RocoEdgeCombatPlaybackEffectState = _snapshot.lanes().effect()
+	if lane_key == key and lane_effect != null:
+		log_diagnostic("combat_effect_playback_fallback", {"key": key, "path": source_path, "action": action, "reason": message}, RocoEdgeRuntimeLogLevel.WARN)
+		_supersede_operations_for(player)
+		var released_key := _release_player(player, true)
+		_resources.evict_rejected_effect_bundle(source_path)
+		_wake_released_resource(released_key)
+		_effect_token = -1
+		_effect_render_epoch += 1
+		_render_effect(lane_effect, _generation)
+		return true
+	if not key.contains(":Ball:"): return false
+	var side := key.get_slice(":", 0).to_int()
+	if side != RocoEdgeCombatPresentationSide.MY and side != RocoEdgeCombatPresentationSide.RIVAL: return false
+	var state: RocoEdgeCombatPlaybackPetState = _snapshot.lanes().my_pet() if side == RocoEdgeCombatPresentationSide.MY else _snapshot.lanes().rival_pet()
+	if state == null or state.rendered_actor() == null: return false
+	var actor_key := _actor_key(state.rendered_actor())
+	var actor_player: Node2D = _actors.get(actor_key)
+	if actor_player == null or not _operations_retryable_for(actor_player): return false
+	log_diagnostic("combat_effect_playback_fallback", {"key": key, "actor": actor_key, "path": source_path, "action": action, "reason": message}, RocoEdgeRuntimeLogLevel.WARN)
+	_supersede_operations_for(player)
+	_supersede_operations_for(actor_player)
+	var released_key := _release_player(player, true)
+	_resources.evict_rejected_effect_bundle(source_path)
+	_wake_released_resource(released_key)
+	_forced_actor_rebinds[actor_key] = true
+	_pet_render_epochs[side] += 1
+	_tokens[side] = -1
+	_bound_tokens[side] = -1
+	_render_pet(state, side, _generation)
+	return true
 
 func _milestone(operation: MediaOperation, event: int) -> String:
 	match event:
@@ -1541,12 +1800,12 @@ func _report(operation: MediaOperation, signal_value: RocoEdgeCombatPlaybackSign
 	_queue_signal(signal_value)
 	# The authored release starts the next effect. Keep FIFO/admission ownership,
 	# but do not add a coalescer-frame wait at this real media boundary.
-	if releases_cast and not _advance_in_flight and _session_id > 0:
+	if releases_cast and not _advance_in_flight and _session_id > 0 and can_process():
 		_signal_flush.stop()
 		_flush_signals()
 
 func _log_media_timing(operation: MediaOperation, event: String) -> void:
-	if not _diagnostics.enabled(RocoEdgeCombatDiagnostics.Level.DEBUG): return
+	if not _diagnostics.enabled(RocoEdgeRuntimeLogLevel.DEBUG): return
 	# Missing observations remain absent. In particular, selection is never
 	# substituted for a real first-frame receipt. Existing detail budgets apply.
 	var observation := MediaTimingObservation.new(operation, Time.get_ticks_usec())
@@ -1571,6 +1830,7 @@ func _report_completed(operation: MediaOperation) -> void:
 		_report(operation, pending)
 
 func _drain_completed(operation: MediaOperation) -> String:
+	if operation.superseded: return SUPERSEDED_MEDIA
 	_collect_contacts(operation)
 	# Capture both focus boundaries even when the shared executor is still
 	# waiting for focus-enter. Never query this player's next playback as proof.
@@ -1581,11 +1841,12 @@ func _drain_completed(operation: MediaOperation) -> String:
 		if not marker.is_empty() and operation.declared_markers.has(marker):
 			operation.completed_markers[kind] = DrawnMarker.new(marker, operation.receipt.milestone_occurrences(marker))
 	operation.phase = MediaOperation.Phase.DRAINING
-	while operation.generation == _generation and not operation.is_expired():
+	while operation.generation == _generation and not operation.is_expired() and not operation.superseded:
 		_report_completed(operation)
 		if operation.generation != _generation: return "媒体回执已取消"
 		if operation.signals.is_empty(): return ""
 		await media_progress
+	if operation.superseded: return SUPERSEDED_MEDIA
 	return "媒体回执已取消" if operation.generation != _generation else "GAF %s 等待回执接纳超时" % operation.action
 
 func _queue_signal(value: RocoEdgeCombatPlaybackSignal) -> void:
@@ -1697,6 +1958,10 @@ func _cancel_feedback_frame() -> void:
 
 func _start_source_feedback() -> void:
 	_feedback_frame_pending = false
+	if not can_process():
+		if not _scheduled_feedback.is_empty():
+			_feedback_wait.start(0.001)
+		return
 	_pump_source_feedback()
 
 func _show_feedback(feedback: RocoEdgeCombatPlaybackVisualFeedback, original: bool) -> bool:
@@ -1773,6 +2038,11 @@ func _on_feedback_completed(slot: RocoEdgeCombatNumberFeedback) -> void:
 	for id: int in _feedback_ids.keys():
 		if _feedback_ids[id] != slot: continue
 		log_diagnostic("feedback_completed", {"feedbackId": id})
+		if _snapshot != null:
+			for pending in _snapshot.pending_signals():
+				if pending.cue_id() == id and pending.event().kind() == RocoEdgeCombatPlaybackEvent.HP_NUMBER_PRESENTED:
+					_queue_signal(pending)
+					break
 		_feedback_ids.erase(id)
 		_feedback_signals.erase(id)
 		if _feedback_pool != null: _feedback_pool.release(slot)
@@ -1784,24 +2054,34 @@ func _on_feedback_completed(slot: RocoEdgeCombatNumberFeedback) -> void:
 		return
 	if _feedback_pool != null: _feedback_pool.release(slot)
 
-func _ensure_actor(actor: RocoEdgeCombatPresentationPetActor, asset_id: int, generation: int, action := "APPEAR", preparation := RocoEdgeGafBundle.PET_COMBAT, token := -1) -> MediaLoadResult:
+func _actor_request_current(generation: int, side: int, token: int, render_epoch: int) -> bool:
+	return generation == _generation \
+		and (token < 0 or token == _tokens[side]) \
+		and (render_epoch < 0 or render_epoch == _pet_render_epochs[side])
+
+func _effect_request_current(generation: int, side: int, pet_epoch: int, effect_epoch: int) -> bool:
+	return generation == _generation \
+		and (pet_epoch < 0 or pet_epoch == _pet_render_epochs[side]) \
+		and (effect_epoch < 0 or effect_epoch == _effect_render_epoch)
+
+func _ensure_actor(actor: RocoEdgeCombatPresentationPetActor, asset_id: int, generation: int, action := "APPEAR", token := -1, render_epoch := -1) -> MediaLoadResult:
 	var key := _actor_key(actor)
-	var resource_key := _resources.pet_bundle_key(asset_id, preparation)
+	var side := actor.side().kind()
+	var resource_key := _resources.pet_bundle_key(asset_id)
 	var bound_player: Node2D = _actors.get(key)
 	if _is_player_bound_to(bound_player, resource_key) and _media(bound_player).supports_action(action): return MediaLoadResult.new(bound_player, "")
 	var started := Time.get_ticks_usec()
-	log_diagnostic("actor_prepare_started", {"actor": key, "assetId": asset_id, "scope": preparation})
+	log_diagnostic("actor_prepare_started", {"actor": key, "assetId": asset_id, "scope": RocoEdgeGafBundle.PET_COMBAT})
 	# Dynamic resource boundary: a bundle object on success or a String error.
-	var bundle: Variant = await _resources.pet(asset_id, preparation)
+	var bundle: Variant = await _resources.pet(asset_id)
 	if bundle is String: return MediaLoadResult.new(null, bundle)
-	var side := actor.side().kind()
-	if generation != _generation or (token >= 0 and token != _tokens[side]): return MediaLoadResult.new(null, "演员资源请求已取消")
+	if not _actor_request_current(generation, side, token, render_epoch): return MediaLoadResult.new(null, "演员资源请求已取消")
 	var decoded := Time.get_ticks_usec()
 	log_diagnostic("actor_download_completed", {"actor": key, "assetId": asset_id, "elapsedMs": (decoded - started) / 1000.0})
 	var error := await _resources.textures(bundle)
 	if not error.is_empty(): return MediaLoadResult.new(null, error)
 	log_diagnostic("actor_textures_ready", {"actor": key, "assetId": asset_id, "uploadMs": (Time.get_ticks_usec() - decoded) / 1000.0})
-	if generation != _generation or (token >= 0 and token != _tokens[side]): return MediaLoadResult.new(null, "演员资源请求已取消")
+	if not _actor_request_current(generation, side, token, render_epoch): return MediaLoadResult.new(null, "演员资源请求已取消")
 	bound_player = _actors.get(key)
 	if _is_player_bound_to(bound_player, resource_key) and _media(bound_player).supports_action(action): return MediaLoadResult.new(bound_player, "")
 	var existing: Node2D = _actors.get(key)
@@ -1828,9 +2108,10 @@ func _ensure_actor(actor: RocoEdgeCombatPresentationPetActor, asset_id: int, gen
 		if retired_actor_asset != null and retired_actor_asset.asset_id != asset_id:
 			_resources.retire_current_pet(retired_actor_asset.asset_id)
 		_wake_released_resource(deferred_released_key)
-		return MediaLoadResult.new(null, "GAF 拒绝演员资源 %d" % asset_id)
-	var active_binding := _bind_active_resource(player, resource_key, bundle)
-	if active_binding == null:
+		_resources.evict_rejected_pet_bundle(asset_id)
+		return MediaLoadResult.new(null, "GAF 拒绝演员资源 %d" % asset_id, "", null, true)
+	var active_token := _bind_active_resource(player, resource_key, bundle)
+	if active_token <= 0:
 		_release_player(player, true)
 		if retired_actor_asset != null and retired_actor_asset.asset_id != asset_id:
 			_resources.retire_current_pet(retired_actor_asset.asset_id)
@@ -1840,53 +2121,76 @@ func _ensure_actor(actor: RocoEdgeCombatPresentationPetActor, asset_id: int, gen
 	_actor_assets[key] = asset_id
 	if retired_actor_asset != null and retired_actor_asset.asset_id != asset_id:
 		_resources.retire_current_pet(retired_actor_asset.asset_id)
-	_resources.retain_active_bundle_if_possible(player.get_instance_id(), active_binding.key, active_binding.token, bundle)
+	_resources.retain_active_bundle_if_possible(player.get_instance_id(), resource_key, active_token, bundle)
 	_wake_released_resource(deferred_released_key)
-	log_diagnostic("actor_initialized", {"actor": key, "assetId": asset_id, "scope": preparation, "totalMs": (Time.get_ticks_usec() - started) / 1000.0})
-	if preparation != RocoEdgeGafBundle.PET_COMBAT: _resources.warm_combat_pet(asset_id)
+	log_diagnostic("actor_initialized", {"actor": key, "assetId": asset_id, "scope": RocoEdgeGafBundle.PET_COMBAT, "totalMs": (Time.get_ticks_usec() - started) / 1000.0})
 	player.set_meta("presentation_name", "Actor_%s:%d:%d" % ["my" if side == RocoEdgeCombatPresentationSide.MY else "rival", actor.position(), actor.spirit_id()])
 	if existing == null: _actor_completed[side] += 1
 	if _active_serial == -1:
 		preload_progress.emit(-1, "my", _actor_completed[0] + _actor_completed[1], 2)
 	else:
 		preload_progress.emit(_active_serial, "my" if side == RocoEdgeCombatPresentationSide.MY else "rival", mini(_actor_completed[side], _actor_totals[side]), _actor_totals[side])
+	if not _actor_request_current(generation, side, token, render_epoch): return MediaLoadResult.new(null, "演员资源请求已取消")
 	if _actor_completed[0] >= _actor_totals[0] and _actor_completed[1] >= _actor_totals[1]: preload_finished.emit(_active_serial)
 	return MediaLoadResult.new(player, "")
 
-func _ensure_effect(side: int, key: String, path: String, linkage: String, generation: int) -> MediaLoadResult:
-	var bound_player: Node2D = _effects.get(key)
-	if _is_player_bound_to(bound_player, path): return MediaLoadResult.new(bound_player, "")
+func _resolved_effect_path(path: String) -> String:
+	if path.is_empty() or path == NOOP_SKILL_EFFECT_FALLBACK_PATH or path == BALL_3016_FALLBACK_PATH:
+		return path
+	if not _resources.is_effect_bundle_renderer_rejected(path):
+		return path
+	if path.begins_with("gaf/skill/") or path.begins_with("gaf/buff/buffEffects/"):
+		return NOOP_SKILL_EFFECT_FALLBACK_PATH
+	if path.begins_with("gaf/effect/"):
+		return BALL_3016_FALLBACK_PATH
+	return path
+
+func _ensure_effect(side: int, key: String, path: String, linkage: String, generation: int, pet_epoch := -1, effect_epoch := -1) -> MediaLoadResult:
+	var load_path := _resolved_effect_path(path)
 	var side_name: String = "my" if side == RocoEdgeCombatPresentationSide.MY else "rival"
+	if load_path != path:
+		log_diagnostic("combat_effect_renderer_fallback", {"path": path, "fallback": load_path, "key": key, "side": side_name}, RocoEdgeRuntimeLogLevel.WARN)
+	var bound_player: Node2D = _effects.get(key)
+	if _is_player_bound_to(bound_player, load_path):
+		bound_player.set_meta("gaf_effect_path", load_path)
+		return MediaLoadResult.new(bound_player, "")
 	var started_usec := Time.get_ticks_usec()
-	log_diagnostic("effect_prepare_started", {"path": path, "key": key, "side": side_name})
+	log_diagnostic("effect_prepare_started", {"path": load_path, "key": key, "side": side_name})
 	# Dynamic resource boundary: a bundle object on success or a String error.
-	var bundle: Variant = await _resources.bundle(path)
+	var bundle: Variant = await _resources.bundle(load_path)
 	if bundle is String: return MediaLoadResult.new(null, bundle)
-	if generation != _generation: return MediaLoadResult.new(null, "特效资源请求已取消")
+	if not _effect_request_current(generation, side, pet_epoch, effect_epoch): return MediaLoadResult.new(null, "特效资源请求已取消")
 	var decoded_usec := Time.get_ticks_usec()
-	log_diagnostic("effect_download_completed", {"path": path, "key": key, "side": side_name, "elapsedMs": (decoded_usec - started_usec) / 1000.0})
+	log_diagnostic("effect_download_completed", {"path": load_path, "key": key, "side": side_name, "elapsedMs": (decoded_usec - started_usec) / 1000.0})
 	var error := await _resources.textures(bundle)
 	if not error.is_empty(): return MediaLoadResult.new(null, error)
-	log_diagnostic("effect_textures_ready", {"path": path, "key": key, "side": side_name, "uploadMs": (Time.get_ticks_usec() - decoded_usec) / 1000.0})
-	if generation != _generation: return MediaLoadResult.new(null, "特效资源请求已取消")
+	log_diagnostic("effect_textures_ready", {"path": load_path, "key": key, "side": side_name, "uploadMs": (Time.get_ticks_usec() - decoded_usec) / 1000.0})
+	if not _effect_request_current(generation, side, pet_epoch, effect_epoch): return MediaLoadResult.new(null, "特效资源请求已取消")
 	bound_player = _effects.get(key)
-	if _is_player_bound_to(bound_player, path): return MediaLoadResult.new(bound_player, "")
+	if _is_player_bound_to(bound_player, load_path):
+		bound_player.set_meta("gaf_effect_path", load_path)
+		return MediaLoadResult.new(bound_player, "")
 	var acquired: MediaLoadResult = _acquire(side, true, true)
 	if not acquired.is_ok(): return acquired
 	var player := acquired.player
-	if not _media(player).initialize_bundle(bundle, linkage, "Normal" if path.begins_with("gaf/skill/") else ""):
+	if not _media(player).initialize_bundle(bundle, linkage, "Normal" if load_path.begins_with("gaf/skill/") else ""):
 		_release_player(player, true)
 		_wake_released_resource(acquired.released_resource_key)
-		return MediaLoadResult.new(null, "GAF 拒绝特效资源 %s" % path)
-	var active_binding := _bind_active_resource(player, path, bundle)
-	if active_binding == null:
+		if load_path == path and path != NOOP_SKILL_EFFECT_FALLBACK_PATH and path != BALL_3016_FALLBACK_PATH and not _resources.is_effect_bundle_renderer_rejected(path):
+			_resources.evict_rejected_effect_bundle(path)
+			if _effect_request_current(generation, side, pet_epoch, effect_epoch):
+				return await _ensure_effect(side, key, path, linkage, generation, pet_epoch, effect_epoch)
+		return MediaLoadResult.new(null, "GAF 拒绝特效资源 %s" % load_path)
+	var active_token := _bind_active_resource(player, load_path, bundle)
+	if active_token <= 0:
 		_release_player(player, true)
 		_wake_released_resource(acquired.released_resource_key)
-		return MediaLoadResult.new(null, "无法登记特效资源绑定 %s" % path)
+		return MediaLoadResult.new(null, "无法登记特效资源绑定 %s" % load_path)
 	_effects[key] = player
-	_resources.retain_active_bundle_if_possible(player.get_instance_id(), active_binding.key, active_binding.token, bundle)
+	_resources.retain_active_bundle_if_possible(player.get_instance_id(), load_path, active_token, bundle)
 	_wake_released_resource(acquired.released_resource_key)
-	log_diagnostic("effect_initialized", {"path": path, "key": key, "side": side_name, "totalMs": (Time.get_ticks_usec() - started_usec) / 1000.0})
+	log_diagnostic("effect_initialized", {"path": load_path, "key": key, "side": side_name, "totalMs": (Time.get_ticks_usec() - started_usec) / 1000.0})
+	player.set_meta("gaf_effect_path", load_path)
 	player.set_meta("presentation_name", "%s_%s:%d" % ["BallEffect" if path.begins_with("gaf/effect/") else "SharedEffect" if path.begins_with("gaf/buff/") else "Effect", "my" if side == RocoEdgeCombatPresentationSide.MY else "rival", int(key.get_slice(":", 2))])
 	return MediaLoadResult.new(player, "")
 
@@ -1909,31 +2213,21 @@ func _acquire(side: int, effect: bool, defer_resource_wake: bool = false) -> Med
 			return MediaLoadResult.new(player, "", released_key, retired_actor_asset)
 	return MediaLoadResult.new(null, "场景预置的媒体槽位容量不足")
 
-func _has_owned_resource_binding(player: Node2D) -> bool:
-	return player != null and is_instance_valid(player) and _active_resource_bindings.has(player.get_instance_id())
-
-func _active_binding_key(player: Node2D) -> String:
-	if not _has_owned_resource_binding(player): return ""
-	var binding: ActiveResourceBinding = _active_resource_bindings[player.get_instance_id()]
-	return binding.key
-
 func _is_player_bound_to(player: Node2D, resource_key: String) -> bool:
-	return not resource_key.is_empty() and _active_binding_key(player) == resource_key
+	return (
+		not resource_key.is_empty()
+		and player != null
+		and is_instance_valid(player)
+		and _resources.active_binding_key(player.get_instance_id()) == resource_key
+	)
 
-func _bind_active_resource(player: Node2D, resource_key: String, bundle: Object) -> ActiveResourceBinding:
+## Register the authoritative binding record owned by Resources. Returns a
+## positive token, or 0 when that record rejects the player or key.
+func _bind_active_resource(player: Node2D, resource_key: String, bundle: Object) -> int:
 	if player == null or not is_instance_valid(player) or resource_key.is_empty():
 		push_error("Cannot register an empty active GAF player resource binding")
-		return null
-	var owner_id := player.get_instance_id()
-	var existing: ActiveResourceBinding = _active_resource_bindings.get(owner_id)
-	if existing != null and existing.key != resource_key:
-		push_error("Authored GAF player retained a different active resource binding during initialization")
-		return null
-	var token := _resources.bind_active_bundle_key(owner_id, resource_key, bundle)
-	if token <= 0: return null
-	var binding := ActiveResourceBinding.new(resource_key, token)
-	_active_resource_bindings[owner_id] = binding
-	return binding
+		return 0
+	return _resources.bind_active_bundle_key(player.get_instance_id(), resource_key, bundle)
 
 func _wake_released_resource(resource_key: String) -> void:
 	_resources.media_consumer_changed(not resource_key.is_empty(), resource_key)
@@ -1945,13 +2239,9 @@ func _release_player(player: Node2D, defer_resource_wake: bool = false) -> Strin
 	player.z_index = 0
 	_media(player).stop()
 	player.hide()
-	var owner_id := player.get_instance_id()
-	var binding: ActiveResourceBinding = _active_resource_bindings.get(owner_id)
-	var released_key := ""
-	if binding != null:
-		_active_resource_bindings.erase(owner_id)
-		if _resources.unbind_active_bundle_key(owner_id, binding.key, binding.token):
-			released_key = binding.key
+	var released_key := _resources.unbind_active_bundle_owner(player.get_instance_id())
+	for meta_name: String in ["gaf_effect_path", "gaf_effect_lane_key"]:
+		if player.has_meta(meta_name): player.remove_meta(meta_name)
 	_media(player).reset_asset()
 	if not defer_resource_wake: _wake_released_resource(released_key)
 	return released_key
@@ -1986,6 +2276,7 @@ func _release_retired_resource_bindings() -> void:
 		var retired_asset_id := int(_actor_assets.get(key, -1))
 		var released_key := _release_player(player, true)
 		if retired_asset_id > 0: _resources.retire_current_pet(retired_asset_id)
+		_actor_assets.erase(key)
 		_wake_released_resource(released_key)
 
 func _release_inactive_resource_bindings(stage: RocoEdgeCombatPresentationStageSnapshot) -> void:
@@ -2032,28 +2323,42 @@ func _play_auxiliary(player: Node2D, asset_id: int, action: String, generation: 
 	player.show()
 	if not _start_until(player, action, operation.milestones.complete):
 		_finish_operation(operation)
+		if _try_playback_fallback(player, action, "换宠球拒绝 %s" % action): return SUPERSEDED_MEDIA
 		return "换宠球拒绝 %s" % action
 	if not operation.start(): _finish_operation(operation); return "换宠球缺少播放回执"
 	var error := await _wait_operation(operation)
+	if error == SUPERSEDED_MEDIA:
+		_finish_operation(operation)
+		return SUPERSEDED_MEDIA
 	if generation == _generation: player.hide()
 	_finish_operation(operation)
 	return error
 
 func _wait_release(operation: MediaOperation, event: int) -> String:
-	while operation.generation == _generation and not operation.is_expired():
+	while operation.generation == _generation and not operation.is_expired() and not operation.superseded:
 		if operation.emitted.has(event): return ""
-		if operation.receipt.is_settled(): return "GAF %s 在起手事件前停止：%s" % [operation.action, operation.receipt.outcome_label()]
+		if operation.receipt.is_settled():
+			if operation.receipt.outcome() == RocoEdgeGafPlaybackReceipt.FAILED and _try_playback_fallback(operation.player, operation.action, "GAF %s 在起手事件前失败：%s" % [operation.action, operation.receipt.outcome_label()]):
+				return SUPERSEDED_MEDIA
+			return "GAF %s 在起手事件前停止：%s" % [operation.action, operation.receipt.outcome_label()]
 		await media_progress
+	if operation.superseded: return SUPERSEDED_MEDIA
 	return "起手媒体已取消" if operation.generation != _generation else "GAF %s 等待起手事件超时" % operation.action
 
 func _wait_operation(operation: MediaOperation) -> String:
-	while operation.generation == _generation and not operation.is_expired():
+	while operation.generation == _generation and not operation.is_expired() and not operation.superseded:
 		if operation.receipt.is_settled() and (operation.has_presented_frame() or operation.receipt.outcome() != RocoEdgeGafPlaybackReceipt.COMPLETED):
 			break
 		await media_progress
+	if operation.superseded: return SUPERSEDED_MEDIA
 	if operation.generation != _generation: return "媒体请求已取消"
 	if operation.is_expired(): return "媒体动作 %s 等待绘制回执超时" % operation.action
-	if operation.receipt.outcome() != RocoEdgeGafPlaybackReceipt.COMPLETED: return "GAF %s 未完成：%s" % [operation.action, operation.receipt.outcome_label()]
+	if operation.receipt.outcome() != RocoEdgeGafPlaybackReceipt.COMPLETED:
+		if operation.receipt.outcome() == RocoEdgeGafPlaybackReceipt.FAILED:
+			var failure_message := "GAF %s 未完成：%s" % [operation.action, operation.receipt.outcome_label()]
+			if _try_playback_fallback(operation.player, operation.action, failure_message): return SUPERSEDED_MEDIA
+			return failure_message
+		return "GAF %s 未完成：%s" % [operation.action, operation.receipt.outcome_label()]
 	return ""
 
 func _actor_key(actor: RocoEdgeCombatPresentationPetActor) -> String:
@@ -2113,3 +2418,15 @@ func _clear_players() -> void:
 	_scheduled_feedback.clear()
 	if _feedback_pool != null: _feedback_pool.release_all()
 	_feedback_ids.clear()
+
+
+## Release idle feedback pool nodes and shrink offscreen compositing FBOs on
+## hidden or non-compositing GAF slots when the OS signals memory pressure.
+func trim_memory_pressure() -> void:
+	if _feedback_pool != null:
+		_feedback_pool.trim_idle(0)
+	for side: int in _actor_slots:
+		for player: Node2D in _actor_slots[side].nodes + _effect_slots[side].nodes:
+			var port := _media(player)
+			if port != null:
+				port.trim_idle_surfaces()

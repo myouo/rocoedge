@@ -7,8 +7,6 @@ signal dismissed
 signal user_prompt_requested(ticket: RocoEdgeCombatResultStepTicket)
 signal skill_choice_requested(ticket: RocoEdgeCombatResultStepTicket, choice: RocoEdgeCombatResultSkillChoice)
 
-enum ResultMode { UNAVAILABLE, PK_VICTORY, NORMAL_LOSS, PK_LOSS, UNSUPPORTED }
-
 @onready var _victory: Control = $VictoryPanel
 @onready var _lose: Control = $LosePanel
 @onready var _pk: Control = $PkPanel
@@ -123,7 +121,7 @@ func bind(
 	_catalog = catalog
 	if runtime_host != null:
 		_binding.connect_to(runtime_host, &"pet_recovery_eligibility_ready", _on_recovery_eligibility_ready)
-		_binding.connect_to(runtime_host, &"session_command_failed", _on_recovery_command_failed)
+		_binding.connect_to(runtime_host, &"pet_command_failed", _on_recovery_command_failed)
 	bind_role_previews(runtime_host)
 	for image in _step_pet_images:
 		image.bind(runtime_host)
@@ -146,7 +144,9 @@ func _exit_tree() -> void:
 
 
 func show_prompt(
-	prompt: RocoEdgeCombatResultPrompt, mode: int, view: RocoEdgeCombatReadView
+	prompt: RocoEdgeCombatResultPrompt,
+	mode: RocoEdgeCombatResultPresentation,
+	view: RocoEdgeCombatReadView
 ) -> bool:
 	if prompt == null:
 		clear_live_prompt()
@@ -172,32 +172,50 @@ func show_prompt(
 	var step := prompt.step()
 	match step.kind():
 		RocoEdgeCombatResultStep.FIGHT_WIN:
-			return _show_typed_base_result(true, mode, _live_view)
+			if not _show_typed_base_result(true, mode, _live_view):
+				clear_live_prompt()
+				return false
+			return true
 		RocoEdgeCombatResultStep.FIGHT_LOSE:
-			return _show_typed_base_result(false, mode, _live_view)
+			if not _show_typed_base_result(false, mode, _live_view):
+				clear_live_prompt()
+				return false
+			return true
 		RocoEdgeCombatResultStep.CATCH_SUCCESS:
 			var payload := step.catch_success_payload()
-			if payload == null: return false
+			if payload == null:
+				clear_live_prompt()
+				return false
 			_show_catch_success(payload)
 		RocoEdgeCombatResultStep.EXPERIENCE:
 			var payload := step.experience_payload()
-			if payload == null: return false
+			if payload == null:
+				clear_live_prompt()
+				return false
 			_show_experience(payload)
 		RocoEdgeCombatResultStep.LEVEL_UP:
 			var payload := step.level_up_payload()
-			if payload == null: return false
+			if payload == null:
+				clear_live_prompt()
+				return false
 			_show_level_up(payload)
 		RocoEdgeCombatResultStep.NEW_SKILL_TIP:
 			var payload := step.new_skill_tip_payload()
-			if payload == null: return false
+			if payload == null:
+				clear_live_prompt()
+				return false
 			_show_new_skill(payload, _live_view)
 		RocoEdgeCombatResultStep.SKILL_CHANGE:
 			var payload := step.skill_change_payload()
-			if payload == null: return false
+			if payload == null:
+				clear_live_prompt()
+				return false
 			_show_skill_change(payload)
 		RocoEdgeCombatResultStep.UNAVAILABLE:
 			var payload := step.unavailable_payload()
-			if payload == null: return false
+			if payload == null:
+				clear_live_prompt()
+				return false
 			_show_unavailable(payload)
 		RocoEdgeCombatResultStep.IMMEDIATE_FLIGHT:
 			# ImmediateFlight has no user-facing acknowledgement in the Flash flow.
@@ -219,8 +237,10 @@ func show_prompt(
 
 
 func _show_typed_base_result(
-	won: bool, mode: int, view: RocoEdgeCombatReadView
+	won: bool, mode: RocoEdgeCombatResultPresentation, view: RocoEdgeCombatReadView
 ) -> bool:
+	if not _admit_base_result(won, mode):
+		return false
 	var own_name := view.my_side.nickname if view != null and view.my_side != null else ""
 	var rival_name := view.rival_side.nickname if view != null and view.rival_side != null else ""
 	visible = _render_base_result(won, own_name, rival_name, mode, Source.LIVE)
@@ -526,19 +546,22 @@ func _show_skill_change(payload: RocoEdgeCombatResultStepSkillChangePayload) -> 
 		return
 	_skill_states_by_ordinal.resize(states.size())
 	var displayed := 0
+	var default_ordinal := -1
 	for index in range(mini(states.size(), _skill_choice_cards.size())):
 		var state: RocoEdgeCombatHistorySkillState = states[index]
 		_skill_states_by_ordinal[index] = state
 		if state == null:
 			continue
+		if default_ordinal < 0 and not state.inherited():
+			default_ordinal = index
 		var card := _skill_choice_cards[index]
 		card.show_skill(state.skill_id(), state.pp_left(), _skill_definition(state.skill_id()))
 		card.show()
-		card.set_chosen(index == 0)
+		card.set_chosen(index == default_ordinal)
 		RocoEdgeOfficialTextureButton.set_disabled_state(card, not ordered_source or state.inherited())
 		displayed += 1
-	_selected_skill_ordinal = 0 if states.size() > 0 and states[0] != null else -1
-	_skill_choice_available = ordered_source and displayed > 0
+	_selected_skill_ordinal = default_ordinal
+	_skill_choice_available = ordered_source and displayed > 0 and default_ordinal >= 0
 	_keep_current_button.show()
 	RocoEdgeOfficialTextureButton.set_disabled_state(_keep_current_button, false)
 	if not ordered_source:
@@ -640,7 +663,7 @@ func _select_skill_option(index: int) -> void:
 	if _live_prompt == null or _pending_step_request or not _skill_choice_available or index < 0 or index >= _skill_states_by_ordinal.size():
 		return
 	var state: RocoEdgeCombatHistorySkillState = _skill_states_by_ordinal[index]
-	if state == null:
+	if state == null or state.inherited():
 		return
 	_selected_skill_ordinal = index
 	_step_feedback_text = ""
@@ -776,22 +799,23 @@ func clear_live_prompt() -> void:
 		_update_step_controls()
 
 
-func show_result(view: RocoEdgeCombatReadView, mode: ResultMode) -> bool:
+func show_result(view: RocoEdgeCombatReadView, mode: RocoEdgeCombatResultPresentation) -> bool:
 	clear_live_prompt()
-	if view == null or view.status.phase == null \
-			or view.status.phase.kind != RocoEdgeCombatPhase.FINISHED:
+	if view == null or view.status == null or view.status.phase == null \
+			or view.status.phase.kind() != RocoEdgeCombatPhase.FINISHED:
 		return false
 	var reason := view.status.finish
 	if reason == null \
-			or reason.kind not in [RocoEdgeCombatFinishReason.WIN, RocoEdgeCombatFinishReason.LOSE]:
+			or reason.kind() not in [RocoEdgeCombatFinishReason.WIN, RocoEdgeCombatFinishReason.LOSE]:
 		return false
 	if view.my_side == null or view.rival_side == null:
 		return false
+	var mode_kind := mode.kind() if mode != null else RocoEdgeCombatResultPresentation.UNAVAILABLE
 	var token := "%d:%d:%d:%d:%d" % [
-		view.status.round, reason.kind, view.my_side.uin, view.rival_side.uin, int(mode),
+		view.status.round, reason.kind(), view.my_side.uin, view.rival_side.uin, mode_kind,
 	]
 	return _show_panel(
-		reason.kind == RocoEdgeCombatFinishReason.WIN,
+		reason.kind() == RocoEdgeCombatFinishReason.WIN,
 		view.my_side.nickname, view.rival_side.nickname, mode, token, Source.LIVE
 	)
 
@@ -802,7 +826,7 @@ func show_replay_result(frame: RocoEdgeReplayStageView) -> bool:
 	_reset_step_surface()
 	var reason := frame.finish_reason()
 	if reason == null or reason.kind() not in [RocoEdgeCombatFinishReason.WIN, RocoEdgeCombatFinishReason.LOSE]: return false
-	return _show_panel(reason.kind() == RocoEdgeCombatFinishReason.WIN, frame.own_side().nickname(), frame.rival_side().nickname(), frame.result_mode() as ResultMode, "replay:%d" % frame.token(), Source.REPLAY)
+	return _show_panel(reason.kind() == RocoEdgeCombatFinishReason.WIN, frame.own_side().nickname(), frame.rival_side().nickname(), frame.result_mode(), "replay:%d" % frame.token(), Source.REPLAY)
 
 
 func clear_replay() -> void:
@@ -810,8 +834,16 @@ func clear_replay() -> void:
 	if _source == Source.REPLAY: suspend()
 
 
-func _show_panel(won: bool, own_name: String, rival_name: String, mode: ResultMode, token: String, source: Source) -> bool:
-	if mode == ResultMode.UNAVAILABLE or (won and mode != ResultMode.PK_VICTORY) or (not won and mode == ResultMode.PK_VICTORY):
+func _admit_base_result(won: bool, mode: RocoEdgeCombatResultPresentation) -> bool:
+	if mode == null:
+		return false
+	var kind := mode.kind()
+	return kind != RocoEdgeCombatResultPresentation.UNAVAILABLE \
+		and won == (kind == RocoEdgeCombatResultPresentation.PK_VICTORY)
+
+
+func _show_panel(won: bool, own_name: String, rival_name: String, mode: RocoEdgeCombatResultPresentation, token: String, source: Source) -> bool:
+	if not _admit_base_result(won, mode):
 		return false
 	_source = source
 	if token == _dismissed_token:
@@ -822,9 +854,7 @@ func _show_panel(won: bool, own_name: String, rival_name: String, mode: ResultMo
 	return _render_base_result(won, own_name, rival_name, mode, source)
 
 
-func _render_base_result(won: bool, own_name: String, rival_name: String, mode: int, source: Source) -> bool:
-	if mode == ResultMode.UNAVAILABLE or (won and mode != ResultMode.PK_VICTORY) or (not won and mode == ResultMode.PK_VICTORY):
-		return false
+func _render_base_result(won: bool, own_name: String, rival_name: String, mode: RocoEdgeCombatResultPresentation, source: Source) -> bool:
 	_source = source
 	_recovery_submitted = false
 	_recovery_ticket_id = -1
@@ -832,7 +862,11 @@ func _render_base_result(won: bool, own_name: String, rival_name: String, mode: 
 	_recovery_message = "一键恢复：优先 VIP，然后医院，失败时使用洛克贝（消耗游戏货币）。"
 	# The Rust port selects the official result surface from the observed combat
 	# type. Participant identity alone is not a battle-mode certificate.
-	var pk := mode in [ResultMode.PK_VICTORY, ResultMode.PK_LOSS]
+	var kind := mode.kind()
+	var pk := kind in [
+		RocoEdgeCombatResultPresentation.PK_VICTORY,
+		RocoEdgeCombatResultPresentation.PK_LOSS,
+	]
 	_victory.visible = false
 	_lose.visible = not pk
 	_pk.visible = pk
@@ -844,7 +878,8 @@ func _render_base_result(won: bool, own_name: String, rival_name: String, mode: 
 		(_pk.get_node("H5_8_imgTitle/img_win") as Control).visible = won
 		(_pk.get_node("H5_8_imgTitle/img_lose") as Control).visible = not won
 	else:
-		(_lose.get_node("H5_3_textBox") as Label).text = "无法识别本次战斗的结算模式" if mode == ResultMode.UNSUPPORTED else "战斗失败"
+		(_lose.get_node("H5_3_textBox") as Label).text = "无法识别本次战斗的结算模式" \
+			if kind == RocoEdgeCombatResultPresentation.UNSUPPORTED else "战斗失败"
 
 	var pane := _pk if pk else _lose
 	var confirmation := pane.get_node("H5_5_sureBtn" if pk else "H5_4_sureBtn") as Control
@@ -890,12 +925,12 @@ func _on_recovery_eligibility_ready(id: int, eligible: bool) -> void:
 
 ## A failed probe must not leave the live recovery button disabled forever; the
 ## shared quick action still validates the actual attempt.
-func _on_recovery_command_failed(_id: int, operation: int, _error: RocoEdgeRuntimeError) -> void:
+func _on_recovery_command_failed(id: int, operation: int, error: RocoEdgeRuntimeError) -> void:
 	if operation != RocoEdgeRequestOperation.RECOVERY_ELIGIBILITY: return
-	if _recovery_ticket_id < 0: return
+	if _recovery_ticket_id < 0 or id != _recovery_ticket_id: return
 	_recovery_ticket_id = -1
 	_recovery_eligible = true
-	_recovery_message = "恢复资格确认失败；仍可尝试一键恢复。"
+	var detail := RocoEdgeRuntimeErrorText.detail(error); _recovery_message = "恢复资格确认失败；仍可尝试一键恢复。" if detail.is_empty() else "恢复资格确认失败；仍可尝试一键恢复。原始错误：%s" % detail
 	if is_node_ready(): _update_recovery()
 
 

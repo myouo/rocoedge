@@ -6,6 +6,10 @@
 
 [ext_resource type="PackedScene" path="res://Scenes/OfficialSkillCard.tscn" id="card"]
 
+[ext_resource type="Theme" path="res://Themes/OfficialSystemControls.tres" id="official_controls"]
+
+[ext_resource type="Texture2D" path="res://Assets/Official/Bag/ui-atlas-2.png" id="bag_ui"]
+
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/3233a410e4ed2dcc3361f054d892665c9eeda089486837984c702efff80b0218.tres" id="atlas"]
 
 [ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
@@ -239,6 +243,14 @@ resource_local_to_scene = true
 atlas = ExtResource("atlas")
 
 region = Rect2(0,1446,1228,761)
+
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="save_order_plate"]
+
+atlas = ExtResource("bag_ui")
+
+region = Rect2(243,606,125,50)
 
 filter_clip = true
 
@@ -535,6 +547,128 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/deferred_ui_properties = PackedStringArray("texture")
 
+[node name="ModeSwap" type="Button" parent="Panel"]
+layout_mode = 0
+
+offset_left = 428
+
+offset_top = 717
+
+offset_right = 573
+
+offset_bottom = 765
+
+visible = false
+
+toggle_mode = true
+
+button_pressed = true
+
+text = "单次替换"
+
+theme = ExtResource("official_controls")
+
+theme_override_font_sizes/font_size = 20
+
+[node name="ModeOrder" type="Button" parent="Panel"]
+layout_mode = 0
+
+offset_left = 583
+
+offset_top = 717
+
+offset_right = 728
+
+offset_bottom = 765
+
+visible = false
+
+toggle_mode = true
+
+button_pressed = false
+
+text = "编号排序"
+
+theme = ExtResource("official_controls")
+
+theme_override_font_sizes/font_size = 20
+
+[node name="ResetOrder" type="Button" parent="Panel"]
+layout_mode = 0
+
+offset_left = 884
+
+offset_top = 717
+
+offset_right = 1000
+
+offset_bottom = 765
+
+visible = false
+
+text = "重置"
+
+theme = ExtResource("official_controls")
+
+theme_override_font_sizes/font_size = 20
+
+[node name="SaveOrder" type="TextureButton" parent="Panel"]
+layout_mode = 0
+
+offset_left = 1016
+
+offset_top = 712
+
+offset_right = 1156
+
+offset_bottom = 768
+
+visible = false
+
+texture_normal = SubResource("save_order_plate")
+
+texture_disabled = SubResource("save_order_plate")
+
+ignore_texture_size = true
+
+stretch_mode = 0
+
+hit_uses_full_rect = true
+
+script = ExtResource("button")
+
+[node name="ButtonContent" type="Control" parent="Panel/SaveOrder"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 140
+
+offset_bottom = 56
+
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Panel/SaveOrder/ButtonContent"]
+layout_mode = 0
+
+offset_left = 0
+
+offset_top = 0
+
+offset_right = 140
+
+offset_bottom = 56
+
+texture = SubResource("save_order_plate")
+
+expand_mode = 1
+
+stretch_mode = 0
+
+mouse_filter = 2
+
 [node name="Slots" type="Control" parent="Panel"]
 layout_mode = 0
 
@@ -749,11 +883,11 @@ metadata/deferred_ui_properties = PackedStringArray("texture")
 [node name="Status" type="Label" parent="Panel"]
 layout_mode = 0
 
-offset_left = 420
+offset_left = 396
 
 offset_top = 789
 
-offset_right = 1180
+offset_right = 1204
 
 offset_bottom = 821
 
@@ -767,6 +901,12 @@ theme_override_colors/font_color = Color(0,0.31,0.7,1)
 
 horizontal_alignment = 1
 
+vertical_alignment = 1
+
+clip_text = true
+
+text_overrun_behavior = 3
+
 mouse_filter = 2
 
 [node name="ItemTooltip" parent="." instance=ExtResource("item_tooltip")]
@@ -778,6 +918,8 @@ anchor_to_cell = true
 [node name="Feedback" parent="Panel/Apply" instance=ExtResource("button_feedback")]
 
 [node name="Feedback" parent="Panel/Add" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="Panel/SaveOrder" instance=ExtResource("button_feedback")]
 
 [node name="Feedback" parent="Panel/PoolUp" instance=ExtResource("button_feedback")]
 

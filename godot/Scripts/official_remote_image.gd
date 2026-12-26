@@ -12,7 +12,14 @@ signal load_failed(message: String)
 func is_preparation_pending() -> bool:
 	if _host == null: return false # Host-less metadata previews own no preparation job.
 	if _same_key(_failed_key, _key): return false
-	return _request_id > 0 or _waiting_for_slot or not _pending_path.is_empty() or _uploading_image or (_prepared_image != null and texture == null)
+	return _request_id > 0 or _waiting_for_slot or not _pending_path.is_empty() or _uploading_image or _prepared_upload_pending()
+
+
+## A resumed failure keeps its fallback visible while the retry is in flight.
+## The prepared image still has to replace that fallback when it arrives, so
+## the upload gate cannot require an empty `texture`.
+func _prepared_upload_pending() -> bool:
+	return _prepared_image != null and (texture == null or _showing_fallback)
 
 ## The stand-in artwork a host-less run shows where a downloaded icon would go.
 const PLACEHOLDER_ICON := "res://Assets/Official/PetPreview/icon.png"
@@ -40,8 +47,12 @@ class FixtureGafBundle:
 func load_spirit_icon(spirit_id: int) -> void:
 	load_key(RocoEdgeResourceKey.spirit_icon(spirit_id))
 
-func load_equipment_icon(equipment_id: int) -> void:
-	load_key(RocoEdgeResourceKey.equipment_icon(equipment_id))
+func load_equipment_icon(equipment_type: int, equipment_id: int) -> void:
+	load_key(RocoEdgeResourceKey.equipment_icon(equipment_type, equipment_id))
+
+# 装备实例号的低二十位是目录 id，其上三位是部位；只拿到打包实例号的界面用它。
+func load_equipment_icon_from_server_id(server_id: int) -> void:
+	load_key(RocoEdgeResourceKey.equipment_icon_from_server_id(server_id))
 
 func load_guardian_pet_main(guardian_pet_id: int, level: int) -> void:
 	load_key(RocoEdgeResourceKey.guardian_pet_main(guardian_pet_id, level))
@@ -62,7 +73,7 @@ func load_furniture_icon(furniture_id: int) -> void:
 	load_key(RocoEdgeResourceKey.furniture_icon(furniture_id))
 
 var _host: Variant = null
-var _binding := RocoEdgeHostBinding.new()
+var _binding := preload("res://Scripts/media_result_binding.gd").new()
 var _request_id := 0
 var _key: RocoEdgeResourceKey = null
 var _pending_path := ""
@@ -70,16 +81,16 @@ var _file_path := ""
 var _failed_key: RocoEdgeResourceKey = null
 var _waiting_for_slot := false:
 	set(value):
-		if _waiting_for_slot == value:
+		if not value and not _waiting_for_slot:
 			return
 		_waiting_for_slot = value
 		_sync_slot_available_listener()
 var _listening_slot_available := false
+var _listening_host_phase := false
 ## Result signals are shared broadcasts: every listening image queues one deferred
 ## delivery per emission. Listen only while this node owns an in-flight request, so
 ## a page of icons cannot multiply the fan-out by the size of the whole UI.
 var _listening_asset_request := false
-var _listening_prepared_mode := false
 var _retry_count := 0
 var _showing_fallback := false
 var _resumed_failed_key: RocoEdgeResourceKey = null
@@ -108,7 +119,8 @@ var _visibility_container: CanvasItem
 
 
 func _ready() -> void:
-	visibility_changed.connect(_load_pending_when_visible)
+	_binding.discarded.connect(_image_result_discarded)
+	visibility_changed.connect(_load_pending_when_visible.bind(true))
 	_visibility_container = get_parent() as CanvasItem
 	if _visibility_container != null:
 		_visibility_container.visibility_changed.connect(_load_pending_when_visible)
@@ -119,27 +131,12 @@ func _ready() -> void:
 func bind(runtime_host: Variant) -> void:
 	if _host == runtime_host:
 		return
-	_waiting_for_slot = false
-	_cancel_active_request()
+	show_local(null)
 	_binding.disconnect_all()
 	_listening_slot_available = false
+	_listening_host_phase = false
 	_listening_asset_request = false
-	_listening_prepared_mode = false
-	_composed_source = null
 	_host = runtime_host
-	_request_id = 0
-	_key = null
-	_pending_path = ""
-	_file_path = ""
-	_failed_key = null
-	_retry_count = 0
-	_showing_fallback = false
-	_resumed_failed_key = null
-	texture = null
-	_prepared_image = null
-	tooltip_text = ""
-	if _host == null:
-		return
 
 
 ## Whether two keys name the same asset. A key is an object, so `==` compares references
@@ -163,22 +160,8 @@ func load_key(key: RocoEdgeResourceKey) -> void:
 			texture != null or _prepared_image != null or _request_id > 0 or _waiting_for_slot or not _pending_path.is_empty() or _same_key(_failed_key, _key)
 		):
 			return
-	_waiting_for_slot = false
-	_cancel_active_request()
-	_composed_source = null
-	texture = null
-	_prepared_image = null
-	_pending_path = ""
-	_file_path = ""
-	_failed_key = null
-	_retry_count = 0
-	_showing_fallback = false
-	_resumed_failed_key = null
-	tooltip_text = ""
+	show_local(null)
 	_key = key
-	if _host == null or _host.phase() != RocoEdgeHostPhase.READY:
-		_waiting_for_slot = true
-		return
 	_start_asset_request()
 
 
@@ -197,77 +180,90 @@ func _sync_slot_available_listener() -> void:
 		_listening_slot_available = false
 		if is_instance_valid(_host):
 			_binding.disconnect_from(_host, &"asset_request_slot_available", _on_asset_request_slot_available)
+	var want_phase: bool = want and _host.phase() != RocoEdgeHostPhase.READY and _host.has_signal("host_state_changed")
+	if want_phase:
+		if not _listening_host_phase:
+			_listening_host_phase = _binding.connect_to(
+				_host, &"host_state_changed", _on_asset_request_slot_available
+			)
+	elif _listening_host_phase:
+		_listening_host_phase = false
+		if is_instance_valid(_host):
+			_binding.disconnect_from(_host, &"host_state_changed", _on_asset_request_slot_available)
 
 
-func _listen_for_asset_request(prepared_mode: bool = true) -> void:
-	if _host == null:
-		return
-	if _listening_asset_request:
-		if _listening_prepared_mode == prepared_mode:
-			return
-		_stop_listening_for_asset_request()
-	_listening_asset_request = true
-	_listening_prepared_mode = prepared_mode
-	if prepared_mode:
-		if _host.has_signal("asset_image_ready"):
-			_binding.connect_to(_host, &"asset_image_ready", _on_asset_image_ready, CONNECT_DEFERRED)
-		if _host.has_signal("asset_image_failed"):
-			_binding.connect_to(_host, &"asset_image_failed", _on_asset_image_failed, CONNECT_DEFERRED)
-	else:
-		if _host.has_signal("asset_cached"):
-			_binding.connect_to(_host, &"asset_cached", _on_asset_cached)
-		if _host.has_signal("asset_cache_failed"):
-			_binding.connect_to(_host, &"asset_cache_failed", _on_asset_cache_failed)
+## A borrowed failure icon can represent an unavailable icon in a slot,
+## but it cannot serve as the decoded source of a skin or composed atlas.
+func has_loaded_artwork() -> bool:
+	return texture != null and not _showing_fallback
 
 
 func _stop_listening_for_asset_request() -> void:
-	if not _listening_asset_request:
-		return
-	var was_prepared := _listening_prepared_mode
+	if not _listening_asset_request: return
 	_listening_asset_request = false
-	_listening_prepared_mode = false
-	if not is_instance_valid(_host):
-		return
-	if was_prepared:
-		_binding.disconnect_from(_host, &"asset_image_ready", _on_asset_image_ready)
-		_binding.disconnect_from(_host, &"asset_image_failed", _on_asset_image_failed)
-	else:
-		_binding.disconnect_from(_host, &"asset_cached", _on_asset_cached)
-		_binding.disconnect_from(_host, &"asset_cache_failed", _on_asset_cache_failed)
+	# Admission listeners retire before a request starts. Only this request's
+	# filtered result connections remain, including any deferred cache hit.
+	_binding.disconnect_all()
+	_listening_slot_available = false
+	_listening_host_phase = false
+
+
+func _image_result_discarded(id: int) -> void:
+	if id != _request_id: return
+	_request_id = 0
+	_stop_listening_for_asset_request()
+	if _host.phase() != RocoEdgeHostPhase.READY: return
+	if _key == null: _pending_path = _file_path
+	_waiting_for_slot = true
+	_load_pending_when_visible()
 
 
 func _start_asset_request() -> void:
-	if _host == null or _key == null or _host.phase() != RocoEdgeHostPhase.READY:
-		return
+	if _request_id > 0: return
 	var container := get_parent() as CanvasItem
-	if not is_inside_tree() or (container != null and not container.is_visible_in_tree()):
+	if (not is_inside_tree() or (container != null and not container.is_visible_in_tree())
+			or _host == null or _host.phase() != RocoEdgeHostPhase.READY):
 		_waiting_for_slot = true
 		return
-	if _host.has_method("prepare_asset_image"):
-		if not _host.can_schedule_asset_image():
-			_waiting_for_slot = true
+	var file := not _pending_path.is_empty()
+	var prepared: bool = file or _host.has_method("prepare_asset_image")
+	if not prepared:
+		var cached := str(_host.asset_path(_key))
+		if not cached.is_empty():
+			_waiting_for_slot = false
+			load_path(cached)
 			return
-		_waiting_for_slot = false
-		_listen_for_asset_request(true)
-		_request_id = int(_host.allocate_asset_request_id())
-		if _request_id <= 0 or not _host.prepare_asset_image(_request_id, _key):
-			_request_id = 0
-			_settle_failed("图片准备请求未能启动")
-		return
-	var cached := str(_host.asset_path(_key))
-	if not cached.is_empty():
-		_waiting_for_slot = false
-		load_path(cached)
-		return
 	if not _host.can_schedule_asset_image():
 		_waiting_for_slot = true
 		return
 	_waiting_for_slot = false
-	_listen_for_asset_request(false)
 	_request_id = int(_host.allocate_asset_request_id())
-	if _request_id <= 0 or not _host.cache_asset(_request_id, _key):
-		_request_id = 0
-		_settle_failed("图片请求未能启动")
+	if _request_id <= 0:
+		_settle_failed("图片请求编号无效")
+		return
+	_listening_asset_request = true
+	_binding.observe_request(_host, _request_id, prepared,
+		_on_asset_image_ready if prepared else _on_asset_cached,
+		_on_asset_image_failed if prepared else _on_asset_cache_failed)
+	var accepted: bool
+	if file:
+		var path := _pending_path
+		_pending_path = ""
+		accepted = _host.prepare_file_image(_request_id, path)
+	elif prepared:
+		accepted = _host.prepare_asset_image(_request_id, _key)
+	else:
+		accepted = _host.cache_asset(_request_id, _key)
+	if accepted: return
+	_request_id = 0
+	_stop_listening_for_asset_request()
+	# Capacity can close between the probe and admission. Keep just this
+	# intent until the slot notification; a permanent refusal must settle.
+	if not _host.can_schedule_asset_image():
+		if file: _pending_path = _file_path
+		_waiting_for_slot = true
+	else:
+		_settle_failed("图片准备请求未能启动")
 
 
 func _release_upload() -> void:
@@ -303,8 +299,8 @@ func _cancel_upload_frame_wake() -> void:
 		tree.process_frame.disconnect(callback)
 
 
-func _on_asset_request_slot_available() -> void:
-	if _waiting_for_slot:
+func _on_asset_request_slot_available(phase := RocoEdgeHostPhase.READY, _detail := "") -> void:
+	if phase == RocoEdgeHostPhase.READY and _waiting_for_slot:
 		_load_pending_when_visible()
 
 
@@ -366,27 +362,62 @@ func release_pending() -> void:
 	_pending_path = ""
 	_failed_key = null
 	_retry_count = 0
+	var had_fallback := _showing_fallback
 	_showing_fallback = false
 	_resumed_failed_key = null
 	tooltip_text = ""
 	# Reopening borrows the shared cache; hidden slots are not another cache.
-	if _prepared_image != null:
+	if _prepared_image != null or had_fallback:
 		texture = null
 		_prepared_image = null
 
 
-func show_png_bytes(bytes: PackedByteArray) -> void:
+func show_png_bytes(bytes: PackedByteArray) -> bool:
 	# The login QR arrives as a base64 PNG inside a runtime payload. Decoding it is this
 	# port's job, exactly like a downloaded file; the panel that owns the payload only
-	# hands over the bytes and never touches an Image itself.
+	# hands over the bytes and never touches an Image itself. A failed decode is reported
+	# instead of leaving the caller with an unexplained blank slot.
 	if bytes.is_empty():
+		var empty_message := "登录二维码图片为空"
 		show_local(null)
-		return
+		push_warning(empty_message)
+		load_failed.emit(empty_message)
+		return false
 	var image := Image.new()
 	if image.load_png_from_buffer(bytes) != OK or image.is_empty():
+		var decode_message := "登录二维码 PNG 解码失败"
+		show_local(null)
+		push_warning(decode_message)
+		load_failed.emit(decode_message)
+		return false
+	show_local(_compose_texture(image))
+	return true
+
+
+func show_composed_from(source: RocoEdgeOfficialRemoteImage) -> void:
+	if source == null:
 		show_local(null)
 		return
-	show_local(_compose_texture(image))
+	var source_texture := source.texture
+	if source_texture == null:
+		show_local(null)
+		return
+	if _composed_source != null and _composed_source.get_ref() == source_texture and (texture != null or _upload_frame_callback.is_valid()):
+		return
+	# Prefer CPU pixels directly from the prepared image to avoid a GPU-to-CPU
+	# `Texture2D.get_image()` readback stall on GL Compatibility / ANGLE.
+	var image: Image = null
+	if source._prepared_image != null:
+		image = source._prepared_image.cpu_image()
+	if image == null or image.is_empty():
+		image = source_texture.get_image()
+	if image == null or image.is_empty():
+		show_local(null)
+		return
+	var composed := _compose(image)
+	show_local(null)
+	_composed_source = weakref(source_texture)
+	_upload_composed_image(composed, _image_generation)
 
 
 func show_composed(source: Texture2D) -> void:
@@ -490,9 +521,7 @@ func _compose(source: Image) -> Image:
 		if composed == source:
 			# An atlas hands back its cached image; punching through it in place would
 			# erase the region for every other node sharing the atlas.
-			composed = Image.create_from_data(
-				source.get_width(), source.get_height(), false, source.get_format(), source.get_data()
-			)
+			composed = source.duplicate() as Image
 		if composed.get_format() != Image.FORMAT_RGBA8:
 			composed.convert(Image.FORMAT_RGBA8)
 		composed.fill_rect(mask_hole, Color.TRANSPARENT)
@@ -568,6 +597,8 @@ func _show_fallback(message: String, already_failed: bool) -> void:
 		fallback = load(PLACEHOLDER_ICON) as Texture2D
 	if fallback == null:
 		texture = null
+		if not already_failed:
+			push_warning("远程图片加载失败，且占位图不可用：" + message)
 		return
 	texture = fallback
 	_showing_fallback = true
@@ -611,7 +642,7 @@ func load_imported_path(path: String) -> void:
 	load_path(path)
 
 
-func _load_pending_when_visible() -> void:
+func _load_pending_when_visible(own_visibility_changed := false) -> void:
 	if not is_inside_tree():
 		return
 	# A skin layer may hide itself until load_finished supplies its texture. Gate
@@ -634,28 +665,21 @@ func _load_pending_when_visible() -> void:
 			elif _failed_key == null:
 				_pending_path = _file_path
 		return
+	# Some surfaces hide themselves to reveal the authored default on
+	# failure. Only a real show should spend their one automatic resume.
+	if own_visibility_changed and not visible: return
 	if _same_key(_failed_key, _key) and not _same_key(_resumed_failed_key, _key):
 		resume_failed()
 		return
-	if _waiting_for_slot and _key != null:
+	if _waiting_for_slot and _key != null and _pending_path.is_empty():
 		_sync_slot_available_listener()
 		_start_asset_request()
-	if _prepared_image != null and texture == null and not _uploading_image:
+	if _prepared_upload_pending() and not _uploading_image:
 		_upload_prepared_image(_prepared_image, _image_generation)
 	if _pending_path.is_empty():
 		return
 	if _host != null and _host.has_method("prepare_file_image"):
-		if not _host.can_schedule_asset_image():
-			_waiting_for_slot = true
-			return
-		_waiting_for_slot = false
-		_listen_for_asset_request()
-		_request_id = int(_host.allocate_asset_request_id())
-		var requested_path := _pending_path
-		_pending_path = ""
-		if _request_id <= 0 or not _host.prepare_file_image(_request_id, requested_path):
-			_request_id = 0
-			_settle_failed("图片准备请求未能启动")
+		_start_asset_request()
 		return
 	var path := _pending_path
 	_pending_path = ""
@@ -697,8 +721,10 @@ func _upload_prepared_image(prepared: RocoEdgePreparedImage, generation: int) ->
 			_uploading_image = false
 		return
 	_uploading_image = true
+	var needs_compose := _has_composition()
 	var ready := prepared.texture()
-	if ready == null or _has_composition():
+	var composed_source: Image = null
+	if ready == null or needs_compose:
 		var container := get_parent() as CanvasItem
 		if container != null and not container.is_visible_in_tree():
 			_release_upload()
@@ -710,24 +736,33 @@ func _upload_prepared_image(prepared: RocoEdgePreparedImage, generation: int) ->
 			return
 		if _upload == null and _host is RocoEdgeRuntimeHost:
 			_upload = _host.open_media_upload(RocoEdgeMediaUpload.INTERACTIVE)
-		var upload_bytes := (prepared.byte_size() if ready == null else 0) + _projection_byte_size(prepared.byte_size())
+		var upload_bytes := _projection_byte_size(prepared.byte_size()) if needs_compose else prepared.byte_size()
 		var admitted: bool = _upload.admit(Engine.get_process_frames(), upload_bytes) if _upload != null else _host.admit_image_upload(Engine.get_process_frames(), upload_bytes)
 		if not admitted:
 			_schedule_upload_frame_wake(prepared, generation)
 			return
-		if ready == null: ready = prepared.upload()
-		if ready == null:
-			_release_upload()
-			_uploading_image = false
-			_settle_failed(prepared.error_message())
-			return
+		if needs_compose:
+			composed_source = prepared.cpu_image()
+			if composed_source == null or composed_source.is_empty():
+				_release_upload()
+				_uploading_image = false
+				var failure := prepared.error_message()
+				_settle_failed(failure if not failure.is_empty() else "图片解码失败")
+				return
+		else:
+			if ready == null: ready = prepared.upload()
+			if ready == null:
+				_release_upload()
+				_uploading_image = false
+				_settle_failed(prepared.error_message())
+				return
 	if generation != _image_generation or not is_inside_tree() or prepared != _prepared_image:
 		if generation == _image_generation:
 			_release_upload()
 			_uploading_image = false
 		return
 	_uploading_image = false
-	texture = _compose_texture(ready.get_image()) if _has_composition() else ready
+	texture = _compose_texture(composed_source) if needs_compose else ready
 	_resumed_failed_key = null
 	_showing_fallback = false
 	_release_upload()
@@ -783,7 +818,9 @@ func _on_asset_cached(request_id: int, path: String) -> void:
 		return
 	_request_id = 0
 	_stop_listening_for_asset_request()
-	if not path.is_empty():
+	if path.is_empty():
+		_settle_failed("图片缓存未返回文件路径")
+	else:
 		load_path(path)
 
 func _on_asset_cache_failed(request_id: int, _path: String, error: RocoEdgeRuntimeError) -> void:

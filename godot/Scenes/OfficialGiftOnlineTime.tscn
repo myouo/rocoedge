@@ -1,4 +1,4 @@
-[gd_scene load_steps=108 format=3]
+[gd_scene load_steps=109 format=3]
 
 [ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
 [ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button_script"]
@@ -138,6 +138,15 @@ tracks/8/path = NodePath("Window/UIResMain/playMc/Frame10/result/Frame9/c80:rota
 tracks/8/interp = 1
 tracks/8/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [0.0]}
 
+[sub_resource type="Animation" id="spin_waiting"]
+resource_name = "waiting"
+length = 0.55
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Window/UIResMain/playMc/Frame10/result/Frame1/c80:rotation")
+tracks/0/interp = 1
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.55), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [0.0, 6.28319]}
+
 [sub_resource type="Animation" id="spin_1"]
 resource_name = "tier_1"
 length = 1.1
@@ -211,7 +220,7 @@ tracks/0/interp = 1
 tracks/0/keys = {"times": PackedFloat32Array(0, 1.1), "transitions": PackedFloat32Array(0.333333333, 1), "update": 0, "values": [-18.4208, 0.0]}
 
 [sub_resource type="AnimationLibrary" id="spin_library"]
-_data = {&"RESET": SubResource("spin_reset"), &"tier_1": SubResource("spin_1"), &"tier_2": SubResource("spin_2"), &"tier_3": SubResource("spin_3"), &"tier_4": SubResource("spin_4"), &"tier_5": SubResource("spin_5"), &"tier_6": SubResource("spin_6"), &"tier_7": SubResource("spin_7"), &"tier_8": SubResource("spin_8"), &"tier_9": SubResource("spin_9")}
+_data = {&"RESET": SubResource("spin_reset"), &"waiting": SubResource("spin_waiting"), &"tier_1": SubResource("spin_1"), &"tier_2": SubResource("spin_2"), &"tier_3": SubResource("spin_3"), &"tier_4": SubResource("spin_4"), &"tier_5": SubResource("spin_5"), &"tier_6": SubResource("spin_6"), &"tier_7": SubResource("spin_7"), &"tier_8": SubResource("spin_8"), &"tier_9": SubResource("spin_9")}
 
 [node name="OfficialGiftOnlineTime" type="Control"]
 layout_mode = 3
@@ -7769,7 +7778,7 @@ offset_left = 427.425
 offset_top = 198.375
 offset_right = 1012.42
 offset_bottom = 232.65
-text = "今天已累计在线时长：0时0分0秒"
+text = "今天已累计在线时长：0时0分"
 horizontal_alignment = 1
 vertical_alignment = 1
 theme_override_fonts/font = ExtResource("font")

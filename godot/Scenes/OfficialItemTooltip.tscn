@@ -10,6 +10,7 @@ offset_right = 1600.0
 offset_bottom = 900.0
 mouse_filter = 2
 z_index = 400
+oversampling_with_scale = 2
 script = ExtResource("1_tooltip")
 
 [node name="SkillTooltip" parent="." instance=ExtResource("2_bubble")]

@@ -20,20 +20,25 @@ function files(directory) {
 
 export function classifyUiImports(sources, documents) {
   const references = new Map();
+  const literalPatterns = [
+    /["'](res:\/\/Assets\/[^"'\r\n]*)["']/gu,
+    // RichTextLabel BBCode embeds asset paths inside a larger string literal.
+    /\[img(?:=[^\]]*)?\](res:\/\/Assets\/[^"'\r\n\[\]]*)\[\/img\]/gu,
+  ];
   for (const [file, text] of documents) {
     // A formatted or concatenated path retains its whole known prefix. This
     // intentionally keeps dynamic SkinPicker variants, even if a concrete PNG
     // name never occurs in a scene. Unknown suffixes are not proof of absence.
-    for (const match of text.matchAll(
-      /["'](res:\/\/Assets\/[^"'\r\n]*)["']/gu
-    )) {
-      const literal = match[1];
-      const prefix = literal.split(/[%{$]/u)[0];
-      const exact = prefix === literal && literal.endsWith(".png");
-      for (const source of sources) {
-        if (exact ? source === literal : source.startsWith(prefix)) {
-          if (!references.has(source)) references.set(source, new Set());
-          references.get(source).add(file);
+    for (const pattern of literalPatterns) {
+      for (const match of text.matchAll(pattern)) {
+        const literal = match[1];
+        const prefix = literal.split(/[%{$]/u)[0];
+        const exact = prefix === literal && literal.endsWith(".png");
+        for (const source of sources) {
+          if (exact ? source === literal : source.startsWith(prefix)) {
+            if (!references.has(source)) references.set(source, new Set());
+            references.get(source).add(file);
+          }
         }
       }
     }
@@ -56,18 +61,20 @@ export function classifyUiImports(sources, documents) {
 // Shared with build-only-assets.mjs so both exclusion manifests classify
 // references with exactly the same conservative rules.
 export function productionDocuments(project) {
-  const paths = [
-    "Scenes",
-    "Scripts",
-    "Themes",
-    "Assets",
-    "crates/rocoedge/src",
-  ].flatMap((root) => files(join(project, root)));
+  const paths = ["Scenes", "Scripts", "Themes", "Assets", "crates"].flatMap(
+    (root) => files(join(project, root))
+  );
   paths.push(join(project, "project.godot"));
-  return paths.map((path) => [
-    relative(project, path).replaceAll("\\", "/"),
-    readFileSync(path, "utf8"),
+  // `combat_control_art.rs` holds compiled H5 frame metadata for scene
+  // generators and `check_combat_control_source.gd`; it never loads textures
+  // at runtime, while the generated scenes already use DeferredUI payloads.
+  const metadataOnly = new Set([
+    "crates/rocoedge/src/combat/combat_control_art.rs",
   ]);
+  return paths
+    .map((path) => relative(project, path).replaceAll("\\", "/"))
+    .filter((rel) => !metadataOnly.has(rel))
+    .map((rel) => [rel, readFileSync(join(project, rel), "utf8")]);
 }
 
 export function uiImportProjection(project) {

@@ -127,5 +127,9 @@ func _show_tooltip(card: Card) -> void:
 
 
 func _scroll_tooltip(event: InputEvent, card: Card) -> void:
+	if event is InputEventMouseMotion and (event as InputEventMouseMotion).button_mask == 0:
+		if not _tooltip.is_for(card.background):
+			_show_tooltip(card)
+		return
 	if _tooltip.is_for(card.background) and _tooltip.scroll_from(event):
 		card.background.accept_event()

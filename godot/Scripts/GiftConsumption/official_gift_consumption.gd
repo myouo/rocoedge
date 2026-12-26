@@ -9,10 +9,11 @@ class_name RocoEdgeOfficialGiftConsumption
 ## the same board again, already refreshed, which is why a claim repaints from its own receipt rather
 ## than asking for the status a second time.
 ##
-## The columns and the ladder are two readings of that one row. `button[i]` is both a column's state
-## and the frame it is stopped on, once one is added; the ladder's frame is one past the columns that
-## have been *reached* -- claimed or merely claimable -- which is the client's own count and not a
-## count of claims. See `_show_ladder`.
+## The columns and the ladder are two readings of that one row. `button[i]` projects to a typed
+## tier state, and `GiftConsumption/scene_bindings.gd` owns the one table from that state to a
+## column's frame, greying and reached flag; the ladder's frame is one past the columns that have
+## been *reached* -- claimed or merely claimable -- which is the client's own count and not a count
+## of claims. See `_show_ladder`.
 ##
 ## There is no timer and no second leg: the window reads once on the way in and once per claim. The
 ## client does the same, and nothing in the picture moves except under the player's own hand.
@@ -24,6 +25,9 @@ class_name RocoEdgeOfficialGiftConsumption
 ## command are unreachable from this window on the client and here, and the row is artwork in both.
 ## What the VIP flag *does* reach is this window's words: the tooltips and the confirm box both
 ## branch on it, and the reward list they show is not the same list.
+
+## What the alert says when a reply's board is malformed.
+const INVALID_BOARD_NOTE := "消费礼包数据无效，请重新打开窗口。"
 
 ## 场景布局与 `Column` 记录在 `GiftConsumption/scene_bindings.gd`，奖励文案在
 ## `GiftConsumption/rules.gd`。
@@ -68,13 +72,23 @@ func bind(port: RocoEdgeGiftPort) -> void:
 		# the two above carry the success branch only -- so without this line a refused claim and
 		# a request the host never issued look the same to the player: nothing happens.
 		_port.session_command_failed.disconnect(_on_command_failed)
+		_port.account_state_changed.disconnect(_on_account_state_changed)
 		_port.detach()
 	_port = port
 	if _port != null:
 		_port.gift_consumption_ready.connect(_on_status)
 		_port.gift_consumption_claimed.connect(_on_claimed)
 		_port.session_command_failed.connect(_on_command_failed)
+		_port.account_state_changed.connect(_on_account_state_changed)
 	_reset()
+
+
+func _on_account_state_changed() -> void:
+	if _port == null or not _port.account_session_online():
+		_asking = -1
+		_alert_action = Callable()
+		if _view != null and _view.alert != null:
+			_view.alert.close()
 
 
 ## Open on the state the art was drawn in and read the board. The client does the same pair on the
@@ -88,8 +102,10 @@ func open() -> void:
 
 
 func _reset() -> void:
+	var locked := RocoEdgeGiftConsumptionSceneBindings.tier_look(
+		RocoEdgeGiftConsumption.TIER_LOCKED)
 	for column in _view.columns:
-		column.state = 0
+		column.look = locked
 	_spent = 0
 	_vip = false
 	_asking = -1
@@ -109,9 +125,9 @@ func _request() -> void:
 
 func _render() -> void:
 	for column in _view.columns:
-		var frame := column.state + RocoEdgeGiftConsumptionSceneBindings.FRAME_STATE
-		_show_frame(column.node, frame)
-		RocoEdgeOfficialNodes.set_gray(column.material, column.drawings, frame == RocoEdgeGiftConsumptionSceneBindings.FRAME_STATE)
+		var look := column.look
+		_show_frame(column.node, look.frame)
+		RocoEdgeOfficialNodes.set_gray(column.material, column.drawings, look.grayed)
 	_show_ladder()
 	if _view.total != null:
 		_view.total.text = "%d/%d" % [_spent, RocoEdgeGiftConsumptionRules.LADDER_TOP]
@@ -124,7 +140,7 @@ func _render() -> void:
 func _show_ladder() -> void:
 	var reached := 0
 	for column in _view.columns:
-		if column.state != 0:
+		if column.look.reached:
 			reached += 1
 	for index in _view.ladder_frames.size():
 		_view.ladder_frames[index].visible = index + 1 == reached + 1
@@ -137,9 +153,11 @@ func _show_ladder() -> void:
 func _on_status(status: RefCounted) -> void:
 	if status == null:
 		return
+	if not _apply(status.tier_columns()):
+		return
 	_vip = bool(status.is_vip())
 	_spent = int(status.consumed_diamonds())
-	_apply(status.tier_states())
+	_render()
 
 
 ## A claim's receipt is the refreshed board as well as the reward, so the repaint comes off it and
@@ -149,15 +167,36 @@ func _on_claimed(claim: RefCounted) -> void:
 	_asking = -1
 	if claim == null:
 		return
+	if not _apply(claim.tier_columns()):
+		return
 	_spent = int(claim.consumed_diamonds())
-	_apply(claim.tier_states())
+	_render()
 	_tell_receipt(int(claim.reward_count()))
 
 
-func _apply(states: PackedInt32Array) -> void:
+## Install one reply's typed columns. A wrong count or an unknown state fails explicitly instead of
+## filling missing columns with Locked; the previous board stays untouched on failure.
+func _apply(columns: Variant) -> bool: # dynamic: duck-typed host tier columns.
+	if not (columns is Array):
+		return _reject_board("tier columns are not an array")
+	var count: int = int(columns.size())
+	if count != _view.columns.size():
+		return _reject_board("expected %d columns, got %d" % [_view.columns.size(), count])
+	var looks: Array[RocoEdgeGiftConsumptionSceneBindings.TierLook] = []
+	for column: Variant in columns: # dynamic: duck-typed host tier column.
+		var look := RocoEdgeGiftConsumptionSceneBindings.tier_look(int(column.state()))
+		if look == null:
+			return _reject_board("unknown tier state")
+		looks.append(look)
 	for index in _view.columns.size():
-		_view.columns[index].state = int(states[index]) if index < states.size() else 0
-	_render()
+		_view.columns[index].look = looks[index]
+	return true
+
+
+func _reject_board(reason: String) -> bool:
+	push_warning("Consumption gift board rejected: " + reason)
+	_tell(INVALID_BOARD_NOTE)
+	return false
 
 
 ## What a claim handed over, in the port's own words. The client's list is a shell page hook

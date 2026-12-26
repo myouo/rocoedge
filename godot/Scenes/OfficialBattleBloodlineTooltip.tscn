@@ -15,6 +15,7 @@ offset_right = 221.0
 offset_bottom = 300.0
 mouse_filter = 2
 z_index = 100
+oversampling_with_scale = 2
 
 [node name="Background" type="NinePatchRect" parent="."]
 layout_mode = 0

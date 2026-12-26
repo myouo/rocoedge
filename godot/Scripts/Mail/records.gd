@@ -51,13 +51,15 @@ class Attachment:
 	extends RefCounted
 	var attach_id: int
 	var attach_type: int
+	var item_id: int
 	var icon_id: int
 	var count: int
 	var claim_state: int
 
-	func _init(id: int, type: int, icon: int, stack: int, state: int) -> void:
+	func _init(id: int, type: int, item: int, icon: int, stack: int, state: int) -> void:
 		attach_id = id
 		attach_type = type
+		item_id = item
 		icon_id = icon
 		count = stack
 		claim_state = state
@@ -70,6 +72,7 @@ class Attachment:
 		return Attachment.new(
 			int(value.attach_id()),
 			int(value.attach_type()),
+			int(value.item_id()),
 			int(value.icon_id()),
 			int(value.count()),
 			int(value.claim_state()),
@@ -122,32 +125,135 @@ class Detail:
 		return record
 
 
-## One claim reply, already folded the way the host folds it: the batch's first refusal in
-## `failure_message`, and the mail as it now stands when the reply carries it.
+## One attachment's verdict inside a claim reply.
+class ClaimResult:
+	extends RefCounted
+	var attach_id: int
+	var attach_type: int
+	var item_id: int
+	var count: int
+	var ok: bool
+	var claim_state: int
+	var message: String
+
+	func _init(
+		id: int, type: int, item: int, stack: int, accepted: bool, state: int, text: String
+	) -> void:
+		attach_id = id
+		attach_type = type
+		item_id = item
+		count = stack
+		ok = accepted
+		claim_state = state
+		message = text
+
+	static func from_reply(value: Variant) -> ClaimResult: # dynamic: duck-typed claim result row.
+		return ClaimResult.new(
+			int(value.attach_id()),
+			int(value.attach_type()),
+			int(value.item_id()),
+			int(value.count()),
+			bool(value.ok()),
+			int(value.claim_state()),
+			str(value.message()),
+		)
+
+	static func rows(values: Variant) -> Array[ClaimResult]: # dynamic: duck-typed result list.
+		var result: Array[ClaimResult] = []
+		for value: Variant in values:
+			result.append(from_reply(value))
+		return result
+
+
+## One attachment whose claim outcome is unknown after an earlier confirmed claim.
+class ClaimFailure:
+	extends RefCounted
+	var attach_id: int
+	var code: String
+	var message: String
+
+	func _init(id: int, failure_code: String, text: String) -> void:
+		attach_id = id
+		code = failure_code
+		message = text
+
+	static func from_reply(value: Variant) -> ClaimFailure: # dynamic: duck-typed claim failure.
+		return ClaimFailure.new(
+			int(value.attach_id()),
+			str(value.code()),
+			str(value.message()),
+		)
+
+	static func rows(values: Variant) -> Array[ClaimFailure]: # dynamic: duck-typed failure list.
+		var result: Array[ClaimFailure] = []
+		for value: Variant in values:
+			result.append(from_reply(value))
+		return result
+
+
+## One claim reply: every attachment's typed verdict, the attachments whose outcome is unknown,
+## and the mail as it now stands when the reply carries it.
 class Claim:
 	extends RefCounted
+	const FAILURE_FALLBACK := "附件领取失败，已停止后续领取"
+
 	var mail_id: int
-	var deleted := false
-	var failure_message := ""
-	var summary: Summary = null
-	var content := ""
-	var attachments: Array[Attachment] = []
-	var has_detail := false
+	var deleted: bool
+	var results: Array[ClaimResult]
+	var failures: Array[ClaimFailure]
+	var summary: Summary
+	var content: String
+	var attachments: Array[Attachment]
+	var has_detail: bool
+
+	func _init(
+		id: int, is_deleted: bool, claim_results: Array[ClaimResult],
+		claim_failures: Array[ClaimFailure], mail_summary: Summary, body: String,
+		mail_attachments: Array[Attachment], detailed: bool
+	) -> void:
+		mail_id = id
+		deleted = is_deleted
+		results = claim_results
+		failures = claim_failures
+		summary = mail_summary
+		content = body
+		attachments = mail_attachments
+		has_detail = detailed
 
 	static func from_reply(value: Variant) -> Claim: # dynamic: duck-typed claim reply.
-		var record := Claim.new()
-		record.mail_id = int(value.mail_id())
-		record.deleted = bool(value.deleted())
-		record.failure_message = str(value.failure_message())
 		var summary_value: Variant = value.summary()
 		var detail_value: Variant = value.detail()
+		var mail_summary: Summary = null
+		var content := ""
+		var attachments: Array[Attachment] = []
+		var has_detail := false
 		if summary_value != null:
-			record.summary = Summary.from_reply(summary_value)
+			mail_summary = Summary.from_reply(summary_value)
 		if detail_value != null:
-			record.content = str(detail_value.content())
-			record.attachments = Attachment.rows(detail_value.attachments())
-			record.has_detail = true
-		return record
+			content = str(detail_value.content())
+			attachments = Attachment.rows(detail_value.attachments())
+			has_detail = true
+		return Claim.new(
+			int(value.mail_id()),
+			bool(value.deleted()),
+			ClaimResult.rows(value.results()),
+			ClaimFailure.rows(value.failures()),
+			mail_summary,
+			content,
+			attachments,
+			has_detail,
+		)
+
+	## The same policy as the Desktop client: unknown-outcome failures first, then the first
+	## rejected attachment. An empty message falls back to an explicit line, never silence.
+	func first_failure_message() -> String:
+		if not failures.is_empty():
+			var failure := failures[0]
+			return failure.message if not failure.message.is_empty() else FAILURE_FALLBACK
+		for result: ClaimResult in results:
+			if not result.ok:
+				return result.message if not result.message.is_empty() else FAILURE_FALLBACK
+		return ""
 
 
 ## The mails the server confirmed gone, so the window retires exactly those rows.

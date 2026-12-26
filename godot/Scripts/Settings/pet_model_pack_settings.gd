@@ -9,12 +9,6 @@ class_name RocoEdgePetModelPackSettings
 
 const TOGGLE_ON_TEXT := "已开启"
 const TOGGLE_OFF_TEXT := "已关闭"
-const PROGRESS_STAGES: Dictionary[String, String] = {
-	"extracting": "正在解压模型包",
-	"verifyingManifest": "正在校验模型包清单",
-	"verifyingFiles": "正在校验模型文件",
-	"committing": "正在安装模型包",
-}
 
 var _input_blocked := false
 var _available := false
@@ -24,6 +18,7 @@ var _generation := 0
 var _picker_generation := -1
 var _syncing := false
 var _importing := false
+var _cancel_requested := false
 var _selected_pack := ""
 var _busy_prompt := ""
 var _status_model: RocoEdgePetModelPackStatus = null
@@ -82,6 +77,8 @@ func bind(host: Variant) -> void:
 
 func open() -> void:
 	visible = true
+	if _importing and _progress_timer.is_stopped():
+		_progress_timer.start()
 	_apply_available()
 	_refresh()
 
@@ -197,6 +194,7 @@ func _apply_enabled_state() -> void:
 		return
 	var ready := _available and not _input_blocked
 	var importing := _importing
+	_enable.disabled = not ready or importing
 	_import_folder.disabled = not ready or importing
 	_import_zip.disabled = not ready or importing
 	var active_id := ""
@@ -223,10 +221,23 @@ func _on_pack_selected(index: int) -> void:
 	_apply_enabled_state()
 
 
+func is_picking() -> bool:
+	return is_node_ready() and (_folder_picker.visible or _zip_picker.visible)
+
+
+func _native_file_dialog_available() -> bool:
+	if not (OS.has_feature("android") or OS.has_feature("ios")):
+		return true
+	return DisplayServer.has_feature(DisplayServer.FEATURE_NATIVE_DIALOG_FILE)
+
+
 func _pick_folder() -> void:
 	if not RocoEdgeHostBinding.require_host(_host, self, "_pick_folder"):
 		return
 	if not _available or _input_blocked or _importing:
+		return
+	if not _native_file_dialog_available():
+		_set_prompt("当前设备暂不支持系统文件夹选择器。")
 		return
 	_picker_generation = _generation
 	_set_prompt("请在系统选择器中选择模型包文件夹并授权访问。")
@@ -237,6 +248,9 @@ func _pick_zip() -> void:
 	if not RocoEdgeHostBinding.require_host(_host, self, "_pick_zip"):
 		return
 	if not _available or _input_blocked or _importing:
+		return
+	if not _native_file_dialog_available():
+		_set_prompt("当前设备暂不支持系统文件选择器。")
 		return
 	_picker_generation = _generation
 	_set_prompt("请在系统选择器中选择模型包 ZIP。")
@@ -269,6 +283,7 @@ func _begin_import(path: String, kind: int) -> void:
 		_set_prompt("无法开始导入：请结束战斗或等待当前任务完成。")
 		return
 	_importing = true
+	_cancel_requested = false
 	_busy_prompt = ""
 	_progress.text = "正在准备导入模型包…"
 	_progress_row.visible = true
@@ -285,15 +300,30 @@ func _poll_progress() -> void:
 	var progress: RocoEdgePetModelPackProgress = _host.pet_model_pack_import_progress()
 	if progress == null:
 		return
-	var label: String = PROGRESS_STAGES.get(progress.stage(), "正在导入模型包")
+	var label := progress_stage_label(int(progress.stage()))
 	if progress.total() > 0:
 		_progress.text = "%s（%d/%d）" % [label, progress.completed(), progress.total()]
 	else:
 		_progress.text = label
 
 
+func progress_stage_label(stage: int) -> String:
+	match stage:
+		RocoEdgePetModelPackProgress.STAGE_EXTRACTING:
+			return "正在解压模型包"
+		RocoEdgePetModelPackProgress.STAGE_VERIFYING_MANIFEST:
+			return "正在校验模型包清单"
+		RocoEdgePetModelPackProgress.STAGE_VERIFYING_FILES:
+			return "正在校验模型文件"
+		RocoEdgePetModelPackProgress.STAGE_COMMITTING:
+			return "正在安装模型包"
+	push_warning("未知的宠物模型包导入阶段：%d" % stage)
+	return "未知导入阶段（%d）" % stage
+
+
 func _cancel_import() -> void:
 	if _host != null and _available and _host.has_method("cancel_pet_model_pack_import"):
+		_cancel_requested = true
 		_host.cancel_pet_model_pack_import()
 
 
@@ -328,9 +358,14 @@ func _on_pack_changed(status: RocoEdgePetModelPackStatus) -> void:
 
 
 func _on_pack_failed(error: RocoEdgeRuntimeError) -> void:
-	_importing = false
-	_progress_timer.stop()
-	_progress_row.visible = false
+	var still_importing: bool = _importing and _host != null \
+		and _host.has_method("pet_model_pack_import_progress") \
+		and _host.pet_model_pack_import_progress() != null
+	if not still_importing:
+		_importing = false
+		_cancel_requested = false
+		_progress_timer.stop()
+		_progress_row.visible = false
 	_set_prompt(error.message())
 	_refresh()
 
@@ -339,9 +374,11 @@ func _on_import_finished(success: bool) -> void:
 	_importing = false
 	_progress_timer.stop()
 	_progress_row.visible = false
+	var was_cancelled := _cancel_requested
+	_cancel_requested = false
 	if success:
 		_set_prompt("模型包导入完成，已设为当前模型包。")
-	else:
+	elif was_cancelled:
 		_busy_prompt = ""
 		_status.visible = false
 	_refresh()

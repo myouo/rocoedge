@@ -36,6 +36,6 @@ func item_id() -> int:
 	return _item_id
 
 
-## Which token pays for this card, off `RocoEdgeShopItem.PAYS_*`.
+## Which payment kind pays for this card, off the native shared projection.
 func pays_with() -> int:
 	return _pays_with

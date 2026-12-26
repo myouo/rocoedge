@@ -28,6 +28,7 @@ var _pending := false
 var _preference_pending := false
 var _waiting_for_close := false
 var _direct_open := false
+var _direct_local_import_open := false
 ## A stage session is expected or playing. It gates late frame replies so a
 ## retired replay cannot re-open the reader after the library is shown again.
 var _reader_active := false
@@ -42,12 +43,6 @@ var _view_generation := 0
 var _picker_generation := -1
 var _picker_epoch := -1
 var _upload_pending := false
-## A terminal upload result that arrived after the player closed the panel. The
-## next library session shows it instead of dropping the host's reply; an epoch
-## change drops it with the account that uploaded.
-var _deferred_upload_feedback := ""
-var _deferred_upload_failure := ""
-var _deferred_upload_epoch := -1
 var _export_id := ""
 ## Owning account of `_export_id`; -1 outside a selection.
 var _export_owner := -1
@@ -86,6 +81,15 @@ var _replay_intent: ReplayIntent
 
 @onready var _library: Control = $Window/Library
 @onready var _reader: Control = $Reader
+@onready var _video_export_dialog: RocoEdgeReplayVideoExportDialog = $VideoExportDialog
+@onready var _video_capture_timer: Timer = $VideoCaptureTimer
+var _video_exporter: RocoEdgeReplayVideoExporter = null
+var _video_export_active := false
+var _video_export_pending_request: RocoEdgeReplayVideoExportDialog.ExportRequest = null
+var _video_export_started_msec := 0
+var _active_recording_id := ""
+var _active_recording_owner := -1
+var _active_recording_local := false
 var _status: Label:
 	get: return $Reader/Toolbar/StatusPanel/Status if _reader.visible else $Window/Status
 
@@ -120,7 +124,11 @@ func _ready() -> void:
 	$Reader/Toolbar/PreviousRound.pressed.connect(_seek_round.bind(false))
 	$Reader/Toolbar/NextRound.pressed.connect(_seek_round.bind(true))
 	$Reader/Toolbar/Mirror.toggled.connect(_toggle_mirror)
+	$Reader/Toolbar/ExportVideo.pressed.connect(_open_video_export_dialog)
 	$Reader/Toolbar/Hide.pressed.connect(_set_controls_visible.bind(false))
+	_video_export_dialog.export_requested.connect(_start_video_export)
+	_video_export_dialog.cancel_export_requested.connect(_cancel_video_export)
+	_video_capture_timer.timeout.connect(_on_video_capture_tick)
 	$Reader/ShowControls.pressed.connect(_expand_from_entry)
 	$Reader/ShowControls.gui_input.connect(_entry_input)
 	$Reader/Toolbar.gui_input.connect(_entry_input.bind(true))
@@ -128,12 +136,13 @@ func _ready() -> void:
 	$Reader/Toolbar/Position.drag_started.connect(_begin_scrub)
 	$Reader/Toolbar/Position.drag_ended.connect(_end_scrub)
 	$Reader/Toolbar/Position.value_changed.connect(_position_changed)
-	get_viewport().size_changed.connect(_fit_canvas)
+	_layout_binding.connect_to(get_viewport(), &"size_changed", _fit_canvas)
 	var parent := get_parent_control()
 	if parent != null:
 		_layout_binding.connect_to(parent, &"resized", _fit_canvas)
 	_fit_canvas()
 	_refresh_controls()
+	RocoEdgeTextSampling.enable_window_popups(self)
 
 func bind(host: Variant, replay_client: RocoEdgeReplayClient) -> void:
 	if _host == host and _replay_client == replay_client: return
@@ -146,13 +155,13 @@ func bind(host: Variant, replay_client: RocoEdgeReplayClient) -> void:
 	_binding.connect_to(_replay_client, &"movie_failed", _on_movie_failed)
 	_binding.connect_to(_replay_client, &"movie_recovered", _on_movie_recovered)
 	_binding.connect_to(_replay_client, &"frame_ready", _on_frame)
+	_binding.connect_to(_replay_client, &"upload_result_available", _on_upload_result)
 	if _host != null:
 		_binding.connect_to(_host, &"recording_page_ready", _on_page)
 		_binding.connect_to(_host, &"local_replay_library_ready", _on_local_library)
 		_binding.connect_to(_host, &"recording_imported", _on_imported)
 		_binding.connect_to(_host, &"recording_exported", _on_exported)
-		_binding.connect_to(_host, &"recording_uploaded", _on_uploaded)
-		_binding.connect_to(_host, &"recording_upload_failed", _on_host_upload_failed)
+		_binding.connect_to(_host, &"recording_stage_cleared", _on_stage_cleared)
 		_binding.connect_to(_host, &"recording_closed", _on_closed)
 		_binding.connect_to(_host, &"recording_failed", _on_host_failure)
 		_binding.connect_to(_host, &"account_state_changed", _account_changed)
@@ -201,7 +210,7 @@ func open(direct := false) -> void:
 	if direct:
 		_status.text = "正在打开回放…"
 	else:
-		_show_deferred_upload_result()
+		_show_upload_result()
 	_refresh_controls()
 
 ## Device-wide library mode: every account partition in local storage, played
@@ -233,12 +242,23 @@ func open_local() -> void:
 	_token = 0
 	$Window/Account.text = "本机录像 · 无需登录"
 	$Window/Close.grab_focus()
-	_waiting_for_close = false
-	_status.text = ""
-	_load_local()
+	_waiting_for_close = _host.recording_busy()
+	if _waiting_for_close:
+		_pending = true
+		_status.text = "正在关闭上一场回放…"
+		_refresh_controls()
+	else:
+		_load_local()
 
 func is_open() -> bool:
 	return visible and ($Window.visible or $ExportOptions.visible or $UploadResult.visible)
+
+
+## Any visible panel surface keeps the view engaged. A direct replay shows only
+## the reader (`is_open()` is false), but the pending stage open still owns it;
+## reclaiming the panel there would close the replay it just requested.
+func is_engaged() -> bool:
+	return visible
 
 func back() -> bool:
 	if not visible: return false
@@ -264,7 +284,7 @@ func _leave_replay() -> void:
 		return
 	_restore_library()
 
-func _restore_library() -> void:
+func _show_library() -> void:
 	_cancel_scrub()
 	_cancel_entry_pointer()
 	_replay_intent = null
@@ -276,11 +296,27 @@ func _restore_library() -> void:
 	_index = 0
 	_count = 0
 	_pending = false
+	_waiting_for_close = false
 	$Reader.hide()
 	$Window.show()
 	$Shade.show()
 	_library.show()
 	_set_controls_visible(true)
+
+func _on_stage_cleared() -> void:
+	# Session retirement cancels the old generation; this signal admits no work.
+	if not visible or not _local or not (_pending or _reader_active): return
+	_show_library()
+	_view_generation += 1
+	_picker_generation = -1
+	$ImportDialog.hide()
+	_cancel_export()
+	_status.text = "会话已切换，请刷新本机录像列表。"
+	_status_detail = _status.text
+	_refresh_controls()
+
+func _restore_library() -> void:
+	_show_library()
 	# Retire the replay before reading the library again: the host owns the
 	# stage until its close settles, and a request made while it is busy is
 	# refused. The page, filter and local-account choice stay as the user left
@@ -294,10 +330,18 @@ func _restore_library() -> void:
 		_pending = true
 	elif _host != null:
 		_load()
+	_show_upload_result()
 	_refresh_controls()
 
 func close() -> void:
 	if not is_node_ready(): return
+	if _video_export_active:
+		_video_export_active = false
+		_video_capture_timer.stop()
+		if _video_exporter != null:
+			_video_exporter.cancel()
+	_video_export_pending_request = null
+	_video_export_dialog.hide()
 	_cancel_scrub()
 	_cancel_entry_pointer()
 	_replay_intent = null
@@ -314,6 +358,8 @@ func close() -> void:
 	$UploadResult.hide()
 	_feedback_id = ""
 	_upload_pending = false
+	_local = false  # close() emits recording_stage_cleared synchronously.
+	_direct_local_import_open = false
 	if _host != null and visible: _host.recording_close()
 	visible = false
 	_result_open = false
@@ -325,7 +371,6 @@ func close() -> void:
 	_token = 0
 	_entries.clear()
 	RocoEdgeRecordingRowLineup.clear_rows($Window/Library)
-	_local = false
 	_local_account = -1
 	_local_accounts.clear()
 	_local_source = RocoEdgeLocalReplayDataSource.LIVE
@@ -481,9 +526,6 @@ func _select_recording(index: int) -> void:
 func _choose_import() -> void:
 	if not RocoEdgeHostBinding.require_host(_host, self, "_choose_import"): return
 	if _pending or not is_visible_in_tree(): return
-	if _local and _local_account <= 0:
-		_status.text = "请先选择要导入到的本机账号。"
-		return
 	_picker_generation = _view_generation
 	_picker_epoch = -1 if _local else _host.presentation_epoch()
 	$ImportDialog.popup_centered_clamped(Vector2i(900,560), 0.9)
@@ -497,9 +539,9 @@ func _import(path: String) -> void:
 	if filename.is_empty(): filename = path.uri_decode().get_file()
 	var accepted := false
 	if _local:
-		# A device-wide view has no implicit owner; the import target is the
-		# explicitly selected local account.
-		accepted = _local_account > 0 and _host.replay_local_import(_local_account, path, filename)
+		# When no local account is selected (`<= 0`), pass `0` so the backend
+		# derives the owner from the recording's own UIN.
+		accepted = _host.replay_local_import(maxi(0, _local_account), path, filename)
 	else:
 		accepted = _host.recording_import(path, filename)
 	if accepted:
@@ -517,6 +559,10 @@ func _on_imported(recording: RocoEdgeRecording) -> void:
 	if not visible or _host == null: return
 	if _local:
 		_local_account = recording.owner()
+		if _direct_local_import_open:
+			_direct_local_import_open = false
+			_open_recording_id(recording.id(), int(recording.owner()))
+			return
 		_load_local()
 		_status.text = "导入成功。"
 		return
@@ -540,6 +586,50 @@ func _open_recording(index: int) -> void:
 	_selected_recording = index
 	_refresh_controls()
 	_open_recording_id(_entries[index].id(), int(_entries[index].owner()))
+
+func open_local_file(path: String) -> void:
+	var cleaned := path.strip_edges()
+	if cleaned.is_empty():
+		return
+	if visible:
+		close()
+	if not RocoEdgeHostBinding.require_host(_host, self, "open_local_file"):
+		return
+	_local = true
+	_local_account = -1
+	_local_accounts.clear()
+	_local_source = RocoEdgeLocalReplayDataSource.LIVE
+	_local_snapshot_seconds = 0
+	_direct_open = true
+	_direct_local_import_open = true
+	_reader_active = true
+	_view_generation += 1
+	visible = true
+	_library.hide()
+	$Window.hide()
+	$Shade.hide()
+	_reader.show()
+	_set_controls_visible(true)
+	_owner_epoch = -1
+	_upload_pending = false
+	_pending = false
+	_page = 0
+	_entries.clear()
+	_index = 0
+	_count = 0
+	_token = 0
+	_waiting_for_close = false
+	var filename := cleaned.get_file()
+	if filename.is_empty():
+		filename = "replay.roe"
+	if _host.replay_local_import(0, cleaned, filename):
+		_pending = true
+		_status.text = "正在导入并打开回放…"
+	else:
+		_direct_local_import_open = false
+		_status.text = _replay_entry_error("无法导入回放文件，请稍后重试。")
+	_refresh_controls()
+
 
 func open_recording(id: String) -> void:
 	if visible and _local: close()
@@ -574,6 +664,9 @@ func _open_recording_id(id: String, explicit_owner: int = -1) -> void:
 	else:
 		accepted = _host.recording_stage_open(id)
 	if accepted:
+		_active_recording_id = id
+		_active_recording_owner = (explicit_owner if explicit_owner > 0 else _selected_owner(id)) if _local else -1
+		_active_recording_local = _local
 		_pending = true
 		_playing = true
 		_reader_active = true
@@ -615,6 +708,9 @@ func _on_frame(frame: RocoEdgeReplayStageView) -> void:
 		_playing = true
 		_replay_client.set_paused(false)
 		_pending = _replay_client.seek(0)
+		if not _pending:
+			_on_failure("未能切换到录像开头，请重试。")
+			return
 		_refresh_controls()
 		return
 	if _scrubbing and frame.token() != _scrub_token: _cancel_scrub()
@@ -647,7 +743,24 @@ func _begin_scrub() -> void:
 	_refresh_controls()
 
 func _position_changed(value: float) -> void:
-	if not _scrubbing: _seek(int(value))
+	var target := int(value)
+	if not _scrubbing:
+		_seek(target)
+		return
+	$Reader/Toolbar/Frame.text = _scrub_round_label(target)
+
+
+func _scrub_round_label(target: int) -> String:
+	if target <= 0:
+		return "入场"
+	var frame: RocoEdgeReplayStageView = _replay_client.snapshot() if _replay_client != null else null
+	if frame != null:
+		var matched_round: int = frame.round_at_position(target)
+		if matched_round == 0:
+			return "入场"
+		if matched_round > 0:
+			return "第 %d 回合" % matched_round
+	return "第 %d 步" % target
 
 func _end_scrub(changed: bool) -> void:
 	if not _scrubbing: return
@@ -854,7 +967,9 @@ func _on_host_failure(error: RocoEdgeRuntimeError) -> void:
 func _on_failure(message: String) -> void:
 	if not visible: return
 	_cancel_scrub()
+	_waiting_for_close = false
 	_pending = false
+	_direct_local_import_open = false
 	if $ExportOptions.visible:
 		$ExportOptions/Panel/Hint.text = message
 		_export_error_detail = message
@@ -865,7 +980,12 @@ func _on_failure(message: String) -> void:
 	_status.text = message
 	_status_detail = message
 	if $ExportOptions.visible: _status.text = $ExportOptions/Panel/Hint.text
-	if _reader.visible: _set_controls_visible(true)
+	if _reader.visible:
+		_set_controls_visible(true)
+	elif _reader_active:
+		# Failed before the reader took over: keep the page, release receipts.
+		_reader_active = false
+		_show_upload_result()
 	_refresh_controls()
 
 func _system_settings_busy() -> bool:
@@ -896,10 +1016,10 @@ func _refresh_controls() -> void:
 	$Window/Library/Upload.visible = not _local
 	for name: String in ["Enabled","Import","Refresh"]: get_node("Window/Library/"+name).disabled = _pending or _system_settings_busy()
 	if _local:
-		$Window/Library/Import.disabled = _pending or _local_account <= 0
+		$Window/Library/Import.disabled = _pending
 		$Window/Library/Import.tooltip_text = (
-			"请先在账号筛选中选择要导入到的本机账号"
-			if _local_account <= 0 else "导入到当前选择的本机账号"
+			"导入到当前选择的本机账号"
+			if _local_account > 0 else "导入回放（按录像内的账号归类）"
 		)
 	for index in range(FILTER_VALUES.size()):
 		var button := get_node("Window/Library/Filter%d" % index) as BaseButton
@@ -947,7 +1067,6 @@ func unbind() -> void:
 	# Parent exit runs after child exit. Both call this same idempotent cleanup;
 	# binding a null host with a replay client would recreate two subscriptions.
 	close()
-	_clear_deferred_upload_result()
 	_binding.disconnect_all()
 	_stage_binding.disconnect_all()
 	_layout_binding.disconnect_all()
@@ -961,6 +1080,8 @@ func unbind() -> void:
 	RocoEdgeRecordingRowLineup.bind_rows($Window/Library, null)
 
 func _exit_tree() -> void:
+	if _video_exporter != null:
+		_video_exporter.cancel()
 	unbind()
 
 func _choose_export(index: int) -> void:
@@ -1003,6 +1124,11 @@ func _start_export() -> void:
 	_refresh_controls()
 
 func _on_exported(document: RocoEdgeRecordingExport) -> void:
+	if _video_export_pending_request != null:
+		var req := _video_export_pending_request
+		_video_export_pending_request = null
+		_launch_background_video_export(req, document)
+		return
 	if not visible: return
 	_pending = false
 	if _picker_generation != _view_generation or _picker_epoch != _owner_epoch:
@@ -1075,7 +1201,8 @@ func _upload_recording(index: int) -> void:
 	if _pending or _upload_pending or _host == null or index < 0 or index >= _entries.size(): return
 	var previous := _entries[index].feedback_id()
 	if not previous.is_empty():
-		_on_uploaded(previous)
+		_show_upload_success(previous)
+		$UploadResult/Panel/Copy.grab_focus()
 		return
 	_feedback_id = ""
 	_upload_pending = _host.recording_upload(_entries[index].id())
@@ -1087,57 +1214,26 @@ func _upload_recording(index: int) -> void:
 	$UploadResult.show()
 	_refresh_controls()
 
-func _on_uploaded(feedback_id: String) -> void:
-	_upload_pending = false
-	if not visible:
-		_defer_upload_result(feedback_id, "")
-		return
-	_show_upload_success(feedback_id)
-	$UploadResult/Panel/Copy.grab_focus()
-	if _library.visible: _load()
-	_refresh_controls()
-
 func _copy_feedback() -> void:
 	if _feedback_id.is_empty(): return
 	DisplayServer.clipboard_set(_feedback_id)
 	$UploadResult/Panel/Copy.text = "已复制"
 
-func _on_host_upload_failed(error: RocoEdgeRuntimeError) -> void:
-	_on_upload_failed(error.message())
+func _on_upload_result() -> void:
+	_show_upload_result(true)
 
-func _on_upload_failed(message: String) -> void:
+func _show_upload_result(refresh_page := false) -> void:
+	if not visible or _local or _reader_active or not _library.visible or _replay_client == null: return
+	var result := _replay_client.take_upload_result(_owner_epoch)
+	if result == null: return
 	_upload_pending = false
-	if not visible:
-		_defer_upload_result("", message)
-		return
-	_show_upload_failure(message)
-	_refresh_controls()
-
-func _defer_upload_result(feedback_id: String, failure: String) -> void:
-	_deferred_upload_feedback = feedback_id
-	_deferred_upload_failure = failure
-	_deferred_upload_epoch = int(_host.presentation_epoch()) if _host != null else -1
-
-func _clear_deferred_upload_result() -> void:
-	_deferred_upload_feedback = ""
-	_deferred_upload_failure = ""
-	_deferred_upload_epoch = -1
-
-## A closed panel keeps the host's terminal reply until the next library
-## session; the owning epoch guards it against another account's session.
-func _show_deferred_upload_result() -> void:
-	var epoch: int = int(_host.presentation_epoch()) if _host != null else -1
-	if _deferred_upload_epoch != epoch:
-		_clear_deferred_upload_result()
-		return
-	if not _deferred_upload_feedback.is_empty():
-		var feedback_id := _deferred_upload_feedback
-		_clear_deferred_upload_result()
-		_show_upload_success(feedback_id)
-	elif not _deferred_upload_failure.is_empty():
-		var message := _deferred_upload_failure
-		_clear_deferred_upload_result()
-		_show_upload_failure(message)
+	if result is RocoEdgeReplayClient.UploadSuccess:
+		_show_upload_success(result.feedback_id)
+		$UploadResult/Panel/Copy.grab_focus()
+		if refresh_page and not _pending and not _waiting_for_close: _load()
+	elif result is RocoEdgeReplayClient.UploadFailure:
+		_show_upload_failure(result.error.message())
+	if refresh_page: _refresh_controls()
 
 func _show_upload_success(feedback_id: String) -> void:
 	_feedback_id = feedback_id
@@ -1155,3 +1251,117 @@ func _show_upload_failure(message: String) -> void:
 	$UploadResult/Panel/Feedback.hide()
 	$UploadResult/Panel/Copy.hide()
 	$UploadResult.show()
+
+
+func _open_video_export_dialog() -> void:
+	if _video_export_active or _video_export_pending_request != null or _replay_client == null or _token == 0:
+		return
+	var choices: RocoEdgeToolChoices = null
+	if _host != null and _host.has_method("tool_preferences"):
+		var prefs: RocoEdgeToolPreferences = _host.tool_preferences()
+		if prefs != null:
+			choices = prefs.choices()
+	var default_name := "rocoedge_replay"
+	if not _active_recording_id.is_empty():
+		default_name = "replay_%s" % _active_recording_id
+	var frame := _replay_client.snapshot()
+	var total_rounds := 0
+	if frame != null and _count > 0:
+		total_rounds = maxi(0, frame.round_at_position(_count - 1))
+	# Each combat round averages ~5.2s of animations + click pacing, plus ~5s for opening/ending.
+	var est_sec := maxf(10.0, float(total_rounds) * 5.2 + 5.0) if total_rounds > 0 else maxf(10.0, float(maxi(1, _count)) * 1.4)
+	_video_export_dialog.open_for_replay(default_name, est_sec, choices)
+
+
+func _start_video_export(request: RocoEdgeReplayVideoExportDialog.ExportRequest) -> void:
+	if _video_export_active or _video_export_pending_request != null or _host == null:
+		return
+	if _active_recording_id.is_empty():
+		_video_export_dialog.set_export_finished(false, "当前回放缺少录像标识，请重新打开回放后再导出。")
+		return
+	_video_export_pending_request = request
+	_video_export_dialog.show_export_progress(0.01, "正在准备回放导出数据包…")
+	var accepted: bool = (
+		_host.replay_local_export(_active_recording_owner, _active_recording_id, RecordingExportFormat.ROE)
+		if _active_recording_local
+		else _host.recording_export(_active_recording_id, RecordingExportFormat.ROE)
+	)
+	if not accepted:
+		_video_export_pending_request = null
+		_video_export_dialog.set_export_finished(false, "无法导出当前回放数据，请稍后重试。")
+
+
+func _launch_background_video_export(
+	request: RocoEdgeReplayVideoExportDialog.ExportRequest,
+	document: RocoEdgeRecordingExport
+) -> void:
+	if document == null or _host == null:
+		_video_export_dialog.set_export_finished(false, "导出回放数据失败。")
+		return
+	if _video_exporter == null:
+		_video_exporter = RocoEdgeReplayVideoExporter.new()
+	var job_dir := _video_exporter.prepare_job_dir()
+	if job_dir.is_empty():
+		_video_export_dialog.set_export_finished(false, "无法创建临时导出目录。")
+		return
+	var replay_file := job_dir.path_join("replay.roe")
+	if not _host.recording_save(document, replay_file):
+		_video_export_dialog.set_export_finished(false, "无法写入临时回放文件。")
+		return
+	var err := _video_exporter.start_background_export(
+		job_dir,
+		replay_file,
+		request.output_path,
+		request.resolution,
+		request.fps,
+		request.bitrate_tier,
+		request.threads,
+		request.include_inspector,
+		request.include_audio,
+		request.show_battle_marks,
+		request.show_inspector_marks,
+		request.replay_skill_click,
+		request.timing,
+	)
+	if not err.is_empty():
+		_video_export_dialog.set_export_finished(false, err)
+		return
+	_video_export_active = true
+	_video_export_started_msec = Time.get_ticks_msec()
+	_video_export_dialog.show_export_progress(0.02, "后台导出子进程已启动，正在初始化…（前台可正常操作）")
+	_video_capture_timer.ignore_time_scale = true
+	_video_capture_timer.wait_time = 0.25
+	_video_capture_timer.start()
+
+
+func _on_video_capture_tick() -> void:
+	if not _video_export_active or _video_exporter == null:
+		_video_capture_timer.stop()
+		return
+	var status := _video_exporter.poll_status()
+	if status.finished():
+		_video_export_active = false
+		_video_capture_timer.stop()
+		var elapsed_sec := maxi(1, int((Time.get_ticks_msec() - _video_export_started_msec) / 1000))
+		if status.success():
+			_video_export_dialog.set_export_finished(true, "%s（总耗时 %ds）" % [status.message(), elapsed_sec])
+		else:
+			_video_export_dialog.set_export_finished(false, status.error_message())
+		return
+	var elapsed_sec := maxi(0, int((Time.get_ticks_msec() - _video_export_started_msec) / 1000))
+	var msg := status.message()
+	if msg.is_empty():
+		msg = "后台导出进行中…"
+	_video_export_dialog.show_export_progress(status.ratio(), "%s · 已耗时 %ds" % [msg, elapsed_sec])
+
+
+func _cancel_video_export() -> void:
+	_video_export_pending_request = null
+	if not _video_export_active:
+		_video_export_dialog.visible = false
+		return
+	_video_export_active = false
+	_video_capture_timer.stop()
+	if _video_exporter != null:
+		_video_exporter.cancel()
+	_video_export_dialog.set_export_finished(false, "已取消后台视频导出。")

@@ -56,6 +56,8 @@ class_name RocoEdgeOfficialGiftDailyLogin
 ## The alert's title. The client has none: what it opens here is the shell's reward list, whose box
 ## carries only the lines.
 const TITLE := "每日登录礼包"
+## What the alert says when a reply's day kind is unknown.
+const INVALID_BOARD_NOTE := "每日登录礼包数据无效，请重新打开窗口。"
 
 ## The distribution this window reads. `RocoEdgeGiftDailyLogin::CHANNEL_OFFICIAL`, spelled as the
 ## number the host takes -- see the header for why it is not derived from a platform value.
@@ -128,6 +130,15 @@ func open() -> void:
 	_request()
 
 
+func back() -> bool:
+	if super.back():
+		return true
+	if _view != null and _view.reward != null and _view.reward.visible:
+		_hide_reward()
+		return true
+	return false
+
+
 ## The client's own constructor, line for line. The presenter owns the picture; this window only
 ## drops the board it was painting.
 func _reset() -> void:
@@ -153,7 +164,18 @@ func _render() -> void:
 func _on_status(status: RefCounted) -> void:
 	if status == null:
 		return
-	_board = RocoEdgeGiftDailyLoginRecords.Board.from_reply(status)
+	var holiday: bool
+	var day_kind := int(status.day_kind())
+	match day_kind:
+		RocoEdgeGiftDailyLogin.DAY_ORDINARY:
+			holiday = false
+		RocoEdgeGiftDailyLogin.DAY_HOLIDAY:
+			holiday = true
+		_:
+			push_warning("Daily login gift rejected unknown day kind %d" % day_kind)
+			_tell(INVALID_BOARD_NOTE)
+			return
+	_board = RocoEdgeGiftDailyLoginRecords.Board.from_reply(status, holiday)
 	_render()
 
 

@@ -10,6 +10,10 @@ func _owns_input() -> bool:
 		return false
 	return owner.combat_input_context().error_confirmation()
 
+func _can_handle_input() -> bool:
+	return _owns_input()
+
+
 func _confirm() -> void:
 	if _owns_input(): super._confirm()
 

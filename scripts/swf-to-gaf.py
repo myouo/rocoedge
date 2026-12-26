@@ -297,6 +297,8 @@ def run(args):
                            "--atlas-size", str(args.atlas_size), "--pixel-budget-mib", str(args.pixel_budget_mib),
                            "--max-xml-bytes", str(args.max_xml_bytes)]
                 options += ["--filter-policy", args.filter_policy]
+                if args.precompose_source_blends:
+                    options += ["--precompose-source-blends"]
                 if args.full_timeline_sequence:
                     options += ["--full-timeline-sequence", args.full_timeline_sequence]
                 proxy_xml = temporary / "filter-proxies.xml"
@@ -475,6 +477,8 @@ def main():
                         help="add this sequence over the whole linked root timeline when it has no authored frame labels")
     parser.add_argument("--filter-policy", choices=["strict", "contextual", "native-gaf"], default="strict",
                         help="strict rejects unrepresented/group filter semantics; contextual rasterizes them per frame; native-gaf records explicit runtime approximations")
+    parser.add_argument("--precompose-source-blends", action="store_true",
+                        help="in contextual mode, precompose frames with source blend modes into normal-blend flipbooks")
     parser.add_argument("--timeout", type=float, default=180, help="deadline in seconds per external operation")
     args = parser.parse_args()
     if not 1 <= args.timeout <= 3600:

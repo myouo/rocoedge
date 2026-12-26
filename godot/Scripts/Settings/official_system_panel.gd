@@ -288,7 +288,7 @@ func _sanitize_input(text: String, input: LineEdit) -> void:
 	var filtered := ""
 	for character in text:
 		if character >= "0" and character <= "9": filtered += character
-		elif field == Field.ID_CARD and character.to_upper() == "X": filtered += "X"
+		elif field == Field.ID_CARD and character.to_upper() == "X" and filtered.length() == 17: filtered += "X"
 	if filtered != text:
 		var caret := input.caret_column
 		input.text = filtered
@@ -304,23 +304,29 @@ func _text(field: Field) -> String:
 func _submit_security() -> void:
 	if not RocoEdgeHostBinding.require_host(_host, self, "_submit_security"): return
 	if _host.system_busy() or not _security.visible: return
+	var snapshot := _snapshot()
+	if snapshot == null:
+		_notice.open("操作暂时无法提交，请重新打开系统设置后重试。")
+		return
 	var message := ""
 	var accepted := false
+	var check: RocoEdgeSystemInputCheck
 	match _security_page:
 		0:
-			if _text(Field.CODE).length() != 6: message = "请输入6位安全码~"
-			elif _text(Field.CODE) != _text(Field.CONFIRM_CODE): message = "两次输入安全码不一致，请重新输入~"
+			check = snapshot.validate_enable_safe_code(_text(Field.CODE), _text(Field.CONFIRM_CODE))
+			if not check.accepted(): message = String(check.message())
 			else: accepted = _host.system_enable_safe_code(_text(Field.CODE))
 		2:
-			if _text(Field.VERIFY_CODE).length() != 6: message = "请输入6位安全码~"
+			check = snapshot.validate_disable_safe_code(_text(Field.VERIFY_CODE))
+			if not check.accepted(): message = String(check.message())
 			else: accepted = _host.system_disable_safe_code(_text(Field.VERIFY_CODE))
 		3:
-			if _text(Field.ID_CARD).length() != 18: message = "请输入18位身份证号~"
-			elif _text(Field.REAL_NAME).is_empty(): message = "请输入姓名~"
+			check = snapshot.validate_recovery_identity(_text(Field.ID_CARD), _text(Field.REAL_NAME))
+			if not check.accepted(): message = String(check.message())
 			else: accepted = _host.system_request_safe_code_recovery(_text(Field.ID_CARD), _text(Field.REAL_NAME))
 		5:
-			if _text(Field.OLD_CODE).length() != 6 or _text(Field.NEW_CODE).length() != 6: message = "请输入6位安全码~"
-			elif _text(Field.NEW_CODE) != _text(Field.CONFIRM_NEW_CODE): message = "新安全码输入不一致，请重新输入~"
+			check = snapshot.validate_change_safe_code(_text(Field.OLD_CODE), _text(Field.NEW_CODE), _text(Field.CONFIRM_NEW_CODE))
+			if not check.accepted(): message = String(check.message())
 			else: accepted = _host.system_change_safe_code(_text(Field.OLD_CODE), _text(Field.NEW_CODE))
 	if not message.is_empty():
 		_notice.open(message)

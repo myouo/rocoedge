@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/18b15380816bee6b4e00b8901d9eb42aa6ced685ef2daddac0a265514f283dd8.tres" id="frame"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/96a6f594c5cc4183dd762b0d25c7c7cdd0b6f7a30869f51772b2f964952e0fb4.tres" id="gloss"]
@@ -8,14 +8,8 @@
 [ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
 [ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
 [ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
-[ext_resource type="Shader" path="res://Assets/Shaders/h5_sprite_gray.gdshader" id="gray"]
 
 [ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
-
-[sub_resource type="ShaderMaterial" id="icon_gray"]
-resource_local_to_scene = true
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
 
 [node name="OfficialSpiritBookCard" type="Control"]
 layout_mode = 3
@@ -45,7 +39,6 @@ script = ExtResource("remote")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
-material = SubResource("icon_gray")
 
 [node name="Unseen" type="TextureRect" parent="."]
 layout_mode = 0

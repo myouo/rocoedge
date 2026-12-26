@@ -10,6 +10,7 @@ class_name RocoEdgeMailPort
 
 signal inbox_ready(inbox: RocoEdgeMailRecords.Inbox)
 signal detail_ready(result: RocoEdgeMailRecords.Detail)
+signal detail_failed()
 signal claimed(outcome: RocoEdgeMailRecords.Claim)
 signal deleted(deleted: RocoEdgeMailRecords.Deleted)
 

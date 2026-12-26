@@ -19,6 +19,7 @@ func _init(host: RocoEdgeRuntimeHost) -> void:
 	_binding.connect_to(host, &"mail_detail_ready", _on_detail_ready)
 	_binding.connect_to(host, &"mail_claimed", _on_claimed)
 	_binding.connect_to(host, &"mail_deleted", _on_deleted)
+	_binding.connect_to(host, &"session_command_failed", _on_command_failed)
 
 
 func detach() -> void:
@@ -85,3 +86,8 @@ func _on_claimed(outcome: RocoEdgeMailClaimOutcome) -> void:
 
 func _on_deleted(record: RocoEdgeMailDelete) -> void:
 	deleted.emit(RocoEdgeMailRecords.Deleted.from_reply(record))
+
+
+func _on_command_failed(_id: int, operation: int, _error: RocoEdgeRuntimeError) -> void:
+	if operation == RocoEdgeRequestOperation.MAIL_REQUEST_DETAIL:
+		detail_failed.emit()

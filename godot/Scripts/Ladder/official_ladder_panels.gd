@@ -1,7 +1,7 @@
 extends Control
 class_name RocoEdgeOfficialLadderPanels
 
-## The authored ladder popups. Scenes/OfficialLadderPanels.tscn owns the mask, the eight
+## The authored ladder popups. Scenes/OfficialLadderPanels.tscn owns the mask, the nine
 ## archived pages, the ranking grid, the offer cells, the record rows and the banned
 ## reader, all present from load. Rules own a separate modal above the selected page.
 ## This only decides which page is showing, writes the
@@ -9,15 +9,17 @@ class_name RocoEdgeOfficialLadderPanels
 
 signal task_give_up_requested(index: int)
 signal match_retry_requested
-enum ExchangeCategory { SPIRIT, OTHER }
-signal exchange_requested(category: ExchangeCategory, server_index: int)
+signal exchange_requested(category: int, server_index: int)
 signal score_exchange_query_requested
 signal score_exchange_requested(badge_count: int, score: int)
 signal recording_requested(id: String)
 signal history_retry_requested
+signal season_reward_claim_requested
 enum ConfirmationKind { NONE, ITEM, SCORE, LINEUP }
-## The archive's closed modal set. `NONE` is "no page selected", not an eighth window.
-enum Page { NONE, RULE, RANK, REWARD, BANNED, HISTORY, DAY_TASK, EXCHANGE, MATCH_FAIL }
+## The archive's closed modal set. `NONE` is "no page selected", not another window.
+## `SEASON_REWARD` is the separate `UIResSeasonReward_1600` popup; `REWARD` is the
+## ordinary daily/weekly/season package page.
+enum Page { NONE, RULE, RANK, REWARD, BANNED, HISTORY, DAY_TASK, EXCHANGE, MATCH_FAIL, SEASON_REWARD }
 
 
 ## The scene boundary: authored `LadderModal:<name>` actions become a page once here.
@@ -27,6 +29,7 @@ static func page_from_action(action: String) -> int:
 		"rule": return Page.RULE
 		"rank": return Page.RANK
 		"reward": return Page.REWARD
+		"season_reward": return Page.SEASON_REWARD
 		"banned": return Page.BANNED
 		"history": return Page.HISTORY
 		"day_task": return Page.DAY_TASK
@@ -154,6 +157,7 @@ func bind_copy_client(client: RocoEdgeLadderClient) -> void:
 	if _ladder_client != null:
 		_copy_binding.connect_to(_ladder_client, &"lineup_copy_finished", _on_lineup_finished)
 		_copy_binding.connect_to(_ladder_client, &"copy_request_failed", _on_copy_request_failed)
+		_copy_binding.connect_to(_ladder_client, &"season_reward_claimed", _on_season_reward_claimed)
 
 
 func _exit_tree() -> void:
@@ -193,6 +197,8 @@ func open(page: int) -> bool:
 		push_error("Unknown ladder page: %d" % page)
 		return false
 	_view.rule.node.hide()
+	if _page == Page.SEASON_REWARD and page != _page:
+		_clear_season_slots()
 	_page = page
 	_view.confirmation.close()
 	_view.score_confirmation.close()
@@ -215,6 +221,8 @@ func open(page: int) -> bool:
 
 
 func close() -> void:
+	if _page == Page.SEASON_REWARD:
+		_clear_season_slots()
 	visible = false
 	_page = Page.NONE
 	_view.rule.node.hide()
@@ -278,12 +286,81 @@ func _apply_host() -> void:
 			member.icon.bind(_host)
 		for member: RocoEdgeOfficialLadderSceneBindings.TeamMember in cell.opponent:
 			member.icon.bind(_host)
+	for slot: RocoEdgeOfficialLadderSceneBindings.SeasonRewardSlot in _view.season_reward.slots():
+		slot.icon.bind(_host)
+
+
+## The official `SeasonRewardWin.processFunc`: five normal cells follow
+## `getBigLevel(rankLevel)`, two peak cells follow `getBigLevelDF(winPointDf)`,
+## and the message is assembled from the same 0x0B0514 values. The runtime has
+## already selected the tiers; this only renders their typed result.
+func _render_season_reward(ladder: RocoEdgeLadderStatus) -> void:
+	if ladder == null or not ladder.season_reward_available:
+		close()
+		return
+	var normal: Array[RocoEdgeLadderSeasonRewardItem] = ladder.season_reward_normal_items
+	var peak: Array[RocoEdgeLadderSeasonRewardItem] = ladder.season_reward_peak_items
+	var normal_tier := int(ladder.season_reward_normal_tier)
+	var peak_tier := int(ladder.season_reward_peak_tier)
+	var message := "恭喜您在上届天梯赛中获得[color=#ffff00]%s[/color]，共出战[color=#ffff00]%d[/color]场，取得[color=#ffff00]%d[/color]胜场；在上届巅峰赛中获得[color=#ffff00]%d[/color]巅峰星数。\n*赛季奖励领取后通过邮件发送，请预留充足的邮箱空位。" % [
+		RocoEdgeLadderStatus.rank_name(int(ladder.rank)),
+		int(ladder.battles),
+		int(ladder.wins),
+		int(ladder.peak_stars),
+	]
+	_view.season_reward.message.text = message
+	_view.season_reward.peak_label.visible = peak_tier > 0
+	_apply_season_slots(_view.season_reward.normal, normal)
+	_apply_season_slots(_view.season_reward.peak, peak)
+	for index in range(_view.season_reward.badges.size()):
+		_view.season_reward.badges[index].visible = normal_tier == index + 1
+
+
+# Showing a hidden remote image resumes its last key before the next snapshot.
+# Retire that intent when leaving the page, including direct page switches.
+func _clear_season_slots() -> void:
+	_apply_season_slots(_view.season_reward.normal, [])
+	_apply_season_slots(_view.season_reward.peak, [])
+
+
+func _apply_season_slots(
+	slots: Array[RocoEdgeOfficialLadderSceneBindings.SeasonRewardSlot],
+	items: Array[RocoEdgeLadderSeasonRewardItem]
+) -> void:
+	for index in range(slots.size()):
+		var slot: RocoEdgeOfficialLadderSceneBindings.SeasonRewardSlot = slots[index]
+		var item: RocoEdgeLadderSeasonRewardItem = items[index] if index < items.size() else null
+		slot.root.visible = item != null
+		if item == null:
+			slot.icon.show_local(null)
+			slot.count.text = ""
+			slot.root.tooltip_text = ""
+			continue
+		slot.count.text = "x%d" % int(item.count)
+		slot.root.tooltip_text = ""
+		# Official RewardIcon resolves the configured id as an item, then a spirit.
+		# Normal-ladder tiers contain both, so the shared projection supplies the kind.
+		match int(item.kind):
+			RocoEdgeLadderSeasonRewardKind.SPIRIT:
+				slot.icon.load_spirit_icon(int(item.reward_id))
+				if _catalog != null:
+					slot.root.tooltip_text = _catalog.pet_name(int(item.reward_id))
+			RocoEdgeLadderSeasonRewardKind.ITEM:
+				slot.icon.load_item_icon(int(item.reward_id))
+				if _catalog != null:
+					var definition := _catalog.item(int(item.reward_id))
+					if definition != null and definition.status == RocoEdgeCatalogItem.Status.FOUND:
+						slot.root.tooltip_text = definition.name
+			_:
+				# No official data table names this id; show no invented icon.
+				slot.icon.show_local(null)
 
 
 func _page_record(page: int) -> RocoEdgeOfficialLadderSceneBindings.PageRecord:
 	match page:
 		Page.RANK: return _view.pages.rank
 		Page.REWARD: return _view.pages.reward
+		Page.SEASON_REWARD: return _view.pages.season_reward
 		Page.BANNED: return _view.pages.banned
 		Page.HISTORY: return _view.pages.history
 		Page.DAY_TASK: return _view.pages.day_task
@@ -302,7 +379,7 @@ func _slot(page: int, index: int) -> Node:
 func _update_live_data() -> void:
 	var page_record := _page_record(_page)
 	var status := page_record.status if page_record != null else null
-	if status == null:
+	if status == null and _page != Page.SEASON_REWARD:
 		return
 	var snapshot := _runtime_snapshot()
 	var ladder: RocoEdgeLadderStatus = snapshot.ladder if snapshot != null else null
@@ -349,22 +426,12 @@ func _update_live_data() -> void:
 				]
 			else:
 				status.text = ""
+		Page.SEASON_REWARD:
+			_render_season_reward(ladder)
 		Page.BANNED:
-			var bans: Array[int] = []
-			if ladder != null:
-				bans.assign(ladder.banned_spirit_ids)
-			var description := "一、本周禁赛宠物：\n%s\n\n二、宠物魔力说明：" % (
-				"无" if bans.is_empty() else "·" + "，".join(bans.map(func(id: int) -> String: return _catalog.pet_name(int(id))))
+			_view.banned_text.text = (
+				(str(ladder.banned_description) + "\n") if ladder != null else ""
 			)
-			for group: RocoEdgeLadderMagicCostGroup in ladder.magic_cost_groups if ladder != null else []:
-				description += "\n·%d魔力宠物：\n%s" % [int(group.cost), "、".join(group.spirit_ids.map(func(id: int) -> String: return _catalog.pet_name(int(id))))]
-			description += "\n·1魔力宠物：\n以上之外所有宠物"
-			description += "\n\n三、不可同时参赛宠物："
-			description += "\n·柴可司机、普之舜舜、禁之舜舜、立春、桃夭不可同时参赛"
-			description += "\n·紫薇莨儿、堇楹仙子、蔓羽毒后、幻鸩毒王、如意毒王不可同时参赛"
-			description += "\n·朝曦冰夕、圣域白狐、夜礼伊芙、踏云蹦影、美狄亚、墨菲斯不可同时参赛"
-			description += "\n·伊里斯、伊莉斯不可同时参赛"
-			_view.banned_text.text = description + "\n"
 			_update_banned_handle()
 			status.text = "" if ladder != null else "正在读取禁赛与魔力…"
 		Page.DAY_TASK:
@@ -383,10 +450,10 @@ func _update_live_data() -> void:
 				if row.name != null:
 					RocoEdgeOfficialLadderLabel.assign(row.name, (str(task.description) if not str(task.description).is_empty() else "任务 #%d" % int(task.id)) if task != null else "")
 				if row.give_up != null:
-					row.give_up.visible = task != null and int(task.status) != 1
+					row.give_up.visible = task != null and int(task.status) == RocoEdgeLadderTaskStatus.IN_PROGRESS
 					RocoEdgeOfficialTextureButton.set_disabled_state(row.give_up, (snapshot != null and snapshot.task_pending) or task == null or not bool(task.can_give_up))
 				if row.complete != null:
-					row.complete.visible = task != null and int(task.status) == 1
+					row.complete.visible = task != null and int(task.status) == RocoEdgeLadderTaskStatus.COMPLETED
 			status.text = "正在读取今日任务…" if ladder == null else "当前没有每日任务" if tasks.is_empty() else ""
 		Page.HISTORY:
 			var records: Array[RocoEdgeLadderHistoryRecord] = []
@@ -428,12 +495,12 @@ func _update_live_data() -> void:
 		Page.EXCHANGE: status.text = "正在读取梦想徽章和积分…" if _score_query_pending else "兑换处理中…" if _mutation_pending else ""
 		Page.MATCH_FAIL: status.text = ""
 	if _page == Page.EXCHANGE:
-		_view.exchange_chrome.show_spirit(_exchange_category == ExchangeCategory.SPIRIT)
+		_view.exchange_chrome.show_spirit(_exchange_category == RocoEdgeLadderExchangeCategory.SPIRIT)
 		var shop: RocoEdgeLadderExchangeShop = snapshot.exchange if snapshot != null else null
 		var offers: Array[RocoEdgeLadderExchangeOffer] = []
 		if shop != null:
 			for offer: RocoEdgeLadderExchangeOffer in shop.offers:
-				if offer != null and ((offer.category == ExchangeCategory.SPIRIT) == (_exchange_category == 0)):
+				if offer != null and ((offer.category == RocoEdgeLadderExchangeCategory.SPIRIT) == (_exchange_category == 0)):
 					offers.append(offer)
 		# DTO instances are fresh projections. Preserve a selection by its offer identity,
 		# then use the current price and availability for both the button and confirmation.
@@ -463,10 +530,10 @@ func _update_live_data() -> void:
 				if _host != null:
 					cell.icon.load_key(
 						RocoEdgeResourceKey.spirit_icon(item_id)
-						if offer.category == ExchangeCategory.SPIRIT
+						if offer.category == RocoEdgeLadderExchangeCategory.SPIRIT
 						else RocoEdgeResourceKey.item_icon(item_id)
 					)
-				elif offer.category == ExchangeCategory.SPIRIT:
+				elif offer.category == RocoEdgeLadderExchangeCategory.SPIRIT:
 					cell.icon.show_placeholder()
 				else:
 					cell.icon.show_local(null)
@@ -502,10 +569,22 @@ func _pressed(node_name: String, index: int) -> void:
 		get_viewport().set_input_as_handled()
 		call_deferred("close")
 	elif node_name in ["btn_rule", "btnShowIntroduce"]: open(Page.RULE)
+	elif _page == Page.SEASON_REWARD and node_name == "btnGet":
+		# The runtime owns the mutation guard: a second click while the first
+		# claim is in flight is rejected there instead of being replayed here.
+		season_reward_claim_requested.emit()
 	elif _page == Page.DAY_TASK and node_name == "btnGiveup":
 		var snapshot := _runtime_snapshot()
 		var task_row := _task_row(index)
-		if (snapshot == null or not snapshot.task_pending) and task_row != null:
+		var ladder: RocoEdgeLadderStatus = snapshot.ladder if snapshot != null else null
+		var tasks: Array[RocoEdgeLadderTask] = ladder.tasks if ladder != null else []
+		var task: RocoEdgeLadderTask = tasks[task_row.task_index] if task_row != null and task_row.task_index < tasks.size() else null
+		if (
+			(snapshot == null or not snapshot.task_pending)
+			and task != null
+			and int(task.status) == RocoEdgeLadderTaskStatus.IN_PROGRESS
+			and bool(task.can_give_up)
+		):
 			task_give_up_requested.emit(task_row.task_index)
 	elif _page == Page.EXCHANGE:
 		if node_name in ["btnPetPage", "btnPetChoose"]:
@@ -526,13 +605,14 @@ func _pressed(node_name: String, index: int) -> void:
 			var offers: Array[RocoEdgeLadderExchangeOffer] = _exchange_offers()
 			var count := 0
 			for offer: RocoEdgeLadderExchangeOffer in offers:
-				if offer is RocoEdgeLadderExchangeOffer and ((offer.category == ExchangeCategory.SPIRIT) == (_exchange_category == 0)): count += 1
+				if offer is RocoEdgeLadderExchangeOffer and ((offer.category == RocoEdgeLadderExchangeCategory.SPIRIT) == (_exchange_category == 0)): count += 1
 			_exchange_page = mini(maxi(0, (count - 1) / OFFERS_PER_PAGE), _exchange_page + 1)
 			_exchange_selected = null
 			_update_live_data()
 		elif node_name == "btnBuy" and _exchange_selected is RocoEdgeLadderExchangeOffer:
-			var score := int(_exchange_score())
-			if not _mutation_pending and score >= int(_exchange_selected.required_score):
+			var snapshot := _runtime_snapshot()
+			var shop: RocoEdgeLadderExchangeShop = snapshot.exchange if snapshot != null else null
+			if not _mutation_pending and shop != null and bool(shop.can_afford(int(_exchange_selected.required_score))):
 				_confirmation_kind = ConfirmationKind.ITEM
 				_view.confirmation.open_message("确认兑换", "消耗 %d 梦想积分兑换 %s？" % [int(_exchange_selected.required_score), _exchange_offer_name(_exchange_selected)], true)
 		elif node_name == "btnExchangeScore" and not _score_query_pending and not _mutation_pending:
@@ -576,11 +656,11 @@ func _confirm_exchange() -> void:
 	if _confirmation_kind == ConfirmationKind.ITEM and not _mutation_pending and _exchange_selected is RocoEdgeLadderExchangeOffer:
 		_confirmation_kind = ConfirmationKind.NONE
 		_mutation_pending = true
-		var category: ExchangeCategory = _exchange_selected.category
-		if category == ExchangeCategory.SPIRIT:
-			exchange_requested.emit(ExchangeCategory.SPIRIT, int(_exchange_selected.server_index))
-		elif category == ExchangeCategory.OTHER:
-			exchange_requested.emit(ExchangeCategory.OTHER, int(_exchange_selected.server_index))
+		var category: int = int(_exchange_selected.category)
+		if category == RocoEdgeLadderExchangeCategory.SPIRIT:
+			exchange_requested.emit(RocoEdgeLadderExchangeCategory.SPIRIT, int(_exchange_selected.server_index))
+		elif category == RocoEdgeLadderExchangeCategory.OTHER:
+			exchange_requested.emit(RocoEdgeLadderExchangeCategory.OTHER, int(_exchange_selected.server_index))
 		_update_live_data()
 	elif _confirmation_kind == ConfirmationKind.LINEUP and _pending_lineup != null:
 		var pending := _pending_lineup
@@ -617,10 +697,14 @@ func _confirm_score_exchange() -> void:
 	_update_live_data()
 
 
-func exchange_request_failed(message: String) -> void:
+func clear_exchange_pending() -> void:
 	_score_query_pending = false
 	_mutation_pending = false
 	_refresh_pending = false
+
+
+func exchange_request_failed(message: String) -> void:
+	clear_exchange_pending()
 	_update_live_data()
 	_view.pages.exchange.status.text = message
 
@@ -717,7 +801,7 @@ func _exchange_offer_name(offer: RocoEdgeLadderExchangeOffer) -> String:
 	if supplied_name is String and not supplied_name.strip_edges().is_empty():
 		return supplied_name
 	var item_id := int(offer.item_id)
-	if offer.category == ExchangeCategory.SPIRIT:
+	if offer.category == RocoEdgeLadderExchangeCategory.SPIRIT:
 		return _catalog.pet_name(item_id)
 	var definition := _catalog.item(item_id)
 	if definition.found and not definition.name.is_empty():
@@ -731,11 +815,6 @@ func _exchange_offers() -> Array[RocoEdgeLadderExchangeOffer]:
 	var snapshot := _runtime_snapshot()
 	var shop: RocoEdgeLadderExchangeShop = snapshot.exchange if snapshot != null else null
 	return shop.offers if shop != null else []
-
-func _exchange_score() -> int:
-	var snapshot := _runtime_snapshot()
-	var shop: RocoEdgeLadderExchangeShop = snapshot.exchange if snapshot != null else null
-	return shop.score if shop != null else 0
 
 func _records() -> Array[RocoEdgeLadderHistoryRecord]:
 	var snapshot := _runtime_snapshot()
@@ -808,6 +887,15 @@ func _on_copy_request_failed(_id: int, operation: int, error: RocoEdgeRuntimeErr
 	var message := error.message()
 	if _copy_pending and operation in [RocoEdgeRequestOperation.COMBAT_RECORDING_APPLY_LINEUP, RocoEdgeRequestOperation.SPIRIT_APPLY_LINEUP]:
 		_on_lineup_finished(false, message)
+
+
+## The official `SeasonRewardWin.onRecieveData` success branch closes the popup
+## before showing the claimed reward list. RocoEdge has no shell reward page, so
+## the runtime already mailed/granted the items and the popup closes; the shell
+## notice reports the item count from the typed reply.
+func _on_season_reward_claimed(_rewards: Array[RocoEdgeLadderSeasonRewardClaimItem]) -> void:
+	if visible and _page == Page.SEASON_REWARD:
+		close()
 
 
 ## The shell's ladder orchestration reports a refused history re-read here; the

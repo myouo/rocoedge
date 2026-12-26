@@ -13,5 +13,13 @@ func fit(_available: Vector2) -> void:
 	pass
 
 
+func set_mobile_layout_profile(_profile: RocoEdgeMobileLayoutProfile) -> void:
+	pass
+
+
+func mobile_floating_entry_visible() -> bool:
+	return true
+
+
 func stage_rect() -> Rect2:
 	return Rect2()

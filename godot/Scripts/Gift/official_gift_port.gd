@@ -21,6 +21,11 @@ signal gift_online_time_claimed(claim: RefCounted)
 signal gift_consumption_ready(status: RefCounted)
 signal gift_consumption_claimed(claim: RefCounted)
 signal session_command_failed(id: int, operation: int, error: RocoEdgeRuntimeError)
+signal account_state_changed
+
+
+func account_session_online() -> bool:
+	return true
 
 
 ## Drop the adapter's own connections to the host. The leaf calls this before it lets go of the

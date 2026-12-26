@@ -694,6 +694,7 @@ pub fn inspect(
         &morphs,
         &texts,
         &timeline_tags,
+        options.precompose_source_blends,
         context,
       )?;
       proxy_extras.extend(sampling_extras);

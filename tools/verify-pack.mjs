@@ -3,7 +3,7 @@
 //
 // 业务数据由共享层持有，Edge 不再打包归档 json；这里守住的是剩下两类资源：
 // 明文 json 一条都不能进包，延迟界面图片的旁路负载必须进包且与源树逐字节一致。
-// `exclude_filter` 写错了、预设选错了、或者 `include_filter` 漏了 `*.gzip`，
+// `exclude_filter` 写错了、预设选错了、或者 `include_filter` 漏了 `*.uibc7`，
 // 只有拿到导出产物才暴露。
 //
 // 它同时是 pck 读取器的自我检验：目录里每条条目都带自己的 md5，全量核对等于拿
@@ -18,7 +18,6 @@ import { createHash } from "node:crypto";
 import { existsSync, statSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { gunzipSync } from "node:zlib";
 import { readPck } from "../../scripts/lib/godot-pck.mjs";
 import {
   buildOnlyImportKeys,
@@ -158,12 +157,14 @@ try {
       findings.push(`Required UI texture missing: ${key}`);
   }
   for (const key of pck.entries.keys()) {
-    if (/^Assets\/DeferredUI\/.+\.png\.gzip$/u.test(key))
-      findings.push(`Obsolete UI PNG payload still exported: ${key}`);
+    if (/^Assets\/DeferredUI\/.+\.(?:gzip|uiwebp|uiastc)$/u.test(key))
+      findings.push(
+        `Obsolete or wrong-platform UI payload still exported: ${key}`
+      );
   }
-  for (const image of uiArtPayloads(here)) {
+  for (const image of uiArtPayloads(here, "desktop")) {
     const entry = pck.entries.get(image.key);
-    if (entry === undefined || !gunzipSync(pck.read(entry)).equals(image.raw)) {
+    if (entry === undefined || !pck.read(entry).equals(image.raw)) {
       findings.push(`界面图片负载缺失或与归档不一致：${image.key}`);
     } else {
       uiImageCount += 1;

@@ -1,6 +1,7 @@
 [gd_scene format=3]
-[ext_resource type="Texture2D" path="res://Assets/Official/Ladder/ladder-panels-0.png" id="atlas"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/4fd8451678a0607f21388640b186b2e73c82a362bf2fcdee26b1ff9bfd41edae.tres" id="atlas"]
 [sub_resource type="AtlasTexture" id="frame"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas")
 region = Rect2(2, 900, 1228, 761)
 filter_clip = true
@@ -17,3 +18,4 @@ patch_margin_top = 58
 patch_margin_right = 48
 patch_margin_bottom = 54
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")

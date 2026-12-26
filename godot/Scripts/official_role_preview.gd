@@ -10,13 +10,23 @@ var _detail: RocoEdgeRoleDetail
 var _recorded: RocoEdgeRecordedRoleAppearance
 
 func _ready() -> void:
-	for index in range(32):
-		var layer := get_node("Layer%d" % index) as RocoEdgeOfficialRemoteImage
-		layer.flip_h = mirror
-		_layers.append(layer)
+	_ensure_layers()
 	clear()
 
+
+func _ensure_layers() -> void:
+	if not _layers.is_empty():
+		return
+	for index in range(32):
+		var layer := get_node_or_null("Layer%d" % index) as RocoEdgeOfficialRemoteImage
+		if layer == null:
+			continue
+		layer.flip_h = mirror
+		_layers.append(layer)
+
+
 func bind(host: Variant) -> void:
+	_ensure_layers()
 	for layer: RocoEdgeOfficialRemoteImage in _layers: layer.bind(host)
 	if host == null: clear()
 

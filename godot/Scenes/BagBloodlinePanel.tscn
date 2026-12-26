@@ -1,5 +1,4 @@
-[gd_scene load_steps=27 format=3]
-[ext_resource type="Shader" path="res://Assets/Shaders/combat_inspector_cell_state.gdshader" id="gray"]
+[gd_scene load_steps=22 format=3]
 [ext_resource type="PackedScene" path="res://Scenes/OfficialItemTooltip.tscn" id="material_tooltip"]
 [ext_resource type="Script" path="res://Scripts/Bag/bag_bloodline_panel.gd" id="panel"]
 [ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
@@ -35,26 +34,6 @@ resource_local_to_scene = true
 atlas = ExtResource("badge")
 region = Rect2(1714, 729, 72, 72)
 filter_clip = true
-
-[sub_resource type="ShaderMaterial" id="badge_gray"]
-resource_local_to_scene = true
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="option_gray_0"]
-resource_local_to_scene = true
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="option_gray_1"]
-resource_local_to_scene = true
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
-
-[sub_resource type="ShaderMaterial" id="option_gray_2"]
-resource_local_to_scene = true
-shader = ExtResource("gray")
-shader_parameter/grayscale = false
 
 [sub_resource type="AtlasTexture" id="frame_0"]
 atlas = ExtResource("atlas_1")
@@ -145,7 +124,6 @@ offset_left = 6
 offset_top = 6
 offset_right = 66
 offset_bottom = 66
-material = SubResource("badge_gray")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
@@ -160,6 +138,7 @@ offset_bottom = 438
 visible = false
 z_index = 50
 mouse_filter = 1
+oversampling_with_scale = 2
 theme_override_styles/panel = SubResource("tooltip_style")
 
 [node name="Padding" type="MarginContainer" parent="BloodlineTooltip"]
@@ -303,7 +282,6 @@ offset_left = 340
 offset_top = 382
 offset_right = 460
 offset_bottom = 502
-material = SubResource("option_gray_0")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
@@ -392,7 +370,6 @@ offset_left = 520
 offset_top = 382
 offset_right = 640
 offset_bottom = 502
-material = SubResource("option_gray_1")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2
@@ -481,7 +458,6 @@ offset_left = 700
 offset_top = 382
 offset_right = 820
 offset_bottom = 502
-material = SubResource("option_gray_2")
 expand_mode = 1
 stretch_mode = 5
 mouse_filter = 2

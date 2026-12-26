@@ -12,6 +12,7 @@ var _pet_name := "当前宠物"
 var _state: RocoEdgeSpiritTrainingState
 var _draft := RocoEdgeEffortValues.new()
 var _rendering := false
+var _preview_error_shown := false
 var _rows: Array[StatRow] = []
 @onready var _status: Label = $Status
 @onready var _confirm: RocoEdgeOfficialTextureButton = $saveChangeBtn
@@ -182,7 +183,12 @@ func _render() -> void:
 	_rendering = false
 	RocoEdgeOfficialTextureButton.set_disabled_state(_confirm, not available or not preview.can_submit())
 	RocoEdgeOfficialTextureButton.set_disabled_state(_forget, not available or _state.rows().all(func(row: RocoEdgeSpiritTrainingRow) -> bool: return row.effort() == 0))
-	if available and not preview.can_submit(): _status.text = str(preview.message())
+	if available and not preview.can_submit():
+		_status.text = str(preview.message())
+		_preview_error_shown = true
+	elif available and _preview_error_shown:
+		_status.text = ""
+		_preview_error_shown = false
 
 func _change(row: StatRow, direction: int) -> void:
 	if _busy() or _state == null or not _read_draft(): return

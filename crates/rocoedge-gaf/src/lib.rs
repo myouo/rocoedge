@@ -15,6 +15,7 @@ pub mod math;
 pub mod model;
 pub mod playback;
 pub mod render;
+pub mod renderability;
 pub mod runtime;
 pub mod texture;
 
@@ -43,4 +44,5 @@ pub use playback::{
   GafDrawingFrame, GafPlaybackController, GafRenderFrame, GafTimelineAdapter,
 };
 pub use render::{FrameReadyHandler, RenderConnection, RenderSource, RenderTarget};
+pub use renderability::validate_action_renderability;
 pub use runtime::{GafDrawItem, GafFrameEvent, GafInstanceId, GafMaskState, GafRuntime};

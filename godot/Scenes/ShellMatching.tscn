@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
 [ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/453ffd56fe75a27c9b7bdcfc517c35adf6fbc1753015da0a998c39802bfc4730.tres" id="atlas0"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Ladder/ladder-panels-0.png" id="atlas1"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/4fd8451678a0607f21388640b186b2e73c82a362bf2fcdee26b1ff9bfd41edae.tres" id="atlas1"]
 [ext_resource type="Script" path="res://Scripts/Ladder/official_ladder_label.gd" id="ladder_label"]
 
 [ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
@@ -29,6 +29,7 @@ region = Rect2(1234, 2, 471, 113)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame3"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas1")
 region = Rect2(2, 900, 1228, 761)
 filter_clip = true
@@ -110,6 +111,7 @@ metadata/shell_toggle = 0
 metadata/shell_room = -1
 metadata/shell_part = ""
 z_index = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="line" type="TextureRect" parent="."]
 layout_mode = 0

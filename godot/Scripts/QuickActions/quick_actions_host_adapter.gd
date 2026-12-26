@@ -128,8 +128,8 @@ func quick_actions_store_all() -> bool:
 	return _host != null and _host.quick_actions_store_all()
 
 
-func quick_actions_recover_all() -> bool:
-	return _host != null and _host.quick_actions_recover_all().is_accepted()
+func quick_actions_recover_all() -> RocoEdgeRequestAdmission:
+	return _host.quick_actions_recover_all() if _host != null else null
 
 
 func set_quick_actions_height(height: float) -> bool:
@@ -196,7 +196,7 @@ func _on_quick_actions_invalidated() -> void:
 
 
 func _on_quick_action_failed(error: RocoEdgeRuntimeError) -> void:
-	quick_action_failed.emit(error.code(), error.message())
+	quick_action_failed.emit(error)
 
 
 func _on_quick_action_completed(message: String) -> void:
@@ -212,4 +212,4 @@ func _on_control_settings_changed(settings: RocoEdgeControlSettings) -> void:
 
 
 func _on_control_settings_failed(error: RocoEdgeRuntimeError) -> void:
-	control_settings_failed.emit(error.message())
+	control_settings_failed.emit(error)

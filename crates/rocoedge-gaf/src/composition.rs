@@ -87,6 +87,20 @@ impl GafCompositionPlan {
     Self::build_at_density(model, root, sampling::maximum_scale(model_to_viewport)?)
   }
 
+  /// Same as [`Self::build_for_transform`], but clamps viewport oversampling
+  /// density to `max_density` (for example `1.0` on low-RAM mobile screens so
+  /// HiDPI displays do not multiply offscreen FBO memory without rejecting any
+  /// valid composition).
+  pub fn build_for_transform_clamped_density(
+    model: &GafModel,
+    root: &GafDisplayNode,
+    model_to_viewport: Mat3x2,
+    max_density: f32,
+  ) -> GafResult<Self> {
+    let density = sampling::maximum_scale(model_to_viewport)?.min(max_density.max(0.0));
+    Self::build_at_density(model, root, density)
+  }
+
   /// The engine supplies model-root units to real render-target pixels. This
   /// only raises local sampling precision; it never changes source geometry.
   pub fn build_at_density(

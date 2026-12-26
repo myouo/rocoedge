@@ -188,8 +188,18 @@ func pet_abandoned_base_capacity() -> int:
 	return 0
 
 
-func pet_storage_expansion_price(_count: int, _vip_tier: bool) -> int:
-	return 0
+func pet_storage_expansion_price(_count: int, _vip_tier: bool) -> RocoEdgeStorageExpansionIntResult:
+	return null
+
+
+func pet_storage_expansion_max_count(
+		_available_capacity: int) -> RocoEdgeStorageExpansionIntResult:
+	return null
+
+
+func pet_storage_expansion_count_allowed(
+		_count: int, _available_capacity: int) -> RocoEdgeStorageExpansionBoolResult:
+	return null
 
 
 func pet_abandoned_extra_capacity() -> int:

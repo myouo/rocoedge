@@ -17,8 +17,8 @@ touch_layout = true
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 720
-offset_bottom = 760
+offset_right = 620
+offset_bottom = 560
 visible = false
 
 [node name="Backdrop" type="Panel" parent="."]
@@ -35,8 +35,9 @@ theme_type_variation = &"EditorBackdrop"
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 720
-offset_bottom = 760
+offset_right = 620
+offset_bottom = 560
+oversampling_with_scale = 2
 theme = ExtResource("theme")
 theme_type_variation = &"EditorFrame"
 
@@ -78,11 +79,11 @@ mouse_filter = 2
 
 [node name="SavedRules" type="VBoxContainer" parent="Frame/Body"]
 layout_mode = 0
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="NewRule" type="Button" parent="Frame/Body/SavedRules"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "新增规则"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -96,7 +97,7 @@ follow_focus = true
 
 [node name="Rules" type="GridContainer" parent="Frame/Body/SavedRules/Scroll"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 columns = 1
 
 [node name="Rule0" parent="Frame/Body/SavedRules/Scroll/Rules" instance=ExtResource("rule")]
@@ -149,7 +150,7 @@ size_flags_horizontal = 3
 
 [node name="EditorColumn" type="VBoxContainer" parent="Frame/Body"]
 layout_mode = 0
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="FormScroll" type="ScrollContainer" parent="Frame/Body/EditorColumn"]
 layout_mode = 2
@@ -161,12 +162,12 @@ scroll_deadzone = 12
 
 [node name="Form" type="VBoxContainer" parent="Frame/Body/EditorColumn/FormScroll"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 size_flags_horizontal = 3
 
 [node name="AnchorMode" type="HBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Caption" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/AnchorMode"]
 text = "目标"
@@ -174,12 +175,12 @@ mouse_filter = 2
 vertical_alignment = 1
 theme_type_variation = &"Label"
 layout_mode = 2
-custom_minimum_size = Vector2(48,44)
+custom_minimum_size = Vector2(40,36)
 vertical_alignment = 1
 
 [node name="Mode0" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/AnchorMode"]
 layout_mode = 2
-custom_minimum_size = Vector2(88,44)
+custom_minimum_size = Vector2(76,36)
 text = "按槽位"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -187,7 +188,7 @@ toggle_mode = true
 
 [node name="Mode1" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/AnchorMode"]
 layout_mode = 2
-custom_minimum_size = Vector2(88,44)
+custom_minimum_size = Vector2(76,36)
 text = "按宠物"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -195,12 +196,12 @@ toggle_mode = true
 
 [node name="Slots" type="GridContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 columns = 3
 
 [node name="Slot0" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Slots"]
 layout_mode = 2
-custom_minimum_size = Vector2(72,44)
+custom_minimum_size = Vector2(64,36)
 text = "1"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -208,7 +209,7 @@ toggle_mode = true
 
 [node name="Slot1" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Slots"]
 layout_mode = 2
-custom_minimum_size = Vector2(72,44)
+custom_minimum_size = Vector2(64,36)
 text = "2"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -216,7 +217,7 @@ toggle_mode = true
 
 [node name="Slot2" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Slots"]
 layout_mode = 2
-custom_minimum_size = Vector2(72,44)
+custom_minimum_size = Vector2(64,36)
 text = "3"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -224,7 +225,7 @@ toggle_mode = true
 
 [node name="Slot3" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Slots"]
 layout_mode = 2
-custom_minimum_size = Vector2(72,44)
+custom_minimum_size = Vector2(64,36)
 text = "4"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -232,7 +233,7 @@ toggle_mode = true
 
 [node name="Slot4" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Slots"]
 layout_mode = 2
-custom_minimum_size = Vector2(72,44)
+custom_minimum_size = Vector2(64,36)
 text = "5"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -240,7 +241,7 @@ toggle_mode = true
 
 [node name="Slot5" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Slots"]
 layout_mode = 2
-custom_minimum_size = Vector2(72,44)
+custom_minimum_size = Vector2(64,36)
 text = "6"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -248,10 +249,10 @@ toggle_mode = true
 
 [node name="Anchors" type="GridContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 columns = 2
-theme_override_constants/h_separation = 8
-theme_override_constants/v_separation = 8
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
 
 [node name="Pet0" parent="Frame/Body/EditorColumn/FormScroll/Form/Anchors" instance=ExtResource("anchor")]
 layout_mode = 2
@@ -279,7 +280,7 @@ size_flags_horizontal = 3
 
 [node name="Region" type="VBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Caption" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Region"]
 text = "范围"
@@ -290,13 +291,13 @@ layout_mode = 2
 
 [node name="Choices" type="GridContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Region"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 columns = 2
 
 [node name="Region0" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Region/Choices"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "自身"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -305,7 +306,7 @@ toggle_mode = true
 [node name="Region1" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Region/Choices"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "左邻"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -314,7 +315,7 @@ toggle_mode = true
 [node name="Region2" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Region/Choices"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "右邻"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -323,7 +324,7 @@ toggle_mode = true
 [node name="Region3" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Region/Choices"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "左右邻居"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -331,7 +332,7 @@ toggle_mode = true
 
 [node name="Action" type="VBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Caption" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Action"]
 text = "操作"
@@ -342,12 +343,12 @@ layout_mode = 2
 
 [node name="Choices" type="HBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Action"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Action0" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Action/Choices"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "压至0 HP"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -356,7 +357,7 @@ toggle_mode = true
 [node name="Action1" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Action/Choices"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "压 PP"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -364,7 +365,7 @@ toggle_mode = true
 
 [node name="Hp" type="VBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Caption" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp"]
 text = "用药"
@@ -375,23 +376,22 @@ layout_mode = 2
 
 [node name="RecipeScroll" type="ScrollContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,64)
+custom_minimum_size = Vector2(0,52)
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
 [node name="Recipe" type="VBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 size_flags_horizontal = 3
 
 [node name="Dose0" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
 text = ""
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 toggle_mode = true
-custom_minimum_size = Vector2(0,48)
+custom_minimum_size = Vector2(0,38)
 
 [node name="Name" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose0"]
 text = ""
@@ -400,12 +400,12 @@ vertical_alignment = 1
 theme_type_variation = &"Label"
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 10.0
-offset_right = -88.0
-offset_bottom = 48.0
+offset_left = 8.0
+offset_right = -72.0
+offset_bottom = 38.0
 clip_text = true
 text_overrun_behavior = 3
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 14
 
 [node name="Count" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose0"]
 text = ""
@@ -415,19 +415,18 @@ theme_type_variation = &"Label"
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -78.0
-offset_right = -10.0
-offset_bottom = 48.0
+offset_left = -64.0
+offset_right = -8.0
+offset_bottom = 38.0
 horizontal_alignment = 2
 
 [node name="Dose1" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
 text = ""
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 toggle_mode = true
-custom_minimum_size = Vector2(0,48)
+custom_minimum_size = Vector2(0,38)
 
 [node name="Name" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose1"]
 text = ""
@@ -436,12 +435,12 @@ vertical_alignment = 1
 theme_type_variation = &"Label"
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 10.0
-offset_right = -88.0
-offset_bottom = 48.0
+offset_left = 8.0
+offset_right = -72.0
+offset_bottom = 38.0
 clip_text = true
 text_overrun_behavior = 3
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 14
 
 [node name="Count" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose1"]
 text = ""
@@ -451,19 +450,18 @@ theme_type_variation = &"Label"
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -78.0
-offset_right = -10.0
-offset_bottom = 48.0
+offset_left = -64.0
+offset_right = -8.0
+offset_bottom = 38.0
 horizontal_alignment = 2
 
 [node name="Dose2" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
 text = ""
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 toggle_mode = true
-custom_minimum_size = Vector2(0,48)
+custom_minimum_size = Vector2(0,38)
 
 [node name="Name" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose2"]
 text = ""
@@ -472,12 +470,12 @@ vertical_alignment = 1
 theme_type_variation = &"Label"
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 10.0
-offset_right = -88.0
-offset_bottom = 48.0
+offset_left = 8.0
+offset_right = -72.0
+offset_bottom = 38.0
 clip_text = true
 text_overrun_behavior = 3
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 14
 
 [node name="Count" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose2"]
 text = ""
@@ -487,19 +485,18 @@ theme_type_variation = &"Label"
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -78.0
-offset_right = -10.0
-offset_bottom = 48.0
+offset_left = -64.0
+offset_right = -8.0
+offset_bottom = 38.0
 horizontal_alignment = 2
 
 [node name="Dose3" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
 text = ""
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 toggle_mode = true
-custom_minimum_size = Vector2(0,48)
+custom_minimum_size = Vector2(0,38)
 
 [node name="Name" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose3"]
 text = ""
@@ -508,12 +505,12 @@ vertical_alignment = 1
 theme_type_variation = &"Label"
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 10.0
-offset_right = -88.0
-offset_bottom = 48.0
+offset_left = 8.0
+offset_right = -72.0
+offset_bottom = 38.0
 clip_text = true
 text_overrun_behavior = 3
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 14
 
 [node name="Count" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose3"]
 text = ""
@@ -523,19 +520,18 @@ theme_type_variation = &"Label"
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -78.0
-offset_right = -10.0
-offset_bottom = 48.0
+offset_left = -64.0
+offset_right = -8.0
+offset_bottom = 38.0
 horizontal_alignment = 2
 
 [node name="Dose4" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
 text = ""
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 toggle_mode = true
-custom_minimum_size = Vector2(0,48)
+custom_minimum_size = Vector2(0,38)
 
 [node name="Name" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose4"]
 text = ""
@@ -544,12 +540,12 @@ vertical_alignment = 1
 theme_type_variation = &"Label"
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 10.0
-offset_right = -88.0
-offset_bottom = 48.0
+offset_left = 8.0
+offset_right = -72.0
+offset_bottom = 38.0
 clip_text = true
 text_overrun_behavior = 3
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 14
 
 [node name="Count" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose4"]
 text = ""
@@ -559,19 +555,18 @@ theme_type_variation = &"Label"
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -78.0
-offset_right = -10.0
-offset_bottom = 48.0
+offset_left = -64.0
+offset_right = -8.0
+offset_bottom = 38.0
 horizontal_alignment = 2
 
 [node name="Dose5" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
 text = ""
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 toggle_mode = true
-custom_minimum_size = Vector2(0,48)
+custom_minimum_size = Vector2(0,38)
 
 [node name="Name" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose5"]
 text = ""
@@ -580,12 +575,12 @@ vertical_alignment = 1
 theme_type_variation = &"Label"
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 10.0
-offset_right = -88.0
-offset_bottom = 48.0
+offset_left = 8.0
+offset_right = -72.0
+offset_bottom = 38.0
 clip_text = true
 text_overrun_behavior = 3
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 14
 
 [node name="Count" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose5"]
 text = ""
@@ -595,19 +590,18 @@ theme_type_variation = &"Label"
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -78.0
-offset_right = -10.0
-offset_bottom = 48.0
+offset_left = -64.0
+offset_right = -8.0
+offset_bottom = 38.0
 horizontal_alignment = 2
 
 [node name="Dose6" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
 text = ""
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 toggle_mode = true
-custom_minimum_size = Vector2(0,48)
+custom_minimum_size = Vector2(0,38)
 
 [node name="Name" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose6"]
 text = ""
@@ -616,12 +610,12 @@ vertical_alignment = 1
 theme_type_variation = &"Label"
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 10.0
-offset_right = -88.0
-offset_bottom = 48.0
+offset_left = 8.0
+offset_right = -72.0
+offset_bottom = 38.0
 clip_text = true
 text_overrun_behavior = 3
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 14
 
 [node name="Count" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose6"]
 text = ""
@@ -631,19 +625,18 @@ theme_type_variation = &"Label"
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -78.0
-offset_right = -10.0
-offset_bottom = 48.0
+offset_left = -64.0
+offset_right = -8.0
+offset_bottom = 38.0
 horizontal_alignment = 2
 
 [node name="Dose7" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
 text = ""
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 toggle_mode = true
-custom_minimum_size = Vector2(0,48)
+custom_minimum_size = Vector2(0,38)
 
 [node name="Name" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose7"]
 text = ""
@@ -652,12 +645,12 @@ vertical_alignment = 1
 theme_type_variation = &"Label"
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 10.0
-offset_right = -88.0
-offset_bottom = 48.0
+offset_left = 8.0
+offset_right = -72.0
+offset_bottom = 38.0
 clip_text = true
 text_overrun_behavior = 3
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 14
 
 [node name="Count" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/RecipeScroll/Recipe/Dose7"]
 text = ""
@@ -667,14 +660,14 @@ theme_type_variation = &"Label"
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -78.0
-offset_right = -10.0
-offset_bottom = 48.0
+offset_left = -64.0
+offset_right = -8.0
+offset_bottom = 38.0
 horizontal_alignment = 2
 
 [node name="DoseCount" type="GridContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 columns = 4
 
 [node name="Caption" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/DoseCount"]
@@ -683,19 +676,19 @@ mouse_filter = 2
 vertical_alignment = 1
 theme_type_variation = &"Label"
 layout_mode = 2
-custom_minimum_size = Vector2(56,44)
+custom_minimum_size = Vector2(44,36)
 vertical_alignment = 1
 
 [node name="Decrease" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/DoseCount"]
 layout_mode = 2
-custom_minimum_size = Vector2(44,44)
+custom_minimum_size = Vector2(36,36)
 text = "−"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 
 [node name="Number" type="LineEdit" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/DoseCount"]
 layout_mode = 2
-custom_minimum_size = Vector2(64,44)
+custom_minimum_size = Vector2(56,36)
 text = "1"
 alignment = 1
 virtual_keyboard_type = 2
@@ -703,21 +696,21 @@ theme_override_constants/minimum_character_width = 1
 
 [node name="Increase" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/DoseCount"]
 layout_mode = 2
-custom_minimum_size = Vector2(44,44)
+custom_minimum_size = Vector2(36,36)
 text = "+"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 
 [node name="Remove" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/DoseCount"]
 layout_mode = 2
-custom_minimum_size = Vector2(64,44)
+custom_minimum_size = Vector2(56,36)
 text = "移除"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 
 [node name="AddMedicine" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "添加药剂"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -725,7 +718,7 @@ toggle_mode = true
 
 [node name="Medicines" type="VBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Potion0" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/Medicines" instance=ExtResource("medicine")]
 layout_mode = 2
@@ -745,11 +738,11 @@ size_flags_horizontal = 3
 
 [node name="Pager" type="HBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Previous" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/Pager"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "上一页"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -760,19 +753,19 @@ mouse_filter = 2
 vertical_alignment = 1
 theme_type_variation = &"Label"
 layout_mode = 2
-custom_minimum_size = Vector2(64,44)
+custom_minimum_size = Vector2(56,36)
 vertical_alignment = 1
 
 [node name="Next" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Hp/Pager"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "下一页"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 
 [node name="Pp" type="VBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Targets" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp"]
 text = ""
@@ -785,7 +778,7 @@ theme_type_variation = &"Hint"
 
 [node name="Skills" type="VBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Skill0" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp/Skills" instance=ExtResource("skill")]
 layout_mode = 2
@@ -805,7 +798,7 @@ size_flags_horizontal = 3
 
 [node name="Target" type="HBoxContainer" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Caption" type="Label" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp/Target"]
 text = "保留PP"
@@ -813,19 +806,19 @@ mouse_filter = 2
 vertical_alignment = 1
 theme_type_variation = &"Label"
 layout_mode = 2
-custom_minimum_size = Vector2(64,44)
+custom_minimum_size = Vector2(56,36)
 vertical_alignment = 1
 
 [node name="Decrease" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp/Target"]
 layout_mode = 2
-custom_minimum_size = Vector2(44,44)
+custom_minimum_size = Vector2(36,36)
 text = "−"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 
 [node name="Number" type="LineEdit" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp/Target"]
 layout_mode = 2
-custom_minimum_size = Vector2(64,44)
+custom_minimum_size = Vector2(56,36)
 text = "0"
 alignment = 1
 virtual_keyboard_type = 2
@@ -833,22 +826,22 @@ theme_override_constants/minimum_character_width = 1
 
 [node name="Increase" type="Button" parent="Frame/Body/EditorColumn/FormScroll/Form/Pp/Target"]
 layout_mode = 2
-custom_minimum_size = Vector2(44,44)
+custom_minimum_size = Vector2(36,36)
 text = "+"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 
 [node name="RuleActions" type="Control" parent="Frame/Body/EditorColumn"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,52)
+custom_minimum_size = Vector2(0,40)
 
 [node name="Apply" type="Button" parent="Frame/Body/EditorColumn/RuleActions"]
 layout_mode = 1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -48
-offset_right = 48
-offset_bottom = 48.0
+offset_left = -44
+offset_right = 44
+offset_bottom = 36.0
 text = "应用"
 theme_type_variation = &"Primary"
 
@@ -856,9 +849,9 @@ theme_type_variation = &"Primary"
 layout_mode = 1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 56
-offset_right = 128
-offset_bottom = 48.0
+offset_left = 50
+offset_right = 114
+offset_bottom = 36.0
 text = "删除"
 
 [node name="Footer" type="Control" parent="Frame"]
@@ -871,30 +864,30 @@ vertical_alignment = 1
 theme_type_variation = &"Hint"
 layout_mode = 1
 anchor_right = 1.0
-offset_bottom = 40.0
+offset_bottom = 28.0
 autowrap_mode = 2
 max_lines_visible = 2
 text_overrun_behavior = 3
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 12
 
 [node name="Cancel" type="Button" parent="Frame/Footer"]
 layout_mode = 1
 anchor_left = 0.0
 anchor_right = 0.0
 offset_left = 0
-offset_right = 72
-offset_top = 44.0
-offset_bottom = 88.0
+offset_right = 64
+offset_top = 32.0
+offset_bottom = 68.0
 text = "取消"
 
 [node name="Save" type="Button" parent="Frame/Footer"]
 layout_mode = 1
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -52
-offset_right = 52
-offset_top = 44.0
-offset_bottom = 88.0
+offset_left = -48
+offset_right = 48
+offset_top = 32.0
+offset_bottom = 68.0
 text = "保存预设"
 theme_type_variation = &"Primary"
 
@@ -902,10 +895,10 @@ theme_type_variation = &"Primary"
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -68
+offset_left = -60
 offset_right = 0
-offset_top = 44.0
-offset_bottom = 88.0
+offset_top = 32.0
+offset_bottom = 68.0
 text = "重读"
 
 [node name="SavingShield" type="Panel" parent="Frame"]
@@ -955,40 +948,40 @@ metadata/rule_vertical = 0
 [node name="NameRow" type="Control" parent="Frame/Layouts/Portrait"]
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 16.0
-offset_right = -16.0
-offset_top = 12.0
-offset_bottom = 104.0
+offset_left = 12.0
+offset_right = -12.0
+offset_top = 10.0
+offset_bottom = 84.0
 
 [node name="Caption" type="Control" parent="Frame/Layouts/Portrait/NameRow"]
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 72
-offset_bottom = 36
+offset_right = 64
+offset_bottom = 32
 
 [node name="Required" type="Control" parent="Frame/Layouts/Portrait/NameRow"]
 layout_mode = 0
-offset_left = 78
+offset_left = 68
 offset_top = 0
-offset_right = 88
-offset_bottom = 36
+offset_right = 78
+offset_bottom = 32
 
 [node name="Appearance" type="Control" parent="Frame/Layouts/Portrait/NameRow"]
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -104.0
+offset_left = -88.0
 offset_top = 0.0
-offset_bottom = 44.0
+offset_bottom = 36.0
 
 [node name="Name" type="Control" parent="Frame/Layouts/Portrait/NameRow"]
 layout_mode = 1
 anchor_right = 1.0
 offset_left = 0.0
 offset_right = 0.0
-offset_top = 48.0
-offset_bottom = 92.0
+offset_top = 38.0
+offset_bottom = 74.0
 
 [node name="Body" type="Control" parent="Frame/Layouts/Portrait"]
 layout_mode = 1
@@ -1001,29 +994,29 @@ grow_vertical = 2
 [node name="SavedRules" type="Control" parent="Frame/Layouts/Portrait/Body"]
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 16.0
-offset_right = -16.0
-offset_top = 116.0
-offset_bottom = 240.0
+offset_left = 12.0
+offset_right = -12.0
+offset_top = 92.0
+offset_bottom = 192.0
 
 [node name="EditorColumn" type="Control" parent="Frame/Layouts/Portrait/Body"]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_right = -16.0
-offset_top = 252.0
-offset_bottom = -112.0
+offset_left = 12.0
+offset_right = -12.0
+offset_top = 200.0
+offset_bottom = -84.0
 
 [node name="Footer" type="Control" parent="Frame/Layouts/Portrait"]
 layout_mode = 1
 anchor_right = 1.0
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_right = -16.0
-offset_top = -104.0
-offset_bottom = -16.0
+offset_left = 12.0
+offset_right = -12.0
+offset_top = -78.0
+offset_bottom = -10.0
 
 [node name="Landscape" type="Control" parent="Frame/Layouts"]
 layout_mode = 1
@@ -1039,40 +1032,40 @@ metadata/rule_vertical = 3
 [node name="NameRow" type="Control" parent="Frame/Layouts/Landscape"]
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 16.0
-offset_right = -16.0
-offset_top = 12.0
-offset_bottom = 56.0
+offset_left = 12.0
+offset_right = -12.0
+offset_top = 10.0
+offset_bottom = 46.0
 
 [node name="Caption" type="Control" parent="Frame/Layouts/Landscape/NameRow"]
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 72
-offset_bottom = 36
+offset_right = 64
+offset_bottom = 32
 
 [node name="Required" type="Control" parent="Frame/Layouts/Landscape/NameRow"]
 layout_mode = 0
-offset_left = 78
+offset_left = 68
 offset_top = 0
-offset_right = 88
-offset_bottom = 36
+offset_right = 78
+offset_bottom = 32
 
 [node name="Appearance" type="Control" parent="Frame/Layouts/Landscape/NameRow"]
 layout_mode = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -104.0
+offset_left = -88.0
 offset_top = 0.0
-offset_bottom = 44.0
+offset_bottom = 36.0
 
 [node name="Name" type="Control" parent="Frame/Layouts/Landscape/NameRow"]
 layout_mode = 1
 anchor_right = 1.0
-offset_left = 96.0
-offset_right = -116.0
+offset_left = 84.0
+offset_right = -96.0
 offset_top = 0.0
-offset_bottom = 44.0
+offset_bottom = 36.0
 
 [node name="Body" type="Control" parent="Frame/Layouts/Landscape"]
 layout_mode = 1
@@ -1085,26 +1078,26 @@ grow_vertical = 2
 [node name="SavedRules" type="Control" parent="Frame/Layouts/Landscape/Body"]
 layout_mode = 1
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_right = 172.0
-offset_top = 68.0
-offset_bottom = -112.0
+offset_left = 12.0
+offset_right = 152.0
+offset_top = 54.0
+offset_bottom = -84.0
 
 [node name="EditorColumn" type="Control" parent="Frame/Layouts/Landscape/Body"]
 layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 188.0
-offset_right = -16.0
-offset_top = 68.0
-offset_bottom = -112.0
+offset_left = 164.0
+offset_right = -12.0
+offset_top = 54.0
+offset_bottom = -84.0
 
 [node name="Footer" type="Control" parent="Frame/Layouts/Landscape"]
 layout_mode = 1
 anchor_right = 1.0
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 16.0
-offset_right = -16.0
-offset_top = -104.0
-offset_bottom = -16.0
+offset_left = 12.0
+offset_right = -12.0
+offset_top = -78.0
+offset_bottom = -10.0

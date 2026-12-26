@@ -45,6 +45,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0
+oversampling_with_scale = 2
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1

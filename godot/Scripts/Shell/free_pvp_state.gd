@@ -12,16 +12,6 @@ enum Next { NONE, SYNC, SNAPSHOT }
 ## 一条回执该收尾哪条读取。界面文字与命令提交仍在协调器。
 enum Effect { NONE, SYNC_FINISHED, SNAPSHOT_FINISHED }
 
-## 宿主回执里的操作号，与 `RocoEdgeRuntimeHost` 的自由对战命令一一对应。
-const FREE_PVP_ENTER_ARENA := 0
-const FREE_PVP_REFRESH_ARENA := 1
-const FREE_PVP_CHALLENGE := 2
-const FREE_PVP_ACCEPT_INVITE := 4
-const FREE_PVP_READ_INVITE := 3
-const FREE_PVP_REJECT_INVITE := 5
-const FREE_PVP_REQUEST_ARENA_PLAYERS := 6
-const FREE_PVP_CANCEL_WAITING := 7
-
 var sync_in_flight := false
 var sync_queued := false
 var snapshot_in_flight := false
@@ -66,11 +56,11 @@ func take_next() -> Next:
 ## 成功回执：同步完成后总要把权威快照排上，其余命令不动队列。
 func completed(operation: int) -> Effect:
 	match operation:
-		FREE_PVP_REQUEST_ARENA_PLAYERS:
+		RocoEdgeFreePvpOperation.REQUEST_ARENA_PLAYERS:
 			sync_error = ""
 			snapshot_queued = true
 			return Effect.SYNC_FINISHED
-		FREE_PVP_REFRESH_ARENA:
+		RocoEdgeFreePvpOperation.REFRESH_ARENA:
 			return Effect.SNAPSHOT_FINISHED
 	return Effect.NONE
 
@@ -78,10 +68,10 @@ func completed(operation: int) -> Effect:
 ## 失败回执：读取失败同样要放行下一条，邀请重读失败则落下闩。
 func failed(operation: int) -> Effect:
 	match operation:
-		FREE_PVP_READ_INVITE:
+		RocoEdgeFreePvpOperation.READ_INVITE:
 			invite_recheck = false
-		FREE_PVP_REQUEST_ARENA_PLAYERS:
+		RocoEdgeFreePvpOperation.REQUEST_ARENA_PLAYERS:
 			return Effect.SYNC_FINISHED
-		FREE_PVP_REFRESH_ARENA:
+		RocoEdgeFreePvpOperation.REFRESH_ARENA:
 			return Effect.SNAPSHOT_FINISHED
 	return Effect.NONE

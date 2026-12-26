@@ -25,13 +25,13 @@ class Ribbon:
 			frame += 1
 		return Ribbon.new(source, frames)
 
-	func paint(hot: int) -> void:
-		var shown := hot >= 1 and hot <= RocoEdgeOfficialCatalogWindow.RIBBON_FRAMES
+	func paint(frame: int) -> void:
+		var shown := frame >= 1 and frame <= words.size()
 		node.visible = shown
 		if not shown:
 			return
 		for index in range(words.size()):
-			words[index].visible = index + 1 == hot
+			words[index].visible = index + 1 == frame
 
 
 class Card:

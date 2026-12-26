@@ -33,8 +33,7 @@ const GET_CLAIMED := 2
 const DAY := ROOT + "/txtLast"
 const NEXT := ROOT + "/txtNext"
 
-## The 节假日 panel. It is hidden at construction and the read shows it for everything except
-## `dayType == 1`.
+## The 节假日 panel. It is hidden at construction and the read shows it for the holiday day kind.
 const HOLIDAY := ROOT + "/holidayTips"
 
 ## `ctlReward`, the 八格 VIP 周礼 page `btnGiftWeek` opens. Every plate in it is a hotspot and

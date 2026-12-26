@@ -58,6 +58,7 @@ signal session_notice_visibility_changed
 ## holding a second reference to either.
 signal lazy_view_mounted(view: Node)
 signal lazy_view_unmounting(view: Node)
+signal priority_context_changed
 ## Scenes/OfficialShell.tscn projected into one record; the shell never declares the node paths.
 var _view: RocoEdgeOfficialShellSceneBindings
 var _screens: Dictionary[int, RocoEdgeOfficialShellScreen] = {}
@@ -70,6 +71,7 @@ var _binding := RocoEdgeHostBinding.new()
 var _mail_port: RocoEdgeMailPort = null
 var _shop_port: RocoEdgeShopPort = null
 var _market_port: RocoEdgeMarketPort = null
+var _series_port: RocoEdgeSeriesPort = null
 var _spirit_book_port: RocoEdgeSpiritBookPort = null
 var _gift_daily_login_port: RocoEdgeGiftPort = null
 var _gift_online_time_port: RocoEdgeGiftPort = null
@@ -87,6 +89,9 @@ var _rendered_matching := false
 var _server := RocoEdgeShellServerFlow.new()
 var _login := RocoEdgeShellLoginFlow.new()
 var _ladder := RocoEdgeShellLadderOrchestration.new()
+var _ladder_panels_binding := RocoEdgeHostBinding.new()
+var _system_panel_binding := RocoEdgeHostBinding.new()
+var _system_panel_opened := false
 var _books := false
 var _shop := false
 # The host publishes STOPPING while the tree is still alive and its clients
@@ -96,6 +101,8 @@ var _quitting := false
 # The HOME rail can open any on-demand window in one press, so the shell starts
 # those scene loads on the loader's worker threads once the player is in-game.
 var _windows_prefetched := false
+var _warmup_suspended := false
+var _collecting_prefetch := false
 # The deferred-art owner is root-owned; the shell only asks it whether an
 # on-demand window's art has settled while it pre-warms that page off-screen.
 var _deferred_ui: RocoEdgeDeferredUiImages = null
@@ -107,6 +114,8 @@ var _warm_active: WarmTarget = null
 var _warm_page: RocoEdgeOfficialWindow = null
 var _warm_origin := Vector2.ZERO
 var _warm_started_msec := 0
+var _warm_observations := 0
+var _warm_last_frame := -1
 var _warm_timer: Timer = null
 var _warm_surfaces: Array[WarmSurface] = []
 ## Kinds prepared once for this host. Static artwork is retained by MediaCache;
@@ -138,11 +147,7 @@ func _ready() -> void:
 	_view.login_conflict.visibility_changed.connect(func() -> void: login_conflict_visibility_changed.emit())
 	_view.session_notice.visibility_changed.connect(func() -> void: session_notice_visibility_changed.emit())
 	_view.auth_dialog.qr_cancel_requested.connect(_login.cancel_qr)
-	_view.system_panel.link_requested.connect(_open_system_link)
 	_view.ladder_failure.retry_requested.connect(func() -> void: _on_action("Match"))
-	_view.ladder_panels.match_retry_requested.connect(func() -> void: _on_action("Match"))
-	_view.ladder_panels.recording_requested.connect(recording_requested.emit)
-	_view.ladder_panels.history_retry_requested.connect(_ladder.retry_history)
 	_view.ladder_notice.confirmed.connect(_ladder.close_notice.bind(true))
 	_view.ladder_notice.canceled.connect(_ladder.close_notice.bind(false))
 	for screen_key: int in SCREEN_NODES:
@@ -159,7 +164,8 @@ func _ready() -> void:
 		Callable(self, "_server_loading_visible")
 	)
 	_ladder.setup(
-		_view.ladder_panels,
+		Callable(self, "_current_ladder_panels"),
+		Callable(self, "ensure_ladder_panels"),
 		_view.ladder_failure,
 		_view.ladder_notice,
 		Callable(self, "_active_ladder_client"),
@@ -178,10 +184,6 @@ func _ready() -> void:
 	_view.versus_menu.free_pvp_requested.connect(_open_free_pvp)
 	_view.versus_menu.memory_challenge_requested.connect(func() -> void: _open_window(WindowKind.Kind.MEMORY_CHALLENGE))
 	_view.versus_menu.back_requested.connect(func() -> void: _page = RocoEdgeOfficialShellSnapshot.Page.HOME; _render())
-	_view.series_panels.back_requested.connect(func() -> void: _page = RocoEdgeOfficialShellSnapshot.Page.VERSUS; _render())
-	_view.series_panels.bag_requested.connect(bag_requested.emit)
-	_view.series_panels.recording_requested.connect(recording_requested.emit)
-	_view.series_panels.alert_requested.connect(func(title: String, msg: String) -> void: _view.session_notice.open_message(title, msg))
 	_free_pvp.setup(
 		_view.free_pvp_arena,
 		_view.free_pvp_invite,
@@ -197,7 +199,6 @@ func _ready() -> void:
 	_view.free_pvp_arena.back_requested.connect(_free_pvp.on_back)
 	_view.free_pvp_invite.answer_requested.connect(_free_pvp.answer_invite)
 	_view.free_pvp_waiting.cancel_requested.connect(_free_pvp.on_waiting_cancel)
-	_view.free_pvp_waiting.timeout_occurred.connect(_free_pvp.on_waiting_timeout)
 	resized.connect(_fit_canvas); _fit_canvas()
 
 func bind(runtime_host: Variant, combat: RocoEdgeCombatClient, ladder_client: RocoEdgeLadderClient, catalog: RocoEdgeOfficialCatalog) -> void:
@@ -205,10 +206,10 @@ func bind(runtime_host: Variant, combat: RocoEdgeCombatClient, ladder_client: Ro
 		return
 	_unbind_host()
 	_host = runtime_host; _combat = combat; _ladder_client = ladder_client
-	_view.ladder_panels.bind_assets(runtime_host)
-	_view.ladder_panels.bind_copy_client(ladder_client)
-	_view.series_panels.set_catalog(catalog)
-	_view.system_panel.bind(runtime_host)
+	if _view.series_panels != null:
+		_view.series_panels.set_catalog(catalog)
+	if _view.system_panel != null:
+		_view.system_panel.bind(runtime_host)
 	_view.updater.bind(runtime_host)
 	# The record-shaped windows bind typed ports rather than the host itself -- mail, shop, market,
 	# series, the three 礼包 leaves and the 图鉴. Their adapters are the only GDScript that reads the
@@ -216,10 +217,10 @@ func bind(runtime_host: Variant, combat: RocoEdgeCombatClient, ladder_client: Ro
 	# non-native fixture host (the shell's ladder walks use one) has no replies of those kinds to
 	# answer with, so the windows stay in their host-less mode.
 	var native_host: RocoEdgeRuntimeHost = runtime_host as RocoEdgeRuntimeHost
-	var series_port: RocoEdgeSeriesPort = null
 	_mail_port = null
 	_shop_port = null
 	_market_port = null
+	_series_port = null
 	_spirit_book_port = null
 	_gift_daily_login_port = null
 	_gift_online_time_port = null
@@ -229,7 +230,7 @@ func bind(runtime_host: Variant, combat: RocoEdgeCombatClient, ladder_client: Ro
 		_mail_port = RocoEdgeMailHostAdapter.new(native_host)
 		_shop_port = RocoEdgeShopHostAdapter.new(native_host)
 		_market_port = RocoEdgeMarketHostAdapter.new(native_host)
-		series_port = RocoEdgeSeriesHostAdapter.new(native_host)
+		_series_port = RocoEdgeSeriesHostAdapter.new(native_host)
 		_spirit_book_port = RocoEdgeSpiritBookHostAdapter.new(native_host)
 		# One adapter per leaf: each window's own bind(null) must detach only its own host
 		# observations, so no three-way ownership of a shared adapter.
@@ -237,7 +238,8 @@ func bind(runtime_host: Variant, combat: RocoEdgeCombatClient, ladder_client: Ro
 		_gift_online_time_port = RocoEdgeGiftHostAdapter.new(native_host)
 		_gift_consumption_port = RocoEdgeGiftHostAdapter.new(native_host)
 		_memory_challenge_port = RocoEdgeMemoryChallengeHostAdapter.new(native_host)
-	_view.series_panels.bind(series_port)
+	if _view.series_panels != null:
+		_view.series_panels.bind(_series_port)
 	_catalog = catalog
 	# Mounted windows bind now; an unmounted one binds when its slot mounts.
 	for kind: int in WindowKind.all():
@@ -250,10 +252,10 @@ func bind(runtime_host: Variant, combat: RocoEdgeCombatClient, ladder_client: Ro
 	# `null` default let a caller skip it, and every screen below then kept the empty
 	# instance it was constructed with and re-parsed the archived JSON for itself.
 	_catalog = catalog
-	_view.ladder_panels.set_catalog(catalog)
+	if _view.ladder_panels != null:
+		_bind_ladder_panels(_view.ladder_panels)
 	for screen: RocoEdgeOfficialShellScreen in _screens.values():
 		screen.set_catalog(catalog)
-	_view.ladder_panels.bind_snapshot_provider(Callable(self, "_panels_snapshot"))
 	_binding.connect_to(_host, &"account_state_changed", _on_account_state_changed)
 	# Preparation and other quick actions block a new match; re-render when their
 	# admission changes so the authored Match button cannot stay stale.
@@ -284,13 +286,7 @@ func bind(runtime_host: Variant, combat: RocoEdgeCombatClient, ladder_client: Ro
 	_binding.connect_to(_host, &"free_pvp_command_failed", _free_pvp.on_command_failed, CONNECT_DEFERRED)
 	_binding.connect_to(_host, &"free_pvp_wait_overtime", _free_pvp.on_wait_overtime, CONNECT_DEFERRED)
 	_binding.connect_to(_host, &"free_pvp_wait_failed", _free_pvp.on_wait_failed, CONNECT_DEFERRED)
-	_binding.connect_to(_view.ladder_panels, &"task_give_up_requested", _ladder.task_give_up)
-	_binding.connect_to(_view.ladder_panels, &"exchange_requested", _ladder.exchange)
-	_binding.connect_to(_view.ladder_panels, &"score_exchange_query_requested", _ladder.score_exchange_query)
-	_binding.connect_to(_view.ladder_panels, &"score_exchange_requested", _ladder.score_exchange)
-	_binding.connect_to(_ladder_client, &"exchange_refreshed", _view.ladder_panels.exchange_refresh_completed)
 	_binding.connect_to(_ladder_client, &"exchange_refresh_failed", _ladder.on_exchange_refresh_failed)
-	_binding.connect_to(_ladder_client, &"score_preview_ready", _view.ladder_panels.show_score_preview)
 	_binding.connect_to(_combat, &"changed", _render)
 	_binding.connect_to(_ladder_client, &"changed", _on_ladder_changed)
 	_binding.connect_to(_ladder_client, &"request_failed", _ladder.on_failure)
@@ -303,8 +299,7 @@ func _unbind_host() -> void:
 	_android_login.unbind()
 	_server.reset_for_unbind()
 	_ladder.reset_for_unbind()
-	_view.system_panel.reset_presentation()
-	_view.system_panel.bind(null)
+	_reclaim_system_panel()
 	_view.updater.bind(null)
 	for kind: int in WindowKind.all():
 		_unbind_window(kind)
@@ -313,11 +308,8 @@ func _unbind_host() -> void:
 	_view.login_conflict.bind(null)
 	_view.server_loading.close()
 	_view.session_notice.close()
-	if _view.ladder_panels != null:
-		_view.ladder_panels.bind_assets(null)
-		_view.ladder_panels.bind_copy_client(null)
-	if _view.series_panels != null:
-		_view.series_panels.bind(null)
+	_reclaim_ladder_panels()
+	_reclaim_series_panels()
 	for screen: RocoEdgeOfficialShellScreen in _screens.values():
 		screen.bind_assets(null)
 	_host = null
@@ -335,6 +327,7 @@ func _detach_ports() -> void:
 	if _mail_port != null: _mail_port.detach()
 	if _shop_port != null: _shop_port.detach()
 	if _market_port != null: _market_port.detach()
+	if _series_port != null: _series_port.detach()
 	if _spirit_book_port != null: _spirit_book_port.detach()
 	if _gift_daily_login_port != null: _gift_daily_login_port.detach()
 	if _gift_online_time_port != null: _gift_online_time_port.detach()
@@ -343,6 +336,7 @@ func _detach_ports() -> void:
 	_mail_port = null
 	_shop_port = null
 	_market_port = null
+	_series_port = null
 	_spirit_book_port = null
 	_gift_daily_login_port = null
 	_gift_online_time_port = null
@@ -351,7 +345,12 @@ func _detach_ports() -> void:
 
 func _exit_tree() -> void:
 	_abandon_window_warm()
-	_drain_window_prefetch()
+	# The quit path already granted the slots the host-stopped cleanup window
+	# through `quit_cleanup_ready()`; opening a fresh blocking deadline here
+	# only extends an already-overdue exit. Keep the synchronous drain for
+	# non-quit teardown, where nothing else owns the in-flight loader requests.
+	if not _quitting:
+		_drain_window_prefetch()
 	unbind()
 
 
@@ -406,9 +405,12 @@ func window_title() -> String:
 		RocoEdgeOfficialShellSnapshot.Page.SERIES: return "roco-edge · 系别排位赛"
 	return "roco-edge · 登录"
 
-func suspend() -> void:
+## `keep_free_pvp_invite` is set when the bag/storage takes the stage: the
+## invitation is the one shell modal that outlives the shell surface. Combat,
+## replay, teardown and every other transition still close it.
+func suspend(keep_free_pvp_invite := false) -> void:
 	_free_pvp.suspend()
-	_view.system_panel.close()
+	_reclaim_system_panel()
 	_view.updater.close()
 	_close_window(WindowKind.Kind.SPIRIT_BOOK)
 	_close_window(WindowKind.Kind.MAIL)
@@ -423,9 +425,10 @@ func suspend() -> void:
 	_view.ladder_failure.close()
 	_view.ladder_notice.close()
 	_view.auth_dialog.hide()
-	_view.ladder_panels.close()
-	_view.series_panels.close(true)
-	_view.free_pvp_invite.close()
+	_reclaim_ladder_panels()
+	_reclaim_series_panels()
+	if not keep_free_pvp_invite:
+		_view.free_pvp_invite.close()
 	_view.free_pvp_arena.set_polling(false)
 
 ## The window is closing: the host publishes STOPPING while the tree is still
@@ -438,7 +441,34 @@ func begin_quit() -> void:
 		return
 	_quitting = true
 	_stop_window_warm(false)
+	# No further window will be opened. Stop the idle warm and let the close
+	# path settle the already-started prefetches while frames still run; once
+	# quitting, `_exit_tree` no longer opens a fresh blocking drain.
+	_abandon_window_warm()
 	_view.free_pvp_arena.set_polling(false)
+
+
+## Restore rendering if an update-restart shutdown failed and the window stays open.
+func cancel_quit() -> void:
+	if not _quitting:
+		return
+	_quitting = false
+	_render()
+
+
+## Advance the window prefetches the shell started under its idle warm. Called
+## each frame by the root while the host is stopping; true when all slots have
+## settled their loader request.
+func quit_cleanup_ready() -> bool:
+	if _view == null:
+		return true
+	var ready := true
+	for kind: int in WindowKind.all():
+		var slot := _view.window_slot(kind)
+		if slot != null and not slot.settle_prefetch():
+			ready = false
+	return ready
+
 
 func resume_after_pet_page() -> void:
 	# Pet views suspend this shell; its current page remains the return destination.
@@ -460,7 +490,7 @@ func _refresh_lineup_surfaces() -> void:
 	if _host == null or not _host.account_session_online():
 		return
 	if _page == RocoEdgeOfficialShellSnapshot.Page.SERIES:
-		if _view.series_panels.visible:
+		if _view.series_panels != null and _view.series_panels.visible:
 			_view.series_panels.refresh_status()
 		return
 	if _page == RocoEdgeOfficialShellSnapshot.Page.LADDER:
@@ -499,7 +529,7 @@ func _render() -> void:
 			key = Screen.LADDER
 			on_ladder = true
 	var screen := _screen(key)
-	var matching: RocoEdgeOfficialShellScreen = _screen(Screen.MATCHING) if on_ladder and _ladder_client.phase() in [RocoEdgeLadderClient.Phase.MATCHING, RocoEdgeLadderClient.Phase.CANCELLING] else null
+	var matching: RocoEdgeOfficialShellScreen = _screen(Screen.MATCHING) if on_ladder and _ladder_client.phase() in [RocoEdgeLadderPhase.MATCHING, RocoEdgeLadderPhase.CANCELLING] else null
 	for surface: RocoEdgeOfficialShellScreen in _screens.values():
 		var showing: bool = surface == screen or surface == matching
 		if surface.visible != showing:
@@ -510,11 +540,11 @@ func _render() -> void:
 	_view.versus_menu.visible = _page == RocoEdgeOfficialShellSnapshot.Page.VERSUS
 	var on_series: bool = _page == RocoEdgeOfficialShellSnapshot.Page.SERIES
 	if on_series:
-		if not _view.series_panels.visible:
-			_view.series_panels.open()
+		var series_panels := _ensure_series_panels()
+		if series_panels != null and not series_panels.visible:
+			series_panels.open()
 	else:
-		if _view.series_panels.visible:
-			_view.series_panels.close(true)
+		_reclaim_series_panels()
 	_view.free_pvp_arena.visible = _page == RocoEdgeOfficialShellSnapshot.Page.FREE_PVP
 	_view.free_pvp_arena.set_polling(_page == RocoEdgeOfficialShellSnapshot.Page.FREE_PVP and visible)
 	if _page != RocoEdgeOfficialShellSnapshot.Page.FREE_PVP or (_combat != null and _combat.is_active()):
@@ -526,14 +556,16 @@ func _render() -> void:
 	_view.versus_menu.set_memory_available(
 		memory_available,
 		"" if memory_available else "登录并进入服务器后可用")
-	_view.series_panels.set_account_vip(snapshot.account.is_vip)
-	_view.series_panels.set_account_display_name(snapshot.account.display_name)
+	if _view.series_panels != null:
+		_view.series_panels.set_account_vip(snapshot.account.is_vip)
+		_view.series_panels.set_account_display_name(snapshot.account.display_name)
 	screen.apply(snapshot, _books, _shop)
-	_view.ladder_panels.update_snapshot()
+	if _view.ladder_panels != null:
+		_view.ladder_panels.update_snapshot()
 	if on_ladder:
 		_ladder.maybe_prompt_season_reward(snapshot.ladder.status if snapshot.ladder != null else null)
 	else:
-		_view.ladder_panels.close()
+		_reclaim_ladder_panels()
 	if matching != null:
 		matching.apply(snapshot)
 	_view.server_loading.visible = _page == RocoEdgeOfficialShellSnapshot.Page.SERVERS and snapshot.busy and _host.account_conflict_decision_id() == 0
@@ -557,7 +589,7 @@ func _render() -> void:
 func _dismiss_page_windows(page: int) -> void:
 	_discard_warm_outside_page(page)
 	if page != RocoEdgeOfficialShellSnapshot.Page.HOME:
-		_view.system_panel.close()
+		_reclaim_system_panel()
 		_close_window(WindowKind.Kind.SPIRIT_BOOK)
 		_close_window(WindowKind.Kind.MAIL)
 		_close_window(WindowKind.Kind.SHOP)
@@ -568,7 +600,7 @@ func _dismiss_page_windows(page: int) -> void:
 
 
 func shortcut_settings() -> RocoEdgeControlSettingsPanel:
-	return _view.system_panel.shortcut_settings()
+	return _view.system_panel.shortcut_settings() if _view.system_panel != null else null
 
 
 func open_diagnostics() -> void:
@@ -585,19 +617,55 @@ func updater() -> RocoEdgeUpdaterPanel:
 
 
 func diagnostics_blocks_input() -> bool:
-	return _view.problem_feedback.visible
+	return _view.problem_feedback.is_visible_in_tree()
 
 
 func login_conflict_blocks_input() -> bool:
 	return _view.login_conflict.is_visible_in_tree()
 
 
+## The free-PvP invitation is authored on the shell root, above the canvas, so the
+## shell page subtree can stay hidden while the modal outlives the shell surface.
+## The module keeps the root visible over the bag/storage pages while this is true.
+## Its authored z_index (1000) clears the bag's nested 300-level panels, their 400-z
+## tooltips and the storage page.
+func free_pvp_invite_visible() -> bool:
+	return _view != null and _view.free_pvp_invite != null and _view.free_pvp_invite.visible
+
+
+## The shell's own pages hide while the root is retained only for the free-PvP
+## invitation over the bag/storage. Keeping them out of the visible tree preserves
+## the hidden-consumer release of their deferred art and pointer/input ownership.
+func set_shell_pages_visible(pages_visible: bool) -> void:
+	if _view != null:
+		_view.canvas.visible = pages_visible
+
+
+## Root back-chain owner. It runs before the game owner because the invitation draws
+## above the bag/storage surfaces, so it must answer the press before the game closes
+## the surface underneath. It stays inert unless the invitation itself is visible, so
+## the rest of the shell's back order is unchanged. Layers the shell ranks above the
+## invitation keep the press whenever both are visible.
+func free_pvp_invite_back() -> bool:
+	if _view == null or _view.free_pvp_invite == null or not _view.free_pvp_invite.is_visible_in_tree():
+		return false
+	if _back_above_free_pvp_invite():
+		return true
+	if _view.auth_dialog.back():
+		return true
+	return _view.free_pvp_invite.back()
+
+
 func quick_actions_priority_controls() -> Array[Control]:
-	var controls: Array[Control] = [_view.auth_dialog, _view.login_conflict, _view.session_notice, _view.free_pvp_invite, _view.ladder_notice, _view.ladder_failure, _view.ladder_panels]
-	controls.append_array(_view.system_panel.quick_actions_priority_controls())
+	var controls: Array[Control] = [_view.auth_dialog, _view.login_conflict, _view.session_notice, _view.free_pvp_invite, _view.ladder_notice, _view.ladder_failure]
+	if _view.ladder_panels != null:
+		controls.append(_view.ladder_panels)
+	if _view.system_panel != null:
+		controls.append_array(_view.system_panel.quick_actions_priority_controls())
 	for kind: int in [
 		WindowKind.Kind.SPIRIT_BOOK, WindowKind.Kind.MAIL,
 		WindowKind.Kind.SHOP, WindowKind.Kind.MARKET,
+		WindowKind.Kind.MEMORY_CHALLENGE,
 	]:
 		var page := _view.current_window(kind)
 		if page != null and not page.warming: controls.append(page)
@@ -614,6 +682,33 @@ func quick_actions_priority_controls() -> Array[Control]:
 func back() -> bool:
 	if _view == null or not is_visible_in_tree():
 		return false
+	if _back_above_free_pvp_invite():
+		return true
+	if _view.auth_dialog.back():
+		return true
+	if _view.free_pvp_invite.back():
+		return true
+	if _back_top_window():
+		return true
+	if _view.ladder_failure.is_visible_in_tree():
+		_view.ladder_failure.close()
+		return true
+	if _view.ladder_panels != null and _view.ladder_panels.is_visible_in_tree():
+		_view.ladder_panels.dismiss()
+		return true
+	if _view.series_panels != null and _view.series_panels.is_visible_in_tree():
+		_view.series_panels.go_back()
+		return true
+	if _server.server_id_dialog_open():
+		_server.close_server_id_dialog()
+		return true
+	return _back_page()
+
+
+## The shell layers authored above the free-PvP invitation. `back()` walks them here,
+## and the root's invitation owner reuses the same order because it runs before the
+## rest of the shell chain. Only invoked while the invitation is visible.
+func _back_above_free_pvp_invite() -> bool:
 	if _view.server_loading.is_visible_in_tree() or _view.login_conflict.is_visible_in_tree():
 		return true
 	if _view.ladder_notice.is_visible_in_tree():
@@ -625,27 +720,7 @@ func back() -> bool:
 	if _view.problem_feedback.is_visible_in_tree():
 		_view.problem_feedback.close()
 		return true
-	if _back_visible_common_alert():
-		return true
-	if _view.auth_dialog.back():
-		return true
-	if _view.free_pvp_invite.back():
-		return true
-	if _back_top_window():
-		return true
-	if _view.ladder_failure.is_visible_in_tree():
-		_view.ladder_failure.close()
-		return true
-	if _view.ladder_panels.is_visible_in_tree():
-		_view.ladder_panels.dismiss()
-		return true
-	if _view.series_panels.is_visible_in_tree():
-		_view.series_panels.go_back()
-		return true
-	if _server.server_id_dialog_open():
-		_server.close_server_id_dialog()
-		return true
-	return _back_page()
+	return _back_visible_common_alert()
 
 
 ## Alerts are the one surface the shell cannot name: the system panel owns its own prompts,
@@ -664,6 +739,8 @@ func _back_top_window() -> bool:
 	for index in range(_view.gift_leaves.size() - 1, -1, -1):
 		var leaf := _view.gift_leaves[index]
 		if leaf.is_visible_in_tree() and not leaf.warming:
+			if leaf.back():
+				return true
 			leaf.close()
 			_release_window(_kind_for_slot(leaf.get_parent()))
 			return true
@@ -674,14 +751,16 @@ func _back_top_window() -> bool:
 	]:
 		var page := _view.current_window(kind)
 		if page != null and page.is_visible_in_tree() and not page.warming:
+			if page.back():
+				return true
 			if kind == WindowKind.Kind.GIFT_CENTER:
 				_close_gifts()
 			else:
 				page.close()
 				_release_window(kind)
 			return true
-	if _view.system_panel.is_visible_in_tree():
-		_view.system_panel.close()
+	if _view.system_panel != null and _view.system_panel.is_visible_in_tree():
+		_reclaim_system_panel()
 		return true
 	return false
 
@@ -708,10 +787,10 @@ func _back_page() -> bool:
 			return true
 		RocoEdgeOfficialShellSnapshot.Page.LADDER:
 			var phase := _ladder_client.phase()
-			if phase == RocoEdgeLadderClient.Phase.MATCHING:
+			if phase == RocoEdgeLadderPhase.MATCHING:
 				_ladder.on_cancel_match()
 				return true
-			if phase in [RocoEdgeLadderClient.Phase.CANCELLING, RocoEdgeLadderClient.Phase.ENTERING]:
+			if phase in [RocoEdgeLadderPhase.CANCELLING, RocoEdgeLadderPhase.ENTERING]:
 				return true
 			_page = RocoEdgeOfficialShellSnapshot.Page.HOME
 			_render()
@@ -772,10 +851,16 @@ func ensure_window(kind: int) -> RocoEdgeOfficialWindow:
 	return _view.current_window(kind)
 
 
+func _log_shell_event(event_name: String, detail: String) -> void:
+	if _host != null and _host.has_method("report_log"):
+		_host.report_log(RocoEdgeRuntimeLogLevel.INFO, "shell: event=%s %s" % [event_name, detail])
+
+
 func _open_window(kind: int) -> void:
 	_preempt_window_warm(kind)
 	var page := ensure_window(kind)
 	if page != null:
+		_log_shell_event("window_opened", "window=%s" % String(WindowKind.slot_name(kind)))
 		page.open()
 	if kind == WindowKind.Kind.GIFT_CENTER:
 		# The hub opens its first leaf immediately; the other rows are the next
@@ -798,6 +883,8 @@ func _close_window(kind: int) -> void:
 func _release_window(kind: int) -> void:
 	var slot := _view.window_slot(kind)
 	if slot != null:
+		if slot.is_mounted():
+			_log_shell_event("window_closed", "window=%s" % String(WindowKind.slot_name(kind)))
 		slot.unmount()
 
 
@@ -814,7 +901,7 @@ func _on_window_dismissed(kind: int) -> void:
 ## scenes start loading on the worker threads now and the first press only
 ## instantiates. Mounting itself stays on demand.
 func _prefetch_windows() -> void:
-	if _windows_prefetched:
+	if _warmup_suspended or _windows_prefetched:
 		return
 	_windows_prefetched = true
 	for kind: int in WindowKind.all():
@@ -823,10 +910,29 @@ func _prefetch_windows() -> void:
 			slot.prefetch()
 
 
+## A memory warning can arrive while an offscreen page is drawing or
+## waiting for its loader. Retire the page before MediaCache trims unused
+## entries, and collect already-started loader results without blocking.
+func set_warmup_suspended(suspended: bool) -> void:
+	if _view == null or _quitting: return
+	_warmup_suspended = suspended
+	if _view.series_panels != null:
+		_view.series_panels.set_warmup_suspended(suspended)
+	if suspended:
+		_stop_window_warm(false)
+		_collecting_prefetch = not quit_cleanup_ready()
+		if _collecting_prefetch:
+			_ensure_warm_timer()
+		else:
+			_stop_warm_timer_if_idle()
+
+
 ## The deferred-art owner lives on the root; the shell only needs its readiness
 ## predicate to end a warm as soon as a window's art has settled.
 func set_deferred_images(deferred: RocoEdgeDeferredUiImages) -> void:
 	_deferred_ui = deferred
+	if _view != null and _view.series_panels != null:
+		_view.series_panels.set_deferred_images(deferred)
 	_pump_window_warm()
 
 
@@ -842,7 +948,7 @@ func set_deferred_images(deferred: RocoEdgeDeferredUiImages) -> void:
 ## once the shared MediaCache is past three fifths of its limit. A visible
 ## window whose own art is still pending always goes first.
 func _schedule_page_warm(page: int) -> void:
-	if _quitting or _host == null:
+	if _quitting or _host == null or RocoEdgeDeviceProfile.is_low_ram_mobile():
 		return
 	match page:
 		RocoEdgeOfficialShellSnapshot.Page.HOME:
@@ -857,6 +963,8 @@ func _schedule_page_warm(page: int) -> void:
 ## The gift leaves other than the one the hub opens first. Reached while the hub
 ## is on screen, so the player can switch rows without a cold paint.
 func _schedule_gift_leaf_warm() -> void:
+	if RocoEdgeDeviceProfile.is_low_ram_mobile():
+		return
 	for kind: int in [
 		WindowKind.Kind.GIFT_DAILY_LOGIN,
 		WindowKind.Kind.GIFT_ONLINE_TIME,
@@ -867,7 +975,7 @@ func _schedule_gift_leaf_warm() -> void:
 
 
 func _enqueue_window_warm(kind: int, page: int) -> void:
-	if _warmed_kinds.has(kind) or window(kind) != null:
+	if _warmup_suspended or _warmed_kinds.has(kind) or window(kind) != null:
 		return
 	if _warm_active != null and _warm_active.kind == kind:
 		return
@@ -892,12 +1000,12 @@ func _ensure_warm_timer() -> void:
 
 
 func _stop_warm_timer_if_idle() -> void:
-	if _warm_timer != null and _warm_active == null and _warm_queue.is_empty():
+	if _warm_timer != null and not _collecting_prefetch and _warm_active == null and _warm_queue.is_empty():
 		_warm_timer.stop()
 
 
 func _pump_window_warm() -> void:
-	if _warm_active != null:
+	if _warmup_suspended or _collecting_prefetch or _warm_active != null:
 		return
 	if _quitting or _deferred_ui == null or not is_inside_tree():
 		if _warm_timer != null:
@@ -971,6 +1079,8 @@ func _begin_window_warm(target: WarmTarget) -> bool:
 	_warm_page = page
 	_warm_origin = page.position
 	_warm_started_msec = Time.get_ticks_msec()
+	_warm_observations = 0
+	_warm_last_frame = -1
 	page.warming = true
 	# A warming page must not answer input or run its own timers: it is visible
 	# only so Godot lays it out and uploads its art.
@@ -1006,6 +1116,12 @@ func _on_warm_tick() -> void:
 	if _quitting or not is_inside_tree():
 		_abandon_window_warm()
 		return
+	if _collecting_prefetch:
+		_collecting_prefetch = not quit_cleanup_ready()
+		if _collecting_prefetch: return
+	if _warmup_suspended:
+		_warm_timer.stop()
+		return
 	if _warm_active == null:
 		_pump_window_warm()
 		return
@@ -1013,7 +1129,15 @@ func _on_warm_tick() -> void:
 		_cancel_window_warm(false)
 		return
 	var settled: bool = _deferred_ui == null or _deferred_ui.is_subtree_ready(_warm_page)
-	var expired: bool = Time.get_ticks_msec() - _warm_started_msec >= WINDOW_WARM_DEADLINE_MSEC
+	var frame := Engine.get_process_frames()
+	if frame != _warm_last_frame:
+		_warm_last_frame = frame
+		_warm_observations += 1
+	var expired := RocoEdgeDisplayPacing.load_deadline_expired(
+		_warm_started_msec + WINDOW_WARM_DEADLINE_MSEC,
+		_warm_observations,
+		Time.get_ticks_msec(),
+		_warm_started_msec + WINDOW_WARM_DEADLINE_MSEC * 2)
 	if settled or expired:
 		_finish_window_warm()
 
@@ -1053,6 +1177,7 @@ func _take_over_warm_page(kind: int) -> void:
 		page.process_mode = Node.PROCESS_MODE_INHERIT
 	_warmed_kinds[kind] = true
 	_stop_warm_timer_if_idle()
+	priority_context_changed.emit()
 
 
 ## Any other open pre-empts the warm: the visible page owns the decode lane.
@@ -1119,8 +1244,7 @@ func _stop_window_warm(clear_warmed: bool) -> void:
 	_warm_queue.clear()
 	if _warm_active != null:
 		_cancel_window_warm(false)
-	if _warm_timer != null:
-		_warm_timer.stop()
+	_stop_warm_timer_if_idle()
 	if clear_warmed:
 		_warmed_kinds.clear()
 
@@ -1186,7 +1310,9 @@ func _wire_window(kind: int, page: RocoEdgeOfficialWindow) -> void:
 		WindowKind.Kind.MAIL:
 			(_view.mail as RocoEdgeOfficialMail).notice_requested.connect(_on_mail_notice)
 		WindowKind.Kind.SPIRIT_BOOK:
-			(_view.spirit_book as RocoEdgeOfficialSpiritBook).notice_requested.connect(_on_spirit_book_notice)
+			var spirit_book := _view.spirit_book as RocoEdgeOfficialSpiritBook
+			spirit_book.notice_requested.connect(_on_spirit_book_notice)
+			spirit_book.storage_requested.connect(storage_requested.emit)
 		WindowKind.Kind.GIFT_CENTER:
 			(_view.gift_center as RocoEdgeOfficialGiftCenter).window_requested.connect(_on_action)
 		WindowKind.Kind.MEMORY_CHALLENGE:
@@ -1323,9 +1449,9 @@ func _snapshot() -> RocoEdgeOfficialShellSnapshot:
 		ladder_state.status if ladder_state != null else null,
 		ladder_phase,
 		int(ladder_state.match_wait_seconds) if ladder_state != null else 0,
-		session_online and not _quick_action_blocks_match() and ladder_phase in [RocoEdgeLadderClient.Phase.IDLE, RocoEdgeLadderClient.Phase.READY, RocoEdgeLadderClient.Phase.FAULTED],
-		ladder_phase == RocoEdgeLadderClient.Phase.MATCHING,
-		ladder_phase in [RocoEdgeLadderClient.Phase.MATCHING, RocoEdgeLadderClient.Phase.CANCELLING]
+		session_online and not _quick_action_blocks_match() and ladder_phase in [RocoEdgeLadderPhase.IDLE, RocoEdgeLadderPhase.READY, RocoEdgeLadderPhase.FAULTED],
+		ladder_phase == RocoEdgeLadderPhase.MATCHING,
+		ladder_phase in [RocoEdgeLadderPhase.MATCHING, RocoEdgeLadderPhase.CANCELLING]
 	)
 	var account := RocoEdgeOfficialShellSnapshot.AccountView.new(
 		display_name,
@@ -1335,7 +1461,7 @@ func _snapshot() -> RocoEdgeOfficialShellSnapshot:
 	var status := ""
 	if _page == RocoEdgeOfficialShellSnapshot.Page.SERVERS and _host.account_server_directory_pending():
 		status = "正在读取服务器目录…"
-	elif _page == RocoEdgeOfficialShellSnapshot.Page.LADDER and ladder_phase == RocoEdgeLadderClient.Phase.QUERYING:
+	elif _page == RocoEdgeOfficialShellSnapshot.Page.LADDER and ladder_phase == RocoEdgeLadderPhase.QUERYING:
 		status = "正在读取天梯信息…"
 	elif _page != RocoEdgeOfficialShellSnapshot.Page.LADDER:
 		status = _host.account_last_error()
@@ -1441,7 +1567,11 @@ func _on_action(binding: String) -> void:
 		"Pets": bag_requested.emit()
 		"Storage": storage_requested.emit()
 		"Back": _page = RocoEdgeOfficialShellSnapshot.Page.HOME; _render()
-		"System": _view.system_panel.open()
+		"System":
+			var system := ensure_system_panel()
+			if system != null:
+				_system_panel_opened = true
+				system.open()
 		"SpiritBook": _open_spirit_book()
 		"Mail": _open_window(WindowKind.Kind.MAIL)
 		"Shop": _open_window(WindowKind.Kind.SHOP)
@@ -1569,7 +1699,7 @@ func _on_command_failed(_id: int, operation: int, error: RocoEdgeRuntimeError) -
 
 
 func session_notice_blocks_input() -> bool:
-	return _view.session_notice.visible
+	return _view.session_notice.is_visible_in_tree()
 func _on_ladder_changed() -> void: _render()
 func _on_account_state_changed() -> void:
 	if _host != null and not _host.account_session_online():
@@ -1580,9 +1710,148 @@ func _on_account_state_changed() -> void:
 		_server.reset_for_identity_change()
 		_ladder.reset_for_identity_change()
 		_free_pvp.reset_for_identity_change()
-		_view.ladder_panels.reset_presentation()
-		_view.series_panels.reset_presentation()
+		if _view.ladder_panels != null:
+			_view.ladder_panels.reset_presentation()
+		if _view.series_panels != null:
+			_view.series_panels.reset_presentation()
 	_render()
+
+
+func _current_ladder_panels() -> RocoEdgeOfficialLadderPanels:
+	return _view.ladder_panels
+
+
+func ensure_ladder_panels() -> RocoEdgeOfficialLadderPanels:
+	if _view.ladder_panels != null:
+		return _view.ladder_panels
+	if _view.ladder_panels_slot == null:
+		return null
+	var mounted := _view.ladder_panels_slot.ensure_mounted(_prepare_page) as RocoEdgeOfficialLadderPanels
+	if mounted == null:
+		return null
+	_view.ladder_panels = mounted
+	mounted.match_retry_requested.connect(func() -> void: _on_action("Match"))
+	mounted.recording_requested.connect(recording_requested.emit)
+	mounted.history_retry_requested.connect(_ladder.retry_history)
+	_bind_ladder_panels(mounted)
+	lazy_view_mounted.emit(mounted)
+	return mounted
+
+
+func _bind_ladder_panels(panels: RocoEdgeOfficialLadderPanels) -> void:
+	_ladder_panels_binding.disconnect_all()
+	panels.bind_assets(_host)
+	panels.bind_copy_client(_ladder_client)
+	if _catalog != null:
+		panels.set_catalog(_catalog)
+	panels.bind_snapshot_provider(Callable(self, "_panels_snapshot"))
+	_ladder_panels_binding.connect_to(panels, &"task_give_up_requested", _ladder.task_give_up)
+	_ladder_panels_binding.connect_to(panels, &"exchange_requested", _ladder.exchange)
+	_ladder_panels_binding.connect_to(panels, &"score_exchange_query_requested", _ladder.score_exchange_query)
+	_ladder_panels_binding.connect_to(panels, &"score_exchange_requested", _ladder.score_exchange)
+	_ladder_panels_binding.connect_to(panels, &"season_reward_claim_requested", _ladder.claim_season_reward)
+	if _ladder_client != null:
+		_ladder_panels_binding.connect_to(_ladder_client, &"exchange_refreshed", panels.exchange_refresh_completed)
+		_ladder_panels_binding.connect_to(_ladder_client, &"score_preview_ready", panels.show_score_preview)
+		_ladder_panels_binding.connect_to(_ladder_client, &"season_reward_claimed", _ladder.season_reward_claimed)
+
+
+func _reclaim_ladder_panels() -> void:
+	_ladder_panels_binding.disconnect_all()
+	var mounted := _view.ladder_panels
+	if mounted == null:
+		return
+	mounted.close()
+	mounted.bind_assets(null)
+	mounted.bind_copy_client(null)
+	_view.ladder_panels = null
+	lazy_view_unmounting.emit(mounted)
+	if _view.ladder_panels_slot != null:
+		_view.ladder_panels_slot.unmount()
+
+
+func ensure_system_panel() -> RocoEdgeOfficialSystemPanel:
+	if _view.system_panel != null:
+		return _view.system_panel
+	if _view.system_panel_slot == null:
+		return null
+	var mounted := _view.system_panel_slot.ensure_mounted(_prepare_page) as RocoEdgeOfficialSystemPanel
+	if mounted == null:
+		return null
+	_view.system_panel = mounted
+	if _host != null and _host.has_method("system_snapshot"):
+		mounted.bind(_host)
+	_system_panel_binding.disconnect_all()
+	_system_panel_binding.connect_to(mounted, &"link_requested", _open_system_link)
+	_system_panel_binding.connect_to(mounted, &"closed", _on_system_panel_closed)
+	lazy_view_mounted.emit(mounted)
+	return mounted
+
+
+func _on_system_panel_closed() -> void:
+	if not _system_panel_opened:
+		return
+	_system_panel_opened = false
+	call_deferred("_reclaim_system_panel_if_hidden")
+
+
+func _reclaim_system_panel_if_hidden() -> void:
+	if _view.system_panel != null and not _view.system_panel.visible:
+		_reclaim_system_panel()
+
+
+func _reclaim_system_panel() -> void:
+	_system_panel_opened = false
+	_system_panel_binding.disconnect_all()
+	var mounted := _view.system_panel
+	if mounted == null:
+		return
+	mounted.bind(null)
+	mounted.reset_presentation()
+	_view.system_panel = null
+	lazy_view_unmounting.emit(mounted)
+	if _view.system_panel_slot != null:
+		_view.system_panel_slot.unmount()
+
+
+func _ensure_series_panels() -> RocoEdgeOfficialSeriesPanels:
+	if _view.series_panels != null:
+		return _view.series_panels
+	if _view.series_panels_slot == null:
+		return null
+	var mounted := _view.series_panels_slot.ensure_mounted() as RocoEdgeOfficialSeriesPanels
+	if mounted == null:
+		return null
+	_view.series_panels = mounted
+	mounted.set_deferred_images(_deferred_ui)
+	mounted.set_warmup_suspended(_warmup_suspended)
+	mounted.visible = false
+	mounted.back_requested.connect(func() -> void: _page = RocoEdgeOfficialShellSnapshot.Page.VERSUS; _render())
+	mounted.bag_requested.connect(bag_requested.emit)
+	mounted.recording_requested.connect(recording_requested.emit)
+	mounted.alert_requested.connect(func(title: String, msg: String) -> void: _view.session_notice.open_message(title, msg))
+	if _catalog != null:
+		mounted.set_catalog(_catalog)
+	var native_host := _host as RocoEdgeRuntimeHost
+	if _series_port == null and native_host != null:
+		_series_port = RocoEdgeSeriesHostAdapter.new(native_host)
+	mounted.bind(_series_port)
+	lazy_view_mounted.emit(mounted)
+	return mounted
+
+
+func _reclaim_series_panels() -> void:
+	var mounted := _view.series_panels
+	if mounted == null:
+		return
+	mounted.close(true)
+	mounted.bind(null)
+	mounted.set_deferred_images(null)
+	_view.series_panels = null
+	_series_port = null
+	lazy_view_unmounting.emit(mounted)
+	if _view.series_panels_slot != null:
+		_view.series_panels_slot.unmount()
 
 func _open_free_pvp() -> void:
 	_page = RocoEdgeOfficialShellSnapshot.Page.FREE_PVP

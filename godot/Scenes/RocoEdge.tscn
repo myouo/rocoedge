@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://Scenes/ToolNotification.tscn" id="tool_notification"]
+[ext_resource type="PackedScene" path="res://Scenes/FpsOverlay.tscn" id="fps_overlay"]
 [ext_resource type="Script" path="res://Scripts/rocoedge_root.gd" id="1_xkejv"]
 [ext_resource type="PackedScene" path="res://Scenes/RuntimeLogPanel.tscn" id="runtime_logs"]
 [ext_resource type="PackedScene" path="res://Scenes/CombatClient.tscn" id="combat_client"]
@@ -11,7 +12,9 @@
 [ext_resource type="PackedScene" path="res://Scenes/ControlBindings.tscn" id="control_bindings"]
 [ext_resource type="PackedScene" path="res://Scenes/SessionDisconnectDialog.tscn" id="session_disconnect"]
 [ext_resource type="PackedScene" path="res://Scenes/SessionNavigationDialog.tscn" id="session_navigation"]
+[ext_resource type="PackedScene" path="res://Scenes/IdleProtectionDialog.tscn" id="idle_protection"]
 [ext_resource type="PackedScene" path="res://Scenes/StartupDeclaration.tscn" id="startup_declaration"]
+[ext_resource type="PackedScene" path="res://Scenes/Bc7MigrationModal.tscn" id="bc7_migration_modal"]
 [ext_resource type="PackedScene" path="res://Scenes/TextContextMenu.tscn" id="text_context_menu"]
 [ext_resource type="Script" path="res://Scripts/Settings/desktop_workspace.gd" id="desktop_workspace"]
 
@@ -22,6 +25,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+oversampling_with_scale = 2
 script = ExtResource("1_xkejv")
 
 [node name="ControlBindings" parent="." instance=ExtResource("control_bindings")]
@@ -61,6 +65,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+oversampling_with_scale = 2
 script = ExtResource("view_slot")
 scene_path = "res://Scenes/DesktopCombatInspector.tscn"
 mounted_name = "DesktopCombatInspector"
@@ -77,6 +82,7 @@ desktop_surface_path = NodePath("../DesktopSurface")
 [node name="OfficialShellView" parent="Screens" instance=ExtResource("official_shell")]
 unique_name_in_owner = true
 z_index = 20
+oversampling_with_scale = 1
 
 [node name="OfficialBattleSlot" type="Control" parent="Screens"]
 unique_name_in_owner = true
@@ -89,6 +95,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+oversampling_with_scale = 1
 script = ExtResource("view_slot")
 scene_path = "res://Scenes/OfficialBattle.tscn"
 mounted_name = "OfficialBattleView"
@@ -104,6 +111,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+oversampling_with_scale = 1
 script = ExtResource("view_slot")
 scene_path = "res://Scenes/OfficialBag.tscn"
 mounted_name = "OfficialBagView"
@@ -119,6 +127,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+oversampling_with_scale = 1
 script = ExtResource("view_slot")
 scene_path = "res://Scenes/OfficialStorage.tscn"
 mounted_name = "OfficialStorageView"
@@ -146,7 +155,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 
 [node name="RuntimeLogOverlay" type="CanvasLayer" parent="Overlays"]
-layer = 100
+layer = 70
 
 [node name="RuntimeLogPanel" parent="Overlays/RuntimeLogOverlay" instance=ExtResource("runtime_logs")]
 unique_name_in_owner = true
@@ -168,6 +177,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+oversampling_with_scale = 2
 script = ExtResource("view_slot")
 scene_path = "res://Scenes/QuickActions.tscn"
 mounted_name = "QuickActions"
@@ -177,8 +187,13 @@ layer = 110
 
 [node name="SessionNavigationDialog" parent="Overlays/SessionNavigationOverlay" instance=ExtResource("session_navigation")]
 
+[node name="IdleProtectionOverlay" type="CanvasLayer" parent="Overlays"]
+layer = 115
+
+[node name="IdleProtectionDialog" parent="Overlays/IdleProtectionOverlay" instance=ExtResource("idle_protection")]
+
 [node name="SessionDisconnectOverlay" type="CanvasLayer" parent="Overlays"]
-layer = 120
+layer = 60
 
 [node name="SessionDisconnectDialog" parent="Overlays/SessionDisconnectOverlay" instance=ExtResource("session_disconnect")]
 content_bounds_path = NodePath("../../../Screens")
@@ -192,6 +207,11 @@ clip_contents = true
 layer = 200
 
 [node name="StartupDeclaration" parent="Overlays/StartupDeclarationOverlay" instance=ExtResource("startup_declaration")]
+
+[node name="Bc7MigrationOverlay" type="CanvasLayer" parent="Overlays"]
+layer = 195
+
+[node name="Bc7MigrationModal" parent="Overlays/Bc7MigrationOverlay" instance=ExtResource("bc7_migration_modal")]
 
 [node name="Runtime" type="Node" parent="." unique_id=461986765]
 
@@ -217,11 +237,17 @@ visible = false
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
+oversampling_with_scale = 1
 script = ExtResource("view_slot")
 scene_path = "res://Scenes/GameRuntime.tscn"
 mounted_name = "GameRuntime"
 
 [node name="TextContextMenu" parent="." instance=ExtResource("text_context_menu")]
+
+[node name="FpsOverlayLayer" type="CanvasLayer" parent="Overlays"]
+layer = 205
+
+[node name="FpsOverlay" parent="Overlays/FpsOverlayLayer" instance=ExtResource("fps_overlay")]
 
 [node name="ToolNotificationOverlay" type="CanvasLayer" parent="Overlays"]
 layer = 210

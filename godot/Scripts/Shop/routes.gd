@@ -3,8 +3,8 @@ class_name RocoEdgeShopRoutes
 
 
 ## The 钻石商城 route table and every node-free rule: the category column, the four sub-bars,
-## which card family a shelf draws in, and the limit, sold-out and icon decisions. The window
-## holds the one state; nothing here reads or writes a node.
+## which card family a shelf draws in, and the limit and sold-out decisions. The window holds
+## the one state; nothing here reads or writes a node.
 ##
 ## The seven first-level entries, top to bottom: 特别精选、宠物外观、宠物获得、宠物培养、
 ## 服饰装扮、家园农场、其他. A `const` cannot hold records and process-lifetime state would
@@ -30,13 +30,6 @@ static func bars() -> Array[RocoEdgeCatalogBar]:
 		RocoEdgeCatalogBar.new("BarAvatar", 2, [9, 3, 0, 1, 5, 6, 7]),
 		RocoEdgeCatalogBar.new("BarLuxury", 3, [3, 0, 4, 1]),
 	]
-
-## The icon loaders, numbered as the host's `shop_icon_*`.
-const ICON_SPIRIT_IDOL := 0
-const ICON_ITEM := 1
-const ICON_EQUIPMENT := 2
-const ICON_FURNITURE := 3
-const ICON_DAZZLE_DRESS := 4
 
 ## Which leg a press on 购买 takes. A 礼包 opens its own question; a skin and a spirit share
 ## the quantity dialog.
@@ -164,7 +157,7 @@ static func sold_out(kind: int, tag: int, gift: RocoEdgeCatalogGiftCard) -> bool
 ## clock, and this follows it.
 static func bay_time_line(card: RocoEdgeCatalogCard, family: String, now: int) -> String:
 	var shown := card.presentation()
-	if shown.hot != 2:
+	if not shown.limited_time:
 		return ""
 	return RocoEdgeCatalogLines.span_line(shown.end, now)
 
@@ -194,21 +187,3 @@ static func random_pages(names: int, per_page: int) -> int:
 static func chosen_totals(parts: Array[RocoEdgeCatalogItemCard],
 		chosen: Dictionary[int, bool]) -> RocoEdgeCatalogTotals.PartsTotals:
 	return RocoEdgeCatalogTotals.chosen_items(parts, chosen)
-
-
-static func icon_key(icon_kind: int, icon_id: int) -> RocoEdgeResourceKey:
-	match icon_kind:
-		ICON_SPIRIT_IDOL:
-			return RocoEdgeResourceKey.spirit_icon(icon_id)
-		ICON_ITEM:
-			return RocoEdgeResourceKey.item_icon(icon_id)
-		ICON_EQUIPMENT:
-			return RocoEdgeResourceKey.equipment_icon(icon_id)
-		ICON_FURNITURE:
-			return RocoEdgeResourceKey.furniture_icon(icon_id)
-		ICON_DAZZLE_DRESS:
-			# `DiamondShopItemIcon.as` sends itemType 6 through the same `ItemIcon` as 2 and 7.
-			# That loader resolves a 炫装 id under `DAZZLE_DRESS_RES_ROOT`, and so does the item
-			# image builder behind `item_icon` for an item-table entry of type 10.
-			return RocoEdgeResourceKey.item_icon(icon_id)
-	return null

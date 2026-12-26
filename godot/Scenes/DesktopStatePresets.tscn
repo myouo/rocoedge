@@ -250,6 +250,7 @@ offset_left = 0
 offset_top = 0
 offset_right = 520
 offset_bottom = 248
+oversampling_with_scale = 2
 theme = ExtResource("theme")
 theme_type_variation = &"EditorFrame"
 mouse_filter = 0

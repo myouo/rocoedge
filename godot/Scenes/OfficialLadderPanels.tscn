@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3]
+[gd_scene load_steps=77 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Ladder/official_ladder_panels.gd" id="panel"]
 [ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
@@ -9,7 +9,18 @@
 [ext_resource type="Theme" path="res://Themes/GamePanels.tres" id="history_controls"]
 [ext_resource type="Texture2D" path="res://Assets/Official/Shop/button.png" id="history_button_gold"]
 [ext_resource type="Texture2D" path="res://Assets/Official/Shop/button-over.png" id="history_button_over"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Ladder/ladder-panels-0.png" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/4fd8451678a0607f21388640b186b2e73c82a362bf2fcdee26b1ff9bfd41edae.tres" id="atlas_0"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/22a6f86321a6b9a6d1b859e443a42cac0fd0e2ca3dcae133c02b856b14d5c843.tres" id="texture_12"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/bed62457852bc4d2bd0249804b9aef3bb3e60f2749e84026775e0ed15f8ca449.tres" id="texture_13"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/cb412cdfbbc4751e221d101ac818d7f9d464f2ff7a9a395421cee41e25930ca8.tres" id="texture_14"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b9016cb824dfde01fa84efcef6886ba918651f65cc00f05f041b30259b538147.tres" id="texture_15"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/04c9e513ab60e62d9c8d770f526a2920960b305302bf709927722c7ae05e6433.tres" id="texture_16"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/013cd6cadd87fa72b63b28a09ef94ae48280ea0181b86128e6055240a83b98b6.tres" id="texture_17"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/81a7ae8920391f72b6c67eb3b64dd4d6ada92455c55ee1973d8486667e40f006.tres" id="texture_18"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/2734a27afa714084bd1071ddd2a82e97be092bf4c5c339da66d6c30421b0a4cf.tres" id="texture_19"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/82f4f386d7ea55a6b894882e7620d0005a2431e45faa73526eda0cfe9c9b0111.tres" id="texture_20"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/49c3e9ea2e0cda45421fdd6101b0009ed07897ed0a6c4e9e4227fa0acd11f21a.tres" id="texture_21"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/eed6bb96b7ccb48ebe8904bc12192e4a65a5382d6e97197313b492e621a4efe9.tres" id="texture_22"]
 
 [ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
 
@@ -66,196 +77,301 @@ modulate_color = Color(1.1,1.05,1,1)
 draw_center = true
 
 [sub_resource type="AtlasTexture" id="frame_0"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(2, 2, 1565, 894)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_1"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(2, 2873, 149, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_2"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1339, 1665, 511, 190)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_3"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(2, 2443, 77, 78)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_4"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(2, 2933, 1284, 42)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_5"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(251, 2873, 1268, 48)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_6"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(2, 2669, 1284, 64)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_7"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(219, 2873, 28, 50)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_8"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(2, 1903, 511, 190)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_9"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(2, 2737, 1284, 64)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_10"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(2, 2348, 1284, 91)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_11"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(2, 2601, 1284, 64)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame_12"]
+resource_local_to_scene = true
+atlas = ExtResource("texture_12")
+region = Rect2(0, 0, 1317, 864)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_13"]
+resource_local_to_scene = true
+atlas = ExtResource("texture_13")
+region = Rect2(6, 6, 412, 108)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_14"]
+resource_local_to_scene = true
+atlas = ExtResource("texture_14")
+region = Rect2(1, 1, 92, 92)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_15"]
+resource_local_to_scene = true
+atlas = ExtResource("texture_15")
+region = Rect2(0, 0, 319, 214)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_16"]
+resource_local_to_scene = true
+atlas = ExtResource("texture_16")
+region = Rect2(4, 1, 266, 90)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_17"]
+resource_local_to_scene = true
+atlas = ExtResource("texture_17")
+region = Rect2(0, 0, 249, 155)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_18"]
+resource_local_to_scene = true
+atlas = ExtResource("texture_18")
+region = Rect2(0, 0, 255, 170)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_19"]
+resource_local_to_scene = true
+atlas = ExtResource("texture_19")
+region = Rect2(0, 0, 249, 186)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_20"]
+resource_local_to_scene = true
+atlas = ExtResource("texture_20")
+region = Rect2(0, 0, 259, 201)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_21"]
+resource_local_to_scene = true
+atlas = ExtResource("texture_21")
+region = Rect2(0, 0, 256, 206)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_22"]
+resource_local_to_scene = true
+atlas = ExtResource("texture_22")
+region = Rect2(0, 0, 130, 132)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame_23"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(2, 900, 1228, 761)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_13"]
+[sub_resource type="AtlasTexture" id="frame_24"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1234, 900, 8, 453)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_14"]
+[sub_resource type="AtlasTexture" id="frame_25"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1780, 2242, 32, 96)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_15"]
+[sub_resource type="AtlasTexture" id="frame_26"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(517, 1903, 499, 190)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_16"]
+[sub_resource type="AtlasTexture" id="frame_27"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(2, 2242, 1406, 102)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_17"]
+[sub_resource type="AtlasTexture" id="frame_28"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1593, 2348, 438, 79)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_18"]
+[sub_resource type="AtlasTexture" id="frame_29"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1395, 2348, 88, 88)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_19"]
+[sub_resource type="AtlasTexture" id="frame_30"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1751, 2805, 47, 60)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_20"]
+[sub_resource type="AtlasTexture" id="frame_31"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1495, 2933, 236, 41)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_21"]
+[sub_resource type="AtlasTexture" id="frame_32"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(83, 2443, 925, 77)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_22"]
+[sub_resource type="AtlasTexture" id="frame_33"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(2, 2805, 984, 64)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_23"]
+[sub_resource type="AtlasTexture" id="frame_34"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(155, 2873, 60, 50)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_24"]
+[sub_resource type="AtlasTexture" id="frame_35"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1691, 2805, 56, 61)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_25"]
+[sub_resource type="AtlasTexture" id="frame_36"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1020, 1903, 511, 188)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_26"]
+[sub_resource type="AtlasTexture" id="frame_37"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1432, 2443, 206, 76)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_27"]
+[sub_resource type="AtlasTexture" id="frame_38"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1642, 2443, 206, 76)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_28"]
+[sub_resource type="AtlasTexture" id="frame_39"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1802, 2805, 151, 56)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_29"]
+[sub_resource type="AtlasTexture" id="frame_40"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1246, 900, 198, 450)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_30"]
+[sub_resource type="AtlasTexture" id="frame_41"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1334, 2805, 175, 62)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_31"]
+[sub_resource type="AtlasTexture" id="frame_42"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1513, 2805, 174, 62)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_32"]
+[sub_resource type="AtlasTexture" id="frame_43"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(593, 2525, 212, 70)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_33"]
+[sub_resource type="AtlasTexture" id="frame_44"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(376, 2525, 213, 70)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_34"]
+[sub_resource type="AtlasTexture" id="frame_45"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(823, 1665, 211, 209)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_35"]
+[sub_resource type="AtlasTexture" id="frame_46"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(602, 1665, 217, 216)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_36"]
+[sub_resource type="AtlasTexture" id="frame_47"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1290, 2933, 201, 42)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_37"]
+[sub_resource type="AtlasTexture" id="frame_48"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1222, 2443, 206, 77)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="frame_38"]
+[sub_resource type="AtlasTexture" id="frame_49"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas_0")
 region = Rect2(1012, 2443, 206, 77)
 filter_clip = true
@@ -297,6 +413,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 18
 metadata/source_name = "img_bg"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btn_rule_6" type="TextureButton" parent="RankPage"]
 layout_mode = 0
@@ -314,6 +431,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 6
 metadata/source_name = "btn_rule"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="RankPage/LadderPopup_btn_rule_6"]
 layout_mode = 0
@@ -333,6 +451,7 @@ texture = SubResource("frame_1")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_seasonRank_19" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -346,6 +465,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 19
 metadata/source_name = "img_seasonRank"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btn_close_7" type="TextureButton" parent="RankPage"]
 layout_mode = 0
@@ -363,6 +483,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 7
 metadata/source_name = "btn_close"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="RankPage/LadderPopup_btn_close_7"]
 layout_mode = 0
@@ -382,6 +503,7 @@ texture = SubResource("frame_3")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_rankBlue1_20" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -395,6 +517,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 20
 metadata/source_name = "img_rankBlue1"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_rankBlue2_21" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -408,6 +531,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 21
 metadata/source_name = "img_rankBlue2"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_rankBlue3_22" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -421,6 +545,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 22
 metadata/source_name = "img_rankBlue3"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_rankBlue4_23" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -434,6 +559,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 23
 metadata/source_name = "img_rankBlue4"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_rankBlue5_24" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -447,6 +573,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 24
 metadata/source_name = "img_rankBlue5"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_rankBlue6_25" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -460,6 +587,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 25
 metadata/source_name = "img_rankBlue6"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_rankBlue7_26" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -473,6 +601,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 26
 metadata/source_name = "img_rankBlue7"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_rankBlue8_27" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -486,6 +615,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 27
 metadata/source_name = "img_rankBlue8"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_rankBlue9_28" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -499,6 +629,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 28
 metadata/source_name = "img_rankBlue9"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_rankBlue10_29" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -512,6 +643,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 29
 metadata/source_name = "img_rankBlue10"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_rankBlue11_30" type="TextureRect" parent="RankPage"]
 layout_mode = 0
@@ -525,6 +657,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 30
 metadata/source_name = "img_rankBlue11"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RankPage_Text_8" type="Label" parent="RankPage"]
 layout_mode = 0
@@ -663,6 +796,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 31
 metadata/source_name = "img_rankSign"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RankPage_Text_13" type="Label" parent="RankPage"]
 layout_mode = 0
@@ -1861,6 +1995,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 38
 metadata/source_name = "img_bg"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnShowIntroduce_4" type="TextureButton" parent="RewardPage"]
 layout_mode = 0
@@ -1878,6 +2013,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 4
 metadata/source_name = "btnShowIntroduce"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="RewardPage/LadderPopup_btnShowIntroduce_4"]
 layout_mode = 0
@@ -1897,6 +2033,7 @@ texture = SubResource("frame_1")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnClose_5" type="TextureButton" parent="RewardPage"]
 layout_mode = 0
@@ -1914,6 +2051,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 5
 metadata/source_name = "btnClose"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="RewardPage/LadderPopup_btnClose_5"]
 layout_mode = 0
@@ -1933,6 +2071,7 @@ texture = SubResource("frame_3")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_seasonreward_39" type="TextureRect" parent="RewardPage"]
 layout_mode = 0
@@ -1946,6 +2085,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 39
 metadata/source_name = "img_seasonreward"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_seasonBlue1_40" type="TextureRect" parent="RewardPage"]
 layout_mode = 0
@@ -1959,6 +2099,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 40
 metadata/source_name = "img_seasonBlue1"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_seasonBlue2_41" type="TextureRect" parent="RewardPage"]
 layout_mode = 0
@@ -1972,6 +2113,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 41
 metadata/source_name = "img_seasonBlue2"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_seasonBlue3_42" type="TextureRect" parent="RewardPage"]
 layout_mode = 0
@@ -1985,6 +2127,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 42
 metadata/source_name = "img_seasonBlue3"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_seasonBlue4_43" type="TextureRect" parent="RewardPage"]
 layout_mode = 0
@@ -1998,6 +2141,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 43
 metadata/source_name = "img_seasonBlue4"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_seasonBlue5_44" type="TextureRect" parent="RewardPage"]
 layout_mode = 0
@@ -2011,6 +2155,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 44
 metadata/source_name = "img_seasonBlue5"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_seasonBlue6_45" type="TextureRect" parent="RewardPage"]
 layout_mode = 0
@@ -2024,6 +2169,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 45
 metadata/source_name = "img_seasonBlue6"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RewardPage_Text_6" type="Label" parent="RewardPage"]
 layout_mode = 0
@@ -2841,6 +2987,660 @@ theme_override_colors/font_outline_color = Color(0.07, 0.15, 0.37, 1)
 mouse_filter = 2
 z_index = 20
 
+[node name="SeasonRewardPage" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 1600
+offset_bottom = 900
+mouse_filter = 2
+visible = false
+
+[node name="LadderPopup_img_bg_17" type="TextureRect" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 141.5
+offset_top = 18
+offset_right = 1458.5
+offset_bottom = 882
+texture = SubResource("frame_12")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_index = 17
+metadata/source_name = "img_bg"
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LadderPopup_img_title_18" type="TextureRect" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 591.594
+offset_top = 36.953
+offset_right = 1003.59
+offset_bottom = 144.953
+texture = SubResource("frame_13")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_index = 18
+metadata/source_name = "img_title"
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LadderPopup_btnClose_4" type="TextureButton" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 1364.79
+offset_top = 129.964
+offset_right = 1456.79
+offset_bottom = 221.964
+texture_normal = SubResource("frame_14")
+texture_disabled = SubResource("frame_14")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 1.2
+press_duration = 0.1
+hit_uses_full_rect = true
+metadata/source_index = 4
+metadata/source_name = "btnClose"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
+
+[node name="ButtonContent" type="Control" parent="SeasonRewardPage/LadderPopup_btnClose_4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 92
+offset_bottom = 92
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="SeasonRewardPage/LadderPopup_btnClose_4/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 92
+offset_bottom = 92
+texture = SubResource("frame_14")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LadderPopup_img_icon_19" type="TextureRect" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 810.708
+offset_top = 159.387
+offset_right = 1129.71
+offset_bottom = 373.387
+texture = SubResource("frame_15")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/source_index = 19
+metadata/source_name = "img_icon"
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="SeasonRewardPage_Text_6" type="Label" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 357
+offset_top = 523.87
+offset_right = 387
+offset_bottom = 613.87
+text = "天梯赛"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+script = ExtResource("ladder_label")
+source_font_size = 26
+source_line_height = 29
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/UIResSeasonReward_1600"
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0.101961, 0.113725, 0.388235, 1)
+clip_text = true
+mouse_filter = 2
+metadata/source_index = 6
+metadata/source_name = "label1"
+
+[node name="LadderPopup_btnGet_8" type="TextureButton" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 667
+offset_top = 796.757
+offset_right = 933
+offset_bottom = 886.757
+texture_normal = SubResource("frame_16")
+texture_disabled = SubResource("frame_16")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("button")
+press_scale = 1.2
+press_duration = 0.1
+hit_uses_full_rect = true
+metadata/source_index = 8
+metadata/source_name = "btnGet"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
+
+[node name="ButtonContent" type="Control" parent="SeasonRewardPage/LadderPopup_btnGet_8"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 266
+offset_bottom = 90
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="SeasonRewardPage/LadderPopup_btnGet_8/ButtonContent"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 266
+offset_bottom = 90
+texture = SubResource("frame_16")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="SeasonRewardMessage" type="RichTextLabel" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 320.175
+offset_top = 374.932
+offset_right = 1290.17
+offset_bottom = 478.932
+bbcode_enabled = true
+text = ""
+theme_override_fonts/normal_font = ExtResource("font")
+theme_override_font_sizes/normal_font_size = 25
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_constants/line_separation = 2
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0.102, 0.114, 0.388, 1)
+autowrap_mode = 3
+mouse_filter = 2
+metadata/source_index = 20
+metadata/source_name = "txtMsg"
+
+[node name="SeasonRewardPeakLabel" type="Label" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 357
+offset_top = 666.837
+offset_right = 387
+offset_bottom = 786.837
+text = "巅峰赛"
+horizontal_alignment = 0
+vertical_alignment = 0
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.827451, 0.960784, 0.956863, 1)
+script = ExtResource("ladder_label")
+source_font_size = 28
+source_line_height = 34
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "ui/UIResSeasonReward_1600"
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0.101961, 0.113725, 0.388235, 1)
+clip_text = true
+mouse_filter = 2
+visible = false
+metadata/source_index = 7
+metadata/source_name = "txtDf"
+
+[node name="SeasonRewardBadge1" type="TextureRect" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 473.226
+offset_top = 188.608
+offset_right = 722.226
+offset_bottom = 343.608
+texture = SubResource("frame_17")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="SeasonRewardBadge2" type="TextureRect" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 470.226
+offset_top = 181.108
+offset_right = 725.226
+offset_bottom = 351.108
+texture = SubResource("frame_18")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="SeasonRewardBadge3" type="TextureRect" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 473.226
+offset_top = 173.108
+offset_right = 722.226
+offset_bottom = 359.108
+texture = SubResource("frame_19")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="SeasonRewardBadge4" type="TextureRect" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 468.226
+offset_top = 165.608
+offset_right = 727.226
+offset_bottom = 366.608
+texture = SubResource("frame_20")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="SeasonRewardBadge5" type="TextureRect" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 469.726
+offset_top = 163.108
+offset_right = 725.726
+offset_bottom = 369.108
+texture = SubResource("frame_21")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="SeasonRewardNormal0" type="Control" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 432.483
+offset_top = 518.688
+offset_right = 532.483
+offset_bottom = 618.688
+visible = false
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="Border" type="TextureRect" parent="SeasonRewardPage/SeasonRewardNormal0"]
+layout_mode = 0
+offset_left = -15
+offset_top = -16
+offset_right = 115
+offset_bottom = 116
+texture = SubResource("frame_22")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="SeasonRewardPage/SeasonRewardNormal0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 100
+offset_bottom = 100
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Count" type="Label" parent="SeasonRewardPage/SeasonRewardNormal0"]
+layout_mode = 0
+offset_left = 4.216
+offset_top = 77.787
+offset_right = 104.216
+offset_bottom = 107.787
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6, 0.2, 0, 1)
+script = ExtResource("ladder_label")
+source_font_size = 30
+source_line_height = 30
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "item/RewardItem_1600"
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="SeasonRewardNormal1" type="Control" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 606.198
+offset_top = 518.688
+offset_right = 706.198
+offset_bottom = 618.688
+visible = false
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="Border" type="TextureRect" parent="SeasonRewardPage/SeasonRewardNormal1"]
+layout_mode = 0
+offset_left = -15
+offset_top = -16
+offset_right = 115
+offset_bottom = 116
+texture = SubResource("frame_22")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="SeasonRewardPage/SeasonRewardNormal1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 100
+offset_bottom = 100
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Count" type="Label" parent="SeasonRewardPage/SeasonRewardNormal1"]
+layout_mode = 0
+offset_left = 4.216
+offset_top = 77.787
+offset_right = 104.216
+offset_bottom = 107.787
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6, 0.2, 0, 1)
+script = ExtResource("ladder_label")
+source_font_size = 30
+source_line_height = 30
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "item/RewardItem_1600"
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="SeasonRewardNormal2" type="Control" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 779.913
+offset_top = 518.688
+offset_right = 879.913
+offset_bottom = 618.688
+visible = false
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="Border" type="TextureRect" parent="SeasonRewardPage/SeasonRewardNormal2"]
+layout_mode = 0
+offset_left = -15
+offset_top = -16
+offset_right = 115
+offset_bottom = 116
+texture = SubResource("frame_22")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="SeasonRewardPage/SeasonRewardNormal2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 100
+offset_bottom = 100
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Count" type="Label" parent="SeasonRewardPage/SeasonRewardNormal2"]
+layout_mode = 0
+offset_left = 4.216
+offset_top = 77.787
+offset_right = 104.216
+offset_bottom = 107.787
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6, 0.2, 0, 1)
+script = ExtResource("ladder_label")
+source_font_size = 30
+source_line_height = 30
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "item/RewardItem_1600"
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="SeasonRewardNormal3" type="Control" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 953.628
+offset_top = 518.688
+offset_right = 1053.63
+offset_bottom = 618.688
+visible = false
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="Border" type="TextureRect" parent="SeasonRewardPage/SeasonRewardNormal3"]
+layout_mode = 0
+offset_left = -15
+offset_top = -16
+offset_right = 115
+offset_bottom = 116
+texture = SubResource("frame_22")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="SeasonRewardPage/SeasonRewardNormal3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 100
+offset_bottom = 100
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Count" type="Label" parent="SeasonRewardPage/SeasonRewardNormal3"]
+layout_mode = 0
+offset_left = 4.216
+offset_top = 77.787
+offset_right = 104.216
+offset_bottom = 107.787
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6, 0.2, 0, 1)
+script = ExtResource("ladder_label")
+source_font_size = 30
+source_line_height = 30
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "item/RewardItem_1600"
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="SeasonRewardNormal4" type="Control" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 1127.34
+offset_top = 518.688
+offset_right = 1227.34
+offset_bottom = 618.688
+visible = false
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="Border" type="TextureRect" parent="SeasonRewardPage/SeasonRewardNormal4"]
+layout_mode = 0
+offset_left = -15
+offset_top = -16
+offset_right = 115
+offset_bottom = 116
+texture = SubResource("frame_22")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="SeasonRewardPage/SeasonRewardNormal4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 100
+offset_bottom = 100
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Count" type="Label" parent="SeasonRewardPage/SeasonRewardNormal4"]
+layout_mode = 0
+offset_left = 4.216
+offset_top = 77.787
+offset_right = 104.216
+offset_bottom = 107.787
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6, 0.2, 0, 1)
+script = ExtResource("ladder_label")
+source_font_size = 30
+source_line_height = 30
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "item/RewardItem_1600"
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="SeasonRewardPeak0" type="Control" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 432.483
+offset_top = 667.244
+offset_right = 532.483
+offset_bottom = 767.244
+visible = false
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="Border" type="TextureRect" parent="SeasonRewardPage/SeasonRewardPeak0"]
+layout_mode = 0
+offset_left = -15
+offset_top = -16
+offset_right = 115
+offset_bottom = 116
+texture = SubResource("frame_22")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="SeasonRewardPage/SeasonRewardPeak0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 100
+offset_bottom = 100
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Count" type="Label" parent="SeasonRewardPage/SeasonRewardPeak0"]
+layout_mode = 0
+offset_left = 4.216
+offset_top = 77.787
+offset_right = 104.216
+offset_bottom = 107.787
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6, 0.2, 0, 1)
+script = ExtResource("ladder_label")
+source_font_size = 30
+source_line_height = 30
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "item/RewardItem_1600"
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
+[node name="SeasonRewardPeak1" type="Control" parent="SeasonRewardPage"]
+layout_mode = 0
+offset_left = 606.198
+offset_top = 667.244
+offset_right = 706.198
+offset_bottom = 767.244
+visible = false
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+
+[node name="Border" type="TextureRect" parent="SeasonRewardPage/SeasonRewardPeak1"]
+layout_mode = 0
+offset_left = -15
+offset_top = -16
+offset_right = 115
+offset_bottom = 116
+texture = SubResource("frame_22")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="SeasonRewardPage/SeasonRewardPeak1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 100
+offset_bottom = 100
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+script = ExtResource("remote")
+
+[node name="Count" type="Label" parent="SeasonRewardPage/SeasonRewardPeak1"]
+layout_mode = 0
+offset_left = 4.216
+offset_top = 77.787
+offset_right = 104.216
+offset_bottom = 107.787
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.6, 0.2, 0, 1)
+script = ExtResource("ladder_label")
+source_font_size = 30
+source_line_height = 30
+source_shrink = true
+autowrap_mode = 3
+metadata/source_prefab = "item/RewardItem_1600"
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+clip_text = true
+mouse_filter = 2
+
 [node name="BannedPage" type="Control" parent="."]
 layout_mode = 0
 offset_left = 0
@@ -2856,12 +3656,13 @@ offset_left = 186
 offset_top = 69.5
 offset_right = 1414
 offset_bottom = 830.5
-texture = SubResource("frame_12")
+texture = SubResource("frame_23")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 9
 metadata/source_name = "img_secondbg"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_scrollBG_10" type="TextureRect" parent="BannedPage"]
 layout_mode = 0
@@ -2869,12 +3670,13 @@ offset_left = 1277.18
 offset_top = 248.974
 offset_right = 1285.18
 offset_bottom = 701.974
-texture = SubResource("frame_13")
+texture = SubResource("frame_24")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 10
 metadata/source_name = "scrollBG"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderBannedHandle" type="TextureRect" parent="BannedPage"]
 layout_mode = 0
@@ -2882,13 +3684,14 @@ offset_left = 1265.18
 offset_top = 605.974
 offset_right = 1297.18
 offset_bottom = 701.974
-texture = SubResource("frame_14")
+texture = SubResource("frame_25")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 z_index = 3
 metadata/source_index = 6
 metadata/source_name = "Handle"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnClose_8" type="TextureButton" parent="BannedPage"]
 layout_mode = 0
@@ -2906,6 +3709,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 8
 metadata/source_name = "btnClose"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="BannedPage/LadderPopup_btnClose_8"]
 layout_mode = 0
@@ -2925,6 +3729,7 @@ texture = SubResource("frame_3")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderBannedDescription" type="RichTextLabel" parent="BannedPage"]
 layout_mode = 0
@@ -2989,6 +3794,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 7
 metadata/source_name = "img_bg"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnShowIntroduce_4" type="TextureButton" parent="HistoryPage"]
 layout_mode = 0
@@ -3006,6 +3812,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 4
 metadata/source_name = "btnShowIntroduce"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="HistoryPage/LadderPopup_btnShowIntroduce_4"]
 layout_mode = 0
@@ -3025,6 +3832,7 @@ texture = SubResource("frame_1")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnClose_5" type="TextureButton" parent="HistoryPage"]
 layout_mode = 0
@@ -3042,6 +3850,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 5
 metadata/source_name = "btnClose"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="HistoryPage/LadderPopup_btnClose_5"]
 layout_mode = 0
@@ -3061,6 +3870,7 @@ texture = SubResource("frame_3")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_matchRecord_8" type="TextureRect" parent="HistoryPage"]
 layout_mode = 0
@@ -3068,12 +3878,13 @@ offset_left = 550.5
 offset_top = 7.112
 offset_right = 1049.5
 offset_bottom = 197.112
-texture = SubResource("frame_15")
+texture = SubResource("frame_26")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 8
 metadata/source_name = "img_matchRecord"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="HistoryPage_Text_6" type="Label" parent="HistoryPage"]
 layout_mode = 0
@@ -3106,12 +3917,13 @@ offset_left = 97
 offset_top = 243.845
 offset_right = 1503
 offset_bottom = 345.845
-texture = SubResource("frame_16")
+texture = SubResource("frame_27")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 9
 metadata/source_name = "img_recordBlue1"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_recordBlue2_10" type="TextureRect" parent="HistoryPage"]
 layout_mode = 0
@@ -3119,12 +3931,13 @@ offset_left = 97
 offset_top = 468.13
 offset_right = 1503
 offset_bottom = 570.13
-texture = SubResource("frame_16")
+texture = SubResource("frame_27")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 10
 metadata/source_name = "img_recordBlue2"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_recordBlue3_11" type="TextureRect" parent="HistoryPage"]
 layout_mode = 0
@@ -3132,12 +3945,13 @@ offset_left = 97
 offset_top = 690.546
 offset_right = 1503
 offset_bottom = 792.546
-texture = SubResource("frame_16")
+texture = SubResource("frame_27")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 11
 metadata/source_name = "img_recordBlue3"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderRecordEmptyArt" type="TextureRect" parent="HistoryPage"]
 layout_mode = 0
@@ -3145,12 +3959,13 @@ offset_left = 580
 offset_top = 445.7
 offset_right = 1018
 offset_bottom = 524.7
-texture = SubResource("frame_17")
+texture = SubResource("frame_28")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 13
 metadata/source_name = "noRecordFlg"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderRecordCell0" type="Control" parent="HistoryPage"]
 layout_mode = 0
@@ -3168,10 +3983,11 @@ offset_left = 115.328
 offset_top = 9.2
 offset_right = 195.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon0" type="TextureRect" parent="HistoryPage/LadderRecordCell0"]
 layout_mode = 0
@@ -3190,10 +4006,11 @@ offset_left = 199.328
 offset_top = 9.2
 offset_right = 279.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon1" type="TextureRect" parent="HistoryPage/LadderRecordCell0"]
 layout_mode = 0
@@ -3212,10 +4029,11 @@ offset_left = 283.328
 offset_top = 9.2
 offset_right = 363.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon2" type="TextureRect" parent="HistoryPage/LadderRecordCell0"]
 layout_mode = 0
@@ -3234,10 +4052,11 @@ offset_left = 367.328
 offset_top = 9.2
 offset_right = 447.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon3" type="TextureRect" parent="HistoryPage/LadderRecordCell0"]
 layout_mode = 0
@@ -3256,10 +4075,11 @@ offset_left = 451.328
 offset_top = 9.2
 offset_right = 531.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon4" type="TextureRect" parent="HistoryPage/LadderRecordCell0"]
 layout_mode = 0
@@ -3278,10 +4098,11 @@ offset_left = 535.328
 offset_top = 9.2
 offset_right = 615.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon5" type="TextureRect" parent="HistoryPage/LadderRecordCell0"]
 layout_mode = 0
@@ -3300,10 +4121,11 @@ offset_left = 775.328
 offset_top = 9.2
 offset_right = 855.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon0" type="TextureRect" parent="HistoryPage/LadderRecordCell0"]
 layout_mode = 0
@@ -3322,10 +4144,11 @@ offset_left = 859.328
 offset_top = 9.2
 offset_right = 939.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon1" type="TextureRect" parent="HistoryPage/LadderRecordCell0"]
 layout_mode = 0
@@ -3344,10 +4167,11 @@ offset_left = 943.328
 offset_top = 9.2
 offset_right = 1023.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon2" type="TextureRect" parent="HistoryPage/LadderRecordCell0"]
 layout_mode = 0
@@ -3366,10 +4190,11 @@ offset_left = 1027.33
 offset_top = 9.2
 offset_right = 1107.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon3" type="TextureRect" parent="HistoryPage/LadderRecordCell0"]
 layout_mode = 0
@@ -3388,10 +4213,11 @@ offset_left = 1111.33
 offset_top = 9.2
 offset_right = 1191.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon4" type="TextureRect" parent="HistoryPage/LadderRecordCell0"]
 layout_mode = 0
@@ -3410,10 +4236,11 @@ offset_left = 1195.33
 offset_top = 9.2
 offset_right = 1275.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon5" type="TextureRect" parent="HistoryPage/LadderRecordCell0"]
 layout_mode = 0
@@ -3612,7 +4439,7 @@ offset_left = 680.319
 offset_top = 29
 offset_right = 716.319
 offset_bottom = 73
-texture_normal = SubResource("frame_19")
+texture_normal = SubResource("frame_30")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -3623,6 +4450,7 @@ focus_mode = 2
 tooltip_text = "回放"
 mouse_default_cursor_shape = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="HistoryPage/LadderRecordCell0/Replay"]
 layout_mode = 0
@@ -3638,10 +4466,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 36
 offset_bottom = 44
-texture = SubResource("frame_19")
+texture = SubResource("frame_30")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderRecordCell1" type="Control" parent="HistoryPage"]
 layout_mode = 0
@@ -3659,10 +4488,11 @@ offset_left = 115.328
 offset_top = 9.2
 offset_right = 195.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon0" type="TextureRect" parent="HistoryPage/LadderRecordCell1"]
 layout_mode = 0
@@ -3681,10 +4511,11 @@ offset_left = 199.328
 offset_top = 9.2
 offset_right = 279.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon1" type="TextureRect" parent="HistoryPage/LadderRecordCell1"]
 layout_mode = 0
@@ -3703,10 +4534,11 @@ offset_left = 283.328
 offset_top = 9.2
 offset_right = 363.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon2" type="TextureRect" parent="HistoryPage/LadderRecordCell1"]
 layout_mode = 0
@@ -3725,10 +4557,11 @@ offset_left = 367.328
 offset_top = 9.2
 offset_right = 447.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon3" type="TextureRect" parent="HistoryPage/LadderRecordCell1"]
 layout_mode = 0
@@ -3747,10 +4580,11 @@ offset_left = 451.328
 offset_top = 9.2
 offset_right = 531.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon4" type="TextureRect" parent="HistoryPage/LadderRecordCell1"]
 layout_mode = 0
@@ -3769,10 +4603,11 @@ offset_left = 535.328
 offset_top = 9.2
 offset_right = 615.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon5" type="TextureRect" parent="HistoryPage/LadderRecordCell1"]
 layout_mode = 0
@@ -3791,10 +4626,11 @@ offset_left = 775.328
 offset_top = 9.2
 offset_right = 855.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon0" type="TextureRect" parent="HistoryPage/LadderRecordCell1"]
 layout_mode = 0
@@ -3813,10 +4649,11 @@ offset_left = 859.328
 offset_top = 9.2
 offset_right = 939.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon1" type="TextureRect" parent="HistoryPage/LadderRecordCell1"]
 layout_mode = 0
@@ -3835,10 +4672,11 @@ offset_left = 943.328
 offset_top = 9.2
 offset_right = 1023.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon2" type="TextureRect" parent="HistoryPage/LadderRecordCell1"]
 layout_mode = 0
@@ -3857,10 +4695,11 @@ offset_left = 1027.33
 offset_top = 9.2
 offset_right = 1107.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon3" type="TextureRect" parent="HistoryPage/LadderRecordCell1"]
 layout_mode = 0
@@ -3879,10 +4718,11 @@ offset_left = 1111.33
 offset_top = 9.2
 offset_right = 1191.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon4" type="TextureRect" parent="HistoryPage/LadderRecordCell1"]
 layout_mode = 0
@@ -3901,10 +4741,11 @@ offset_left = 1195.33
 offset_top = 9.2
 offset_right = 1275.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon5" type="TextureRect" parent="HistoryPage/LadderRecordCell1"]
 layout_mode = 0
@@ -4103,7 +4944,7 @@ offset_left = 680.319
 offset_top = 29
 offset_right = 716.319
 offset_bottom = 73
-texture_normal = SubResource("frame_19")
+texture_normal = SubResource("frame_30")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -4114,6 +4955,7 @@ focus_mode = 2
 tooltip_text = "回放"
 mouse_default_cursor_shape = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="HistoryPage/LadderRecordCell1/Replay"]
 layout_mode = 0
@@ -4129,10 +4971,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 36
 offset_bottom = 44
-texture = SubResource("frame_19")
+texture = SubResource("frame_30")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderRecordCell2" type="Control" parent="HistoryPage"]
 layout_mode = 0
@@ -4150,10 +4993,11 @@ offset_left = 115.328
 offset_top = 9.2
 offset_right = 195.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon0" type="TextureRect" parent="HistoryPage/LadderRecordCell2"]
 layout_mode = 0
@@ -4172,10 +5016,11 @@ offset_left = 199.328
 offset_top = 9.2
 offset_right = 279.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon1" type="TextureRect" parent="HistoryPage/LadderRecordCell2"]
 layout_mode = 0
@@ -4194,10 +5039,11 @@ offset_left = 283.328
 offset_top = 9.2
 offset_right = 363.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon2" type="TextureRect" parent="HistoryPage/LadderRecordCell2"]
 layout_mode = 0
@@ -4216,10 +5062,11 @@ offset_left = 367.328
 offset_top = 9.2
 offset_right = 447.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon3" type="TextureRect" parent="HistoryPage/LadderRecordCell2"]
 layout_mode = 0
@@ -4238,10 +5085,11 @@ offset_left = 451.328
 offset_top = 9.2
 offset_right = 531.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon4" type="TextureRect" parent="HistoryPage/LadderRecordCell2"]
 layout_mode = 0
@@ -4260,10 +5108,11 @@ offset_left = 535.328
 offset_top = 9.2
 offset_right = 615.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon5" type="TextureRect" parent="HistoryPage/LadderRecordCell2"]
 layout_mode = 0
@@ -4282,10 +5131,11 @@ offset_left = 775.328
 offset_top = 9.2
 offset_right = 855.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon0" type="TextureRect" parent="HistoryPage/LadderRecordCell2"]
 layout_mode = 0
@@ -4304,10 +5154,11 @@ offset_left = 859.328
 offset_top = 9.2
 offset_right = 939.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon1" type="TextureRect" parent="HistoryPage/LadderRecordCell2"]
 layout_mode = 0
@@ -4326,10 +5177,11 @@ offset_left = 943.328
 offset_top = 9.2
 offset_right = 1023.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon2" type="TextureRect" parent="HistoryPage/LadderRecordCell2"]
 layout_mode = 0
@@ -4348,10 +5200,11 @@ offset_left = 1027.33
 offset_top = 9.2
 offset_right = 1107.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon3" type="TextureRect" parent="HistoryPage/LadderRecordCell2"]
 layout_mode = 0
@@ -4370,10 +5223,11 @@ offset_left = 1111.33
 offset_top = 9.2
 offset_right = 1191.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon4" type="TextureRect" parent="HistoryPage/LadderRecordCell2"]
 layout_mode = 0
@@ -4392,10 +5246,11 @@ offset_left = 1195.33
 offset_top = 9.2
 offset_right = 1275.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon5" type="TextureRect" parent="HistoryPage/LadderRecordCell2"]
 layout_mode = 0
@@ -4594,7 +5449,7 @@ offset_left = 680.319
 offset_top = 29
 offset_right = 716.319
 offset_bottom = 73
-texture_normal = SubResource("frame_19")
+texture_normal = SubResource("frame_30")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -4605,6 +5460,7 @@ focus_mode = 2
 tooltip_text = "回放"
 mouse_default_cursor_shape = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="HistoryPage/LadderRecordCell2/Replay"]
 layout_mode = 0
@@ -4620,10 +5476,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 36
 offset_bottom = 44
-texture = SubResource("frame_19")
+texture = SubResource("frame_30")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderRecordCell3" type="Control" parent="HistoryPage"]
 layout_mode = 0
@@ -4641,10 +5498,11 @@ offset_left = 115.328
 offset_top = 9.2
 offset_right = 195.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon0" type="TextureRect" parent="HistoryPage/LadderRecordCell3"]
 layout_mode = 0
@@ -4663,10 +5521,11 @@ offset_left = 199.328
 offset_top = 9.2
 offset_right = 279.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon1" type="TextureRect" parent="HistoryPage/LadderRecordCell3"]
 layout_mode = 0
@@ -4685,10 +5544,11 @@ offset_left = 283.328
 offset_top = 9.2
 offset_right = 363.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon2" type="TextureRect" parent="HistoryPage/LadderRecordCell3"]
 layout_mode = 0
@@ -4707,10 +5567,11 @@ offset_left = 367.328
 offset_top = 9.2
 offset_right = 447.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon3" type="TextureRect" parent="HistoryPage/LadderRecordCell3"]
 layout_mode = 0
@@ -4729,10 +5590,11 @@ offset_left = 451.328
 offset_top = 9.2
 offset_right = 531.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon4" type="TextureRect" parent="HistoryPage/LadderRecordCell3"]
 layout_mode = 0
@@ -4751,10 +5613,11 @@ offset_left = 535.328
 offset_top = 9.2
 offset_right = 615.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon5" type="TextureRect" parent="HistoryPage/LadderRecordCell3"]
 layout_mode = 0
@@ -4773,10 +5636,11 @@ offset_left = 775.328
 offset_top = 9.2
 offset_right = 855.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon0" type="TextureRect" parent="HistoryPage/LadderRecordCell3"]
 layout_mode = 0
@@ -4795,10 +5659,11 @@ offset_left = 859.328
 offset_top = 9.2
 offset_right = 939.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon1" type="TextureRect" parent="HistoryPage/LadderRecordCell3"]
 layout_mode = 0
@@ -4817,10 +5682,11 @@ offset_left = 943.328
 offset_top = 9.2
 offset_right = 1023.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon2" type="TextureRect" parent="HistoryPage/LadderRecordCell3"]
 layout_mode = 0
@@ -4839,10 +5705,11 @@ offset_left = 1027.33
 offset_top = 9.2
 offset_right = 1107.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon3" type="TextureRect" parent="HistoryPage/LadderRecordCell3"]
 layout_mode = 0
@@ -4861,10 +5728,11 @@ offset_left = 1111.33
 offset_top = 9.2
 offset_right = 1191.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon4" type="TextureRect" parent="HistoryPage/LadderRecordCell3"]
 layout_mode = 0
@@ -4883,10 +5751,11 @@ offset_left = 1195.33
 offset_top = 9.2
 offset_right = 1275.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon5" type="TextureRect" parent="HistoryPage/LadderRecordCell3"]
 layout_mode = 0
@@ -5085,7 +5954,7 @@ offset_left = 680.319
 offset_top = 29
 offset_right = 716.319
 offset_bottom = 73
-texture_normal = SubResource("frame_19")
+texture_normal = SubResource("frame_30")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -5096,6 +5965,7 @@ focus_mode = 2
 tooltip_text = "回放"
 mouse_default_cursor_shape = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="HistoryPage/LadderRecordCell3/Replay"]
 layout_mode = 0
@@ -5111,10 +5981,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 36
 offset_bottom = 44
-texture = SubResource("frame_19")
+texture = SubResource("frame_30")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderRecordCell4" type="Control" parent="HistoryPage"]
 layout_mode = 0
@@ -5132,10 +6003,11 @@ offset_left = 115.328
 offset_top = 9.2
 offset_right = 195.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon0" type="TextureRect" parent="HistoryPage/LadderRecordCell4"]
 layout_mode = 0
@@ -5154,10 +6026,11 @@ offset_left = 199.328
 offset_top = 9.2
 offset_right = 279.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon1" type="TextureRect" parent="HistoryPage/LadderRecordCell4"]
 layout_mode = 0
@@ -5176,10 +6049,11 @@ offset_left = 283.328
 offset_top = 9.2
 offset_right = 363.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon2" type="TextureRect" parent="HistoryPage/LadderRecordCell4"]
 layout_mode = 0
@@ -5198,10 +6072,11 @@ offset_left = 367.328
 offset_top = 9.2
 offset_right = 447.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon3" type="TextureRect" parent="HistoryPage/LadderRecordCell4"]
 layout_mode = 0
@@ -5220,10 +6095,11 @@ offset_left = 451.328
 offset_top = 9.2
 offset_right = 531.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon4" type="TextureRect" parent="HistoryPage/LadderRecordCell4"]
 layout_mode = 0
@@ -5242,10 +6118,11 @@ offset_left = 535.328
 offset_top = 9.2
 offset_right = 615.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OwnIcon5" type="TextureRect" parent="HistoryPage/LadderRecordCell4"]
 layout_mode = 0
@@ -5264,10 +6141,11 @@ offset_left = 775.328
 offset_top = 9.2
 offset_right = 855.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon0" type="TextureRect" parent="HistoryPage/LadderRecordCell4"]
 layout_mode = 0
@@ -5286,10 +6164,11 @@ offset_left = 859.328
 offset_top = 9.2
 offset_right = 939.328
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon1" type="TextureRect" parent="HistoryPage/LadderRecordCell4"]
 layout_mode = 0
@@ -5308,10 +6187,11 @@ offset_left = 943.328
 offset_top = 9.2
 offset_right = 1023.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon2" type="TextureRect" parent="HistoryPage/LadderRecordCell4"]
 layout_mode = 0
@@ -5330,10 +6210,11 @@ offset_left = 1027.33
 offset_top = 9.2
 offset_right = 1107.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon3" type="TextureRect" parent="HistoryPage/LadderRecordCell4"]
 layout_mode = 0
@@ -5352,10 +6233,11 @@ offset_left = 1111.33
 offset_top = 9.2
 offset_right = 1191.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon4" type="TextureRect" parent="HistoryPage/LadderRecordCell4"]
 layout_mode = 0
@@ -5374,10 +6256,11 @@ offset_left = 1195.33
 offset_top = 9.2
 offset_right = 1275.33
 offset_bottom = 89.2
-texture = SubResource("frame_18")
+texture = SubResource("frame_29")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="OpponentIcon5" type="TextureRect" parent="HistoryPage/LadderRecordCell4"]
 layout_mode = 0
@@ -5576,7 +6459,7 @@ offset_left = 680.319
 offset_top = 29
 offset_right = 716.319
 offset_bottom = 73
-texture_normal = SubResource("frame_19")
+texture_normal = SubResource("frame_30")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -5587,6 +6470,7 @@ focus_mode = 2
 tooltip_text = "回放"
 mouse_default_cursor_shape = 2
 visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="HistoryPage/LadderRecordCell4/Replay"]
 layout_mode = 0
@@ -5602,10 +6486,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 36
 offset_bottom = 44
-texture = SubResource("frame_19")
+texture = SubResource("frame_30")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="HistoryRetry" type="Button" parent="HistoryPage"]
 layout_mode = 0
@@ -5632,10 +6517,11 @@ offset_left = 682
 offset_top = 803.814
 offset_right = 918
 offset_bottom = 844.814
-texture = SubResource("frame_20")
+texture = SubResource("frame_31")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="HistoryPreviousArt" type="TextureRect" parent="HistoryPage"]
 layout_mode = 0
@@ -5643,11 +6529,12 @@ offset_left = 621.028
 offset_top = 797.392
 offset_right = 668.028
 offset_bottom = 857.392
-texture = SubResource("frame_19")
+texture = SubResource("frame_30")
 expand_mode = 1
 stretch_mode = 0
 flip_h = true
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="HistoryNextArt" type="TextureRect" parent="HistoryPage"]
 layout_mode = 0
@@ -5655,10 +6542,11 @@ offset_left = 933.02
 offset_top = 797.392
 offset_right = 980.02
 offset_bottom = 857.392
-texture = SubResource("frame_19")
+texture = SubResource("frame_30")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="HistoryPageLabelBg" type="Label" parent="HistoryPage"]
 layout_mode = 0
@@ -5712,7 +6600,7 @@ offset_left = 621.028
 offset_top = 797.392
 offset_right = 668.028
 offset_bottom = 857.392
-texture_normal = SubResource("frame_19")
+texture_normal = SubResource("frame_30")
 ignore_texture_size = true
 stretch_mode = 0
 flip_h = true
@@ -5720,6 +6608,7 @@ script = ExtResource("button")
 press_scale = 1.2
 press_duration = 0.1
 hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="HistoryPage/LadderHistoryPrevious"]
 layout_mode = 0
@@ -5735,11 +6624,12 @@ offset_left = 0
 offset_top = 0
 offset_right = 47
 offset_bottom = 60
-texture = SubResource("frame_19")
+texture = SubResource("frame_30")
 expand_mode = 1
 stretch_mode = 0
 flip_h = true
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderHistoryNext" type="TextureButton" parent="HistoryPage"]
 layout_mode = 0
@@ -5747,13 +6637,14 @@ offset_left = 933.02
 offset_top = 797.392
 offset_right = 980.02
 offset_bottom = 857.392
-texture_normal = SubResource("frame_19")
+texture_normal = SubResource("frame_30")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
 press_scale = 1.2
 press_duration = 0.1
 hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="HistoryPage/LadderHistoryNext"]
 layout_mode = 0
@@ -5769,10 +6660,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 47
 offset_bottom = 60
-texture = SubResource("frame_19")
+texture = SubResource("frame_30")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="HistoryStatus" type="Label" parent="HistoryPage"]
 layout_mode = 0
@@ -5806,12 +6698,13 @@ offset_left = 186
 offset_top = 69.5
 offset_right = 1414
 offset_bottom = 830.5
-texture = SubResource("frame_12")
+texture = SubResource("frame_23")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 20
 metadata/source_name = "img_secondbg"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnClose_6" type="TextureButton" parent="DayTaskPage"]
 layout_mode = 0
@@ -5829,6 +6722,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 6
 metadata/source_name = "btnClose"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="DayTaskPage/LadderPopup_btnClose_6"]
 layout_mode = 0
@@ -5848,6 +6742,7 @@ texture = SubResource("frame_3")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_secondBg1_21" type="TextureRect" parent="DayTaskPage"]
 layout_mode = 0
@@ -5855,12 +6750,13 @@ offset_left = 337.5
 offset_top = 310.522
 offset_right = 1262.5
 offset_bottom = 387.522
-texture = SubResource("frame_21")
+texture = SubResource("frame_32")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 21
 metadata/source_name = "img_secondBg1"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_secondBg2_22" type="TextureRect" parent="DayTaskPage"]
 layout_mode = 0
@@ -5868,12 +6764,13 @@ offset_left = 308
 offset_top = 240.978
 offset_right = 1292
 offset_bottom = 304.978
-texture = SubResource("frame_22")
+texture = SubResource("frame_33")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 22
 metadata/source_name = "img_secondBg2"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_secondBg3_23" type="TextureRect" parent="DayTaskPage"]
 layout_mode = 0
@@ -5881,12 +6778,13 @@ offset_left = 337.5
 offset_top = 397.185
 offset_right = 1262.5
 offset_bottom = 474.185
-texture = SubResource("frame_21")
+texture = SubResource("frame_32")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 23
 metadata/source_name = "img_secondBg3"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_secondBg4_24" type="TextureRect" parent="DayTaskPage"]
 layout_mode = 0
@@ -5894,12 +6792,13 @@ offset_left = 337.5
 offset_top = 481.387
 offset_right = 1262.5
 offset_bottom = 558.387
-texture = SubResource("frame_21")
+texture = SubResource("frame_32")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 24
 metadata/source_name = "img_secondBg4"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_secondBg5_25" type="TextureRect" parent="DayTaskPage"]
 layout_mode = 0
@@ -5907,12 +6806,13 @@ offset_left = 337.5
 offset_top = 567.589
 offset_right = 1262.5
 offset_bottom = 644.589
-texture = SubResource("frame_21")
+texture = SubResource("frame_32")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 25
 metadata/source_name = "img_secondBg5"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="DayTaskPage_Text_7" type="Label" parent="DayTaskPage"]
 layout_mode = 0
@@ -5970,13 +6870,14 @@ offset_left = 294
 offset_top = 324.937
 offset_right = 354
 offset_bottom = 374.937
-texture = SubResource("frame_23")
+texture = SubResource("frame_34")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
 metadata/source_index = 26
 metadata/source_name = "mcFlg0"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_mcFlg1_27" type="TextureRect" parent="DayTaskPage"]
 layout_mode = 0
@@ -5984,13 +6885,14 @@ offset_left = 294
 offset_top = 410.93
 offset_right = 354
 offset_bottom = 460.93
-texture = SubResource("frame_23")
+texture = SubResource("frame_34")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 visible = false
 metadata/source_index = 27
 metadata/source_name = "mcFlg1"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="DayTaskPage_Text_9" type="Label" parent="DayTaskPage"]
 layout_mode = 0
@@ -6123,8 +7025,8 @@ offset_left = 297.853
 offset_top = 488.646
 offset_right = 353.853
 offset_bottom = 549.646
-texture_normal = SubResource("frame_24")
-texture_disabled = SubResource("frame_24")
+texture_normal = SubResource("frame_35")
+texture_disabled = SubResource("frame_35")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -6133,6 +7035,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 14
 metadata/source_name = "btnGiveup"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="DayTaskPage/LadderPopup_btnGiveup_14"]
 layout_mode = 0
@@ -6148,10 +7051,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 56
 offset_bottom = 61
-texture = SubResource("frame_24")
+texture = SubResource("frame_35")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_flg_28" type="TextureRect" parent="DayTaskPage"]
 layout_mode = 0
@@ -6159,12 +7063,13 @@ offset_left = 294
 offset_top = 494
 offset_right = 354
 offset_bottom = 544
-texture = SubResource("frame_23")
+texture = SubResource("frame_34")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 28
 metadata/source_name = "img_flg"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="DayTaskPage_Text_15" type="Label" parent="DayTaskPage"]
 layout_mode = 0
@@ -6222,8 +7127,8 @@ offset_left = 297.853
 offset_top = 571.622
 offset_right = 353.853
 offset_bottom = 632.622
-texture_normal = SubResource("frame_24")
-texture_disabled = SubResource("frame_24")
+texture_normal = SubResource("frame_35")
+texture_disabled = SubResource("frame_35")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -6232,6 +7137,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 17
 metadata/source_name = "btnGiveup"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="DayTaskPage/LadderPopup_btnGiveup_17"]
 layout_mode = 0
@@ -6247,10 +7153,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 56
 offset_bottom = 61
-texture = SubResource("frame_24")
+texture = SubResource("frame_35")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_flg_29" type="TextureRect" parent="DayTaskPage"]
 layout_mode = 0
@@ -6258,12 +7165,13 @@ offset_left = 294
 offset_top = 578.452
 offset_right = 354
 offset_bottom = 628.452
-texture = SubResource("frame_23")
+texture = SubResource("frame_34")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 29
 metadata/source_name = "img_flg"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="DayTaskPage_Text_18" type="Label" parent="DayTaskPage"]
 layout_mode = 0
@@ -6352,6 +7260,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 24
 metadata/source_name = "img_bg"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_title_25" type="TextureRect" parent="ExchangePage"]
 layout_mode = 0
@@ -6359,12 +7268,13 @@ offset_left = 544.5
 offset_top = 5.825
 offset_right = 1055.5
 offset_bottom = 193.825
-texture = SubResource("frame_25")
+texture = SubResource("frame_36")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 25
 metadata/source_name = "img_title"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnClose_5" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -6382,6 +7292,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 5
 metadata/source_name = "btnClose"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/LadderPopup_btnClose_5"]
 layout_mode = 0
@@ -6401,6 +7312,7 @@ texture = SubResource("frame_3")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnBuy_6" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -6408,8 +7320,8 @@ offset_left = 697
 offset_top = 713.436
 offset_right = 903
 offset_bottom = 789.436
-texture_normal = SubResource("frame_26")
-texture_disabled = SubResource("frame_26")
+texture_normal = SubResource("frame_37")
+texture_disabled = SubResource("frame_37")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -6418,6 +7330,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 6
 metadata/source_name = "btnBuy"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/LadderPopup_btnBuy_6"]
 layout_mode = 0
@@ -6433,10 +7346,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 206
 offset_bottom = 76
-texture = SubResource("frame_26")
+texture = SubResource("frame_37")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_buyDisabled" type="TextureRect" parent="ExchangePage"]
 layout_mode = 0
@@ -6444,12 +7358,13 @@ offset_left = 697
 offset_top = 711.62
 offset_right = 903
 offset_bottom = 787.62
-texture = SubResource("frame_27")
+texture = SubResource("frame_38")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 26
 metadata/source_name = "btnBuyGray"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnExchangeScore_7" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -6457,8 +7372,8 @@ offset_left = 1138.52
 offset_top = 719.804
 offset_right = 1289.52
 offset_bottom = 775.804
-texture_normal = SubResource("frame_28")
-texture_disabled = SubResource("frame_28")
+texture_normal = SubResource("frame_39")
+texture_disabled = SubResource("frame_39")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -6467,6 +7382,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 7
 metadata/source_name = "btnExchangeScore"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/LadderPopup_btnExchangeScore_7"]
 layout_mode = 0
@@ -6482,10 +7398,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 151
 offset_bottom = 56
-texture = SubResource("frame_28")
+texture = SubResource("frame_39")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_img_pageBg_27" type="TextureRect" parent="ExchangePage"]
 layout_mode = 0
@@ -6493,12 +7410,13 @@ offset_left = 682
 offset_top = 802.661
 offset_right = 918
 offset_bottom = 843.661
-texture = SubResource("frame_20")
+texture = SubResource("frame_31")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 27
 metadata/source_name = "img_pageBg"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopupText_8" type="Label" parent="ExchangePage"]
 layout_mode = 0
@@ -6531,8 +7449,8 @@ offset_left = 621.028
 offset_top = 796.239
 offset_right = 668.028
 offset_bottom = 856.239
-texture_normal = SubResource("frame_19")
-texture_disabled = SubResource("frame_19")
+texture_normal = SubResource("frame_30")
+texture_disabled = SubResource("frame_30")
 ignore_texture_size = true
 stretch_mode = 0
 flip_h = true
@@ -6542,6 +7460,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 9
 metadata/source_name = "btnBack"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/LadderPopup_btnBack_9"]
 layout_mode = 0
@@ -6557,11 +7476,12 @@ offset_left = 0
 offset_top = 0
 offset_right = 47
 offset_bottom = 60
-texture = SubResource("frame_19")
+texture = SubResource("frame_30")
 expand_mode = 1
 stretch_mode = 0
 flip_h = true
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnForward_10" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -6569,8 +7489,8 @@ offset_left = 935.051
 offset_top = 796.239
 offset_right = 982.051
 offset_bottom = 856.239
-texture_normal = SubResource("frame_19")
-texture_disabled = SubResource("frame_19")
+texture_normal = SubResource("frame_30")
+texture_disabled = SubResource("frame_30")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -6579,6 +7499,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 10
 metadata/source_name = "btnForward"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/LadderPopup_btnForward_10"]
 layout_mode = 0
@@ -6594,10 +7515,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 47
 offset_bottom = 60
-texture = SubResource("frame_19")
+texture = SubResource("frame_30")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopupText_11" type="Label" parent="ExchangePage"]
 layout_mode = 0
@@ -6680,12 +7602,13 @@ offset_left = 142.001
 offset_top = 240.039
 offset_right = 340.001
 offset_bottom = 690.039
-texture = SubResource("frame_29")
+texture = SubResource("frame_40")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 28
 metadata/source_name = "img_blue"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnPetPage_2" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -6693,8 +7616,8 @@ offset_left = 152.486
 offset_top = 263.672
 offset_right = 327.486
 offset_bottom = 325.672
-texture_normal = SubResource("frame_30")
-texture_disabled = SubResource("frame_30")
+texture_normal = SubResource("frame_41")
+texture_disabled = SubResource("frame_41")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -6703,6 +7626,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 2
 metadata/source_name = "btnPetPage"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/LadderPopup_btnPetPage_2"]
 layout_mode = 0
@@ -6718,10 +7642,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 175
 offset_bottom = 62
-texture = SubResource("frame_30")
+texture = SubResource("frame_41")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnOtherPage_29" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -6729,8 +7654,8 @@ offset_left = 152.986
 offset_top = 352.942
 offset_right = 326.986
 offset_bottom = 414.942
-texture_normal = SubResource("frame_31")
-texture_disabled = SubResource("frame_31")
+texture_normal = SubResource("frame_42")
+texture_disabled = SubResource("frame_42")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -6739,6 +7664,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 29
 metadata/source_name = "btnOtherPage"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/LadderPopup_btnOtherPage_29"]
 layout_mode = 0
@@ -6754,10 +7680,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 174
 offset_bottom = 62
-texture = SubResource("frame_31")
+texture = SubResource("frame_42")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnOtherChoose_30" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -6765,8 +7692,8 @@ offset_left = 133.986
 offset_top = 351.985
 offset_right = 345.986
 offset_bottom = 421.985
-texture_normal = SubResource("frame_32")
-texture_disabled = SubResource("frame_32")
+texture_normal = SubResource("frame_43")
+texture_disabled = SubResource("frame_43")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -6775,6 +7702,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 30
 metadata/source_name = "btnOtherChoose"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/LadderPopup_btnOtherChoose_30"]
 layout_mode = 0
@@ -6790,10 +7718,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 212
 offset_bottom = 70
-texture = SubResource("frame_32")
+texture = SubResource("frame_43")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnPetChoose_3" type="TextureButton" parent="ExchangePage"]
 layout_mode = 0
@@ -6801,8 +7730,8 @@ offset_left = 133.486
 offset_top = 261.877
 offset_right = 346.486
 offset_bottom = 331.877
-texture_normal = SubResource("frame_33")
-texture_disabled = SubResource("frame_33")
+texture_normal = SubResource("frame_44")
+texture_disabled = SubResource("frame_44")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -6811,6 +7740,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 3
 metadata/source_name = "btnPetChoose"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="ExchangePage/LadderPopup_btnPetChoose_3"]
 layout_mode = 0
@@ -6826,10 +7756,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 213
 offset_bottom = 70
-texture = SubResource("frame_33")
+texture = SubResource("frame_44")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderExchangeCell0" type="Control" parent="ExchangePage"]
 layout_mode = 0
@@ -6848,10 +7779,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 211
 offset_bottom = 209
-texture = SubResource("frame_34")
+texture = SubResource("frame_45")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellBackgroundSelected" type="TextureRect" parent="ExchangePage/LadderExchangeCell0"]
 layout_mode = 0
@@ -6860,10 +7792,11 @@ offset_top = -3.5
 offset_right = 214
 offset_bottom = 212.5
 visible = false
-texture = SubResource("frame_35")
+texture = SubResource("frame_46")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg" type="TextureRect" parent="ExchangePage/LadderExchangeCell0"]
 layout_mode = 0
@@ -6871,10 +7804,11 @@ offset_left = 5
 offset_top = 4.374
 offset_right = 206
 offset_bottom = 46.374
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg2" type="TextureRect" parent="ExchangePage/LadderExchangeCell0"]
 layout_mode = 0
@@ -6882,10 +7816,11 @@ offset_left = 5
 offset_top = 163.64
 offset_right = 206
 offset_bottom = 205.64
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeItemIcon" type="TextureRect" parent="ExchangePage/LadderExchangeCell0"]
 layout_mode = 0
@@ -6984,10 +7919,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 211
 offset_bottom = 209
-texture = SubResource("frame_34")
+texture = SubResource("frame_45")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellBackgroundSelected" type="TextureRect" parent="ExchangePage/LadderExchangeCell1"]
 layout_mode = 0
@@ -6996,10 +7932,11 @@ offset_top = -3.5
 offset_right = 214
 offset_bottom = 212.5
 visible = false
-texture = SubResource("frame_35")
+texture = SubResource("frame_46")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg" type="TextureRect" parent="ExchangePage/LadderExchangeCell1"]
 layout_mode = 0
@@ -7007,10 +7944,11 @@ offset_left = 5
 offset_top = 4.374
 offset_right = 206
 offset_bottom = 46.374
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg2" type="TextureRect" parent="ExchangePage/LadderExchangeCell1"]
 layout_mode = 0
@@ -7018,10 +7956,11 @@ offset_left = 5
 offset_top = 163.64
 offset_right = 206
 offset_bottom = 205.64
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeItemIcon" type="TextureRect" parent="ExchangePage/LadderExchangeCell1"]
 layout_mode = 0
@@ -7120,10 +8059,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 211
 offset_bottom = 209
-texture = SubResource("frame_34")
+texture = SubResource("frame_45")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellBackgroundSelected" type="TextureRect" parent="ExchangePage/LadderExchangeCell2"]
 layout_mode = 0
@@ -7132,10 +8072,11 @@ offset_top = -3.5
 offset_right = 214
 offset_bottom = 212.5
 visible = false
-texture = SubResource("frame_35")
+texture = SubResource("frame_46")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg" type="TextureRect" parent="ExchangePage/LadderExchangeCell2"]
 layout_mode = 0
@@ -7143,10 +8084,11 @@ offset_left = 5
 offset_top = 4.374
 offset_right = 206
 offset_bottom = 46.374
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg2" type="TextureRect" parent="ExchangePage/LadderExchangeCell2"]
 layout_mode = 0
@@ -7154,10 +8096,11 @@ offset_left = 5
 offset_top = 163.64
 offset_right = 206
 offset_bottom = 205.64
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeItemIcon" type="TextureRect" parent="ExchangePage/LadderExchangeCell2"]
 layout_mode = 0
@@ -7256,10 +8199,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 211
 offset_bottom = 209
-texture = SubResource("frame_34")
+texture = SubResource("frame_45")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellBackgroundSelected" type="TextureRect" parent="ExchangePage/LadderExchangeCell3"]
 layout_mode = 0
@@ -7268,10 +8212,11 @@ offset_top = -3.5
 offset_right = 214
 offset_bottom = 212.5
 visible = false
-texture = SubResource("frame_35")
+texture = SubResource("frame_46")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg" type="TextureRect" parent="ExchangePage/LadderExchangeCell3"]
 layout_mode = 0
@@ -7279,10 +8224,11 @@ offset_left = 5
 offset_top = 4.374
 offset_right = 206
 offset_bottom = 46.374
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg2" type="TextureRect" parent="ExchangePage/LadderExchangeCell3"]
 layout_mode = 0
@@ -7290,10 +8236,11 @@ offset_left = 5
 offset_top = 163.64
 offset_right = 206
 offset_bottom = 205.64
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeItemIcon" type="TextureRect" parent="ExchangePage/LadderExchangeCell3"]
 layout_mode = 0
@@ -7392,10 +8339,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 211
 offset_bottom = 209
-texture = SubResource("frame_34")
+texture = SubResource("frame_45")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellBackgroundSelected" type="TextureRect" parent="ExchangePage/LadderExchangeCell4"]
 layout_mode = 0
@@ -7404,10 +8352,11 @@ offset_top = -3.5
 offset_right = 214
 offset_bottom = 212.5
 visible = false
-texture = SubResource("frame_35")
+texture = SubResource("frame_46")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg" type="TextureRect" parent="ExchangePage/LadderExchangeCell4"]
 layout_mode = 0
@@ -7415,10 +8364,11 @@ offset_left = 5
 offset_top = 4.374
 offset_right = 206
 offset_bottom = 46.374
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg2" type="TextureRect" parent="ExchangePage/LadderExchangeCell4"]
 layout_mode = 0
@@ -7426,10 +8376,11 @@ offset_left = 5
 offset_top = 163.64
 offset_right = 206
 offset_bottom = 205.64
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeItemIcon" type="TextureRect" parent="ExchangePage/LadderExchangeCell4"]
 layout_mode = 0
@@ -7528,10 +8479,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 211
 offset_bottom = 209
-texture = SubResource("frame_34")
+texture = SubResource("frame_45")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellBackgroundSelected" type="TextureRect" parent="ExchangePage/LadderExchangeCell5"]
 layout_mode = 0
@@ -7540,10 +8492,11 @@ offset_top = -3.5
 offset_right = 214
 offset_bottom = 212.5
 visible = false
-texture = SubResource("frame_35")
+texture = SubResource("frame_46")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg" type="TextureRect" parent="ExchangePage/LadderExchangeCell5"]
 layout_mode = 0
@@ -7551,10 +8504,11 @@ offset_left = 5
 offset_top = 4.374
 offset_right = 206
 offset_bottom = 46.374
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg2" type="TextureRect" parent="ExchangePage/LadderExchangeCell5"]
 layout_mode = 0
@@ -7562,10 +8516,11 @@ offset_left = 5
 offset_top = 163.64
 offset_right = 206
 offset_bottom = 205.64
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeItemIcon" type="TextureRect" parent="ExchangePage/LadderExchangeCell5"]
 layout_mode = 0
@@ -7664,10 +8619,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 211
 offset_bottom = 209
-texture = SubResource("frame_34")
+texture = SubResource("frame_45")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellBackgroundSelected" type="TextureRect" parent="ExchangePage/LadderExchangeCell6"]
 layout_mode = 0
@@ -7676,10 +8632,11 @@ offset_top = -3.5
 offset_right = 214
 offset_bottom = 212.5
 visible = false
-texture = SubResource("frame_35")
+texture = SubResource("frame_46")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg" type="TextureRect" parent="ExchangePage/LadderExchangeCell6"]
 layout_mode = 0
@@ -7687,10 +8644,11 @@ offset_left = 5
 offset_top = 4.374
 offset_right = 206
 offset_bottom = 46.374
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg2" type="TextureRect" parent="ExchangePage/LadderExchangeCell6"]
 layout_mode = 0
@@ -7698,10 +8656,11 @@ offset_left = 5
 offset_top = 163.64
 offset_right = 206
 offset_bottom = 205.64
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeItemIcon" type="TextureRect" parent="ExchangePage/LadderExchangeCell6"]
 layout_mode = 0
@@ -7800,10 +8759,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 211
 offset_bottom = 209
-texture = SubResource("frame_34")
+texture = SubResource("frame_45")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellBackgroundSelected" type="TextureRect" parent="ExchangePage/LadderExchangeCell7"]
 layout_mode = 0
@@ -7812,10 +8772,11 @@ offset_top = -3.5
 offset_right = 214
 offset_bottom = 212.5
 visible = false
-texture = SubResource("frame_35")
+texture = SubResource("frame_46")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg" type="TextureRect" parent="ExchangePage/LadderExchangeCell7"]
 layout_mode = 0
@@ -7823,10 +8784,11 @@ offset_left = 5
 offset_top = 4.374
 offset_right = 206
 offset_bottom = 46.374
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg2" type="TextureRect" parent="ExchangePage/LadderExchangeCell7"]
 layout_mode = 0
@@ -7834,10 +8796,11 @@ offset_left = 5
 offset_top = 163.64
 offset_right = 206
 offset_bottom = 205.64
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeItemIcon" type="TextureRect" parent="ExchangePage/LadderExchangeCell7"]
 layout_mode = 0
@@ -7936,10 +8899,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 211
 offset_bottom = 209
-texture = SubResource("frame_34")
+texture = SubResource("frame_45")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellBackgroundSelected" type="TextureRect" parent="ExchangePage/LadderExchangeCell8"]
 layout_mode = 0
@@ -7948,10 +8912,11 @@ offset_top = -3.5
 offset_right = 214
 offset_bottom = 212.5
 visible = false
-texture = SubResource("frame_35")
+texture = SubResource("frame_46")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg" type="TextureRect" parent="ExchangePage/LadderExchangeCell8"]
 layout_mode = 0
@@ -7959,10 +8924,11 @@ offset_left = 5
 offset_top = 4.374
 offset_right = 206
 offset_bottom = 46.374
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg2" type="TextureRect" parent="ExchangePage/LadderExchangeCell8"]
 layout_mode = 0
@@ -7970,10 +8936,11 @@ offset_left = 5
 offset_top = 163.64
 offset_right = 206
 offset_bottom = 205.64
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeItemIcon" type="TextureRect" parent="ExchangePage/LadderExchangeCell8"]
 layout_mode = 0
@@ -8072,10 +9039,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 211
 offset_bottom = 209
-texture = SubResource("frame_34")
+texture = SubResource("frame_45")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellBackgroundSelected" type="TextureRect" parent="ExchangePage/LadderExchangeCell9"]
 layout_mode = 0
@@ -8084,10 +9052,11 @@ offset_top = -3.5
 offset_right = 214
 offset_bottom = 212.5
 visible = false
-texture = SubResource("frame_35")
+texture = SubResource("frame_46")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg" type="TextureRect" parent="ExchangePage/LadderExchangeCell9"]
 layout_mode = 0
@@ -8095,10 +9064,11 @@ offset_left = 5
 offset_top = 4.374
 offset_right = 206
 offset_bottom = 46.374
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CellTitleBg2" type="TextureRect" parent="ExchangePage/LadderExchangeCell9"]
 layout_mode = 0
@@ -8106,10 +9076,11 @@ offset_left = 5
 offset_top = 163.64
 offset_right = 206
 offset_bottom = 205.64
-texture = SubResource("frame_36")
+texture = SubResource("frame_47")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="ExchangeItemIcon" type="TextureRect" parent="ExchangePage/LadderExchangeCell9"]
 layout_mode = 0
@@ -8222,12 +9193,13 @@ offset_left = 186
 offset_top = 69.5
 offset_right = 1414
 offset_bottom = 830.5
-texture = SubResource("frame_12")
+texture = SubResource("frame_23")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 7
 metadata/source_name = "img_secondbg"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnAlertClose_3" type="TextureButton" parent="MatchFailPage"]
 layout_mode = 0
@@ -8245,6 +9217,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 3
 metadata/source_name = "btnAlertClose"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="MatchFailPage/LadderPopup_btnAlertClose_3"]
 layout_mode = 0
@@ -8264,6 +9237,7 @@ texture = SubResource("frame_3")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="MatchFailPage_Text_4" type="Label" parent="MatchFailPage"]
 layout_mode = 0
@@ -8296,8 +9270,8 @@ offset_left = 526.917
 offset_top = 597.5
 offset_right = 732.917
 offset_bottom = 674.5
-texture_normal = SubResource("frame_37")
-texture_disabled = SubResource("frame_37")
+texture_normal = SubResource("frame_48")
+texture_disabled = SubResource("frame_48")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -8306,6 +9280,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 5
 metadata/source_name = "btnAlertMatch"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="MatchFailPage/LadderPopup_btnAlertMatch_5"]
 layout_mode = 0
@@ -8321,10 +9296,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 206
 offset_bottom = 77
-texture = SubResource("frame_37")
+texture = SubResource("frame_48")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnAlertClose_6" type="TextureButton" parent="MatchFailPage"]
 layout_mode = 0
@@ -8332,8 +9308,8 @@ offset_left = 867.083
 offset_top = 597.5
 offset_right = 1073.08
 offset_bottom = 674.5
-texture_normal = SubResource("frame_38")
-texture_disabled = SubResource("frame_38")
+texture_normal = SubResource("frame_49")
+texture_disabled = SubResource("frame_49")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("button")
@@ -8342,6 +9318,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 6
 metadata/source_name = "btnAlertClose"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="MatchFailPage/LadderPopup_btnAlertClose_6"]
 layout_mode = 0
@@ -8357,10 +9334,11 @@ offset_left = 0
 offset_top = 0
 offset_right = 206
 offset_bottom = 77
-texture = SubResource("frame_38")
+texture = SubResource("frame_49")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="MatchFailStatus" type="Label" parent="MatchFailPage"]
 layout_mode = 0
@@ -8396,12 +9374,13 @@ offset_left = 186
 offset_top = 69.5
 offset_right = 1414
 offset_bottom = 830.5
-texture = SubResource("frame_12")
+texture = SubResource("frame_23")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 metadata/source_index = 5
 metadata/source_name = "img_secondbg"
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderPopup_btnClose_3" type="TextureButton" parent="RulePage"]
 layout_mode = 0
@@ -8419,6 +9398,7 @@ press_duration = 0.1
 hit_uses_full_rect = true
 metadata/source_index = 3
 metadata/source_name = "btnClose"
+metadata/deferred_ui_properties = PackedStringArray("texture_normal", "texture_disabled")
 
 [node name="ButtonContent" type="Control" parent="RulePage/LadderPopup_btnClose_3"]
 layout_mode = 0
@@ -8438,6 +9418,7 @@ texture = SubResource("frame_3")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="RulePage_Text_4" type="Label" parent="RulePage"]
 layout_mode = 0
@@ -8491,6 +9472,10 @@ z_index = 20
 [node name="Feedback" parent="RewardPage/LadderPopup_btnShowIntroduce_4" instance=ExtResource("button_feedback")]
 
 [node name="Feedback" parent="RewardPage/LadderPopup_btnClose_5" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="SeasonRewardPage/LadderPopup_btnClose_4" instance=ExtResource("button_feedback")]
+
+[node name="Feedback" parent="SeasonRewardPage/LadderPopup_btnGet_8" instance=ExtResource("button_feedback")]
 
 [node name="Feedback" parent="BannedPage/LadderPopup_btnClose_8" instance=ExtResource("button_feedback")]
 

@@ -64,20 +64,10 @@ class_name RocoEdgeOfficialShop
 ## presenter keeps the pending action as a `Callable` and the alert only has to report which
 ## button was pressed.
 
-## 路由表住在 `Scripts/Shop/routes.gd`：分类列、四条子栏、两个卡族、限购行和图标键
+## 路由表住在 `Scripts/Shop/routes.gd`：分类列、四条子栏、两个卡族和限购行
 ## 都由那里给出。这里保留窗口自己的支付词汇，供测试和既有调用点使用。
 
-## 图标加载器，与宿主的 `shop_icon_*` 同号。
-const ICON_SPIRIT_IDOL := RocoEdgeShopRoutes.ICON_SPIRIT_IDOL
-const ICON_ITEM := RocoEdgeShopRoutes.ICON_ITEM
-const ICON_EQUIPMENT := RocoEdgeShopRoutes.ICON_EQUIPMENT
-const ICON_FURNITURE := RocoEdgeShopRoutes.ICON_FURNITURE
-const ICON_DAZZLE_DRESS := RocoEdgeShopRoutes.ICON_DAZZLE_DRESS
-
-## 支付词汇与两道闸门住在 `Scripts/Shop/checkout.gd`；窗口保留同名别名，供测试和既有调用点使用。
-const PAYS_DIAMONDS := RocoEdgeShopCheckout.PAYS_DIAMONDS
-const PAYS_FRAGMENTS := RocoEdgeShopCheckout.PAYS_FRAGMENTS
-const PAYS_CRYSTALS := RocoEdgeShopCheckout.PAYS_CRYSTALS
+## 两道闸门住在 `Scripts/Shop/checkout.gd`；窗口保留别名，供测试和既有调用点使用。
 const RECHARGE_NOTE := RocoEdgeShopCheckout.RECHARGE_NOTE
 const VIP_NOTE := RocoEdgeShopCheckout.VIP_NOTE
 
@@ -531,6 +521,13 @@ func _on_command_failed(_id: int, operation: int, error: RocoEdgeRuntimeError) -
 		return
 	_asking = Purchase.NONE
 	_tell(message)
+	if operation in [
+		RocoEdgeRequestOperation.SHOP_QUERY_PAGE,
+		RocoEdgeRequestOperation.SHOP_GIFT_BAG_DATA,
+		RocoEdgeRequestOperation.SHOP_SKIN_DATA,
+		RocoEdgeRequestOperation.SHOP_SPIRIT_DATA,
+	]:
+		_flush_shelf()
 
 
 # --- the shelves -------------------------------------------------------------
@@ -828,7 +825,7 @@ func _parts_sure() -> void:
 ## stops the purchase.
 func _send_sheet(item_type: int, lines: Array[RocoEdgePurchaseLine]) -> void:
 	var quote := RocoEdgeShopCheckout.parts_quote(
-		_parts, _chosen, item_type, _vip_level(), _profile, _diamonds())
+		_parts, _chosen, _vip_level(), _profile, _diamonds())
 	if not quote.blocked.is_empty():
 		_tell(quote.blocked)
 		return
@@ -916,12 +913,6 @@ func _on_diamond_ready(balance: int) -> void:
 
 
 # --- nodes ------------------------------------------------------------------
-
-## The base's image binding paints what the asset port returns through this hook; the table
-## itself is a route, so the presenter and the bind-time pass resolve a card's icon the same way.
-func _icon_key(icon_kind: int, icon_id: int) -> RocoEdgeResourceKey:
-	return RocoEdgeShopRoutes.icon_key(icon_kind, icon_id)
-
 
 ## The base pages the open sheet without knowing its element type; these two give it the count
 ## and the one way to drop the list.

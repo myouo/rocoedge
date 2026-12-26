@@ -13,23 +13,9 @@ class_name RocoEdgeShopCheckout
 ## arrived, or a part has no price, the answer is a blocked "not quotable" question -- never a
 ## token count of zero or a fallback to the diamond price.
 
-## How a card is paid for, off `RocoEdgeShopItem`.
-const PAYS_DIAMONDS := 0
-const PAYS_FRAGMENTS := 1
-const PAYS_CRYSTALS := 2
-
-## What one token is called. The worth of one is the host's business -- the profile prices every
-## purchase with it -- but the words are the client's own labels.
-const TOKEN_NAMES: Dictionary[int, String] = {PAYS_FRAGMENTS: "新炫装碎片", PAYS_CRYSTALS: "回忆水晶"}
-
 ## The two questions the client answers by leaving the shop.
 const RECHARGE_NOTE := "洛克钻不足，请先充值。"
 const VIP_NOTE := "该商品为 VIP 专属，开通 VIP 后即可购买。"
-
-## The item types whose parts are paid in a token rather than in diamonds, and the token each
-## one names (`getItemCostStr`'s split).
-const FRAGMENT_ITEM_TYPE := 6
-const CRYSTAL_ITEM_TYPE := 7
 
 ## A priced question. `total` is the diamond price the balance is checked against after the
 ## tokens have paid their part, `cost` is how many tokens leave, `question` is the line the alert
@@ -67,10 +53,10 @@ static func card_quote(view: RocoEdgeCatalogCard, count: int,
 	# Only an item card names a token; every other variant is paid in diamonds, which is what the
 	# adapter used to write into the union's `pays_with` for skins, offers, suits and gifts.
 	var item := view as RocoEdgeCatalogItemCard
-	var pays_with := item.pays_with() if item != null else PAYS_DIAMONDS
+	var pays_with := int(item.pays_with()) if item != null else RocoEdgeCatalogPayment.DIAMONDS
 	var cost := 0
 	var line := ""
-	if pays_with != PAYS_DIAMONDS:
+	if RocoEdgeCatalogPayment.is_token(pays_with):
 		var token := _token_quote(profile, pays_with, total)
 		if not token.is_quoted():
 			return Quote.not_quotable(token.reason())
@@ -92,7 +78,7 @@ static func card_quote(view: RocoEdgeCatalogCard, count: int,
 	else:
 		question = "是否确认消耗%d钻购买？" % total
 	return Quote.priced(total, cost, question,
-		_gate(view.presentation().hot, total, diamonds, is_vip))
+		_gate(view.presentation().vip_exclusive, total, diamonds, is_vip))
 
 
 ## A 礼包 is always one unit and never reaches ConfirmBuy, so its quote is only the two gates.
@@ -101,14 +87,14 @@ static func card_quote(view: RocoEdgeCatalogCard, count: int,
 static func gift_quote(view: RocoEdgeCatalogGiftCard, price: int, diamonds: int,
 		is_vip: bool) -> Quote:
 	return Quote.priced(price, 0, "",
-		_gate(view.presentation().hot, price, diamonds, is_vip))
+		_gate(view.presentation().vip_exclusive, price, diamonds, is_vip))
 
 
 ## A sheet's question. `item_type` is the first part's own type, which is what the client reads
 ## (`m_items[0].itemType`); the VIP sum is used whenever the buyer is a VIP and every ticked part
 ## has a VIP price. There is no VIP nag on this sheet, only the balance gate.
 static func parts_quote(parts: Array[RocoEdgeCatalogItemCard],
-		chosen: Dictionary[int, bool], item_type: int, vip_level: int,
+		chosen: Dictionary[int, bool], vip_level: int,
 		profile: RocoEdgeOfficialShopProfile, diamonds: int) -> Quote:
 	var totals := RocoEdgeShopRoutes.chosen_totals(parts, chosen)
 	if not totals.available:
@@ -116,14 +102,12 @@ static func parts_quote(parts: Array[RocoEdgeCatalogItemCard],
 	var total := totals.price
 	if vip_level > 0 and parts_vip_offered(parts, chosen):
 		total = totals.vip_price
-	var pays_with := PAYS_DIAMONDS
-	if item_type == FRAGMENT_ITEM_TYPE:
-		pays_with = PAYS_FRAGMENTS
-	elif item_type == CRYSTAL_ITEM_TYPE:
-		pays_with = PAYS_CRYSTALS
+	var pays_with := RocoEdgeCatalogPayment.DIAMONDS
+	if not parts.is_empty():
+		pays_with = int(parts[0].pays_with())
 	var cost := 0
 	var line := ""
-	if pays_with != PAYS_DIAMONDS:
+	if RocoEdgeCatalogPayment.is_token(pays_with):
 		var token := _token_quote(profile, pays_with, total)
 		if not token.is_quoted():
 			return Quote.not_quotable(token.reason())
@@ -190,7 +174,9 @@ static func cost_line(profile: RocoEdgeOfficialShopProfile, pays_with: int, tota
 	var rest := diamond_remainder(profile, pays_with, total)
 	if not rest.is_quoted():
 		return ""
-	var token_name := TOKEN_NAMES[pays_with]
+	var token_name := str(RocoEdgeCatalogPayment.token_name(pays_with))
+	if token_name.is_empty():
+		return ""
 	var line := "是否消耗%d个%s" % [cost, token_name]
 	if rest.amount() != 0:
 		line += "和%d洛克钻" % rest.amount()
@@ -201,9 +187,9 @@ static func cost_line(profile: RocoEdgeOfficialShopProfile, pays_with: int, tota
 
 ## The two gates every card and gift shares, in the client's order: the balance first, then the
 ## VIP badge.
-static func _gate(hot: int, total: int, diamonds: int, is_vip: bool) -> String:
+static func _gate(vip_exclusive: bool, total: int, diamonds: int, is_vip: bool) -> String:
 	if diamonds < total:
 		return RECHARGE_NOTE
-	if hot >= 3 and not is_vip:
+	if vip_exclusive and not is_vip:
 		return VIP_NOTE
 	return ""

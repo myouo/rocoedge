@@ -46,6 +46,9 @@ signal spin_wake
 ## neither, and `startBtn`'s second frame draws no button at all, which is what makes an exhausted
 ## board unclaimable rather than merely quiet.
 
+## What the alert says when a reply's board carries an unknown named state.
+const INVALID_BOARD_NOTE := "在线时长礼包数据无效，请重新打开窗口。"
+
 ## 场景布局常量、`Face` 记录与按钮都在 `GiftOnlineTime/scene_bindings.gd`；时长格式、
 ## 时钟周期和动画档位在 `GiftOnlineTime/rules.gd`。
 var _view: RocoEdgeGiftOnlineTimeSceneBindings
@@ -117,13 +120,34 @@ func bind(port: RocoEdgeGiftPort) -> void:
 		# window reads one of them: see `_on_command_failed`, which is the client's whole failure
 		# handling and is not an alert.
 		_port.session_command_failed.disconnect(_on_command_failed)
+		_port.account_state_changed.disconnect(_on_account_state_changed)
 		_port.detach()
 	_port = port
 	if _port != null:
 		_port.gift_online_time_ready.connect(_on_status)
 		_port.gift_online_time_claimed.connect(_on_claimed)
 		_port.session_command_failed.connect(_on_command_failed)
+		_port.account_state_changed.connect(_on_account_state_changed)
 	_reset()
+
+
+func _on_account_state_changed() -> void:
+	if _port == null or not _port.account_session_online():
+		_alert_action = Callable()
+		_claim.cancel()
+		_cancel_reward()
+		if _view != null and _view.alert != null:
+			_view.alert.close()
+		_render()
+
+
+func back() -> bool:
+	if super.back():
+		return true
+	if _view != null and _view.introduce != null and _view.introduce.visible:
+		_hide_introduce()
+		return true
+	return false
 
 
 ## The hidden 说明 panel. The shell reveals it off-screen during an idle warm
@@ -218,8 +242,8 @@ static func _format_duration(seconds: int) -> String:
 # --- the board ---------------------------------------------------------------
 
 
-## The client's `updateBtnItem`, in its own order. Every branch here is a comparison the client
-## makes and not a meaning this side derives: `type != 1`, `status[i] != 0`, `times < alltimes`.
+## The client's `updateBtnItem`, in its own order. The day kind, per-slot display and claimability
+## all arrive as named states from the shared `daily_rewards` projection.
 func _render() -> void:
 	var holiday := _board.holiday()
 	_view.holiday.visible = holiday
@@ -246,11 +270,9 @@ func _render() -> void:
 		_render_time()
 
 
-## `status[i] != 0` grays `iconShow<i>`. A reply that carries fewer states than the window has icons
-## leaves the rest alone -- reading past the end of a short `<status>` list is a zero on the client
-## too, which is a zero and so not gray. A scene that authors fewer icons than the window knows is
-## the same shape: an icon it could not find collected no drawings, and a face with no drawings is
-## one the grey has nothing to write to.
+## Each icon's named display state comes from the host, so the window no longer reads raw status
+## values or assumes a short list means normal. A face with no drawings is one the grey has nothing
+## to write to.
 func _show_gray() -> void:
 	for index in _view.faces.size():
 		var face := _view.faces[index]
@@ -264,20 +286,47 @@ func _show_gray() -> void:
 func _on_status(status: RefCounted) -> void:
 	if status == null:
 		return
+	var holiday: bool
+	var day_kind := int(status.day_kind())
+	match day_kind:
+		RocoEdgeGiftOnlineTime.DAY_ORDINARY:
+			holiday = false
+		RocoEdgeGiftOnlineTime.DAY_HOLIDAY:
+			holiday = true
+		_:
+			_reject_status("unknown day kind %d" % day_kind)
+			return
+	var grayed: Array[bool] = []
+	for index in _view.faces.size():
+		var display := int(status.slot_display(index))
+		match display:
+			RocoEdgeGiftOnlineTime.SLOT_NORMAL:
+				grayed.append(false)
+			RocoEdgeGiftOnlineTime.SLOT_GRAYED:
+				grayed.append(true)
+			_:
+				_reject_status("unknown slot display %d at index %d" % [display, index])
+				return
+	if not _board.apply(
+			holiday,
+			int(status.current_reward_index()),
+			grayed,
+			int(status.claimed_count()),
+			int(status.total_count()),
+			bool(status.is_claimable())):
+		_reject_status("board shape mismatch")
+		return
 	_elapsed.seed_seconds(int(status.online_seconds()))
-	var states: PackedInt32Array = status.reward_states()
-	_board.apply(
-		int(status.reward_type()),
-		int(status.current_reward_index()),
-		states,
-		int(status.claimed_count()),
-		int(status.total_count())
-	)
 	# The clock starts on the first reply and not before: the number it counts from is the reply's,
 	# and there is nothing to count from until one lands.
 	_elapsed.start()
 	_sync_clock()
 	_render()
+
+
+func _reject_status(detail: String) -> void:
+	push_warning("Online time gift rejected status: " + detail)
+	_tell(INVALID_BOARD_NOTE)
 
 
 func _on_claimed(claim: RefCounted) -> void:
@@ -317,6 +366,7 @@ func _on_command_failed(_id: int, operation: int, error: RocoEdgeRuntimeError) -
 	if operation == RocoEdgeRequestOperation.DAILY_ONLINE_TIME_CLAIM:
 		_claim.cancel()
 		_cancel_reward()
+		_show_frame(_view.play, RocoEdgeGiftOnlineTimeSceneBindings.PLAY_IDLE)
 	_tell(message)
 
 
@@ -334,27 +384,32 @@ func _press_start() -> void:
 	if _port.gift_online_time_pending():
 		return
 	_claim.begin()
+	_start_waiting_spin()
 	var admission: RocoEdgeRequestAdmission = _port.gift_claim_online_time()
 	if admission == null or not admission.is_accepted():
 		_claim.cancel()
+		_cancel_reward()
+		_show_frame(_view.play, RocoEdgeGiftOnlineTimeSceneBindings.PLAY_IDLE)
 		_tell(admission.refusal_text() if admission != null else NOT_SENT_NOTE)
 
 
-## The client's three stops: the longest of the nine sub-clips, then the tier the claim paid, then
-## the result plate. The middle one is the receipt's own `index + 1`, so the animation ends on the
-## frame the server said it paid rather than on the slot this side last clicked -- and a receipt that
-## named no tier goes straight from the first stop to the last.
+## Begin spinning immediately when the player clicks draw while the claim
+## request is in flight; `_play_reward` takes over once the server replies.
+func _start_waiting_spin() -> void:
+	_cancel_spin()
+	_show_frame(_view.play, RocoEdgeGiftOnlineTimeSceneBindings.PLAY_RESULT)
+	_show_frame(_view.result, 1)
+	if _spin_animation != null and _spin_animation.has_animation(&"waiting"):
+		_spin_animation.play(&"waiting")
+		_spin_animation.advance(0.0)
+
+
+## Land the spinning pointer on the tier the server receipt named. A receipt
+## that named no tier falls back to frame 1 over one authored beat.
 func _play_reward(claim: RefCounted, epoch: int) -> void:
-	_show_frame(_view.play, RocoEdgeGiftOnlineTimeSceneBindings.PLAY_LONGEST)
-	await _beat()
 	if not _claim.is_current(epoch):
 		return
 	var tier := _tier_stop(claim)
-	if tier > 0:
-		_show_frame(_view.play, tier)
-		await _beat()
-		if not _claim.is_current(epoch):
-			return
 	_show_frame(_view.play, RocoEdgeGiftOnlineTimeSceneBindings.PLAY_RESULT)
 	# `result`'s nine frames are one drawing at nine angles, and the angle is the tier's too. With no
 	# tier the plate is left on its first rather than on a turn this side picked.

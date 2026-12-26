@@ -62,9 +62,11 @@ void fragment() {
  COLOR.rgb = mix(COLOR.rgb, vec3(1.0, 0.08, 0.08), hit_flash_strength);
  // Canvas render targets store premultiplied backdrop RGB. Keep zero-alpha
  // and partial-alpha backdrops, rather than assuming an opaque battle screen.
+ // Unpremultiply above the same epsilon as gaf_composite_source.gdshader, and
+ // clamp the straight color so float noise cannot reach NaN or out-of-range.
  vec4 base = texture(source_backdrop, SCREEN_UV);
  vec4 src = clamp(COLOR, vec4(0.0), vec4(1.0));
- vec3 base_rgb = base.a > 0.0 ? base.rgb / base.a : vec3(0.0);
+ vec3 base_rgb = base.a > 0.00000001 ? clamp(base.rgb / base.a, vec3(0.0), vec3(1.0)) : vec3(0.0);
  vec3 mixed = src.rgb + base_rgb - src.rgb * base_rgb;
  vec3 premultiplied = (1.0 - src.a) * base.rgb
    + (1.0 - base.a) * src.rgb * src.a

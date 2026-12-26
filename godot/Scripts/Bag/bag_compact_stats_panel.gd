@@ -82,14 +82,22 @@ func _render(equipment: Array[RocoEdgePetEquipment]) -> void:
 	fields.innate_magic_defense.text = str(talents.magic_defense())
 	fields.innate_speed.text = str(talents.speed())
 	for attribute: RocoEdgeCombatAttribute in _pet.equipment_attributes(equipment):
-		match str(attribute.key):
-			"Hp": RocoEdgeBagAttributePresenter.render(attribute, fields.hp)
-			"Attack": RocoEdgeBagAttributePresenter.render(attribute, fields.physical_attack)
-			"Defense": RocoEdgeBagAttributePresenter.render(attribute, fields.physical_defense)
-			"MagicAttack": RocoEdgeBagAttributePresenter.render(attribute, fields.magic_attack)
-			"MagicDefense": RocoEdgeBagAttributePresenter.render(attribute, fields.magic_defense)
-			"Speed": RocoEdgeBagAttributePresenter.render(attribute, fields.speed)
-			"Hit": RocoEdgeBagAttributePresenter.render(attribute, fields.hit)
-			"Dodge": RocoEdgeBagAttributePresenter.render(attribute, fields.dodge)
-			"Critical": RocoEdgeBagAttributePresenter.render(attribute, fields.critical)
-			"CriticalResist": RocoEdgeBagAttributePresenter.render(attribute, fields.critical_resist)
+		var field: RichTextLabel = _attribute_field(int(attribute.kind()))
+		if field != null:
+			RocoEdgeBagAttributePresenter.render(attribute, field)
+
+
+func _attribute_field(kind: int) -> RichTextLabel:
+	match kind:
+		RocoEdgeEquipmentAttribute.ENERGY: return _fields.hp
+		RocoEdgeEquipmentAttribute.PHYSICAL_ATTACK: return _fields.physical_attack
+		RocoEdgeEquipmentAttribute.PHYSICAL_DEFENSE: return _fields.physical_defense
+		RocoEdgeEquipmentAttribute.MAGIC_ATTACK: return _fields.magic_attack
+		RocoEdgeEquipmentAttribute.MAGIC_DEFENSE: return _fields.magic_defense
+		RocoEdgeEquipmentAttribute.SPEED: return _fields.speed
+		RocoEdgeEquipmentAttribute.ACCURACY: return _fields.hit
+		RocoEdgeEquipmentAttribute.EVASION: return _fields.dodge
+		RocoEdgeEquipmentAttribute.CRITICAL: return _fields.critical
+		RocoEdgeEquipmentAttribute.CRITICAL_RESISTANCE: return _fields.critical_resist
+	push_warning("Unknown equipment attribute row %d" % kind)
+	return null

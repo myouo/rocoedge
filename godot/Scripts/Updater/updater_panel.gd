@@ -1,8 +1,6 @@
 extends Control
 class_name RocoEdgeUpdaterPanel
 
-enum Phase { UNAVAILABLE, IDLE, CURRENT, CHECKING, AVAILABLE, DOWNLOADING, READY, INSTALLING, CANCELLING, INSTALLER_OPENED, PERMISSION_REQUIRED, HANDED_OFF, STOPPED, FAILED }
-enum Platform { WINDOWS, LINUX, MACOS, ANDROID }
 enum Action { CHECK, DOWNLOAD, INSTALL }
 
 signal visibility_changed_for_input
@@ -97,13 +95,14 @@ func _cancel() -> void:
 
 func _on_changed() -> void:
 	_pending = false
+	_message = ""
 	_refresh()
 	if _announce_available:
 		var snapshot := _snapshot()
-		if snapshot != null and snapshot.phase() == Phase.AVAILABLE:
+		if snapshot != null and snapshot.phase() == RocoEdgeUpdatePhase.AVAILABLE:
 			_announce_available = false
 			open()
-		elif snapshot != null and snapshot.phase() not in [Phase.IDLE, Phase.CHECKING]:
+		elif snapshot != null and snapshot.phase() not in [RocoEdgeUpdatePhase.IDLE, RocoEdgeUpdatePhase.CHECKING]:
 			_announce_available = false
 
 func _on_failed(error: RocoEdgeRuntimeError) -> void:
@@ -133,9 +132,9 @@ func _refresh() -> void:
 			button.visible = false
 			button.disabled = true
 		return
-	var phase := snapshot.phase()
+	var phase: int = snapshot.phase()
 	var release := snapshot.release()
-	var android := release != null and release.platform() == Platform.ANDROID
+	var android := _platform_is_android(release.platform()) if release != null else false
 	entry.tooltip_text = "有可用更新，点击查看" if release != null else "检查更新"
 	$Dialog/Panel/Versions.text = "当前版本 %s" % snapshot.current_version()
 	$Dialog/Panel/Release.visible = release != null
@@ -146,7 +145,7 @@ func _refresh() -> void:
 	var primary: RocoEdgeOfficialTextureButton = null
 	if snapshot.can_install(): primary = install
 	elif snapshot.can_download(): primary = download
-	elif snapshot.can_check() and phase not in [Phase.AVAILABLE, Phase.READY]: primary = check
+	elif snapshot.can_check() and phase not in [RocoEdgeUpdatePhase.AVAILABLE, RocoEdgeUpdatePhase.READY]: primary = check
 	for button: RocoEdgeOfficialTextureButton in [check, download, install, cancel]:
 		button.visible = false
 		button.disabled = true
@@ -161,31 +160,62 @@ func _refresh() -> void:
 		# was running. The phase already decides whether cancelling is legal.
 		cancel.disabled = false
 	install.set_caption_text("安装更新" if android else "安装并重启")
-	cancel.set_caption_text("取消检查" if phase == Phase.CHECKING else "取消下载")
-	$Dialog/Panel/Body/Content/Progress.visible = phase in [Phase.DOWNLOADING, Phase.READY]
+	cancel.set_caption_text("取消检查" if phase == RocoEdgeUpdatePhase.CHECKING else "取消下载")
+	$Dialog/Panel/Body/Content/Progress.visible = phase in [RocoEdgeUpdatePhase.DOWNLOADING, RocoEdgeUpdatePhase.READY]
 	$Dialog/Panel/Body/Content/Progress.value = snapshot.download_percent()
-	var status := "点击检查更新，查看是否有新版本。"
-	match phase:
-		Phase.UNAVAILABLE, Phase.FAILED: status = snapshot.error_message()
-		Phase.CURRENT: status = "当前已是最新版本。"
-		Phase.CHECKING: status = "正在检查新版本…"
-		Phase.AVAILABLE: status = "发现新版本，可以下载更新。" if snapshot.installation_enabled() else "发现新版本；开发环境仅支持检查，请使用导出的客户端安装更新。"
-		Phase.DOWNLOADING: status = "正在下载更新：%.1f%%" % snapshot.download_percent()
-		Phase.READY: status = "更新包已下载并通过校验，可以安装。"
-		Phase.INSTALLING: status = "正在校验并准备安装，请稍候…"
-		Phase.CANCELLING: status = "正在取消，已校验的内容会保留。"
-		Phase.INSTALLER_OPENED: status = "请在系统安装器中完成更新。"
-		Phase.PERMISSION_REQUIRED: status = "请在系统设置中允许此客户端安装更新，然后返回。"
-		Phase.HANDED_OFF: status = "正在退出客户端，独立更新器将完成安装并重启。"
-		Phase.STOPPED: status = "更新服务已停止。"
+	var status := _phase_status(phase, snapshot)
 	# A check admitted by the automatic start or by a press has no phase of its own until the
 	# backend publishes the next snapshot. Say so instead of leaving a disabled button over the
 	# idle hint, which reads as a click that was ignored.
-	if _pending and phase not in [Phase.CHECKING, Phase.DOWNLOADING, Phase.INSTALLING, Phase.CANCELLING]:
+	if _pending and phase not in [RocoEdgeUpdatePhase.CHECKING, RocoEdgeUpdatePhase.DOWNLOADING, RocoEdgeUpdatePhase.INSTALLING, RocoEdgeUpdatePhase.CANCELLING]:
 		status = "正在处理，请稍候…"
 	$Dialog/Panel/Body/Content/Status.text = _message if not _message.is_empty() else status
-	var busy := _pending or phase in [Phase.CHECKING, Phase.DOWNLOADING, Phase.INSTALLING, Phase.CANCELLING, Phase.PERMISSION_REQUIRED, Phase.INSTALLER_OPENED]
+	var busy := _pending or phase in [RocoEdgeUpdatePhase.CHECKING, RocoEdgeUpdatePhase.DOWNLOADING, RocoEdgeUpdatePhase.INSTALLING, RocoEdgeUpdatePhase.CANCELLING, RocoEdgeUpdatePhase.PERMISSION_REQUIRED, RocoEdgeUpdatePhase.INSTALLER_OPENED]
 	if not ($Dialog.visible and is_visible_in_tree()) and not busy: $Poll.stop()
+
+func _platform_is_android(platform: int) -> bool:
+	match platform:
+		RocoEdgeUpdatePlatform.WINDOWS, RocoEdgeUpdatePlatform.LINUX, RocoEdgeUpdatePlatform.MACOS:
+			return false
+		RocoEdgeUpdatePlatform.ANDROID:
+			return true
+		_:
+			push_warning("Unknown update platform %d" % platform)
+			return false
+
+
+func _phase_status(phase: int, snapshot: RocoEdgeUpdateSnapshot) -> String:
+	match phase:
+		RocoEdgeUpdatePhase.UNAVAILABLE, RocoEdgeUpdatePhase.FAILED:
+			return snapshot.error_message()
+		RocoEdgeUpdatePhase.IDLE:
+			return "点击检查更新，查看是否有新版本。"
+		RocoEdgeUpdatePhase.CURRENT:
+			return "当前已是最新版本。"
+		RocoEdgeUpdatePhase.CHECKING:
+			return "正在检查新版本…"
+		RocoEdgeUpdatePhase.AVAILABLE:
+			return "发现新版本，可以下载更新。" if snapshot.installation_enabled() else "发现新版本；开发环境仅支持检查，请使用导出的客户端安装更新。"
+		RocoEdgeUpdatePhase.DOWNLOADING:
+			return "正在下载更新：%.1f%%" % snapshot.download_percent()
+		RocoEdgeUpdatePhase.READY:
+			return "更新包已下载并通过校验，可以安装。"
+		RocoEdgeUpdatePhase.INSTALLING:
+			return "正在校验并准备安装，请稍候…"
+		RocoEdgeUpdatePhase.CANCELLING:
+			return "正在取消，已校验的内容会保留。"
+		RocoEdgeUpdatePhase.INSTALLER_OPENED:
+			return "请在系统安装器中完成更新。"
+		RocoEdgeUpdatePhase.PERMISSION_REQUIRED:
+			return "请在系统设置中允许此客户端安装更新，然后返回。"
+		RocoEdgeUpdatePhase.HANDED_OFF:
+			return "正在退出客户端，独立更新器将完成安装并重启。"
+		RocoEdgeUpdatePhase.STOPPED:
+			return "更新服务已停止。"
+		_:
+			push_warning("Unknown update phase %d" % phase)
+			return "未知更新状态 #%d" % phase
+
 
 func _exit_tree() -> void:
 	$Poll.stop()

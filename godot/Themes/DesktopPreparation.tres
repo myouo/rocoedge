@@ -300,22 +300,11 @@ content_margin_right = 10.0
 content_margin_top = 0.0
 content_margin_bottom = 0.0
 
-[sub_resource type="StyleBoxFlat" id="tab_normal"]
-bg_color = Color(0,0,0,0)
-border_color = Color(0,0,0,0)
-border_width_left = 0
-border_width_right = 0
-border_width_top = 0
-border_width_bottom = 0
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_left = 8
-corner_radius_bottom_right = 8
-content_margin_left = 10.0
+[sub_resource type="StyleBoxEmpty" id="tab_normal"]
+content_margin_left = 14.0
 content_margin_right = 10.0
 content_margin_top = 0.0
 content_margin_bottom = 0.0
-content_margin_left = 14.0
 
 [sub_resource type="StyleBoxFlat" id="tab_hover"]
 bg_color = Color(0.885,0.92,0.97,0.80)
@@ -352,17 +341,7 @@ content_margin_bottom = 0.0
 border_width_left = 3
 content_margin_left = 14.0
 
-[sub_resource type="StyleBoxFlat" id="seg_normal"]
-bg_color = Color(0,0,0,0)
-border_color = Color(0,0,0,0)
-border_width_left = 0
-border_width_right = 0
-border_width_top = 0
-border_width_bottom = 0
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_left = 6
-corner_radius_bottom_right = 6
+[sub_resource type="StyleBoxEmpty" id="seg_normal"]
 content_margin_left = 10.0
 content_margin_right = 10.0
 content_margin_top = 0.0

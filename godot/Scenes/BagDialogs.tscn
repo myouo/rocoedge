@@ -116,13 +116,7 @@ atlas = ExtResource("alert_atlas")
 region = Rect2(738, 2, 125, 50)
 filter_clip = true
 
-[sub_resource type="StyleBoxFlat" id="empty"]
-bg_color = Color(0.0, 0.0, 0.0, 0.0)
-border_width_left = 0
-border_width_top = 0
-border_width_right = 0
-border_width_bottom = 0
-border_color = Color(0.0, 0.0, 0.0, 0.0)
+[sub_resource type="StyleBoxEmpty" id="empty"]
 
 [node name="BagDialogs" type="Control"]
 layout_mode = 3

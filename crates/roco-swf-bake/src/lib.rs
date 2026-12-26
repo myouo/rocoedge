@@ -46,6 +46,9 @@ pub enum SamplingReason {
   /// A live text character (`DefineText`/`DefineEditText`) has no GAF element;
   /// its placements are rasterized per frame from the proxy document.
   Text,
+  /// Source blend modes precomposed into a flipbook so the baked GAF stays
+  /// within the runtime renderer's backdrop-copy and suffix budgets.
+  SourceBlend,
 }
 
 /// One sampled placement recorded in the bake manifest.
@@ -238,6 +241,10 @@ pub struct BakeOptions {
   /// sequence so preview adapters can request it by name.
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub full_timeline_sequence: Option<String>,
+  /// In contextual mode, precompose frames that carry source blend modes into
+  /// normal-blend flipbook ranges so runtime source-composite budgets are met.
+  #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+  pub precompose_source_blends: bool,
 }
 fn default_max_xml_bytes() -> u64 {
   32 * 1024 * 1024
@@ -253,6 +260,7 @@ impl Default for BakeOptions {
       filter_policy: FilterPolicy::Strict,
       max_xml_bytes: default_max_xml_bytes(),
       full_timeline_sequence: None,
+      precompose_source_blends: false,
     }
   }
 }

@@ -89,10 +89,25 @@ func bind(runtime_host: Variant) -> void:
 		return
 	_binding.connect_to(_host, &"pet_blood_gift_snapshot_ready", _on_blood_gift_ready, CONNECT_DEFERRED)
 	_binding.connect_to(_host, &"pet_blood_gift_failed", _on_blood_gift_failed, CONNECT_DEFERRED)
+	_binding.connect_to(_host, &"account_state_changed", _on_account_state_changed, CONNECT_DEFERRED)
 	_view.badge_icon.bind(runtime_host)
 	for option in _view.options: option.icon.bind(runtime_host)
 	for row in _view.material_rows: row.icon.bind(runtime_host)
 	_render_badge()
+
+
+func _on_account_state_changed() -> void:
+	if _host == null or (_host.has_method("account_session_online") and not bool(_host.account_session_online())):
+		on_session_disconnected()
+
+
+func on_session_disconnected() -> void:
+	if _query_ticket == null and _mutation_ticket == null:
+		return
+	_query_ticket = null
+	_mutation_ticket = null
+	if _view != null and _view.chooser != null and _view.chooser.visible:
+		_render_choices()
 
 
 func unbind() -> void:
@@ -136,7 +151,9 @@ func _render_badge() -> void:
 	if _view.badge == null: return
 	RocoEdgeOfficialTextureButton.set_disabled_state(_view.badge, _pet_snapshot() == null)
 	var talent_type := _pet_snapshot().talent_type() if _pet_snapshot() != null else 0
-	if talent_type == 0:
+	# H5 SpiritInformationBar.setTalent hides the bloodline slot for 0 and for the
+	# cancelled-bloodline sentinel 200; talentDes has no 200 entry to name.
+	if talent_type <= 0 or talent_type == 200:
 		_view.badge_icon.show_local(TALENT_NONE_TEXTURE)
 		_view.tooltip_text.text = "精灵暂未发现\n有血脉天赋能力"
 	else:
@@ -144,7 +161,7 @@ func _render_badge() -> void:
 		var definition := _catalog.bloodline(talent_type)
 		var name := definition.name if not definition.name.is_empty() else "血脉 %d" % talent_type
 		_view.tooltip_text.text = "血脉天赋：%s\n%s\n%s" % [name, definition.description, "已觉醒" if _pet_snapshot().talent_level() > 0 else "尚未觉醒"]
-	_show_activation(_view.badge_icon, talent_type != 0 and _pet_snapshot() != null and _pet_snapshot().talent_level() > 0)
+	_show_activation(_view.badge_icon, talent_type > 0 and talent_type != 200 and _pet_snapshot() != null and _pet_snapshot().talent_level() > 0)
 
 
 func _show_tooltip() -> void:
@@ -249,7 +266,9 @@ func _render_choices() -> void:
 			slot.icon.release_pending()
 			continue
 		var talent_type := 200 if remove else choice.talent_type()
-		var definition := _catalog.bloodline(talent_type)
+		var definition: RocoEdgeCatalogTrait = null
+		if not remove:
+			definition = _catalog.bloodline(talent_type)
 		slot.name.text = "取消血脉" if remove else (definition.name if not definition.name.is_empty() else "血脉 %d" % talent_type)
 		slot.icon.load_key(RocoEdgeResourceKey.bloodline_icon(talent_type))
 		var action := _choices.action_at(absolute)
@@ -264,10 +283,13 @@ func _render_choices() -> void:
 		_show_materials([])
 
 
+const GRAY_MATERIAL: ShaderMaterial = preload("res://Assets/Shaders/combat_inspector_cell_state_gray.tres")
+
+
 ## The archive bakes the three looks an option button can wear as sibling layers;
 ## this only reveals the one the option's state calls for.
 func _show_activation(icon: RocoEdgeOfficialRemoteImage, awakened: bool) -> void:
-	(icon.material as ShaderMaterial).set_shader_parameter("grayscale", not awakened)
+	icon.material = null if awakened else GRAY_MATERIAL
 
 
 func _show_face(index: int, face: int) -> void:
@@ -325,7 +347,7 @@ func _show_materials(requirements: Array[RocoEdgeBloodGiftRequirement]) -> void:
 		row.name.text = str(item.name()) if item != null else "未收录物品 #%d" % material.item_id()
 		var count := row.count
 		count.text = "%d/%d" % [material.count(), material.need()]
-		count.add_theme_color_override("font_color", Color("168d48") if material.count() >= material.need() else Color("b54a27"))
+		count.add_theme_color_override("font_color", Color("168d48") if material.satisfied() else Color("b54a27"))
 		_view.material_hover.set_item(row.root, str(row.name.text), str(item.description()) if item != null else "官方物品目录暂未包含该物品。")
 
 
@@ -348,10 +370,10 @@ func _choose(local_index: int) -> void:
 	if option.required_items().size() > _view.material_rows.size():
 		_view.status.text = "觉醒材料超过场景容量，请更新客户端。"
 		return
-	for material in option.required_items():
-		if material.count() < material.need():
-			_view.status.text = "觉醒材料不足。"
-			return
+	var check: RefCounted = option.validate_awaken()
+	if not bool(check.accepted()):
+		_view.status.text = String(check.message())
+		return
 	_pending_awaken = option
 	_view.confirmation.dialog_text = "确定觉醒 %s 吗？" % _view.options[local_index].name.text
 	_view.confirmation.popup_centered()

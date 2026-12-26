@@ -4,7 +4,7 @@ class_name RocoEdgeBagParadiseCultivationRules
 
 ## The Paradise cultivation page's vocabulary and arithmetic, without a node or a host.
 ## The panel owns requests; this file owns the keys the host speaks, the labels the
-## window shows, and the three checks the RocoAI page makes before submitting.
+## window shows, and the adapters into the shared native policy contract.
 ##
 ## Stats are listed in the page's own order (精力/攻击/魔攻/防御/魔抗), which is not the
 ## order the wire carries them in. The host DTO names each field, so the order here only
@@ -19,10 +19,6 @@ const MODES := [
 const STAT_KEYS := ["hp", "physical_attack", "magic_attack", "physical_defense", "magic_defense"]
 const STAT_LABELS := ["精力", "攻击", "魔攻", "防御", "魔抗"]
 const SECTION_LABELS := {"food": "饮食", "health": "健康", "activity": "活力"}
-const SECTION_MAX := 36
-const STAT_TOTAL := 50
-const STAT_MAX := 20
-const STAT_STEP := 10
 const DEFAULT_TARGET := RocoEdgeParadiseTarget.CLOSE
 const DEFAULT_MODE := RocoEdgeParadiseMode.STOCK_FIRST
 
@@ -37,23 +33,6 @@ class Relationship:
 	func _init(value_kind := RocoEdgeParadiseRelationship.UNKNOWN, wire_code := -1) -> void:
 		kind = value_kind
 		code = wire_code
-
-	## Targets and relationships are separate vocabularies, so the mapping is explicit
-	## instead of relying on matching numeric values or a shared string key.
-	func matches_target(target: int) -> bool:
-		match target:
-			RocoEdgeParadiseTarget.CLOSE:
-				return kind == RocoEdgeParadiseRelationship.CLOSE
-			RocoEdgeParadiseTarget.NEVER_LEAVE:
-				return kind == RocoEdgeParadiseRelationship.NEVER_LEAVE
-			RocoEdgeParadiseTarget.INSEPARABLE:
-				return kind == RocoEdgeParadiseRelationship.INSEPARABLE
-			RocoEdgeParadiseTarget.SOULMATE:
-				return kind == RocoEdgeParadiseRelationship.SOULMATE
-			RocoEdgeParadiseTarget.FRIENDLY:
-				return kind == RocoEdgeParadiseRelationship.FRIENDLY
-		return false
-
 
 class IntimacyState:
 	var closeness: int
@@ -134,48 +113,39 @@ static func relationship_from_spirit(kind: int) -> Relationship:
 	return null
 
 
-## The confirmation RocoAI raises before a full relationship is replaced: not partial,
-## not already asked to forget, full, and pointing at a different relationship.
-static func should_forget(
-	state: IntimacyState,
+## Project the page's intimacy state into the shared relationship decision. The
+## policy itself and every rejection message live in the native shared contract.
+static func relationship_decision(
+	intimacy: IntimacyState,
 	target: int,
 	forget: bool,
-	partial: bool
-) -> bool:
-	return not partial and not forget and state.is_full \
-		and state.relationship != null and not state.relationship.matches_target(target)
+	partial: bool,
+	target_achieved: bool
+) -> RocoEdgeParadiseCultivationDecision:
+	var current_kind := RocoEdgeParadiseRelationship.UNKNOWN
+	var closeness := 0
+	if intimacy != null:
+		closeness = intimacy.closeness
+		if intimacy.relationship != null:
+			current_kind = intimacy.relationship.kind
+	return RocoEdgeParadisePolicy.relationship_decision(
+		current_kind, closeness, target, forget, partial, target_achieved)
 
 
-## Partial cultivation never replaces an existing relationship, so the panel has to
-## stop before submitting instead of asking the server.
-static func partial_cannot_replace(state: IntimacyState, target: int) -> bool:
-	return state.is_full and state.relationship != null \
-		and not state.relationship.matches_target(target)
+## Build the native goal record the shared validator and host request consume.
+static func native_stat_goal(goal: StatGoal) -> RocoEdgeParadiseStatGoal:
+	var native := RocoEdgeParadiseStatGoal.new()
+	native.hp = goal.hp
+	native.physical_attack = goal.physical_attack
+	native.magic_attack = goal.magic_attack
+	native.physical_defense = goal.physical_defense
+	native.magic_defense = goal.magic_defense
+	return native
 
 
-static func stat_value_valid(value: int) -> bool:
-	return value >= 0 and value <= STAT_MAX and value % STAT_STEP == 0
-
-
-## The full goal rule is enforced by the native request type; the page only has to
-## place each page-order value into its named field.
-static func stat_goal_valid(values: PackedInt32Array) -> bool:
-	if values.size() != STAT_KEYS.size():
-		return false
-	var goal := RocoEdgeParadiseStatGoal.new()
-	goal.hp = values[0]
-	goal.physical_attack = values[1]
-	goal.magic_attack = values[2]
-	goal.physical_defense = values[3]
-	goal.magic_defense = values[4]
-	return goal.is_valid()
-
-
-static func total(values: PackedInt32Array) -> int:
-	var sum := 0
-	for value in values:
-		sum += value
-	return sum
+## Validate a page goal through the shared typed policy projection.
+static func stat_goal_validation(goal: StatGoal) -> RocoEdgeParadiseStatGoalValidation:
+	return native_stat_goal(goal).validation()
 
 
 ## Full cultivation delegates all rounds and replacement to the shared backend.

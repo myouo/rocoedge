@@ -14,6 +14,7 @@ func _init(host: RocoEdgeRuntimeHost) -> void:
 	_host = host
 	_binding.connect_to(host, &"spirit_book_states_ready", _on_states_ready)
 	_binding.connect_to(host, &"role_detail_ready", _on_role_detail_ready)
+	_binding.connect_to(host, &"session_command_failed", _on_session_command_failed)
 
 
 func detach() -> void:
@@ -60,3 +61,10 @@ func _on_states_ready(ownership: RocoEdgeSpiritBookOwnership) -> void:
 
 func _on_role_detail_ready(detail: RocoEdgeRoleDetail) -> void:
 	role_detail_ready.emit(detail)
+
+
+func _on_session_command_failed(_request_id: int, operation: int, error: RocoEdgeRuntimeError) -> void:
+	if operation != RocoEdgeRequestOperation.SPIRIT_BOOK_QUERY_STATES:
+		return
+	var detail := error.message() if error != null else ""
+	spirit_book_states_failed.emit(detail)

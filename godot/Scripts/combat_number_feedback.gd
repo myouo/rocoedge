@@ -28,8 +28,22 @@ var _animation: StringName = &"Miss"
 
 
 func _ready() -> void:
-	_motion.animation_finished.connect(func(_name: StringName) -> void: cancel(); completed.emit())
+	_motion.animation_finished.connect(_on_motion_finished)
 	_delay.timeout.connect(_start_number)
+
+
+func _on_motion_finished(_name: StringName) -> void:
+	# If an ancestor hid the stage for the entire duration of the number
+	# animation, `_on_number_drawn` kept deferring `presented`. Emit it before
+	# `completed` so the presenter always reports HpNumberPresented prior to
+	# dismissing the feedback.
+	if _active and _draw_pending:
+		if RenderingServer.frame_post_draw.is_connected(_on_number_drawn):
+			RenderingServer.frame_post_draw.disconnect(_on_number_drawn)
+		_draw_pending = false
+		presented.emit()
+	cancel()
+	completed.emit()
 
 enum Tone { DAMAGE, CRITICAL, HEAL, MISS, STATUS, FAILURE }
 
@@ -168,8 +182,9 @@ func layout_vertical_bounds(at: float) -> Vector2:
 		if animation.track_get_key_time(0, index) > time: break
 		selected = index
 	var offset: Vector2 = animation.track_get_key_value(0, selected)
-	var outline: float = $Text.get_theme_constant("outline_size")
-	return Vector2((offset.y - outline) * scale.y, (offset.y + $Text.size.y + outline) * scale.y)
+	var active_label: Label = _source_label if _source_label.visible else $Text
+	var outline: float = active_label.get_theme_constant("outline_size")
+	return Vector2((offset.y - outline) * scale.y, (offset.y + active_label.size.y + outline) * scale.y)
 
 
 func cancel() -> void:
@@ -177,7 +192,8 @@ func cancel() -> void:
 		if RenderingServer.frame_post_draw.is_connected(_on_number_drawn): RenderingServer.frame_post_draw.disconnect(_on_number_drawn)
 		_draw_pending = false
 	if _delay_start_pending:
-		if get_tree().process_frame.is_connected(_start_delay): get_tree().process_frame.disconnect(_start_delay)
+		var tree := get_tree()
+		if tree != null and tree.process_frame.is_connected(_start_delay): tree.process_frame.disconnect(_start_delay)
 		_delay_start_pending = false
 	_motion.stop()
 	_delay.stop()

@@ -13,7 +13,6 @@ var _items_snapshot: Callable
 var _equipment_snapshot: Callable
 var _bag_snapshot: Callable
 var _equipment_busy: Callable
-var _equipment_quality: Callable
 var _equipment_description: Callable
 
 
@@ -26,7 +25,6 @@ func _init(
 	equipment_snapshot: Callable,
 	bag_snapshot: Callable,
 	equipment_busy: Callable,
-	equipment_quality: Callable,
 	equipment_description: Callable
 ) -> void:
 	_view = inventory_view
@@ -37,7 +35,6 @@ func _init(
 	_equipment_snapshot = equipment_snapshot
 	_bag_snapshot = bag_snapshot
 	_equipment_busy = equipment_busy
-	_equipment_quality = equipment_quality
 	_equipment_description = equipment_description
 
 
@@ -97,7 +94,7 @@ func render_equipment(selected: int) -> void:
 	for index in range(filters.slots.size()):
 		filters.slots[index].selected = index == _state.slot_filter
 	filters.only_free.selected = _state.only_free
-	filters.quality.set_caption_text(_state.equipment_filter_caption(str(_equipment_quality.call(_state.quality_filter))))
+	filters.quality.set_caption_text(_state.equipment_filter_caption())
 	_view.set_text("currentEquipUI/cellBg/txtBagSize", "数量：%d" % equipment_snapshot.size())
 	var bag: Array[RocoEdgeSpirit] = _bag_snapshot.call()
 	var selected_spirit: RocoEdgeSpirit = bag[selected] if selected >= 0 and selected < bag.size() else null

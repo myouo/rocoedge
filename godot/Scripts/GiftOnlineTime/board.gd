@@ -6,51 +6,57 @@ class_name RocoEdgeGiftOnlineTimeBoard
 ##
 ## 这里不碰节点。哪一帧、哪个置灰、按钮是否可点，都是窗口拿这些判断去投影的。
 
-var _type := 0
+var _holiday := false
 var _slot := 0
 var _claimed := 0
 var _total := 0
+var _claimable := false
 var _answered := false
-## `status[i] != 0`，与 `iconShow<i>` 一一对应。
+## One named display state per icon, already resolved from the shared `daily_rewards` semantics.
 var _grayed: Array[bool] = []
 
 
 func reset(icon_count: int) -> void:
-	_type = 0
+	_holiday = false
 	_slot = 0
 	_claimed = 0
 	_total = 0
+	_claimable = false
 	_answered = false
 	_grayed.resize(icon_count)
 	_grayed.fill(false)
 
 
-func apply(status_type: int, slot: int, states: PackedInt32Array, claimed: int, total: int) -> void:
-	_type = status_type
+func apply(holiday: bool, slot: int, grayed: Array[bool], claimed: int, total: int,
+		claimable: bool) -> bool:
+	if grayed.size() != _grayed.size():
+		return false
+	_holiday = holiday
 	_slot = slot
 	_claimed = claimed
 	_total = total
+	_claimable = claimable
 	for index in _grayed.size():
-		_grayed[index] = index < states.size() and int(states[index]) != 0
+		_grayed[index] = grayed[index]
 	_answered = true
+	return true
 
 
 func answered() -> bool:
 	return _answered
 
 
-## `type != 1` 且已经有回复。
 func holiday() -> bool:
-	return _answered and _type != 1
+	return _answered and _holiday
 
 
 func slot() -> int:
 	return _slot
 
 
-## "还有次数" 是 `times < alltimes`。
+## Whether the reply's shared claimability predicate says a claim is still available.
 func ready() -> bool:
-	return _answered and _claimed < _total
+	return _answered and _claimable
 
 
 func remaining() -> int:

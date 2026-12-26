@@ -8,7 +8,7 @@ class_name RocoEdgeCombatClient
 
 signal changed
 signal items_received(items: Array[RocoEdgeCombatItem])
-signal request_failed(operation: int, code: String, message: String)
+signal request_failed(operation: int, code: String, message: String, retryable: bool)
 signal action_rejected(rejection: RocoEdgeCombatActionRejection)
 signal action_submission_failed(ticket: RocoEdgeCombatActionSubmissionTicket, code: String, message: String)
 signal presentation_requested(presentation: RocoEdgeCombatPresentation)
@@ -21,7 +21,6 @@ enum ActionKind { USE_SKILL, CHANGE_SPIRIT, USE_ITEM, ESCAPE }
 ## `RocoEdgeCombatActionView`; no string names are projected across the seam.
 enum Permission { CONFIRM_READY, USE_SKILL, CHANGE_SPIRIT, RECOVER, CAPTURE, ESCAPE }
 enum PresentationReceipt { NONE, FINISHED, FAILED }
-enum ResultMode { UNAVAILABLE, PK_VICTORY, NORMAL_LOSS, PK_LOSS, UNSUPPORTED }
 
 var _host: Variant = null
 var _item_read := RocoEdgeCombatItemReadState.create()
@@ -125,11 +124,8 @@ func round_number() -> int:
 
 
 func is_active() -> bool:
-	return phase_is_active(phase())
-
-
-static func phase_is_active(value: int) -> bool:
-	return value not in [RocoEdgeCombatPhase.IDLE, RocoEdgeCombatPhase.FINISHED, RocoEdgeCombatPhase.ABORTED]
+	var current := snapshot()
+	return current != null and current.status() != null and current.status().phase().is_active()
 
 
 func can_submit_action() -> bool:
@@ -146,8 +142,11 @@ func waiting_text() -> RocoEdgeCombatWaitingText:
 	return current.status().waiting_text() if current != null else null
 
 
-func result_mode() -> ResultMode:
-	return int(_host.combat_result_mode()) as ResultMode if _host != null and _host.has_method("combat_result_mode") else ResultMode.UNAVAILABLE
+func result_mode() -> RocoEdgeCombatResultPresentation:
+	if _host == null or not _host.has_method("combat_result_mode"):
+		return RocoEdgeCombatResultPresentation.unavailable()
+	var mode: RocoEdgeCombatResultPresentation = _host.combat_result_mode()
+	return mode
 
 
 func result_prompt() -> RocoEdgeCombatResultPrompt:
@@ -226,11 +225,20 @@ func _refresh_items_if_changed() -> void:
 	if read != null and _item_read.needs_refresh(read): refresh_items()
 
 
-func confirm_frontend_ready() -> bool:
-	if not _action_allowed(Permission.CONFIRM_READY) or has_pending_operation(RocoEdgeRequestOperation.COMBAT_READY):
-		return false
-	if not RocoEdgeHostBinding.require_host(_host, self, "confirm_frontend_ready"): return false
-	return _host.combat_frontend_ready()
+## Returns one `RocoEdgeRequestAdmission.STATUS_*` value instead of a bare bool so
+## the caller can tell a capacity refusal (wait for `request_capacity_available`)
+## from a permission, pending or cold-host refusal (do not wait for capacity).
+func confirm_frontend_ready() -> int:
+	if not _action_allowed(Permission.CONFIRM_READY):
+		return RocoEdgeRequestAdmission.STATUS_REJECTED
+	if has_pending_operation(RocoEdgeRequestOperation.COMBAT_READY):
+		return RocoEdgeRequestAdmission.STATUS_ALREADY_PENDING
+	if not RocoEdgeHostBinding.require_host(_host, self, "confirm_frontend_ready"):
+		return RocoEdgeRequestAdmission.STATUS_TEMPORARILY_UNAVAILABLE
+	var admission := _host.combat_frontend_ready() as RocoEdgeRequestAdmission
+	if admission == null:
+		return RocoEdgeRequestAdmission.STATUS_TEMPORARILY_UNAVAILABLE
+	return admission.status()
 
 
 func submit_skill(skill_id: int, expected_scope: RocoEdgeCombatActionScope = null) -> bool:
@@ -455,7 +463,7 @@ func _reject_presentation(message: String) -> void:
 	var serial := int(_host.combat_presentation_serial()) if _host != null else -1
 	if serial > 0 and fail_presentation(serial, message):
 		return
-	request_failed.emit(RocoEdgeRequestOperation.COMBAT_PRESENTATION, "invalid_presentation", message)
+	request_failed.emit(RocoEdgeRequestOperation.COMBAT_PRESENTATION, "invalid_presentation", message, false)
 
 
 func _on_combat_request_failed(operation: int, error: RocoEdgeRuntimeError) -> void:
@@ -473,7 +481,7 @@ func _on_combat_request_failed(operation: int, error: RocoEdgeRuntimeError) -> v
 		var serial := int(_host.combat_presentation_serial()) if _host != null else -1
 		if _schedule_presentation_retry(serial, message):
 			return
-	request_failed.emit(operation, code, message)
+	request_failed.emit(operation, code, message, retryable)
 	changed.emit()
 
 func _on_combat_action_rejected(rejection: RocoEdgeCombatActionRejection) -> void:
@@ -511,7 +519,7 @@ func _on_presentation_retry_timeout() -> void:
 		return
 	var sent := fail_presentation(_retry_serial, _retry_failure_message) if _retry_receipt == PresentationReceipt.FAILED else finish_presentation(_retry_serial)
 	if not sent:
-		request_failed.emit(RocoEdgeRequestOperation.COMBAT_PRESENTATION, "presentation_retry_rejected", _retry_error_message)
+		request_failed.emit(RocoEdgeRequestOperation.COMBAT_PRESENTATION, "presentation_retry_rejected", _retry_error_message, false)
 
 
 func _clear_presentation_receipt() -> void:

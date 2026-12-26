@@ -9,12 +9,12 @@
 layout_mode = 3
 script = ExtResource("script")
 theme = ExtResource("theme")
-theme_override_constants/separation = 10
+theme_override_constants/separation = 7
 size_flags_horizontal = 3
 
 [node name="Header" type="HBoxContainer" parent="."]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Title" type="Label" parent="Header"]
 unique_name_in_owner = true
@@ -31,7 +31,7 @@ clip_text = true
 [node name="Retry" type="Button" parent="Header"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(76,44)
+custom_minimum_size = Vector2(64,36)
 text = "重读"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -39,7 +39,7 @@ size_flags_horizontal = 0
 
 [node name="Choices" type="VBoxContainer" parent="."]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Preset0" parent="Choices" instance=ExtResource("choice")]
 unique_name_in_owner = true
@@ -63,12 +63,12 @@ size_flags_horizontal = 3
 
 [node name="Pager" type="HBoxContainer" parent="."]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="Previous" type="Button" parent="Pager"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "上一页"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -82,24 +82,24 @@ theme_type_variation = &"Label"
 layout_mode = 2
 vertical_alignment = 1
 horizontal_alignment = 1
-custom_minimum_size = Vector2(68,44)
+custom_minimum_size = Vector2(56,36)
 
 [node name="Next" type="Button" parent="Pager"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "下一页"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 
 [node name="Actions" type="HBoxContainer" parent="."]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
 [node name="New" type="Button" parent="Actions"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "新建"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -107,7 +107,7 @@ mouse_default_cursor_shape = 2
 [node name="Edit" type="Button" parent="Actions"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "编辑"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
@@ -115,14 +115,14 @@ mouse_default_cursor_shape = 2
 [node name="Delete" type="Button" parent="Actions"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "删除"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 
 [node name="Scroll" type="ScrollContainer" parent="."]
 layout_mode = 2
-custom_minimum_size = Vector2(0,96)
+custom_minimum_size = Vector2(0,72)
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 3
 
@@ -135,7 +135,7 @@ theme_type_variation = &"Label"
 layout_mode = 2
 autowrap_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 13
 
 [node name="Editor" parent="." instance=ExtResource("editor")]
 unique_name_in_owner = true
@@ -148,8 +148,8 @@ visible = false
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 320
-offset_bottom = 288
+offset_right = 300
+offset_bottom = 220
 visible = false
 
 [node name="Backdrop" type="Panel" parent="DeleteConfirmation"]
@@ -166,17 +166,18 @@ theme_type_variation = &"EditorBackdrop"
 layout_mode = 0
 offset_left = 0
 offset_top = 0
-offset_right = 320
-offset_bottom = 288
+offset_right = 300
+offset_bottom = 220
+oversampling_with_scale = 2
 theme = ExtResource("theme")
 theme_type_variation = &"EditorFrame"
 
 [node name="Title" type="Label" parent="DeleteConfirmation/Frame"]
 layout_mode = 0
-offset_left = 16
-offset_top = 12
-offset_right = 304
-offset_bottom = 48
+offset_left = 14
+offset_top = 10
+offset_right = 286
+offset_bottom = 38
 text = "删除预设"
 mouse_filter = 2
 vertical_alignment = 1
@@ -184,36 +185,36 @@ theme_type_variation = &"Heading"
 
 [node name="Body" type="Label" parent="DeleteConfirmation/Frame"]
 layout_mode = 0
-offset_left = 16
-offset_top = 60
-offset_right = 304
-offset_bottom = 188
+offset_left = 14
+offset_top = 44
+offset_right = 286
+offset_bottom = 158
 text = ""
 mouse_filter = 2
 vertical_alignment = 1
 theme_type_variation = &"Label"
 autowrap_mode = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 14
 
 [node name="Actions" type="HBoxContainer" parent="DeleteConfirmation/Frame"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 layout_mode = 0
-offset_left = 16.0
-offset_top = 224.0
-offset_right = 304.0
-offset_bottom = 272.0
+offset_left = 14.0
+offset_top = 168.0
+offset_right = 286.0
+offset_bottom = 206.0
 
 [node name="Cancel" type="Button" parent="DeleteConfirmation/Frame/Actions"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "取消"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2
 
 [node name="Confirm" type="Button" parent="DeleteConfirmation/Frame/Actions"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,44)
+custom_minimum_size = Vector2(0,36)
 text = "删除"
 size_flags_horizontal = 3
 mouse_default_cursor_shape = 2

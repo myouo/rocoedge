@@ -10,10 +10,11 @@ var _mutex := Mutex.new()
 var _pending: Array[PackedByteArray] = []
 var _dropped := 0
 
-func _log_message(_message: String, _error: bool) -> void:
-	# A stderr destination is not evidence of error severity. Capture the
-	# authoritative error/warning callback; ordinary output stays in engine.log.
-	pass
+func _log_message(message: String, error: bool) -> void:
+	# Capture stderr/engine error lines here so release exports still retain
+	# ANGLE/GLES/GDExtension errors even when Godot's buffered file log is empty.
+	if error:
+		_enqueue(1, message.left(12000))
 
 func _log_error(function: String, file: String, line: int, code: String, rationale: String, _editor_notify: bool, error_type: int, _script_backtraces: Array[ScriptBacktrace]) -> void:
 	_enqueue(1 if error_type == 1 else 0, "%s:%d %s: %s %s" % [file, line, function, code.left(6000), rationale.left(6000)])
@@ -29,9 +30,13 @@ func _enqueue(level: int, message: String) -> void:
 	_mutex.unlock()
 
 func drain(host: RocoEdgeRuntimeHost) -> void:
-	if _pending.is_empty() and _dropped == 0:
-		return
 	_mutex.lock()
+	# Worker callbacks mutate `_pending` under this lock. Testing it outside the
+	# critical section is a data race on a GDScript Array, so both the emptiness
+	# check and the hand-off happen while it is held.
+	if _pending.is_empty() and _dropped == 0:
+		_mutex.unlock()
+		return
 	# Hand the filled array to the main thread instead of copying it every frame.
 	var entries := _pending
 	_pending = []

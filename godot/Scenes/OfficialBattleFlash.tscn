@@ -1,0 +1,6937 @@
+[gd_scene load_steps=145 format=3]
+[ext_resource type="Script" path="res://Scripts/flash_battle_ui.gd" id="flash_script"]
+[ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote_image"]
+[ext_resource type="Script" path="res://Scripts/Core/view_slot.gd" id="view_slot"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattleSkillTooltip.tscn" id="hover_bubble"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattleWeather.tscn" id="weather_slots"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/137b5ddf3.png" id="atlas_137b"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Battle/16daa1a1a.png" id="atlas_16daa"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/072f330f8bff7bdf25c90f7e4247e03f77d29758618b8ce90ee3d8ee11c01db9.tres" id="atlas_16082"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/8923e044b15feae636469c5ecb3c35abedb41860b8dd539a38c60aaf08a9e60e.tres" id="atlas_ui"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/DFPHaiBaoW12.ttf" id="font_haibao"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font_h5"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FlashBattleLevel.ttf" id="font_level"]
+[ext_resource type="FontFile" path="res://Assets/Official/Fonts/FlashBattleIntimacy.ttf" id="font_intimacy"]
+[ext_resource type="FontVariation" path="res://Assets/Official/Fonts/BattleHudSourceFont.tres" id="font_hp"]
+[ext_resource type="FontVariation" path="res://Assets/Official/Fonts/BattlePromptSourceFont.tres" id="font_prompt"]
+[ext_resource type="Texture2D" path="res://Assets/Official/Fonts/FlashBattleSourceMask.res" id="source_mask"]
+[ext_resource type="Shader" path="res://Assets/Shaders/combat_source_number.gdshader" id="source_shader"]
+[ext_resource type="Shader" path="res://Assets/Shaders/flash_hp_overlay.gdshader" id="hp_shader"]
+[ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="animated_value"]
+[ext_resource type="Shader" path="res://Assets/Shaders/h5_sprite_gray.gdshader" id="gray_shader"]
+[ext_resource type="Theme" path="res://Themes/OfficialCombatLog.tres" id="log_palette"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/15cc13ebeac6a8873b0c2f19f2abc8a94dd3b106023ceed9e2a16095b97a3162.tres" id="hud_portrait_frame"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e35893bbba1a70a9bc51bb2b2416cbbb73d83fd0342b558dd1ad9f7c9d621527.tres" id="hud_nameplate"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/39327d070e8cdf6ab70753fd519e92515199bf5341d5a5125d111e689dfa7884.tres" id="capture_bar_bg"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/d15127d5fc61dca306991aa06d1df5f7d7aaaaef41a0c481dcbd3bd2d0eaa6d8.tres" id="lineup_bg"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e91c1d7e28f082e6d198145a35eb859dc6148722350130142f3d5657ddbc7d7a.tres" id="equip_slot"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/626934b748cd0363da6e23a870b9cb613bb63bdb5951915b11ecaec11be87e55.tres" id="equip_empty_0"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ced4f766f882f313cb0005173c5d68a6c0ac56e9a47e4b47da429252798ff00e.tres" id="equip_empty_1"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1541c3c281d6f522324c0e36069e8c6bec19a8f855a5661cb20e0d2e73ca2f4d.tres" id="equip_empty_2"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9bba6687fdc2efd3ec301a3e70338f47fd914eaa86faeaf74cd0e09f33ac554a.tres" id="countdown_vs"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e9b268db073073ef4d1da0e6d940e6ce757464eaaf2ec46a82d995c9ec377019.tres" id="log_scroll_compact"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/0df802a55837f252836be3e5d54940574d4d2af34836e38e398225804e545017.tres" id="log_scroll_expanded"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/3253ba9c8ee7b5f357716f2fcfa155ae67e68f818cdb3d471f5c0cccd0d4bdf9.tres" id="log_toggle_up"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ef259a37dcf58421de0051a698670e010c42464553acff4d92ef33afbafba0fa.tres" id="log_toggle_down"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ec4539eb6e46c96debb08d6e51206eac30da4f6742d2188cb7330f755db99868.tres" id="control_panel_bar"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/60c216e547faa912579f6fd498f103cd75036b07d56db2c0ab548dc915f7b23e.tres" id="control_panel_disc"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/91ae1e5d418ee87bc1c8dd0b360be8ca71354f1185a5b689c5245a9a3fe58e25.tres" id="control_panel_ring"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/432d97660ff30928e4b0c30677801a6764d0e09f0334ac93c431fb91cd8b3883.tres" id="countdown_1"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ecd7b08e978915a80a69ca341a593a2189deb96019cac365a1b3651877341a6e.tres" id="countdown_2"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/1b71b4501f520646a2ff8fb3af6c4fb0b65e6440709df9ed4320da51871fb87b.tres" id="countdown_3"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/9eff984e3a5691ac0ea3c52c56dd62e03d264dcfd8f3ef0b17225b97ed12b6f1.tres" id="countdown_4"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/a047bb0ce05ac06f070f5cbaeea65f4f046727ec10e48315d007623d096050d2.tres" id="countdown_5"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/37a636fffc61c4fdf7325e9f4241c9c33d591ca70598b52e570f06473728881b.tres" id="countdown_6"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/7e3ccfba86923d6164d5bc0c6743365b54b80f59f794fd4e8d06f103cde1c15f.tres" id="countdown_7"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/04812786b99973db4efcfdd98a36c6744ecc46615e1b13c3a2936f7d0f1d6802.tres" id="countdown_8"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/91a31a0c124c34ee0bd49ed9112e9e8175ecc06210a0ecf0d3daea432eba847f.tres" id="countdown_9"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/ef1426c62e30af61302eb0ddc9977c64cb2c1c82bd6d428efd5b585cfba66bbc.tres" id="countdown_10"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/92d88aa791f3dba7861c4779473749c6137d29b0217a3f0cf8614f8ecdb9e8f1.tres" id="lineup_cell_1"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c077b827930c38368a84c912a3a8a71ddbe1b283f978f5a6c105346b65ba4b99.tres" id="lineup_cell_2"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f026ab245c8c6818dc42f4e585dac4ddba195906885433ddec7f1739ffe57fcd.tres" id="lineup_cell_3"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/c5f2b038c87c7496eec5ba2c07788bebef0a75385aa9417b38e81a861307e86f.tres" id="lineup_cell_4"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/554893a27ee1fa4ff77634d545dd3e429feb541653b958cd83c1b39e87294826.tres" id="lineup_cell_5"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/cc14bef7812d56ffdf71f12c0424136eadbe90b6f46ffc73d9cd80ae881ef749.tres" id="sheet_capture_bar_fill"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/e01b1c1a75248635958a0b2d5143cb838f2e99ae6617d41d1d2b7606d4a65276.tres" id="sheet_capture_bar_preview"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/f856789b1955e4aecfb98438896d97916cb20d4ae365ebf8f176104fe7c84132.tres" id="sheet_intimacy_progress"]
+
+[sub_resource type="StyleBoxEmpty" id="empty_style"]
+
+[sub_resource type="StyleBoxEmpty" id="hidden_scrollbar_box"]
+
+[sub_resource type="PlaceholderTexture2D" id="hidden_scrollbar_icon"]
+size = Vector2(0, 0)
+
+[sub_resource type="SystemFont" id="lineup_system"]
+font_names = PackedStringArray("SimSun", "宋体", "Songti SC", "Noto Serif CJK SC")
+hinting = 2
+subpixel_positioning = 0
+
+[sub_resource type="FontVariation" id="lineup_font"]
+base_font = SubResource("lineup_system")
+baseline_offset = -0.11
+
+[sub_resource type="FontVariation" id="simsun_bold"]
+base_font = SubResource("lineup_system")
+baseline_offset = -0.11
+variation_embolden = 0.6
+
+[sub_resource type="FontVariation" id="h5_log_bold"]
+base_font = ExtResource("font_h5")
+variation_embolden = 0.4
+
+[sub_resource type="AtlasTexture" id="hover_tooltip_bg"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(883, 1064, 101, 194)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hover_guardian_bg"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(1744, 1828, 209, 195)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="hover_bloodline_bg"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(1517, 1831, 221, 210)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_hud_hp_track"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(470, 1289, 40, 738)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_hud_hp_fill"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_16082")
+region = Rect2(484, 460, 21, 477)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_hud_property_orb"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(550, 1743, 42, 42)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_hud_lv"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(2029, 315, 15, 25)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_equip_empty_3"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_16082")
+region = Rect2(382, 361, 38, 33)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_intimacy_1"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(580, 1977, 51, 62)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_intimacy_2"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(522, 1977, 52, 62)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_intimacy_3"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(602, 1595, 52, 63)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_intimacy_4"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(660, 1595, 52, 63)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_intimacy_5"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(776, 1595, 52, 62)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_intimacy_6"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(718, 1595, 52, 63)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_ball_null"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(550, 1695, 42, 42)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_ball_empty"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(501, 1749, 43, 43)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_ball_ready"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(452, 1749, 43, 44)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_ball_active"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(452, 1695, 43, 43)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_log_expanded_bg"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(1607, 619, 410, 573)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_dock_compact_bg"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(999, 3, 313, 164)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_skill_base_row"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_ui")
+region = Rect2(2, 293, 990, 156)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_skill_normal_bg"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_ui")
+region = Rect2(1730, 293, 241, 136)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_skill_pressed_bg"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(377, 1029, 81, 144)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_skill_highlight_bg"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(423, 1802, 87, 192)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_skill_empty_bg"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(468, 563, 139, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_skill_pp_track"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(2023, 703, 22, 121)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_skill_pp_fill"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(2023, 1017, 17, 136)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_skill_pp_potion"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(2007, 1416, 37, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_skill_damage_1"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(2006, 1616, 39, 49)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_skill_damage_2"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(551, 1450, 23, 23)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_weather_ring_1"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_16082")
+region = Rect2(899, 429, 31, 15)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_weather_ring_2"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_16082")
+region = Rect2(760, 429, 60, 15)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_weather_ring_3"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_16082")
+region = Rect2(157, 230, 82, 34)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_weather_ring_4"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_16082")
+region = Rect2(408, 951, 90, 60)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_weather_ring_5"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_16082")
+region = Rect2(897, 570, 90, 90)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_weather_ring_6"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_16082")
+region = Rect2(153, 312, 90, 111)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_weather_ring_7"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_16082")
+region = Rect2(511, 570, 119, 90)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_weather_ring_8"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_16082")
+region = Rect2(511, 666, 119, 90)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_attack_normal"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(885, 393, 108, 107)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_attack_press"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(193, 1175, 108, 108)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_attack_select"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(690, 1837, 114, 114)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_catch_normal"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(701, 1957, 93, 88)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_catch_press"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(372, 1282, 86, 91)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_catch_select"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(881, 1463, 100, 100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_item_normal"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(883, 1264, 101, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_item_press"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(349, 1379, 101, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_item_select"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(885, 506, 105, 105)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_pet_normal"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(421, 1175, 108, 108)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_pet_press"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(307, 1175, 108, 108)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_pet_select"]
+atlas = ExtResource("atlas_16daa")
+region = Rect2(979, 1925, 114, 114)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_escape_normal"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(1231, 1702, 80, 94)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_escape_press"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(377, 1179, 80, 97)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="shared_control_escape_select"]
+atlas = ExtResource("atlas_137b")
+region = Rect2(348, 1695, 98, 98)
+filter_clip = true
+
+[sub_resource type="ShaderMaterial" id="hp_trail_material"]
+resource_local_to_scene = true
+shader = ExtResource("hp_shader")
+shader_parameter/row_r = Vector3(0.47784117, 1.9960579, -1.1338992)
+shader_parameter/row_g = Vector3(0.11940516, 0.73792905, 0.4826657)
+shader_parameter/row_b = Vector3(1.360863, 0.08714975, -0.1080128)
+shader_parameter/bias = Vector3(-0.1214509569, -0.1214509608, -0.1214509608)
+
+[sub_resource type="ShaderMaterial" id="hp_heal_material"]
+resource_local_to_scene = true
+shader = ExtResource("hp_shader")
+shader_parameter/row_r = Vector3(1.3054152, -0.5424269, -0.0729882)
+shader_parameter/row_g = Vector3(-0.27468485, 1.0376731, -0.0729882)
+shader_parameter/row_b = Vector3(-0.27468485, -0.5424269, 1.5071118)
+shader_parameter/bias = Vector3(0.3288431373, 0.3288431373, 0.3288431765)
+
+[sub_resource type="ShaderMaterial" id="hp_text_material"]
+resource_local_to_scene = true
+shader = ExtResource("source_shader")
+shader_parameter/bitmap_premultiplied = true
+shader_parameter/source_mask_texture = ExtResource("source_mask")
+shader_parameter/source_canvas_scale = Vector2(1.607142857, 1.607142857)
+shader_parameter/source_glow_ratio = 0.234375
+shader_parameter/source_glow_strength = 10.0
+shader_parameter/source_glow_blur = 3.0
+
+[sub_resource type="ShaderMaterial" id="prompt_text_material"]
+resource_local_to_scene = true
+shader = ExtResource("source_shader")
+shader_parameter/bitmap_premultiplied = true
+shader_parameter/source_mask_texture = ExtResource("source_mask")
+shader_parameter/source_canvas_scale = Vector2(1.607142857, 1.607142857)
+shader_parameter/source_glow_ratio = 0.78125
+shader_parameter/source_glow_strength = 3.0
+shader_parameter/source_glow_blur = 5.0
+
+[sub_resource type="Theme" id="log_theme"]
+VScrollBar/icons/decrement = SubResource("hidden_scrollbar_icon")
+VScrollBar/icons/decrement_highlight = SubResource("hidden_scrollbar_icon")
+VScrollBar/icons/decrement_pressed = SubResource("hidden_scrollbar_icon")
+VScrollBar/icons/increment = SubResource("hidden_scrollbar_icon")
+VScrollBar/icons/increment_highlight = SubResource("hidden_scrollbar_icon")
+VScrollBar/icons/increment_pressed = SubResource("hidden_scrollbar_icon")
+VScrollBar/styles/grabber = SubResource("hidden_scrollbar_box")
+VScrollBar/styles/grabber_highlight = SubResource("hidden_scrollbar_box")
+VScrollBar/styles/grabber_pressed = SubResource("hidden_scrollbar_box")
+VScrollBar/styles/scroll = SubResource("hidden_scrollbar_box")
+VScrollBar/styles/scroll_focus = SubResource("hidden_scrollbar_box")
+
+[sub_resource type="ShaderMaterial" id="skill_gray_0"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="skill_gray_1"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="skill_gray_2"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="skill_gray_3"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="lineup_gray_my_0"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="lineup_gray_my_1"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="lineup_gray_my_2"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="lineup_gray_my_3"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="lineup_gray_my_4"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="lineup_gray_my_5"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="lineup_gray_rival_0"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="lineup_gray_rival_1"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="lineup_gray_rival_2"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="lineup_gray_rival_3"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="lineup_gray_rival_4"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="lineup_gray_rival_5"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="control_gray_attack"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="control_gray_catch"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="control_gray_item"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="control_gray_pet"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="ShaderMaterial" id="control_gray_escape"]
+resource_local_to_scene = true
+shader = ExtResource("gray_shader")
+shader_parameter/grayscale = false
+
+[sub_resource type="AtlasTexture" id="capture_preview_atlas"]
+resource_local_to_scene = true
+atlas = ExtResource("sheet_capture_bar_preview")
+region = Rect2(0, 0, 179, 28)
+
+[sub_resource type="AtlasTexture" id="capture_fill_atlas"]
+resource_local_to_scene = true
+atlas = ExtResource("sheet_capture_bar_fill")
+region = Rect2(0, 0, 183, 30)
+
+[sub_resource type="AtlasTexture" id="intimacy_progress_atlas"]
+resource_local_to_scene = true
+atlas = ExtResource("sheet_intimacy_progress")
+region = Rect2(0, 0, 71, 61)
+
+[node name="OfficialBattleFlash" type="Control"]
+layout_mode = 3
+visible = false
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+script = ExtResource("flash_script")
+log_palette = ExtResource("log_palette")
+prompt_fallback_font = ExtResource("font_haibao")
+
+[node name="Design" type="Control" parent="."]
+layout_mode = 0
+offset_left = 28.571429
+offset_top = 0
+offset_right = 988.571429
+offset_bottom = 560
+scale = Vector2(1.607143, 1.607143)
+mouse_filter = 2
+
+[node name="MyPanel" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 469
+offset_bottom = 157
+mouse_filter = 2
+
+[node name="HpTrackBackground" type="TextureRect" parent="Design/MyPanel"]
+layout_mode = 0
+offset_left = 26.55
+offset_top = 46.519488
+offset_right = 66.55
+offset_bottom = 784.519488
+texture = SubResource("shared_hud_hp_track")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.586423, 0.598916)
+
+[node name="HpClip" type="Control" parent="Design/MyPanel"]
+layout_mode = 0
+offset_left = 68
+offset_top = 22.65
+offset_right = 459
+offset_bottom = 46.4
+clip_contents = true
+mouse_filter = 2
+
+[node name="HpTrail" type="TextureRect" parent="Design/MyPanel/HpClip"]
+layout_mode = 0
+offset_left = -87
+offset_top = 19.058366
+offset_right = -66
+offset_bottom = 496.058366
+visible = false
+texture = SubResource("shared_hud_hp_fill")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.693891, 0.998952)
+material = SubResource("hp_trail_material")
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="HpHeal" type="TextureRect" parent="Design/MyPanel/HpClip"]
+layout_mode = 0
+offset_left = -88
+offset_top = 19.058366
+offset_right = -67
+offset_bottom = 496.058366
+visible = false
+texture = SubResource("shared_hud_hp_fill")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.693891, 0.998952)
+material = SubResource("hp_heal_material")
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="HpFill" type="TextureRect" parent="Design/MyPanel/HpClip"]
+layout_mode = 0
+offset_left = -87.3
+offset_top = 19.058366
+offset_right = -66.3
+offset_bottom = 496.058366
+texture = SubResource("shared_hud_hp_fill")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.693891, 0.998952)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PortraitFrame" type="TextureRect" parent="Design/MyPanel"]
+layout_mode = 0
+offset_left = 1.1
+offset_top = 1.45
+offset_right = 86.6
+offset_bottom = 86.95
+texture = ExtResource("hud_portrait_frame")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="AvatarClip" type="Control" parent="Design/MyPanel"]
+layout_mode = 0
+offset_left = 3.796306
+offset_top = 2.696289
+offset_right = 83.806074
+offset_bottom = 82.706057
+clip_contents = true
+mouse_filter = 0
+
+[node name="Portrait" type="TextureRect" parent="Design/MyPanel/AvatarClip"]
+layout_mode = 0
+offset_left = -2.646306
+offset_top = 2.403711
+offset_right = 78.953694
+offset_bottom = 84.003711
+visible = false
+flip_h = true
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="PropertyOrb0" type="TextureRect" parent="Design/MyPanel"]
+layout_mode = 0
+offset_left = 218.9
+offset_top = 1.15
+offset_right = 243.9
+offset_bottom = 26.15
+visible = false
+texture = SubResource("shared_hud_property_orb")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="PropertyOrb1" type="TextureRect" parent="Design/MyPanel"]
+layout_mode = 0
+offset_left = 245.3
+offset_top = 1.15
+offset_right = 270.3
+offset_bottom = 26.15
+visible = false
+texture = SubResource("shared_hud_property_orb")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Nameplate" type="TextureRect" parent="Design/MyPanel"]
+layout_mode = 0
+offset_left = 71.5
+offset_top = 1.45
+offset_right = 218.5
+offset_bottom = 27.45
+texture = ExtResource("hud_nameplate")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="BuffContainer" type="Control" parent="Design/MyPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 73
+offset_right = 0
+offset_bottom = 73
+mouse_filter = 2
+
+[node name="Buff0" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 89
+offset_top = 8
+offset_right = 109
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff1" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 116
+offset_top = 8
+offset_right = 136
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff2" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 143
+offset_top = 8
+offset_right = 163
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff3" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 170
+offset_top = 8
+offset_right = 190
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff4" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 197
+offset_top = 8
+offset_right = 217
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff5" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 224
+offset_top = 8
+offset_right = 244
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff6" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 251
+offset_top = 8
+offset_right = 271
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff7" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 278
+offset_top = 8
+offset_right = 298
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff8" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 305
+offset_top = 8
+offset_right = 325
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff9" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 332
+offset_top = 8
+offset_right = 352
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff10" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 111
+offset_top = 31
+offset_right = 131
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff11" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 138
+offset_top = 31
+offset_right = 158
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff12" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 165
+offset_top = 31
+offset_right = 185
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff13" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 192
+offset_top = 31
+offset_right = 212
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff14" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 219
+offset_top = 31
+offset_right = 239
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff15" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 246
+offset_top = 31
+offset_right = 266
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff16" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 273
+offset_top = 31
+offset_right = 293
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff17" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 300
+offset_top = 31
+offset_right = 320
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff18" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 327
+offset_top = 31
+offset_right = 347
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff19" type="TextureRect" parent="Design/MyPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 354
+offset_top = 31
+offset_right = 374
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="HpFillMotion" parent="Design/MyPanel" instance=ExtResource("animated_value")]
+
+[node name="HpOverlayMotion" parent="Design/MyPanel" instance=ExtResource("animated_value")]
+
+[node name="RivalPanel" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 960
+offset_top = -0.05
+offset_right = 1429
+offset_bottom = 156.95
+scale = Vector2(-1, 1)
+mouse_filter = 2
+
+[node name="HpTrackBackground" type="TextureRect" parent="Design/RivalPanel"]
+layout_mode = 0
+offset_left = 26.55
+offset_top = 46.519488
+offset_right = 66.55
+offset_bottom = 784.519488
+texture = SubResource("shared_hud_hp_track")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.586423, 0.598916)
+
+[node name="HpClip" type="Control" parent="Design/RivalPanel"]
+layout_mode = 0
+offset_left = 68
+offset_top = 22.65
+offset_right = 459
+offset_bottom = 46.4
+clip_contents = true
+mouse_filter = 2
+
+[node name="HpTrail" type="TextureRect" parent="Design/RivalPanel/HpClip"]
+layout_mode = 0
+offset_left = -87
+offset_top = 19.058366
+offset_right = -66
+offset_bottom = 496.058366
+visible = false
+texture = SubResource("shared_hud_hp_fill")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.693891, 0.998952)
+material = SubResource("hp_trail_material")
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="HpHeal" type="TextureRect" parent="Design/RivalPanel/HpClip"]
+layout_mode = 0
+offset_left = -88
+offset_top = 19.058366
+offset_right = -67
+offset_bottom = 496.058366
+visible = false
+texture = SubResource("shared_hud_hp_fill")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.693891, 0.998952)
+material = SubResource("hp_heal_material")
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="HpFill" type="TextureRect" parent="Design/RivalPanel/HpClip"]
+layout_mode = 0
+offset_left = -87.3
+offset_top = 19.058366
+offset_right = -66.3
+offset_bottom = 496.058366
+texture = SubResource("shared_hud_hp_fill")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.693891, 0.998952)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PortraitFrame" type="TextureRect" parent="Design/RivalPanel"]
+layout_mode = 0
+offset_left = 1.1
+offset_top = 1.45
+offset_right = 86.6
+offset_bottom = 86.95
+texture = ExtResource("hud_portrait_frame")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="AvatarClip" type="Control" parent="Design/RivalPanel"]
+layout_mode = 0
+offset_left = 3.796306
+offset_top = 2.696289
+offset_right = 83.806074
+offset_bottom = 82.706057
+clip_contents = true
+mouse_filter = 0
+
+[node name="Portrait" type="TextureRect" parent="Design/RivalPanel/AvatarClip"]
+layout_mode = 0
+offset_left = -2.646306
+offset_top = 2.403711
+offset_right = 78.953694
+offset_bottom = 84.003711
+visible = false
+flip_h = true
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="PropertyOrb0" type="TextureRect" parent="Design/RivalPanel"]
+layout_mode = 0
+offset_left = 218.9
+offset_top = 1.15
+offset_right = 243.9
+offset_bottom = 26.15
+visible = false
+texture = SubResource("shared_hud_property_orb")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="PropertyOrb1" type="TextureRect" parent="Design/RivalPanel"]
+layout_mode = 0
+offset_left = 245.3
+offset_top = 1.15
+offset_right = 270.3
+offset_bottom = 26.15
+visible = false
+texture = SubResource("shared_hud_property_orb")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Nameplate" type="TextureRect" parent="Design/RivalPanel"]
+layout_mode = 0
+offset_left = 71.5
+offset_top = 1.45
+offset_right = 218.5
+offset_bottom = 27.45
+texture = ExtResource("hud_nameplate")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="BuffContainer" type="Control" parent="Design/RivalPanel"]
+layout_mode = 0
+offset_left = 0
+offset_top = 73
+offset_right = 0
+offset_bottom = 73
+mouse_filter = 2
+
+[node name="Buff0" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 89
+offset_top = 8
+offset_right = 109
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff1" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 116
+offset_top = 8
+offset_right = 136
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff2" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 143
+offset_top = 8
+offset_right = 163
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff3" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 170
+offset_top = 8
+offset_right = 190
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff4" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 197
+offset_top = 8
+offset_right = 217
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff5" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 224
+offset_top = 8
+offset_right = 244
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff6" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 251
+offset_top = 8
+offset_right = 271
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff7" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 278
+offset_top = 8
+offset_right = 298
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff8" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 305
+offset_top = 8
+offset_right = 325
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff9" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 332
+offset_top = 8
+offset_right = 352
+offset_bottom = 28
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff10" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 111
+offset_top = 31
+offset_right = 131
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff11" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 138
+offset_top = 31
+offset_right = 158
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff12" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 165
+offset_top = 31
+offset_right = 185
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff13" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 192
+offset_top = 31
+offset_right = 212
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff14" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 219
+offset_top = 31
+offset_right = 239
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff15" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 246
+offset_top = 31
+offset_right = 266
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff16" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 273
+offset_top = 31
+offset_right = 293
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff17" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 300
+offset_top = 31
+offset_right = 320
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff18" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 327
+offset_top = 31
+offset_right = 347
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="Buff19" type="TextureRect" parent="Design/RivalPanel/BuffContainer"]
+layout_mode = 0
+offset_left = 354
+offset_top = 31
+offset_right = 374
+offset_bottom = 51
+visible = false
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 0
+
+[node name="HpFillMotion" parent="Design/RivalPanel" instance=ExtResource("animated_value")]
+
+[node name="HpOverlayMotion" parent="Design/RivalPanel" instance=ExtResource("animated_value")]
+
+[node name="Name1" type="Label" parent="Design"]
+layout_mode = 0
+offset_left = 131.1
+offset_top = 6
+offset_right = 218.6
+offset_bottom = 31
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = SubResource("simsun_bold")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.047059, 0.211765, 0.513725, 1)
+mouse_filter = 2
+
+[node name="Name2" type="Label" parent="Design"]
+layout_mode = 0
+offset_left = 750.65
+offset_top = 6
+offset_right = 833.9
+offset_bottom = 31
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = SubResource("simsun_bold")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.047059, 0.211765, 0.513725, 1)
+mouse_filter = 2
+
+[node name="Level1" type="Label" parent="Design"]
+layout_mode = 0
+offset_left = 98.85
+offset_top = 7.05
+offset_right = 137.55
+offset_bottom = 31.15
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_level")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.098039, 0.164706, 0.423529, 1)
+mouse_filter = 2
+
+[node name="Level2" type="Label" parent="Design"]
+layout_mode = 0
+offset_left = 825.85
+offset_top = 7.05
+offset_right = 864.55
+offset_bottom = 31.15
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_level")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.098039, 0.164706, 0.423529, 1)
+mouse_filter = 2
+
+[node name="HpText1" type="Label" parent="Design"]
+layout_mode = 0
+offset_left = 86
+offset_top = 27.55
+offset_right = 421.95
+offset_bottom = 49.2
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_hp")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.466667, 0.207843, 0.141176, 1)
+material = SubResource("hp_text_material")
+mouse_filter = 2
+
+[node name="HpText2" type="Label" parent="Design"]
+layout_mode = 0
+offset_left = 542.95
+offset_top = 27.55
+offset_right = 870.95
+offset_bottom = 49.2
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_hp")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.466667, 0.207843, 0.141176, 1)
+material = SubResource("hp_text_material")
+mouse_filter = 2
+
+[node name="LevelArt1" type="TextureRect" parent="Design"]
+layout_mode = 0
+offset_left = 88.1
+offset_top = 25.75
+offset_right = 103.1
+offset_bottom = 50.75
+texture = SubResource("shared_hud_lv")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.6, 0.56)
+
+[node name="LevelArt2" type="TextureRect" parent="Design"]
+layout_mode = 0
+offset_left = 859.2
+offset_top = 24.55
+offset_right = 874.2
+offset_bottom = 49.55
+texture = SubResource("shared_hud_lv")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.6, 0.56)
+
+[node name="Intimacy1" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 83.05
+offset_top = 43.3
+offset_right = 119.05
+offset_bottom = 74.3
+visible = false
+mouse_filter = 2
+
+[node name="Frame1" type="TextureRect" parent="Design/Intimacy1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 31
+offset_right = 51
+offset_bottom = 93
+texture = SubResource("shared_intimacy_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.607843, 0.580645)
+
+[node name="Frame2" type="TextureRect" parent="Design/Intimacy1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 31
+offset_right = 52
+offset_bottom = 93
+visible = false
+texture = SubResource("shared_intimacy_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.596154, 0.580645)
+
+[node name="Frame3" type="TextureRect" parent="Design/Intimacy1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 31
+offset_right = 52
+offset_bottom = 94
+visible = false
+texture = SubResource("shared_intimacy_3")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.596154, 0.571429)
+
+[node name="Frame4" type="TextureRect" parent="Design/Intimacy1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 31
+offset_right = 52
+offset_bottom = 94
+visible = false
+texture = SubResource("shared_intimacy_4")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.596154, 0.571429)
+
+[node name="Frame5" type="TextureRect" parent="Design/Intimacy1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 31
+offset_right = 52
+offset_bottom = 93
+visible = false
+texture = SubResource("shared_intimacy_5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.596154, 0.580645)
+
+[node name="Frame6" type="TextureRect" parent="Design/Intimacy1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 31
+offset_right = 52
+offset_bottom = 94
+visible = false
+texture = SubResource("shared_intimacy_6")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.596154, 0.571429)
+
+[node name="Progress" type="TextureRect" parent="Design/Intimacy1"]
+layout_mode = 0
+offset_left = 0.6
+offset_top = 0.7
+offset_right = 36.1
+offset_bottom = 31.2
+visible = false
+texture = SubResource("intimacy_progress_atlas")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Intimacy2" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 841.25
+offset_top = 41.7
+offset_right = 877.25
+offset_bottom = 72.7
+visible = false
+mouse_filter = 2
+
+[node name="Frame1" type="TextureRect" parent="Design/Intimacy2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 31
+offset_right = 51
+offset_bottom = 93
+texture = SubResource("shared_intimacy_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.607843, 0.580645)
+
+[node name="Frame2" type="TextureRect" parent="Design/Intimacy2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 31
+offset_right = 52
+offset_bottom = 93
+visible = false
+texture = SubResource("shared_intimacy_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.596154, 0.580645)
+
+[node name="Frame3" type="TextureRect" parent="Design/Intimacy2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 31
+offset_right = 52
+offset_bottom = 94
+visible = false
+texture = SubResource("shared_intimacy_3")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.596154, 0.571429)
+
+[node name="Frame4" type="TextureRect" parent="Design/Intimacy2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 31
+offset_right = 52
+offset_bottom = 94
+visible = false
+texture = SubResource("shared_intimacy_4")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.596154, 0.571429)
+
+[node name="Frame5" type="TextureRect" parent="Design/Intimacy2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 31
+offset_right = 52
+offset_bottom = 93
+visible = false
+texture = SubResource("shared_intimacy_5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.596154, 0.580645)
+
+[node name="Frame6" type="TextureRect" parent="Design/Intimacy2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 31
+offset_right = 52
+offset_bottom = 94
+visible = false
+texture = SubResource("shared_intimacy_6")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.596154, 0.571429)
+
+[node name="Progress" type="TextureRect" parent="Design/Intimacy2"]
+layout_mode = 0
+offset_left = 0.6
+offset_top = 0.7
+offset_right = 36.1
+offset_bottom = 31.2
+visible = false
+texture = SubResource("intimacy_progress_atlas")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IntimacyText1" type="Label" parent="Design"]
+layout_mode = 0
+offset_left = 86.35
+offset_top = 50.05
+offset_right = 115.35
+offset_bottom = 66.41
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_intimacy")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.8, 0, 0.4, 1)
+mouse_filter = 2
+
+[node name="IntimacyText2" type="Label" parent="Design"]
+layout_mode = 0
+offset_left = 844.55
+offset_top = 48.45
+offset_right = 873.55
+offset_bottom = 64.81
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_intimacy")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.8, 0, 0.4, 1)
+mouse_filter = 2
+
+[node name="MyProperty0" type="TextureRect" parent="Design"]
+layout_mode = 0
+offset_left = 219.1
+offset_top = 0.5
+offset_right = 244.1
+offset_bottom = 25.5
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MyProperty1" type="TextureRect" parent="Design"]
+layout_mode = 0
+offset_left = 245.5
+offset_top = 0.5
+offset_right = 270.5
+offset_bottom = 25.5
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="RivalProperty0" type="TextureRect" parent="Design"]
+layout_mode = 0
+offset_left = 715.9
+offset_top = 0.45
+offset_right = 740.9
+offset_bottom = 25.45
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="RivalProperty1" type="TextureRect" parent="Design"]
+layout_mode = 0
+offset_left = 689.5
+offset_top = 0.45
+offset_right = 714.5
+offset_bottom = 25.45
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MyEquipment" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 141.1
+offset_top = 43.25
+offset_right = 141.1
+offset_bottom = 43.25
+visible = false
+mouse_filter = 2
+
+[node name="Slot0" type="Control" parent="Design/MyEquipment"]
+layout_mode = 0
+offset_left = -21.9
+offset_top = 4
+offset_right = 4.1
+offset_bottom = 30
+scale = Vector2(1.007553, 1.017822)
+mouse_filter = 0
+
+[node name="Base" type="TextureRect" parent="Design/MyEquipment/Slot0"]
+layout_mode = 0
+offset_left = -1.25
+offset_top = -0.1
+offset_right = 24.75
+offset_bottom = 25.9
+texture = ExtResource("equip_slot")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Placeholder" type="TextureRect" parent="Design/MyEquipment/Slot0"]
+layout_mode = 0
+offset_left = 4.909682
+offset_top = 5.461713
+offset_right = 17.767829
+offset_bottom = 20.657704
+texture = ExtResource("equip_empty_0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Design/MyEquipment/Slot0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 25
+offset_bottom = 25
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Slot1" type="Control" parent="Design/MyEquipment"]
+layout_mode = 0
+offset_left = 3.9
+offset_top = 4
+offset_right = 29.9
+offset_bottom = 30
+scale = Vector2(1.007553, 1.017807)
+mouse_filter = 0
+
+[node name="Base" type="TextureRect" parent="Design/MyEquipment/Slot1"]
+layout_mode = 0
+offset_left = 0.6
+offset_top = -0.15
+offset_right = 26.6
+offset_bottom = 25.85
+texture = ExtResource("equip_slot")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Placeholder" type="TextureRect" parent="Design/MyEquipment/Slot1"]
+layout_mode = 0
+offset_left = 4.8729
+offset_top = 5.304199
+offset_right = 20.86167
+offset_bottom = 20.208985
+texture = ExtResource("equip_empty_1")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Design/MyEquipment/Slot1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 25
+offset_bottom = 25
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Slot2" type="Control" parent="Design/MyEquipment"]
+layout_mode = 0
+offset_left = 31.55
+offset_top = 4
+offset_right = 57.55
+offset_bottom = 30
+scale = Vector2(1.007553, 1.017807)
+mouse_filter = 0
+
+[node name="Base" type="TextureRect" parent="Design/MyEquipment/Slot2"]
+layout_mode = 0
+offset_left = 0.1
+offset_top = -0.35
+offset_right = 26.1
+offset_bottom = 25.65
+texture = ExtResource("equip_slot")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Placeholder" type="TextureRect" parent="Design/MyEquipment/Slot2"]
+layout_mode = 0
+offset_left = 5.45
+offset_top = 4.85
+offset_right = 20.008053
+offset_bottom = 20.33729
+texture = ExtResource("equip_empty_2")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Design/MyEquipment/Slot2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 25
+offset_bottom = 25
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Slot3" type="Control" parent="Design/MyEquipment"]
+layout_mode = 0
+offset_left = 59.1
+offset_top = 4
+offset_right = 85.1
+offset_bottom = 30
+scale = Vector2(1, 1)
+mouse_filter = 0
+
+[node name="Base" type="TextureRect" parent="Design/MyEquipment/Slot3"]
+layout_mode = 0
+offset_left = 0.25
+offset_top = -0.15
+offset_right = 26.25
+offset_bottom = 25.85
+texture = ExtResource("equip_slot")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Placeholder" type="TextureRect" parent="Design/MyEquipment/Slot3"]
+layout_mode = 0
+offset_left = 3.160127
+offset_top = 3.723432
+offset_right = 22.482974
+offset_bottom = 19.830214
+texture = SubResource("shared_equip_empty_3")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Slot4" type="Control" parent="Design/MyEquipment"]
+layout_mode = 0
+offset_left = 87
+offset_top = 4
+offset_right = 113
+offset_bottom = 30
+scale = Vector2(1, 1)
+mouse_filter = 0
+
+[node name="Base" type="TextureRect" parent="Design/MyEquipment/Slot4"]
+layout_mode = 0
+offset_left = 0.25
+offset_top = -0.15
+offset_right = 26.25
+offset_bottom = 25.85
+texture = ExtResource("equip_slot")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Design/MyEquipment/Slot4"]
+layout_mode = 0
+offset_left = 3.5
+offset_top = 3
+offset_right = 23.5
+offset_bottom = 23
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="RivalEquipment" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 671.5
+offset_top = 41.65
+offset_right = 671.5
+offset_bottom = 41.65
+visible = false
+mouse_filter = 2
+
+[node name="Slot0" type="Control" parent="Design/RivalEquipment"]
+layout_mode = 0
+offset_left = 146.75
+offset_top = 4
+offset_right = 172.75
+offset_bottom = 30
+scale = Vector2(1.007553, 1.017822)
+mouse_filter = 0
+
+[node name="Base" type="TextureRect" parent="Design/RivalEquipment/Slot0"]
+layout_mode = 0
+offset_left = -1.25
+offset_top = -0.1
+offset_right = 24.75
+offset_bottom = 25.9
+texture = ExtResource("equip_slot")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Placeholder" type="TextureRect" parent="Design/RivalEquipment/Slot0"]
+layout_mode = 0
+offset_left = 4.909682
+offset_top = 5.461713
+offset_right = 17.767829
+offset_bottom = 20.657704
+texture = ExtResource("equip_empty_0")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Design/RivalEquipment/Slot0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 25
+offset_bottom = 25
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Slot1" type="Control" parent="Design/RivalEquipment"]
+layout_mode = 0
+offset_left = 117.95
+offset_top = 4
+offset_right = 143.95
+offset_bottom = 30
+scale = Vector2(1.007553, 1.017807)
+mouse_filter = 0
+
+[node name="Base" type="TextureRect" parent="Design/RivalEquipment/Slot1"]
+layout_mode = 0
+offset_left = 0.6
+offset_top = -0.15
+offset_right = 26.6
+offset_bottom = 25.85
+texture = ExtResource("equip_slot")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Placeholder" type="TextureRect" parent="Design/RivalEquipment/Slot1"]
+layout_mode = 0
+offset_left = 4.8729
+offset_top = 5.304199
+offset_right = 20.86167
+offset_bottom = 20.208985
+texture = ExtResource("equip_empty_1")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Design/RivalEquipment/Slot1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 25
+offset_bottom = 25
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Slot2" type="Control" parent="Design/RivalEquipment"]
+layout_mode = 0
+offset_left = 90.15
+offset_top = 4
+offset_right = 116.15
+offset_bottom = 30
+scale = Vector2(1.007553, 1.017807)
+mouse_filter = 0
+
+[node name="Base" type="TextureRect" parent="Design/RivalEquipment/Slot2"]
+layout_mode = 0
+offset_left = 0.1
+offset_top = -0.35
+offset_right = 26.1
+offset_bottom = 25.65
+texture = ExtResource("equip_slot")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Placeholder" type="TextureRect" parent="Design/RivalEquipment/Slot2"]
+layout_mode = 0
+offset_left = 5.45
+offset_top = 4.85
+offset_right = 20.008053
+offset_bottom = 20.33729
+texture = ExtResource("equip_empty_2")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Design/RivalEquipment/Slot2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 25
+offset_bottom = 25
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Slot3" type="Control" parent="Design/RivalEquipment"]
+layout_mode = 0
+offset_left = 61.7
+offset_top = 4
+offset_right = 87.7
+offset_bottom = 30
+scale = Vector2(1, 1)
+mouse_filter = 0
+
+[node name="Base" type="TextureRect" parent="Design/RivalEquipment/Slot3"]
+layout_mode = 0
+offset_left = 0.25
+offset_top = -0.15
+offset_right = 26.25
+offset_bottom = 25.85
+texture = ExtResource("equip_slot")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Placeholder" type="TextureRect" parent="Design/RivalEquipment/Slot3"]
+layout_mode = 0
+offset_left = 3.160127
+offset_top = 3.723432
+offset_right = 22.482974
+offset_bottom = 19.830214
+texture = SubResource("shared_equip_empty_3")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Slot4" type="Control" parent="Design/RivalEquipment"]
+layout_mode = 0
+offset_left = 33.7
+offset_top = 4
+offset_right = 59.7
+offset_bottom = 30
+scale = Vector2(1, 1)
+mouse_filter = 0
+
+[node name="Base" type="TextureRect" parent="Design/RivalEquipment/Slot4"]
+layout_mode = 0
+offset_left = 0.25
+offset_top = -0.15
+offset_right = 26.25
+offset_bottom = 25.85
+texture = ExtResource("equip_slot")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.691406)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Icon" type="TextureRect" parent="Design/RivalEquipment/Slot4"]
+layout_mode = 0
+offset_left = 3.5
+offset_top = 3
+offset_right = 23.5
+offset_bottom = 23
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="MyBalls" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Ball0" type="Control" parent="Design/MyBalls"]
+layout_mode = 0
+offset_left = 266.5
+offset_top = 46.3
+offset_right = 292.5
+offset_bottom = 72.3
+mouse_filter = 0
+
+[node name="Null" type="TextureRect" parent="Design/MyBalls/Ball0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 25.5
+texture = SubResource("shared_ball_null")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Empty" type="TextureRect" parent="Design/MyBalls/Ball0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Ready" type="TextureRect" parent="Design/MyBalls/Ball0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 26
+offset_right = 43
+offset_bottom = 70
+visible = false
+texture = SubResource("shared_ball_ready")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.604651, 0.590909)
+
+[node name="Active" type="TextureRect" parent="Design/MyBalls/Ball0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_active")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Ball1" type="Control" parent="Design/MyBalls"]
+layout_mode = 0
+offset_left = 291.75
+offset_top = 46.3
+offset_right = 317.75
+offset_bottom = 72.3
+mouse_filter = 0
+
+[node name="Null" type="TextureRect" parent="Design/MyBalls/Ball1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 25.5
+texture = SubResource("shared_ball_null")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Empty" type="TextureRect" parent="Design/MyBalls/Ball1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Ready" type="TextureRect" parent="Design/MyBalls/Ball1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 26
+offset_right = 43
+offset_bottom = 70
+visible = false
+texture = SubResource("shared_ball_ready")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.604651, 0.590909)
+
+[node name="Active" type="TextureRect" parent="Design/MyBalls/Ball1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_active")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Ball2" type="Control" parent="Design/MyBalls"]
+layout_mode = 0
+offset_left = 315.55
+offset_top = 46.3
+offset_right = 341.55
+offset_bottom = 72.3
+mouse_filter = 0
+
+[node name="Null" type="TextureRect" parent="Design/MyBalls/Ball2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 25.5
+texture = SubResource("shared_ball_null")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Empty" type="TextureRect" parent="Design/MyBalls/Ball2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Ready" type="TextureRect" parent="Design/MyBalls/Ball2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 26
+offset_right = 43
+offset_bottom = 70
+visible = false
+texture = SubResource("shared_ball_ready")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.604651, 0.590909)
+
+[node name="Active" type="TextureRect" parent="Design/MyBalls/Ball2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_active")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Ball3" type="Control" parent="Design/MyBalls"]
+layout_mode = 0
+offset_left = 340.2
+offset_top = 46.3
+offset_right = 366.2
+offset_bottom = 72.3
+mouse_filter = 0
+
+[node name="Null" type="TextureRect" parent="Design/MyBalls/Ball3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 25.5
+texture = SubResource("shared_ball_null")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Empty" type="TextureRect" parent="Design/MyBalls/Ball3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Ready" type="TextureRect" parent="Design/MyBalls/Ball3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 26
+offset_right = 43
+offset_bottom = 70
+visible = false
+texture = SubResource("shared_ball_ready")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.604651, 0.590909)
+
+[node name="Active" type="TextureRect" parent="Design/MyBalls/Ball3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_active")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Ball4" type="Control" parent="Design/MyBalls"]
+layout_mode = 0
+offset_left = 365.3
+offset_top = 46.3
+offset_right = 391.3
+offset_bottom = 72.3
+mouse_filter = 0
+
+[node name="Null" type="TextureRect" parent="Design/MyBalls/Ball4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 25.5
+texture = SubResource("shared_ball_null")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Empty" type="TextureRect" parent="Design/MyBalls/Ball4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Ready" type="TextureRect" parent="Design/MyBalls/Ball4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 26
+offset_right = 43
+offset_bottom = 70
+visible = false
+texture = SubResource("shared_ball_ready")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.604651, 0.590909)
+
+[node name="Active" type="TextureRect" parent="Design/MyBalls/Ball4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_active")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Ball5" type="Control" parent="Design/MyBalls"]
+layout_mode = 0
+offset_left = 390.15
+offset_top = 46.3
+offset_right = 416.15
+offset_bottom = 72.3
+mouse_filter = 0
+
+[node name="Null" type="TextureRect" parent="Design/MyBalls/Ball5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 25.5
+texture = SubResource("shared_ball_null")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Empty" type="TextureRect" parent="Design/MyBalls/Ball5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Ready" type="TextureRect" parent="Design/MyBalls/Ball5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 26
+offset_right = 43
+offset_bottom = 70
+visible = false
+texture = SubResource("shared_ball_ready")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.604651, 0.590909)
+
+[node name="Active" type="TextureRect" parent="Design/MyBalls/Ball5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_active")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="RivalBalls" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Ball0" type="Control" parent="Design/RivalBalls"]
+layout_mode = 0
+offset_left = 670
+offset_top = 46.3
+offset_right = 696
+offset_bottom = 72.3
+mouse_filter = 0
+
+[node name="Null" type="TextureRect" parent="Design/RivalBalls/Ball0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 25.5
+texture = SubResource("shared_ball_null")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Empty" type="TextureRect" parent="Design/RivalBalls/Ball0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Ready" type="TextureRect" parent="Design/RivalBalls/Ball0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 26
+offset_right = 43
+offset_bottom = 70
+visible = false
+texture = SubResource("shared_ball_ready")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_v = true
+rotation = -1.5708
+scale = Vector2(0.604651, 0.590909)
+
+[node name="Active" type="TextureRect" parent="Design/RivalBalls/Ball0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_active")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Ball1" type="Control" parent="Design/RivalBalls"]
+layout_mode = 0
+offset_left = 644.75
+offset_top = 46.3
+offset_right = 670.75
+offset_bottom = 72.3
+mouse_filter = 0
+
+[node name="Null" type="TextureRect" parent="Design/RivalBalls/Ball1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 25.5
+texture = SubResource("shared_ball_null")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Empty" type="TextureRect" parent="Design/RivalBalls/Ball1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Ready" type="TextureRect" parent="Design/RivalBalls/Ball1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 26
+offset_right = 43
+offset_bottom = 70
+visible = false
+texture = SubResource("shared_ball_ready")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_v = true
+rotation = -1.5708
+scale = Vector2(0.604651, 0.590909)
+
+[node name="Active" type="TextureRect" parent="Design/RivalBalls/Ball1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_active")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Ball2" type="Control" parent="Design/RivalBalls"]
+layout_mode = 0
+offset_left = 620.95
+offset_top = 46.3
+offset_right = 646.95
+offset_bottom = 72.3
+mouse_filter = 0
+
+[node name="Null" type="TextureRect" parent="Design/RivalBalls/Ball2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 25.5
+texture = SubResource("shared_ball_null")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Empty" type="TextureRect" parent="Design/RivalBalls/Ball2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Ready" type="TextureRect" parent="Design/RivalBalls/Ball2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 26
+offset_right = 43
+offset_bottom = 70
+visible = false
+texture = SubResource("shared_ball_ready")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_v = true
+rotation = -1.5708
+scale = Vector2(0.604651, 0.590909)
+
+[node name="Active" type="TextureRect" parent="Design/RivalBalls/Ball2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_active")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Ball3" type="Control" parent="Design/RivalBalls"]
+layout_mode = 0
+offset_left = 596.3
+offset_top = 46.3
+offset_right = 622.3
+offset_bottom = 72.3
+mouse_filter = 0
+
+[node name="Null" type="TextureRect" parent="Design/RivalBalls/Ball3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 25.5
+texture = SubResource("shared_ball_null")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Empty" type="TextureRect" parent="Design/RivalBalls/Ball3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Ready" type="TextureRect" parent="Design/RivalBalls/Ball3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 26
+offset_right = 43
+offset_bottom = 70
+visible = false
+texture = SubResource("shared_ball_ready")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_v = true
+rotation = -1.5708
+scale = Vector2(0.604651, 0.590909)
+
+[node name="Active" type="TextureRect" parent="Design/RivalBalls/Ball3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_active")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Ball4" type="Control" parent="Design/RivalBalls"]
+layout_mode = 0
+offset_left = 571.2
+offset_top = 46.3
+offset_right = 597.2
+offset_bottom = 72.3
+mouse_filter = 0
+
+[node name="Null" type="TextureRect" parent="Design/RivalBalls/Ball4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 25.5
+texture = SubResource("shared_ball_null")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Empty" type="TextureRect" parent="Design/RivalBalls/Ball4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Ready" type="TextureRect" parent="Design/RivalBalls/Ball4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 26
+offset_right = 43
+offset_bottom = 70
+visible = false
+texture = SubResource("shared_ball_ready")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_v = true
+rotation = -1.5708
+scale = Vector2(0.604651, 0.590909)
+
+[node name="Active" type="TextureRect" parent="Design/RivalBalls/Ball4"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_active")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Ball5" type="Control" parent="Design/RivalBalls"]
+layout_mode = 0
+offset_left = 546.35
+offset_top = 46.3
+offset_right = 572.35
+offset_bottom = 72.3
+mouse_filter = 0
+
+[node name="Null" type="TextureRect" parent="Design/RivalBalls/Ball5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 25.5
+texture = SubResource("shared_ball_null")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Empty" type="TextureRect" parent="Design/RivalBalls/Ball5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_empty")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="Ready" type="TextureRect" parent="Design/RivalBalls/Ball5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 26
+offset_right = 43
+offset_bottom = 70
+visible = false
+texture = SubResource("shared_ball_ready")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_v = true
+rotation = -1.5708
+scale = Vector2(0.604651, 0.590909)
+
+[node name="Active" type="TextureRect" parent="Design/RivalBalls/Ball5"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 26
+offset_bottom = 26
+visible = false
+texture = SubResource("shared_ball_active")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+flip_h = true
+
+[node name="CaptureStar" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 861.25
+offset_top = 87.95
+offset_right = 967.25
+offset_bottom = 118.95
+mouse_filter = 0
+
+[node name="Background" type="TextureRect" parent="Design/CaptureStar"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 106
+offset_bottom = 31
+texture = ExtResource("capture_bar_bg")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Preview" type="TextureRect" parent="Design/CaptureStar"]
+layout_mode = 0
+offset_left = 4.5
+offset_top = 6.4
+offset_right = 94
+offset_bottom = 20.4
+texture = SubResource("capture_preview_atlas")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Fill" type="TextureRect" parent="Design/CaptureStar"]
+layout_mode = 0
+offset_left = 2.4
+offset_top = 5.6
+offset_right = 93.9
+offset_bottom = 20.6
+texture = SubResource("capture_fill_atlas")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Medallion" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 418.4
+offset_top = -10.25
+offset_right = 544.4
+offset_bottom = 123.25
+mouse_filter = 0
+
+[node name="Vs" type="TextureRect" parent="Design/Medallion"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 126
+offset_bottom = 130.5
+texture = ExtResource("countdown_vs")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Digit1" type="TextureRect" parent="Design/Medallion"]
+layout_mode = 0
+offset_left = 0
+offset_top = -2.5
+offset_right = 126
+offset_bottom = 130.5
+visible = false
+texture = ExtResource("countdown_1")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Digit2" type="TextureRect" parent="Design/Medallion"]
+layout_mode = 0
+offset_left = 0
+offset_top = -3
+offset_right = 126
+offset_bottom = 130.5
+visible = false
+texture = ExtResource("countdown_2")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Digit3" type="TextureRect" parent="Design/Medallion"]
+layout_mode = 0
+offset_left = 0
+offset_top = -3
+offset_right = 126
+offset_bottom = 130.5
+visible = false
+texture = ExtResource("countdown_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Digit4" type="TextureRect" parent="Design/Medallion"]
+layout_mode = 0
+offset_left = 0
+offset_top = -2.5
+offset_right = 126
+offset_bottom = 130.5
+visible = false
+texture = ExtResource("countdown_4")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Digit5" type="TextureRect" parent="Design/Medallion"]
+layout_mode = 0
+offset_left = 0
+offset_top = -3
+offset_right = 126
+offset_bottom = 130.5
+visible = false
+texture = ExtResource("countdown_5")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Digit6" type="TextureRect" parent="Design/Medallion"]
+layout_mode = 0
+offset_left = 0
+offset_top = -3
+offset_right = 126
+offset_bottom = 130.5
+visible = false
+texture = ExtResource("countdown_6")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Digit7" type="TextureRect" parent="Design/Medallion"]
+layout_mode = 0
+offset_left = 0
+offset_top = -3
+offset_right = 126
+offset_bottom = 130.5
+visible = false
+texture = ExtResource("countdown_7")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Digit8" type="TextureRect" parent="Design/Medallion"]
+layout_mode = 0
+offset_left = 0
+offset_top = -3
+offset_right = 126
+offset_bottom = 130.5
+visible = false
+texture = ExtResource("countdown_8")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Digit9" type="TextureRect" parent="Design/Medallion"]
+layout_mode = 0
+offset_left = 0
+offset_top = -3
+offset_right = 126
+offset_bottom = 130.5
+visible = false
+texture = ExtResource("countdown_9")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Digit10" type="TextureRect" parent="Design/Medallion"]
+layout_mode = 0
+offset_left = 0
+offset_top = -3
+offset_right = 126
+offset_bottom = 130.5
+visible = false
+texture = ExtResource("countdown_10")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="WeatherRing" type="Control" parent="Design/Medallion"]
+layout_mode = 0
+offset_left = 5.1
+offset_top = 37.75
+offset_right = 122.1
+offset_bottom = 125.75
+visible = false
+mouse_filter = 2
+
+[node name="Ring1" type="TextureRect" parent="Design/Medallion/WeatherRing"]
+layout_mode = 0
+offset_left = 0
+offset_top = 30.311111
+offset_right = 31
+offset_bottom = 45.311111
+visible = false
+texture = SubResource("shared_weather_ring_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.977778, 0.983193)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ring2" type="TextureRect" parent="Design/Medallion/WeatherRing"]
+layout_mode = 0
+offset_left = 0
+offset_top = 58.666667
+offset_right = 60
+offset_bottom = 73.666667
+visible = false
+texture = SubResource("shared_weather_ring_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.977778, 0.983193)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ring3" type="TextureRect" parent="Design/Medallion/WeatherRing"]
+layout_mode = 0
+offset_left = 0
+offset_top = 80.177778
+offset_right = 82
+offset_bottom = 114.177778
+visible = false
+texture = SubResource("shared_weather_ring_3")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.977778, 0.983193)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ring4" type="TextureRect" parent="Design/Medallion/WeatherRing"]
+layout_mode = 0
+offset_left = 0
+offset_top = 88
+offset_right = 90
+offset_bottom = 148
+visible = false
+texture = SubResource("shared_weather_ring_4")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.977778, 0.983193)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ring5" type="TextureRect" parent="Design/Medallion/WeatherRing"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88.487395
+offset_bottom = 88
+visible = false
+texture = SubResource("shared_weather_ring_5")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ring6" type="TextureRect" parent="Design/Medallion/WeatherRing"]
+layout_mode = 0
+offset_left = 0
+offset_top = 88
+offset_right = 90
+offset_bottom = 199
+visible = false
+texture = SubResource("shared_weather_ring_6")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.977778, 0.983193)
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ring7" type="TextureRect" parent="Design/Medallion/WeatherRing"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 117
+offset_bottom = 88
+visible = false
+texture = SubResource("shared_weather_ring_7")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ring8" type="TextureRect" parent="Design/Medallion/WeatherRing"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 117
+offset_bottom = 88
+visible = false
+texture = SubResource("shared_weather_ring_8")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="WeatherAnimation" parent="Design/Medallion" instance=ExtResource("weather_slots")]
+visible = false
+position = Vector2(67.85, 93.25)
+scale = Vector2(0.9375, 0.9375)
+
+[node name="Weather1" parent="Design/Medallion/WeatherAnimation" index="0"]
+position = Vector2(-4, -5)
+
+[node name="Weather10" parent="Design/Medallion/WeatherAnimation" index="1"]
+position = Vector2(1, 2)
+
+[node name="Weather11" parent="Design/Medallion/WeatherAnimation" index="2"]
+position = Vector2(-3, -2)
+
+[node name="Weather12" parent="Design/Medallion/WeatherAnimation" index="3"]
+position = Vector2(2, 3)
+
+[node name="Weather13" parent="Design/Medallion/WeatherAnimation" index="4"]
+position = Vector2(3, 1)
+
+[node name="Weather14" parent="Design/Medallion/WeatherAnimation" index="5"]
+position = Vector2(1, 1)
+
+[node name="Weather15" parent="Design/Medallion/WeatherAnimation" index="6"]
+position = Vector2(1, 0)
+
+[node name="Weather16" parent="Design/Medallion/WeatherAnimation" index="7"]
+position = Vector2(2, 1)
+
+[node name="Weather17" parent="Design/Medallion/WeatherAnimation" index="8"]
+position = Vector2(1, 1)
+
+[node name="Weather18" parent="Design/Medallion/WeatherAnimation" index="9"]
+position = Vector2(-3, 1)
+
+[node name="Weather19" parent="Design/Medallion/WeatherAnimation" index="10"]
+position = Vector2(1, 0)
+
+[node name="Weather2" parent="Design/Medallion/WeatherAnimation" index="11"]
+position = Vector2(-3, -4)
+
+[node name="Weather20" parent="Design/Medallion/WeatherAnimation" index="12"]
+position = Vector2(3, 4)
+
+[node name="Weather22" parent="Design/Medallion/WeatherAnimation" index="13"]
+position = Vector2(-2, 4)
+
+[node name="Weather23" parent="Design/Medallion/WeatherAnimation" index="14"]
+position = Vector2(-13, -5)
+
+[node name="Weather24" parent="Design/Medallion/WeatherAnimation" index="15"]
+position = Vector2(-8, -5)
+
+[node name="Weather3" parent="Design/Medallion/WeatherAnimation" index="16"]
+position = Vector2(-2, 1)
+
+[node name="Weather4" parent="Design/Medallion/WeatherAnimation" index="17"]
+position = Vector2(-1, 3)
+
+[node name="Weather5" parent="Design/Medallion/WeatherAnimation" index="18"]
+position = Vector2(-2, -4)
+
+[node name="Weather6" parent="Design/Medallion/WeatherAnimation" index="19"]
+position = Vector2(-3, 1)
+
+[node name="Weather7" parent="Design/Medallion/WeatherAnimation" index="20"]
+position = Vector2(-5, 1)
+
+[node name="Weather8" parent="Design/Medallion/WeatherAnimation" index="21"]
+position = Vector2(3, 2)
+
+[node name="Weather9" parent="Design/Medallion/WeatherAnimation" index="22"]
+position = Vector2(-2, -1)
+
+[node name="WeatherFallback" type="Label" parent="Design/Medallion"]
+layout_mode = 0
+offset_left = 35.85
+offset_top = 61.25
+offset_right = 75.55
+offset_bottom = 95.25
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+autowrap_mode = 3
+theme_override_fonts/font = ExtResource("font_haibao")
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(0.8, 0.4, 0.4, 1)
+mouse_filter = 2
+
+[node name="Lineup1" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 128.9
+offset_top = 70.95
+offset_right = 582.4
+offset_bottom = 232.95
+visible = false
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 453.5
+offset_bottom = 162
+texture = ExtResource("lineup_bg")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Cell0" type="Control" parent="Design/Lineup1"]
+layout_mode = 0
+offset_left = 18.3
+offset_top = 11.55
+offset_right = 73.3
+offset_bottom = 150.55
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup1/Cell0"]
+layout_mode = 0
+offset_left = 0.55
+offset_top = -2
+offset_right = 55.55
+offset_bottom = 53
+texture = ExtResource("lineup_cell_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IconClip" type="Control" parent="Design/Lineup1/Cell0"]
+layout_mode = 0
+offset_left = 2.55
+offset_top = 0
+offset_right = 53.5
+offset_bottom = 50.95
+clip_contents = true
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Design/Lineup1/Cell0/IconClip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51
+offset_bottom = 51
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("lineup_gray_my_0")
+
+[node name="Skill0" type="Label" parent="Design/Lineup1/Cell0"]
+layout_mode = 0
+offset_left = -11
+offset_top = 55.5
+offset_right = 66
+offset_bottom = 72.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill1" type="Label" parent="Design/Lineup1/Cell0"]
+layout_mode = 0
+offset_left = -11
+offset_top = 77.5
+offset_right = 65
+offset_bottom = 94.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill2" type="Label" parent="Design/Lineup1/Cell0"]
+layout_mode = 0
+offset_left = -11
+offset_top = 99.5
+offset_right = 65
+offset_bottom = 116.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill3" type="Label" parent="Design/Lineup1/Cell0"]
+layout_mode = 0
+offset_left = -11
+offset_top = 121.5
+offset_right = 63
+offset_bottom = 138.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Cell1" type="Control" parent="Design/Lineup1"]
+layout_mode = 0
+offset_left = 89.9
+offset_top = 11.55
+offset_right = 144.9
+offset_bottom = 150.55
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup1/Cell1"]
+layout_mode = 0
+offset_left = 0.55
+offset_top = -2
+offset_right = 55.55
+offset_bottom = 53
+texture = ExtResource("lineup_cell_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IconClip" type="Control" parent="Design/Lineup1/Cell1"]
+layout_mode = 0
+offset_left = 2.55
+offset_top = 0
+offset_right = 53.5
+offset_bottom = 50.95
+clip_contents = true
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Design/Lineup1/Cell1/IconClip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51
+offset_bottom = 51
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("lineup_gray_my_1")
+
+[node name="Skill0" type="Label" parent="Design/Lineup1/Cell1"]
+layout_mode = 0
+offset_left = -11
+offset_top = 55.5
+offset_right = 66
+offset_bottom = 72.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill1" type="Label" parent="Design/Lineup1/Cell1"]
+layout_mode = 0
+offset_left = -11
+offset_top = 77.5
+offset_right = 65
+offset_bottom = 94.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill2" type="Label" parent="Design/Lineup1/Cell1"]
+layout_mode = 0
+offset_left = -11
+offset_top = 99.5
+offset_right = 65
+offset_bottom = 116.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill3" type="Label" parent="Design/Lineup1/Cell1"]
+layout_mode = 0
+offset_left = -11
+offset_top = 121.5
+offset_right = 63
+offset_bottom = 138.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Cell2" type="Control" parent="Design/Lineup1"]
+layout_mode = 0
+offset_left = 163.5
+offset_top = 11.55
+offset_right = 218.5
+offset_bottom = 150.55
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup1/Cell2"]
+layout_mode = 0
+offset_left = 0.55
+offset_top = -2
+offset_right = 55.55
+offset_bottom = 53
+texture = ExtResource("lineup_cell_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IconClip" type="Control" parent="Design/Lineup1/Cell2"]
+layout_mode = 0
+offset_left = 2.55
+offset_top = 0
+offset_right = 53.5
+offset_bottom = 50.95
+clip_contents = true
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Design/Lineup1/Cell2/IconClip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51
+offset_bottom = 51
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("lineup_gray_my_2")
+
+[node name="Skill0" type="Label" parent="Design/Lineup1/Cell2"]
+layout_mode = 0
+offset_left = -11
+offset_top = 55.5
+offset_right = 66
+offset_bottom = 72.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill1" type="Label" parent="Design/Lineup1/Cell2"]
+layout_mode = 0
+offset_left = -11
+offset_top = 77.5
+offset_right = 65
+offset_bottom = 94.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill2" type="Label" parent="Design/Lineup1/Cell2"]
+layout_mode = 0
+offset_left = -11
+offset_top = 99.5
+offset_right = 65
+offset_bottom = 116.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill3" type="Label" parent="Design/Lineup1/Cell2"]
+layout_mode = 0
+offset_left = -11
+offset_top = 121.5
+offset_right = 63
+offset_bottom = 138.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Cell3" type="Control" parent="Design/Lineup1"]
+layout_mode = 0
+offset_left = 236.1
+offset_top = 11.55
+offset_right = 291.1
+offset_bottom = 150.55
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup1/Cell3"]
+layout_mode = 0
+offset_left = 0.55
+offset_top = -2
+offset_right = 55.55
+offset_bottom = 53
+texture = ExtResource("lineup_cell_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IconClip" type="Control" parent="Design/Lineup1/Cell3"]
+layout_mode = 0
+offset_left = 2.55
+offset_top = 0
+offset_right = 53.5
+offset_bottom = 50.95
+clip_contents = true
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Design/Lineup1/Cell3/IconClip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51
+offset_bottom = 51
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("lineup_gray_my_3")
+
+[node name="Skill0" type="Label" parent="Design/Lineup1/Cell3"]
+layout_mode = 0
+offset_left = -11
+offset_top = 55.5
+offset_right = 66
+offset_bottom = 72.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill1" type="Label" parent="Design/Lineup1/Cell3"]
+layout_mode = 0
+offset_left = -11
+offset_top = 77.5
+offset_right = 65
+offset_bottom = 94.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill2" type="Label" parent="Design/Lineup1/Cell3"]
+layout_mode = 0
+offset_left = -11
+offset_top = 99.5
+offset_right = 65
+offset_bottom = 116.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill3" type="Label" parent="Design/Lineup1/Cell3"]
+layout_mode = 0
+offset_left = -11
+offset_top = 121.5
+offset_right = 63
+offset_bottom = 138.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Cell4" type="Control" parent="Design/Lineup1"]
+layout_mode = 0
+offset_left = 308.7
+offset_top = 11.55
+offset_right = 363.7
+offset_bottom = 150.55
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup1/Cell4"]
+layout_mode = 0
+offset_left = 0.55
+offset_top = -2
+offset_right = 55.55
+offset_bottom = 53
+texture = ExtResource("lineup_cell_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IconClip" type="Control" parent="Design/Lineup1/Cell4"]
+layout_mode = 0
+offset_left = 2.55
+offset_top = 0
+offset_right = 53.5
+offset_bottom = 50.95
+clip_contents = true
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Design/Lineup1/Cell4/IconClip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51
+offset_bottom = 51
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("lineup_gray_my_4")
+
+[node name="Skill0" type="Label" parent="Design/Lineup1/Cell4"]
+layout_mode = 0
+offset_left = -11
+offset_top = 55.5
+offset_right = 66
+offset_bottom = 72.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill1" type="Label" parent="Design/Lineup1/Cell4"]
+layout_mode = 0
+offset_left = -11
+offset_top = 77.5
+offset_right = 65
+offset_bottom = 94.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill2" type="Label" parent="Design/Lineup1/Cell4"]
+layout_mode = 0
+offset_left = -11
+offset_top = 99.5
+offset_right = 65
+offset_bottom = 116.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill3" type="Label" parent="Design/Lineup1/Cell4"]
+layout_mode = 0
+offset_left = -11
+offset_top = 121.5
+offset_right = 63
+offset_bottom = 138.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Cell5" type="Control" parent="Design/Lineup1"]
+layout_mode = 0
+offset_left = 381
+offset_top = 11.55
+offset_right = 436
+offset_bottom = 150.55
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup1/Cell5"]
+layout_mode = 0
+offset_left = 0.55
+offset_top = -2
+offset_right = 55.55
+offset_bottom = 53
+texture = ExtResource("lineup_cell_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IconClip" type="Control" parent="Design/Lineup1/Cell5"]
+layout_mode = 0
+offset_left = 2.55
+offset_top = 0
+offset_right = 53.5
+offset_bottom = 50.95
+clip_contents = true
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Design/Lineup1/Cell5/IconClip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51
+offset_bottom = 51
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("lineup_gray_my_5")
+
+[node name="Skill0" type="Label" parent="Design/Lineup1/Cell5"]
+layout_mode = 0
+offset_left = -11
+offset_top = 55.5
+offset_right = 66
+offset_bottom = 72.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill1" type="Label" parent="Design/Lineup1/Cell5"]
+layout_mode = 0
+offset_left = -11
+offset_top = 77.5
+offset_right = 65
+offset_bottom = 94.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill2" type="Label" parent="Design/Lineup1/Cell5"]
+layout_mode = 0
+offset_left = -11
+offset_top = 99.5
+offset_right = 65
+offset_bottom = 116.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill3" type="Label" parent="Design/Lineup1/Cell5"]
+layout_mode = 0
+offset_left = -11
+offset_top = 121.5
+offset_right = 63
+offset_bottom = 138.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Lineup2" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 375.85
+offset_top = 70.95
+offset_right = 829.35
+offset_bottom = 232.95
+visible = false
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 453.5
+offset_bottom = 162
+texture = ExtResource("lineup_bg")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Cell0" type="Control" parent="Design/Lineup2"]
+layout_mode = 0
+offset_left = 381
+offset_top = 11.55
+offset_right = 436
+offset_bottom = 150.55
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup2/Cell0"]
+layout_mode = 0
+offset_left = 0.55
+offset_top = -2
+offset_right = 55.55
+offset_bottom = 53
+texture = ExtResource("lineup_cell_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IconClip" type="Control" parent="Design/Lineup2/Cell0"]
+layout_mode = 0
+offset_left = 2.55
+offset_top = 0
+offset_right = 53.5
+offset_bottom = 50.95
+clip_contents = true
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Design/Lineup2/Cell0/IconClip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51
+offset_bottom = 51
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("lineup_gray_rival_0")
+
+[node name="Skill0" type="Label" parent="Design/Lineup2/Cell0"]
+layout_mode = 0
+offset_left = -11
+offset_top = 55.5
+offset_right = 66
+offset_bottom = 72.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill1" type="Label" parent="Design/Lineup2/Cell0"]
+layout_mode = 0
+offset_left = -11
+offset_top = 77.5
+offset_right = 65
+offset_bottom = 94.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill2" type="Label" parent="Design/Lineup2/Cell0"]
+layout_mode = 0
+offset_left = -11
+offset_top = 99.5
+offset_right = 65
+offset_bottom = 116.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill3" type="Label" parent="Design/Lineup2/Cell0"]
+layout_mode = 0
+offset_left = -11
+offset_top = 121.5
+offset_right = 63
+offset_bottom = 138.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Cell1" type="Control" parent="Design/Lineup2"]
+layout_mode = 0
+offset_left = 308.7
+offset_top = 11.55
+offset_right = 363.7
+offset_bottom = 150.55
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup2/Cell1"]
+layout_mode = 0
+offset_left = 0.55
+offset_top = -2
+offset_right = 55.55
+offset_bottom = 53
+texture = ExtResource("lineup_cell_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IconClip" type="Control" parent="Design/Lineup2/Cell1"]
+layout_mode = 0
+offset_left = 2.55
+offset_top = 0
+offset_right = 53.5
+offset_bottom = 50.95
+clip_contents = true
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Design/Lineup2/Cell1/IconClip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51
+offset_bottom = 51
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("lineup_gray_rival_1")
+
+[node name="Skill0" type="Label" parent="Design/Lineup2/Cell1"]
+layout_mode = 0
+offset_left = -11
+offset_top = 55.5
+offset_right = 66
+offset_bottom = 72.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill1" type="Label" parent="Design/Lineup2/Cell1"]
+layout_mode = 0
+offset_left = -11
+offset_top = 77.5
+offset_right = 65
+offset_bottom = 94.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill2" type="Label" parent="Design/Lineup2/Cell1"]
+layout_mode = 0
+offset_left = -11
+offset_top = 99.5
+offset_right = 65
+offset_bottom = 116.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill3" type="Label" parent="Design/Lineup2/Cell1"]
+layout_mode = 0
+offset_left = -11
+offset_top = 121.5
+offset_right = 63
+offset_bottom = 138.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Cell2" type="Control" parent="Design/Lineup2"]
+layout_mode = 0
+offset_left = 236.1
+offset_top = 11.55
+offset_right = 291.1
+offset_bottom = 150.55
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup2/Cell2"]
+layout_mode = 0
+offset_left = 0.55
+offset_top = -2
+offset_right = 55.55
+offset_bottom = 53
+texture = ExtResource("lineup_cell_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IconClip" type="Control" parent="Design/Lineup2/Cell2"]
+layout_mode = 0
+offset_left = 2.55
+offset_top = 0
+offset_right = 53.5
+offset_bottom = 50.95
+clip_contents = true
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Design/Lineup2/Cell2/IconClip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51
+offset_bottom = 51
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("lineup_gray_rival_2")
+
+[node name="Skill0" type="Label" parent="Design/Lineup2/Cell2"]
+layout_mode = 0
+offset_left = -11
+offset_top = 55.5
+offset_right = 66
+offset_bottom = 72.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill1" type="Label" parent="Design/Lineup2/Cell2"]
+layout_mode = 0
+offset_left = -11
+offset_top = 77.5
+offset_right = 65
+offset_bottom = 94.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill2" type="Label" parent="Design/Lineup2/Cell2"]
+layout_mode = 0
+offset_left = -11
+offset_top = 99.5
+offset_right = 65
+offset_bottom = 116.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill3" type="Label" parent="Design/Lineup2/Cell2"]
+layout_mode = 0
+offset_left = -11
+offset_top = 121.5
+offset_right = 63
+offset_bottom = 138.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Cell3" type="Control" parent="Design/Lineup2"]
+layout_mode = 0
+offset_left = 163.5
+offset_top = 11.55
+offset_right = 218.5
+offset_bottom = 150.55
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup2/Cell3"]
+layout_mode = 0
+offset_left = 0.55
+offset_top = -2
+offset_right = 55.55
+offset_bottom = 53
+texture = ExtResource("lineup_cell_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IconClip" type="Control" parent="Design/Lineup2/Cell3"]
+layout_mode = 0
+offset_left = 2.55
+offset_top = 0
+offset_right = 53.5
+offset_bottom = 50.95
+clip_contents = true
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Design/Lineup2/Cell3/IconClip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51
+offset_bottom = 51
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("lineup_gray_rival_3")
+
+[node name="Skill0" type="Label" parent="Design/Lineup2/Cell3"]
+layout_mode = 0
+offset_left = -11
+offset_top = 55.5
+offset_right = 66
+offset_bottom = 72.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill1" type="Label" parent="Design/Lineup2/Cell3"]
+layout_mode = 0
+offset_left = -11
+offset_top = 77.5
+offset_right = 65
+offset_bottom = 94.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill2" type="Label" parent="Design/Lineup2/Cell3"]
+layout_mode = 0
+offset_left = -11
+offset_top = 99.5
+offset_right = 65
+offset_bottom = 116.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill3" type="Label" parent="Design/Lineup2/Cell3"]
+layout_mode = 0
+offset_left = -11
+offset_top = 121.5
+offset_right = 63
+offset_bottom = 138.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Cell4" type="Control" parent="Design/Lineup2"]
+layout_mode = 0
+offset_left = 89.9
+offset_top = 11.55
+offset_right = 144.9
+offset_bottom = 150.55
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup2/Cell4"]
+layout_mode = 0
+offset_left = 0.55
+offset_top = -2
+offset_right = 55.55
+offset_bottom = 53
+texture = ExtResource("lineup_cell_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IconClip" type="Control" parent="Design/Lineup2/Cell4"]
+layout_mode = 0
+offset_left = 2.55
+offset_top = 0
+offset_right = 53.5
+offset_bottom = 50.95
+clip_contents = true
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Design/Lineup2/Cell4/IconClip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51
+offset_bottom = 51
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("lineup_gray_rival_4")
+
+[node name="Skill0" type="Label" parent="Design/Lineup2/Cell4"]
+layout_mode = 0
+offset_left = -11
+offset_top = 55.5
+offset_right = 66
+offset_bottom = 72.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill1" type="Label" parent="Design/Lineup2/Cell4"]
+layout_mode = 0
+offset_left = -11
+offset_top = 77.5
+offset_right = 65
+offset_bottom = 94.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill2" type="Label" parent="Design/Lineup2/Cell4"]
+layout_mode = 0
+offset_left = -11
+offset_top = 99.5
+offset_right = 65
+offset_bottom = 116.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill3" type="Label" parent="Design/Lineup2/Cell4"]
+layout_mode = 0
+offset_left = -11
+offset_top = 121.5
+offset_right = 63
+offset_bottom = 138.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Cell5" type="Control" parent="Design/Lineup2"]
+layout_mode = 0
+offset_left = 18.3
+offset_top = 11.55
+offset_right = 73.3
+offset_bottom = 150.55
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/Lineup2/Cell5"]
+layout_mode = 0
+offset_left = 0.55
+offset_top = -2
+offset_right = 55.55
+offset_bottom = 53
+texture = ExtResource("lineup_cell_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="IconClip" type="Control" parent="Design/Lineup2/Cell5"]
+layout_mode = 0
+offset_left = 2.55
+offset_top = 0
+offset_right = 53.5
+offset_bottom = 50.95
+clip_contents = true
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Design/Lineup2/Cell5/IconClip"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 51
+offset_bottom = 51
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+material = SubResource("lineup_gray_rival_5")
+
+[node name="Skill0" type="Label" parent="Design/Lineup2/Cell5"]
+layout_mode = 0
+offset_left = -11
+offset_top = 55.5
+offset_right = 66
+offset_bottom = 72.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill1" type="Label" parent="Design/Lineup2/Cell5"]
+layout_mode = 0
+offset_left = -11
+offset_top = 77.5
+offset_right = 65
+offset_bottom = 94.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill2" type="Label" parent="Design/Lineup2/Cell5"]
+layout_mode = 0
+offset_left = -11
+offset_top = 99.5
+offset_right = 65
+offset_bottom = 116.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Skill3" type="Label" parent="Design/Lineup2/Cell5"]
+layout_mode = 0
+offset_left = -11
+offset_top = 121.5
+offset_right = 63
+offset_bottom = 138.95
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="LineupFrames" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+visible = false
+mouse_filter = 2
+
+[node name="Frame1" type="TextureRect" parent="Design/LineupFrames"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 55
+offset_bottom = 55
+visible = false
+texture = ExtResource("lineup_cell_1")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame2" type="TextureRect" parent="Design/LineupFrames"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 55
+offset_bottom = 55
+visible = false
+texture = ExtResource("lineup_cell_2")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame3" type="TextureRect" parent="Design/LineupFrames"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 55
+offset_bottom = 55
+visible = false
+texture = ExtResource("lineup_cell_3")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame4" type="TextureRect" parent="Design/LineupFrames"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 55
+offset_bottom = 55
+visible = false
+texture = ExtResource("lineup_cell_4")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Frame5" type="TextureRect" parent="Design/LineupFrames"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 55
+offset_bottom = 55
+visible = false
+texture = ExtResource("lineup_cell_5")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PromptLabel" type="Label" parent="Design"]
+layout_mode = 0
+offset_left = 320.75
+offset_top = 200.4
+offset_right = 652.75
+offset_bottom = 254.4
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+autowrap_mode = 3
+theme_override_fonts/font = ExtResource("font_prompt")
+theme_override_font_sizes/font_size = 50
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_colors/font_outline_color = Color(0.8, 0.4, 0.4, 1)
+material = SubResource("prompt_text_material")
+mouse_filter = 2
+
+[node name="Dock" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 960
+offset_bottom = 560
+mouse_filter = 2
+
+[node name="BarBase" type="TextureRect" parent="Design/Dock"]
+layout_mode = 0
+offset_left = 2.9
+offset_top = 397.35
+offset_right = 951.9
+offset_bottom = 558.35
+texture = ExtResource("control_panel_bar")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="BarStack" type="TextureRect" parent="Design/Dock"]
+layout_mode = 0
+offset_left = 2.9
+offset_top = 397.35
+offset_right = 951.9
+offset_bottom = 558.35
+texture = ExtResource("control_panel_bar")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Disc" type="TextureRect" parent="Design/Dock"]
+layout_mode = 0
+offset_left = 806.9
+offset_top = 410.35
+offset_right = 941.4
+offset_bottom = 544.85
+texture = ExtResource("control_panel_disc")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Ring" type="TextureRect" parent="Design/Dock"]
+layout_mode = 0
+offset_left = 807.95
+offset_top = 411.35
+offset_right = 940.45
+offset_bottom = 543.85
+texture = ExtResource("control_panel_ring")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="ControlAttack" type="Button" parent="Design/Dock"]
+layout_mode = 0
+offset_left = 784.1
+offset_top = 384.4
+offset_right = 870.6
+offset_bottom = 470.9
+flat = true
+focus_mode = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("empty_style")
+theme_override_styles/hover = SubResource("empty_style")
+theme_override_styles/pressed = SubResource("empty_style")
+theme_override_styles/hover_pressed = SubResource("empty_style")
+theme_override_styles/focus = SubResource("empty_style")
+theme_override_styles/disabled = SubResource("empty_style")
+
+[node name="Visual" type="Control" parent="Design/Dock/ControlAttack"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86.5
+offset_bottom = 86.5
+mouse_filter = 2
+material = SubResource("control_gray_attack")
+
+[node name="Normal" type="TextureRect" parent="Design/Dock/ControlAttack/Visual"]
+layout_mode = 0
+offset_left = 9
+offset_top = 78
+offset_right = 117
+offset_bottom = 185
+texture = SubResource("shared_control_attack_normal")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.615741, 0.654206)
+use_parent_material = true
+
+[node name="Hover" type="TextureRect" parent="Design/Dock/ControlAttack/Visual"]
+layout_mode = 0
+offset_left = 8.5
+offset_top = 11.5
+offset_right = 79
+offset_bottom = 78
+visible = false
+texture = SubResource("shared_control_attack_press")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="Pressed" type="TextureRect" parent="Design/Dock/ControlAttack/Visual"]
+layout_mode = 0
+offset_left = 8.5
+offset_top = 11.5
+offset_right = 79
+offset_bottom = 78
+visible = false
+texture = SubResource("shared_control_attack_press")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="Active" type="TextureRect" parent="Design/Dock/ControlAttack/Visual"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 86.5
+offset_bottom = 86.5
+visible = false
+texture = SubResource("shared_control_attack_select")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="ControlCatch" type="Button" parent="Design/Dock"]
+layout_mode = 0
+offset_left = 838.659924
+offset_top = 439.849902
+offset_right = 911.634076
+offset_bottom = 512.824054
+flat = true
+focus_mode = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("empty_style")
+theme_override_styles/hover = SubResource("empty_style")
+theme_override_styles/pressed = SubResource("empty_style")
+theme_override_styles/hover_pressed = SubResource("empty_style")
+theme_override_styles/focus = SubResource("empty_style")
+theme_override_styles/disabled = SubResource("empty_style")
+
+[node name="Visual" type="Control" parent="Design/Dock/ControlCatch"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 72.974152
+offset_bottom = 72.974152
+mouse_filter = 2
+material = SubResource("control_gray_catch")
+
+[node name="Normal" type="TextureRect" parent="Design/Dock/ControlCatch/Visual"]
+layout_mode = 0
+offset_left = 9.44989
+offset_top = 11.024872
+offset_right = 69.299195
+offset_bottom = 67.724213
+texture = SubResource("shared_control_catch_normal")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="Hover" type="TextureRect" parent="Design/Dock/ControlCatch/Visual"]
+layout_mode = 0
+offset_left = 7.349915
+offset_top = 65.099244
+offset_right = 93.349915
+offset_bottom = 156.099244
+visible = false
+texture = SubResource("shared_control_catch_press")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.628772, 0.617301)
+use_parent_material = true
+
+[node name="Pressed" type="TextureRect" parent="Design/Dock/ControlCatch/Visual"]
+layout_mode = 0
+offset_left = 7.349915
+offset_top = 65.099244
+offset_right = 93.349915
+offset_bottom = 156.099244
+visible = false
+texture = SubResource("shared_control_catch_press")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.628772, 0.617301)
+use_parent_material = true
+
+[node name="Active" type="TextureRect" parent="Design/Dock/ControlCatch/Visual"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 72.974152
+offset_bottom = 72.974152
+visible = false
+texture = SubResource("shared_control_catch_select")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="ControlItem" type="Button" parent="Design/Dock"]
+layout_mode = 0
+offset_left = 887.75
+offset_top = 402.05
+offset_right = 966.25
+offset_bottom = 480.55
+flat = true
+focus_mode = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("empty_style")
+theme_override_styles/hover = SubResource("empty_style")
+theme_override_styles/pressed = SubResource("empty_style")
+theme_override_styles/hover_pressed = SubResource("empty_style")
+theme_override_styles/focus = SubResource("empty_style")
+theme_override_styles/disabled = SubResource("empty_style")
+
+[node name="Visual" type="Control" parent="Design/Dock/ControlItem"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 78.5
+offset_bottom = 78.5
+mouse_filter = 2
+material = SubResource("control_gray_item")
+
+[node name="Normal" type="TextureRect" parent="Design/Dock/ControlItem/Visual"]
+layout_mode = 0
+offset_left = 7
+offset_top = 73
+offset_right = 108
+offset_bottom = 169
+texture = SubResource("shared_control_item_normal")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.658416, 0.65625)
+use_parent_material = true
+
+[node name="Hover" type="TextureRect" parent="Design/Dock/ControlItem/Visual"]
+layout_mode = 0
+offset_left = 7
+offset_top = 73
+offset_right = 108
+offset_bottom = 169
+visible = false
+texture = SubResource("shared_control_item_press")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.658416, 0.65625)
+use_parent_material = true
+
+[node name="Pressed" type="TextureRect" parent="Design/Dock/ControlItem/Visual"]
+layout_mode = 0
+offset_left = 7
+offset_top = 73
+offset_right = 108
+offset_bottom = 169
+visible = false
+texture = SubResource("shared_control_item_press")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.658416, 0.65625)
+use_parent_material = true
+
+[node name="Active" type="TextureRect" parent="Design/Dock/ControlItem/Visual"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 78.5
+offset_bottom = 78.5
+visible = false
+texture = SubResource("shared_control_item_select")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="ControlPet" type="Button" parent="Design/Dock"]
+layout_mode = 0
+offset_left = 783
+offset_top = 482.95
+offset_right = 871
+offset_bottom = 570.95
+flat = true
+focus_mode = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("empty_style")
+theme_override_styles/hover = SubResource("empty_style")
+theme_override_styles/pressed = SubResource("empty_style")
+theme_override_styles/hover_pressed = SubResource("empty_style")
+theme_override_styles/focus = SubResource("empty_style")
+theme_override_styles/disabled = SubResource("empty_style")
+
+[node name="Visual" type="Control" parent="Design/Dock/ControlPet"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88
+offset_bottom = 88
+mouse_filter = 2
+material = SubResource("control_gray_pet")
+
+[node name="Normal" type="TextureRect" parent="Design/Dock/ControlPet/Visual"]
+layout_mode = 0
+offset_left = 11
+offset_top = 11
+offset_right = 78
+offset_bottom = 77.5
+texture = SubResource("shared_control_pet_normal")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="Hover" type="TextureRect" parent="Design/Dock/ControlPet/Visual"]
+layout_mode = 0
+offset_left = 11
+offset_top = 11
+offset_right = 78
+offset_bottom = 77.5
+visible = false
+texture = SubResource("shared_control_pet_press")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="Pressed" type="TextureRect" parent="Design/Dock/ControlPet/Visual"]
+layout_mode = 0
+offset_left = 11
+offset_top = 11
+offset_right = 78
+offset_bottom = 77.5
+visible = false
+texture = SubResource("shared_control_pet_press")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="Active" type="TextureRect" parent="Design/Dock/ControlPet/Visual"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 88
+offset_bottom = 88
+visible = false
+texture = SubResource("shared_control_pet_select")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="ControlEscape" type="Button" parent="Design/Dock"]
+layout_mode = 0
+offset_left = 881
+offset_top = 489.45
+offset_right = 949
+offset_bottom = 554.95
+flat = true
+focus_mode = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("empty_style")
+theme_override_styles/hover = SubResource("empty_style")
+theme_override_styles/pressed = SubResource("empty_style")
+theme_override_styles/hover_pressed = SubResource("empty_style")
+theme_override_styles/focus = SubResource("empty_style")
+theme_override_styles/disabled = SubResource("empty_style")
+
+[node name="Visual" type="Control" parent="Design/Dock/ControlEscape"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 68
+offset_bottom = 65.5
+mouse_filter = 2
+material = SubResource("control_gray_escape")
+
+[node name="Normal" type="TextureRect" parent="Design/Dock/ControlEscape/Visual"]
+layout_mode = 0
+offset_left = 8
+offset_top = 61.5
+offset_right = 88
+offset_bottom = 155.5
+texture = SubResource("shared_control_escape_normal")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.64375, 0.638298)
+use_parent_material = true
+
+[node name="Hover" type="TextureRect" parent="Design/Dock/ControlEscape/Visual"]
+layout_mode = 0
+offset_left = 8
+offset_top = 61.5
+offset_right = 88
+offset_bottom = 158.5
+visible = false
+texture = SubResource("shared_control_escape_press")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.64375, 0.618557)
+use_parent_material = true
+
+[node name="Pressed" type="TextureRect" parent="Design/Dock/ControlEscape/Visual"]
+layout_mode = 0
+offset_left = 8
+offset_top = 61.5
+offset_right = 88
+offset_bottom = 158.5
+visible = false
+texture = SubResource("shared_control_escape_press")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.64375, 0.618557)
+use_parent_material = true
+
+[node name="Active" type="TextureRect" parent="Design/Dock/ControlEscape/Visual"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 65.5
+offset_bottom = 65.5
+visible = false
+texture = SubResource("shared_control_escape_select")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="CompactBg" type="TextureRect" parent="Design/Dock"]
+layout_mode = 0
+offset_left = 11
+offset_top = 457.5
+offset_right = 199
+offset_bottom = 555.5
+texture = SubResource("shared_dock_compact_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="SkillGrid" type="Control" parent="Design/Dock"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 960
+offset_bottom = 560
+visible = false
+mouse_filter = 2
+
+[node name="BaseRow" type="TextureRect" parent="Design/Dock/SkillGrid"]
+layout_mode = 0
+offset_left = 197.35
+offset_top = 459.55
+offset_right = 791.35
+offset_bottom = 552.55
+texture = SubResource("shared_skill_base_row")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="SkillSlot3" type="Control" parent="Design/Dock/SkillGrid"]
+layout_mode = 0
+offset_left = 639.8
+offset_top = 457.75
+offset_right = 789.8
+offset_bottom = 553.75
+mouse_filter = 2
+
+[node name="Visual" type="Control" parent="Design/Dock/SkillGrid/SkillSlot3"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 96
+mouse_filter = 2
+material = SubResource("skill_gray_3")
+
+[node name="EmptyBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 5.55
+offset_top = 0
+offset_right = 144.55
+offset_bottom = 96
+texture = SubResource("shared_skill_empty_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="NormalBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 6.05
+offset_top = 7.55
+offset_right = 150.05
+offset_bottom = 88.55
+visible = false
+texture = SubResource("shared_skill_normal_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PressedBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 5.55
+offset_top = 88.55
+offset_right = 86.55
+offset_bottom = 232.55
+visible = false
+texture = SubResource("shared_skill_pressed_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(1, 1)
+use_parent_material = true
+
+[node name="HighlightBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = -23.95
+offset_top = 87.55
+offset_right = 63.05
+offset_bottom = 279.55
+visible = false
+texture = SubResource("shared_skill_highlight_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(1, 1)
+use_parent_material = true
+
+[node name="PpTrack" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 59.65
+offset_top = 81.85
+offset_right = 81.65
+offset_bottom = 202.85
+visible = false
+texture = SubResource("shared_skill_pp_track")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.613636, 0.599174)
+use_parent_material = true
+
+[node name="PpFill" type="Control" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 62.5
+offset_top = 71.05
+offset_right = 130.5
+offset_bottom = 79.55
+visible = false
+clip_contents = true
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot3/Visual/PpFill"]
+layout_mode = 0
+offset_left = 0
+offset_top = 8.5
+offset_right = 17
+offset_bottom = 144.5
+texture = SubResource("shared_skill_pp_fill")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.5, 0.5)
+material = SubResource("skill_gray_3")
+
+[node name="PpPotion" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 54.75
+offset_top = 84.1
+offset_right = 91.75
+offset_bottom = 115.1
+visible = false
+texture = SubResource("shared_skill_pp_potion")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.621622, 0.580645)
+use_parent_material = true
+
+[node name="PowerCaption" type="Label" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 56.6
+offset_top = 39.55
+offset_right = 101.8
+offset_bottom = 57.55
+visible = false
+text = "威力："
+vertical_alignment = 0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.992157, 0.796078, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.007843, 0.109804, 0.435294, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 52
+offset_top = 16.5
+offset_right = 139
+offset_bottom = 40
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.992157, 0.796078, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.007843, 0.109804, 0.435294, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="Power" type="Label" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 90.15
+offset_top = 40
+offset_right = 122
+offset_bottom = 56
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.992157, 0.796078, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.007843, 0.109804, 0.435294, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="Speed" type="Label" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 3.2
+offset_top = 57.5
+offset_right = 46
+offset_bottom = 88.35
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_level")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="PpText" type="Label" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 74.75
+offset_top = 67.8
+offset_right = 125.3
+offset_bottom = 83.8
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = SubResource("h5_log_bold")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="DamagePhysical" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 118
+offset_top = 35.05
+offset_right = 141.5
+offset_bottom = 64.05
+visible = false
+texture = SubResource("shared_skill_damage_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="DamageMagic" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 115.5
+offset_top = 37.05
+offset_right = 138.5
+offset_bottom = 60.05
+visible = false
+texture = SubResource("shared_skill_damage_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="PropertyIcon" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot3/Visual"]
+layout_mode = 0
+offset_left = 9
+offset_top = 10
+offset_right = 47
+offset_bottom = 48
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+use_parent_material = true
+
+[node name="Hit" type="Button" parent="Design/Dock/SkillGrid/SkillSlot3"]
+layout_mode = 0
+offset_left = 3
+offset_top = 5
+offset_right = 149.015625
+offset_bottom = 93.000351
+flat = true
+focus_mode = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("empty_style")
+theme_override_styles/hover = SubResource("empty_style")
+theme_override_styles/pressed = SubResource("empty_style")
+theme_override_styles/hover_pressed = SubResource("empty_style")
+theme_override_styles/focus = SubResource("empty_style")
+theme_override_styles/disabled = SubResource("empty_style")
+
+[node name="SkillSlot2" type="Control" parent="Design/Dock/SkillGrid"]
+layout_mode = 0
+offset_left = 493.25
+offset_top = 457.55
+offset_right = 643.25
+offset_bottom = 553.55
+mouse_filter = 2
+
+[node name="Visual" type="Control" parent="Design/Dock/SkillGrid/SkillSlot2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 96
+mouse_filter = 2
+material = SubResource("skill_gray_2")
+
+[node name="EmptyBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 5.55
+offset_top = 0
+offset_right = 144.55
+offset_bottom = 96
+texture = SubResource("shared_skill_empty_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="NormalBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 6.05
+offset_top = 7.55
+offset_right = 150.05
+offset_bottom = 88.55
+visible = false
+texture = SubResource("shared_skill_normal_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PressedBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 5.55
+offset_top = 88.55
+offset_right = 86.55
+offset_bottom = 232.55
+visible = false
+texture = SubResource("shared_skill_pressed_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(1, 1)
+use_parent_material = true
+
+[node name="HighlightBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = -23.95
+offset_top = 87.55
+offset_right = 63.05
+offset_bottom = 279.55
+visible = false
+texture = SubResource("shared_skill_highlight_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(1, 1)
+use_parent_material = true
+
+[node name="PpTrack" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 59.65
+offset_top = 81.85
+offset_right = 81.65
+offset_bottom = 202.85
+visible = false
+texture = SubResource("shared_skill_pp_track")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.613636, 0.599174)
+use_parent_material = true
+
+[node name="PpFill" type="Control" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 62.5
+offset_top = 71.05
+offset_right = 130.5
+offset_bottom = 79.55
+visible = false
+clip_contents = true
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot2/Visual/PpFill"]
+layout_mode = 0
+offset_left = 0
+offset_top = 8.5
+offset_right = 17
+offset_bottom = 144.5
+texture = SubResource("shared_skill_pp_fill")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.5, 0.5)
+material = SubResource("skill_gray_2")
+
+[node name="PpPotion" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 54.75
+offset_top = 84.1
+offset_right = 91.75
+offset_bottom = 115.1
+visible = false
+texture = SubResource("shared_skill_pp_potion")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.621622, 0.580645)
+use_parent_material = true
+
+[node name="PowerCaption" type="Label" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 56.6
+offset_top = 39.55
+offset_right = 101.8
+offset_bottom = 57.55
+visible = false
+text = "威力："
+vertical_alignment = 0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.992157, 0.796078, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.007843, 0.109804, 0.435294, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 52
+offset_top = 16.5
+offset_right = 139
+offset_bottom = 40
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.992157, 0.796078, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.007843, 0.109804, 0.435294, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="Power" type="Label" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 90.15
+offset_top = 40
+offset_right = 122
+offset_bottom = 56
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.992157, 0.796078, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.007843, 0.109804, 0.435294, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="Speed" type="Label" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 3.2
+offset_top = 57.5
+offset_right = 46
+offset_bottom = 88.35
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_level")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="PpText" type="Label" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 74.75
+offset_top = 67.8
+offset_right = 125.3
+offset_bottom = 83.8
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = SubResource("h5_log_bold")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="DamagePhysical" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 118
+offset_top = 35.05
+offset_right = 141.5
+offset_bottom = 64.05
+visible = false
+texture = SubResource("shared_skill_damage_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="DamageMagic" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 115.5
+offset_top = 37.05
+offset_right = 138.5
+offset_bottom = 60.05
+visible = false
+texture = SubResource("shared_skill_damage_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="PropertyIcon" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot2/Visual"]
+layout_mode = 0
+offset_left = 9
+offset_top = 10
+offset_right = 47
+offset_bottom = 48
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+use_parent_material = true
+
+[node name="Hit" type="Button" parent="Design/Dock/SkillGrid/SkillSlot2"]
+layout_mode = 0
+offset_left = 3
+offset_top = 5
+offset_right = 149.015625
+offset_bottom = 93.000351
+flat = true
+focus_mode = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("empty_style")
+theme_override_styles/hover = SubResource("empty_style")
+theme_override_styles/pressed = SubResource("empty_style")
+theme_override_styles/hover_pressed = SubResource("empty_style")
+theme_override_styles/focus = SubResource("empty_style")
+theme_override_styles/disabled = SubResource("empty_style")
+
+[node name="SkillSlot1" type="Control" parent="Design/Dock/SkillGrid"]
+layout_mode = 0
+offset_left = 345.75
+offset_top = 456.55
+offset_right = 495.75
+offset_bottom = 552.55
+mouse_filter = 2
+
+[node name="Visual" type="Control" parent="Design/Dock/SkillGrid/SkillSlot1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 96
+mouse_filter = 2
+material = SubResource("skill_gray_1")
+
+[node name="EmptyBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 5.55
+offset_top = 0
+offset_right = 144.55
+offset_bottom = 96
+texture = SubResource("shared_skill_empty_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="NormalBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 6.05
+offset_top = 7.55
+offset_right = 150.05
+offset_bottom = 88.55
+visible = false
+texture = SubResource("shared_skill_normal_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PressedBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 5.55
+offset_top = 88.55
+offset_right = 86.55
+offset_bottom = 232.55
+visible = false
+texture = SubResource("shared_skill_pressed_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(1, 1)
+use_parent_material = true
+
+[node name="HighlightBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = -23.95
+offset_top = 87.55
+offset_right = 63.05
+offset_bottom = 279.55
+visible = false
+texture = SubResource("shared_skill_highlight_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(1, 1)
+use_parent_material = true
+
+[node name="PpTrack" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 59.65
+offset_top = 81.85
+offset_right = 81.65
+offset_bottom = 202.85
+visible = false
+texture = SubResource("shared_skill_pp_track")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.613636, 0.599174)
+use_parent_material = true
+
+[node name="PpFill" type="Control" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 62.5
+offset_top = 71.05
+offset_right = 130.5
+offset_bottom = 79.55
+visible = false
+clip_contents = true
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot1/Visual/PpFill"]
+layout_mode = 0
+offset_left = 0
+offset_top = 8.5
+offset_right = 17
+offset_bottom = 144.5
+texture = SubResource("shared_skill_pp_fill")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.5, 0.5)
+material = SubResource("skill_gray_1")
+
+[node name="PpPotion" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 54.75
+offset_top = 84.1
+offset_right = 91.75
+offset_bottom = 115.1
+visible = false
+texture = SubResource("shared_skill_pp_potion")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.621622, 0.580645)
+use_parent_material = true
+
+[node name="PowerCaption" type="Label" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 56.6
+offset_top = 39.55
+offset_right = 101.8
+offset_bottom = 57.55
+visible = false
+text = "威力："
+vertical_alignment = 0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.992157, 0.796078, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.007843, 0.109804, 0.435294, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 52
+offset_top = 16.5
+offset_right = 139
+offset_bottom = 40
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.992157, 0.796078, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.007843, 0.109804, 0.435294, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="Power" type="Label" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 90.15
+offset_top = 40
+offset_right = 122
+offset_bottom = 56
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.992157, 0.796078, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.007843, 0.109804, 0.435294, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="Speed" type="Label" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 3.2
+offset_top = 57.5
+offset_right = 46
+offset_bottom = 88.35
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_level")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="PpText" type="Label" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 74.75
+offset_top = 67.8
+offset_right = 125.3
+offset_bottom = 83.8
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = SubResource("h5_log_bold")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="DamagePhysical" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 118
+offset_top = 35.05
+offset_right = 141.5
+offset_bottom = 64.05
+visible = false
+texture = SubResource("shared_skill_damage_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="DamageMagic" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 115.5
+offset_top = 37.05
+offset_right = 138.5
+offset_bottom = 60.05
+visible = false
+texture = SubResource("shared_skill_damage_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="PropertyIcon" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot1/Visual"]
+layout_mode = 0
+offset_left = 9
+offset_top = 10
+offset_right = 47
+offset_bottom = 48
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+use_parent_material = true
+
+[node name="Hit" type="Button" parent="Design/Dock/SkillGrid/SkillSlot1"]
+layout_mode = 0
+offset_left = 3
+offset_top = 5
+offset_right = 149.015625
+offset_bottom = 93.000351
+flat = true
+focus_mode = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("empty_style")
+theme_override_styles/hover = SubResource("empty_style")
+theme_override_styles/pressed = SubResource("empty_style")
+theme_override_styles/hover_pressed = SubResource("empty_style")
+theme_override_styles/focus = SubResource("empty_style")
+theme_override_styles/disabled = SubResource("empty_style")
+
+[node name="SkillSlot0" type="Control" parent="Design/Dock/SkillGrid"]
+layout_mode = 0
+offset_left = 198.25
+offset_top = 457.75
+offset_right = 348.25
+offset_bottom = 553.75
+mouse_filter = 2
+
+[node name="Visual" type="Control" parent="Design/Dock/SkillGrid/SkillSlot0"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 150
+offset_bottom = 96
+mouse_filter = 2
+material = SubResource("skill_gray_0")
+
+[node name="EmptyBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 5.55
+offset_top = 0
+offset_right = 144.55
+offset_bottom = 96
+texture = SubResource("shared_skill_empty_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="NormalBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 6.05
+offset_top = 7.55
+offset_right = 150.05
+offset_bottom = 88.55
+visible = false
+texture = SubResource("shared_skill_normal_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="PressedBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 5.55
+offset_top = 88.55
+offset_right = 86.55
+offset_bottom = 232.55
+visible = false
+texture = SubResource("shared_skill_pressed_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(1, 1)
+use_parent_material = true
+
+[node name="HighlightBg" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = -23.95
+offset_top = 87.55
+offset_right = 63.05
+offset_bottom = 279.55
+visible = false
+texture = SubResource("shared_skill_highlight_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(1, 1)
+use_parent_material = true
+
+[node name="PpTrack" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 59.65
+offset_top = 81.85
+offset_right = 81.65
+offset_bottom = 202.85
+visible = false
+texture = SubResource("shared_skill_pp_track")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.613636, 0.599174)
+use_parent_material = true
+
+[node name="PpFill" type="Control" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 62.5
+offset_top = 71.05
+offset_right = 130.5
+offset_bottom = 79.55
+visible = false
+clip_contents = true
+mouse_filter = 2
+
+[node name="Artwork" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot0/Visual/PpFill"]
+layout_mode = 0
+offset_left = 0
+offset_top = 8.5
+offset_right = 17
+offset_bottom = 144.5
+texture = SubResource("shared_skill_pp_fill")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.5, 0.5)
+material = SubResource("skill_gray_0")
+
+[node name="PpPotion" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 54.75
+offset_top = 84.1
+offset_right = 91.75
+offset_bottom = 115.1
+visible = false
+texture = SubResource("shared_skill_pp_potion")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.621622, 0.580645)
+use_parent_material = true
+
+[node name="PowerCaption" type="Label" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 56.6
+offset_top = 39.55
+offset_right = 101.8
+offset_bottom = 57.55
+visible = false
+text = "威力："
+vertical_alignment = 0
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.992157, 0.796078, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.007843, 0.109804, 0.435294, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 52
+offset_top = 16.5
+offset_right = 139
+offset_bottom = 40
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1, 0.992157, 0.796078, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.007843, 0.109804, 0.435294, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="Power" type="Label" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 90.15
+offset_top = 40
+offset_right = 122
+offset_bottom = 56
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.992157, 0.796078, 1)
+theme_override_constants/outline_size = 1
+theme_override_colors/font_outline_color = Color(0.007843, 0.109804, 0.435294, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="Speed" type="Label" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 3.2
+offset_top = 57.5
+offset_right = 46
+offset_bottom = 88.35
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = ExtResource("font_level")
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+use_parent_material = true
+mouse_filter = 2
+
+[node name="PpText" type="Label" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 74.75
+offset_top = 67.8
+offset_right = 125.3
+offset_bottom = 83.8
+visible = false
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 1
+clip_text = true
+theme_override_fonts/font = SubResource("h5_log_bold")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="DamagePhysical" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 118
+offset_top = 35.05
+offset_right = 141.5
+offset_bottom = 64.05
+visible = false
+texture = SubResource("shared_skill_damage_1")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="DamageMagic" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 115.5
+offset_top = 37.05
+offset_right = 138.5
+offset_bottom = 60.05
+visible = false
+texture = SubResource("shared_skill_damage_2")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+use_parent_material = true
+
+[node name="PropertyIcon" type="TextureRect" parent="Design/Dock/SkillGrid/SkillSlot0/Visual"]
+layout_mode = 0
+offset_left = 9
+offset_top = 10
+offset_right = 47
+offset_bottom = 48
+visible = false
+script = ExtResource("remote_image")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+use_parent_material = true
+
+[node name="Hit" type="Button" parent="Design/Dock/SkillGrid/SkillSlot0"]
+layout_mode = 0
+offset_left = 3
+offset_top = 5
+offset_right = 149.015625
+offset_bottom = 93.000351
+flat = true
+focus_mode = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("empty_style")
+theme_override_styles/hover = SubResource("empty_style")
+theme_override_styles/pressed = SubResource("empty_style")
+theme_override_styles/hover_pressed = SubResource("empty_style")
+theme_override_styles/focus = SubResource("empty_style")
+theme_override_styles/disabled = SubResource("empty_style")
+
+[node name="ExpandedLog" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 0
+offset_top = 207.45
+offset_right = 349
+offset_bottom = 453.45
+visible = false
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/ExpandedLog"]
+layout_mode = 0
+offset_left = 5
+offset_top = 246
+offset_right = 415
+offset_bottom = 819
+texture = SubResource("shared_log_expanded_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.6, 0.600349)
+
+[node name="LogText" type="RichTextLabel" parent="Design/ExpandedLog"]
+layout_mode = 0
+offset_left = 13.75
+offset_top = 10.55
+offset_right = 322.95
+offset_bottom = 235.75
+theme = SubResource("log_theme")
+mouse_filter = 0
+focus_mode = 0
+bbcode_enabled = true
+text = ""
+scroll_active = true
+scroll_following = true
+context_menu_enabled = false
+selection_enabled = false
+meta_underlined = false
+hint_underlined = false
+autowrap_mode = 3
+theme_override_fonts/normal_font = SubResource("lineup_font")
+theme_override_fonts/bold_font = SubResource("simsun_bold")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 0
+theme_override_constants/line_separation = 2
+theme_override_constants/table_h_separation = 0
+theme_override_constants/table_v_separation = 0
+
+[node name="ScrollArt" type="TextureRect" parent="Design/ExpandedLog"]
+layout_mode = 0
+offset_left = 325
+offset_top = 5.8
+offset_right = 347
+offset_bottom = 242.8
+texture = ExtResource("log_scroll_expanded")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="CompactLog" type="RichTextLabel" parent="Design"]
+layout_mode = 0
+offset_left = 11.55
+offset_top = 461.5
+offset_right = 179.55
+offset_bottom = 548.5
+theme = SubResource("log_theme")
+mouse_filter = 0
+focus_mode = 0
+bbcode_enabled = true
+text = "等待战斗日志"
+scroll_active = true
+scroll_following = true
+context_menu_enabled = false
+selection_enabled = false
+meta_underlined = false
+hint_underlined = false
+autowrap_mode = 3
+theme_override_fonts/normal_font = ExtResource("font_h5")
+theme_override_fonts/bold_font = SubResource("h5_log_bold")
+theme_override_font_sizes/normal_font_size = 9
+theme_override_font_sizes/bold_font_size = 9
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 0
+theme_override_constants/line_separation = 2
+theme_override_constants/table_h_separation = 0
+theme_override_constants/table_v_separation = 0
+
+[node name="CompactScroll" type="TextureRect" parent="Design"]
+layout_mode = 0
+offset_left = 178.75
+offset_top = 459.75
+offset_right = 200.75
+offset_bottom = 552.75
+texture = ExtResource("log_scroll_compact")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="LogToggle" type="Button" parent="Design"]
+layout_mode = 0
+offset_left = 70.95
+offset_top = 450.7
+offset_right = 113.45
+offset_bottom = 463.2
+flat = true
+focus_mode = 0
+text = ""
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("empty_style")
+theme_override_styles/hover = SubResource("empty_style")
+theme_override_styles/pressed = SubResource("empty_style")
+theme_override_styles/hover_pressed = SubResource("empty_style")
+theme_override_styles/focus = SubResource("empty_style")
+theme_override_styles/disabled = SubResource("empty_style")
+
+[node name="Up" type="TextureRect" parent="Design/LogToggle"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 42.5
+offset_bottom = 12.5
+texture = ExtResource("log_toggle_up")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="Down" type="TextureRect" parent="Design/LogToggle"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 42.5
+offset_bottom = 12.5
+visible = false
+texture = ExtResource("log_toggle_down")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="EquipTips1" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 72.1
+offset_top = 77.7
+offset_right = 188.1
+offset_bottom = 137.75
+visible = false
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/EquipTips1"]
+layout_mode = 0
+offset_left = -1.3
+offset_top = 59.05
+offset_right = 99.7
+offset_bottom = 253.05
+texture = SubResource("hover_tooltip_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.594554, 0.597938)
+
+[node name="Title" type="Label" parent="Design/EquipTips1"]
+layout_mode = 0
+offset_left = 7
+offset_top = 9.2
+offset_right = 106
+offset_bottom = 26.75
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = SubResource("h5_log_bold")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.6, 0, 1)
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Design/EquipTips1"]
+layout_mode = 0
+offset_left = 7
+offset_top = 24.15
+offset_right = 106
+offset_bottom = 58
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+autowrap_mode = 3
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="EquipTips2" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 771.5
+offset_top = 76.1
+offset_right = 887.5
+offset_bottom = 136.15
+visible = false
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/EquipTips2"]
+layout_mode = 0
+offset_left = -1.3
+offset_top = 59.05
+offset_right = 99.7
+offset_bottom = 253.05
+texture = SubResource("hover_tooltip_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.594554, 0.597938)
+
+[node name="Title" type="Label" parent="Design/EquipTips2"]
+layout_mode = 0
+offset_left = 7
+offset_top = 9.2
+offset_right = 106
+offset_bottom = 26.75
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = SubResource("h5_log_bold")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.6, 0, 1)
+mouse_filter = 2
+
+[node name="Body" type="Label" parent="Design/EquipTips2"]
+layout_mode = 0
+offset_left = 7
+offset_top = 24.15
+offset_right = 106
+offset_bottom = 58
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+autowrap_mode = 3
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="GuardianTips1" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 154.9
+offset_top = 74.35
+offset_right = 270.9
+offset_bottom = 199.3
+visible = false
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/GuardianTips1"]
+layout_mode = 0
+offset_left = 0.7
+offset_top = 123.95
+offset_right = 209.7
+offset_bottom = 318.95
+texture = SubResource("hover_guardian_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.597847, 0.594872)
+
+[node name="Title" type="Label" parent="Design/GuardianTips1"]
+layout_mode = 0
+offset_left = 17.8
+offset_top = 12.45
+offset_right = 112
+offset_bottom = 30.45
+text = "守护兽"
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = SubResource("h5_log_bold")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.6, 0, 1)
+mouse_filter = 2
+
+[node name="Energy" type="Label" parent="Design/GuardianTips1"]
+layout_mode = 0
+offset_left = 17.7
+offset_top = 31.15
+offset_right = 88.75
+offset_bottom = 48.6
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Attack" type="Label" parent="Design/GuardianTips1"]
+layout_mode = 0
+offset_left = 17.7
+offset_top = 49.15
+offset_right = 88.75
+offset_bottom = 68.2
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="MagicAttack" type="Label" parent="Design/GuardianTips1"]
+layout_mode = 0
+offset_left = 17.7
+offset_top = 66.3
+offset_right = 89.55
+offset_bottom = 83.75
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Defend" type="Label" parent="Design/GuardianTips1"]
+layout_mode = 0
+offset_left = 17.7
+offset_top = 82.15
+offset_right = 88.75
+offset_bottom = 101.2
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="MagicDefend" type="Label" parent="Design/GuardianTips1"]
+layout_mode = 0
+offset_left = 17.7
+offset_top = 99.3
+offset_right = 89.55
+offset_bottom = 116.75
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="GuardianTips2" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 686.3
+offset_top = 72.75
+offset_right = 802.3
+offset_bottom = 197.7
+visible = false
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/GuardianTips2"]
+layout_mode = 0
+offset_left = 0.7
+offset_top = 123.95
+offset_right = 209.7
+offset_bottom = 318.95
+texture = SubResource("hover_guardian_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.597847, 0.594872)
+
+[node name="Title" type="Label" parent="Design/GuardianTips2"]
+layout_mode = 0
+offset_left = 17.8
+offset_top = 12.45
+offset_right = 112
+offset_bottom = 30.45
+text = "守护兽"
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = SubResource("h5_log_bold")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.6, 0, 1)
+mouse_filter = 2
+
+[node name="Energy" type="Label" parent="Design/GuardianTips2"]
+layout_mode = 0
+offset_left = 17.7
+offset_top = 31.15
+offset_right = 88.75
+offset_bottom = 48.6
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Attack" type="Label" parent="Design/GuardianTips2"]
+layout_mode = 0
+offset_left = 17.7
+offset_top = 49.15
+offset_right = 88.75
+offset_bottom = 68.2
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="MagicAttack" type="Label" parent="Design/GuardianTips2"]
+layout_mode = 0
+offset_left = 17.7
+offset_top = 66.3
+offset_right = 89.55
+offset_bottom = 83.75
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="Defend" type="Label" parent="Design/GuardianTips2"]
+layout_mode = 0
+offset_left = 17.7
+offset_top = 82.15
+offset_right = 88.75
+offset_bottom = 101.2
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="MagicDefend" type="Label" parent="Design/GuardianTips2"]
+layout_mode = 0
+offset_left = 17.7
+offset_top = 99.3
+offset_right = 89.55
+offset_bottom = 116.75
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="BloodlineTip1" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 173.05
+offset_top = 75.55
+offset_right = 305.24
+offset_bottom = 200.83
+visible = false
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/BloodlineTip1"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 132.19
+offset_bottom = 125.28
+texture = SubResource("hover_bloodline_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Design/BloodlineTip1"]
+layout_mode = 0
+offset_left = 5.55
+offset_top = 10.75
+offset_right = 133.55
+offset_bottom = 28.75
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = SubResource("h5_log_bold")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.6, 0, 1)
+mouse_filter = 2
+
+[node name="Description" type="Label" parent="Design/BloodlineTip1"]
+layout_mode = 0
+offset_left = 5.55
+offset_top = 30.95
+offset_right = 124.55
+offset_bottom = 60.95
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+autowrap_mode = 3
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="BloodlineTip2" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 650.15
+offset_top = 73.95
+offset_right = 782.34
+offset_bottom = 199.23
+visible = false
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/BloodlineTip2"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 132.19
+offset_bottom = 125.28
+texture = SubResource("hover_bloodline_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Design/BloodlineTip2"]
+layout_mode = 0
+offset_left = 5.55
+offset_top = 10.75
+offset_right = 133.55
+offset_bottom = 28.75
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = SubResource("h5_log_bold")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.6, 0, 1)
+mouse_filter = 2
+
+[node name="Description" type="Label" parent="Design/BloodlineTip2"]
+layout_mode = 0
+offset_left = 5.55
+offset_top = 30.95
+offset_right = 124.55
+offset_bottom = 60.95
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+autowrap_mode = 3
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+mouse_filter = 2
+
+[node name="WeatherHover" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 456.25
+offset_top = 53
+offset_right = 516.25
+offset_bottom = 113
+visible = false
+mouse_filter = 0
+
+[node name="WeatherTip" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 395.25
+offset_top = 104.95
+offset_right = 561.25
+offset_bottom = 190.95
+visible = false
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Design/WeatherTip"]
+layout_mode = 0
+offset_left = -1.3
+offset_top = 85
+offset_right = 99.7
+offset_bottom = 279
+texture = SubResource("hover_tooltip_bg")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+rotation = -1.5708
+scale = Vector2(0.851485, 0.85567)
+
+[node name="Title" type="Label" parent="Design/WeatherTip"]
+layout_mode = 0
+offset_left = 7
+offset_top = 9.2
+offset_right = 130.6
+offset_bottom = 26.75
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+theme_override_fonts/font = SubResource("h5_log_bold")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.6, 0, 1)
+mouse_filter = 2
+
+[node name="Description" type="Label" parent="Design/WeatherTip"]
+layout_mode = 0
+offset_left = 7
+offset_top = 24.15
+offset_right = 157
+offset_bottom = 40.15
+text = ""
+vertical_alignment = 0
+horizontal_alignment = 0
+clip_text = true
+autowrap_mode = 3
+theme_override_fonts/font = ExtResource("font_h5")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.898039, 0.980392, 1, 1)
+mouse_filter = 2
+
+[node name="PropertyTipsSlot" type="Control" parent="Design"]
+layout_mode = 0
+offset_left = 75.95
+offset_top = 27.5
+offset_right = 620.95
+offset_bottom = 484.5
+visible = false
+scale = Vector2(0.600275, 0.599562)
+mouse_filter = 2
+script = ExtResource("view_slot")
+scene_path = "res://Scenes/OfficialBattlePropertyTips.tscn"
+mounted_name = "PropertyTips"
+
+[node name="HoverDelay" type="Timer" parent="."]
+process_mode = 3
+wait_time = 0.15
+one_shot = true
+
+[node name="RoundTransition" type="Timer" parent="."]
+process_mode = 1
+wait_time = 1.6
+one_shot = true
+
+[node name="HoverBubble" parent="." instance=ExtResource("hover_bubble")]
+process_mode = 3

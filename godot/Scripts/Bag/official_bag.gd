@@ -24,6 +24,9 @@ var _item_rules_ticket: RocoEdgeRequestTicket
 var _recovery := RocoEdgeBagRecovery.new()
 var _fix_temper_restricted_requested := false
 var _fix_temper_restricted_failed := false
+var _role_retry_available := false
+var _role_status_retryable := false
+var _last_account_identity := ""
 var _status_message := ""
 var _drag_from_index := -1
 var _drag_from_key := ""
@@ -44,9 +47,9 @@ class QuickEquipSelection:
 
 var _quick_equip_open := false
 var _quick_equip_selection := QuickEquipSelection.new(
-	RocoEdgeOfficialBagRules.QUICK_EQUIP_ATTACK_PHYSICAL,
-	RocoEdgeOfficialBagRules.QUICK_EQUIP_RESISTANCE_PHYSICAL,
-	0,
+	RocoEdgeQuickEquipBonus.PHYSICAL_ATTACK,
+	RocoEdgeQuickEquipBonus.PHYSICAL_RESISTANCE,
+	RocoEdgeQuickEquipEffect.ANY,
 )
 var _quick_equip_selections: Dictionary[String, QuickEquipSelection] = {}
 var _quick_equip_plan: RocoEdgeQuickEquipPlan
@@ -59,7 +62,8 @@ const QUICK_EQUIP_INK_ACTIVE := Color(1.0, 0.88, 0.4, 1.0)
 
 
 func quick_actions_priority_controls() -> Array[Control]:
-	var controls: Array[Control] = [
+	var controls: Array[Control] = []
+	for candidate: Control in [
 		_view.dialogs.inventory_dialog,
 		_view.dialogs.equipment_sale_confirmation,
 		_view.panels.paradise,
@@ -69,7 +73,9 @@ func quick_actions_priority_controls() -> Array[Control]:
 		_view.dialogs.recovery_confirmation,
 		_view.panels.guardian,
 		_view.panels.fix_temper,
-	]
+	]:
+		if candidate != null:
+			controls.append(candidate)
 	# Collect the scene-owned confirmations once at composition time, including nested training panels.
 	for control in _view.canvas.find_children("*", "Control", true, false):
 		if control is RocoEdgeOfficialCommonAlert:
@@ -109,14 +115,18 @@ func _operation_busy(operation: int) -> bool:
 
 
 func _has_busy_operation() -> bool:
-	for operation: int in [RocoEdgeRequestOperation.BAG, RocoEdgeRequestOperation.INFO, RocoEdgeRequestOperation.ITEMS, RocoEdgeRequestOperation.EQUIPMENT, RocoEdgeRequestOperation.ITEM_USAGE, RocoEdgeRequestOperation.SKILL_STONE_PREVIEW, RocoEdgeRequestOperation.SKILL_STONE_APPLY, RocoEdgeRequestOperation.ITEM_USE, RocoEdgeRequestOperation.TALENT_REFRESH, RocoEdgeRequestOperation.RECOVER_ALL, RocoEdgeRequestOperation.FOLLOW, RocoEdgeRequestOperation.SWAP, RocoEdgeRequestOperation.MOVE_TO_STORAGE, RocoEdgeRequestOperation.SKIN, RocoEdgeRequestOperation.EQUIP_SKIN, RocoEdgeRequestOperation.SKILL_SWITCH, RocoEdgeRequestOperation.EQUIPMENT_EQUIP, RocoEdgeRequestOperation.EQUIPMENT_UNEQUIP, RocoEdgeRequestOperation.EQUIPMENT_UNEQUIP_ALL, RocoEdgeRequestOperation.EQUIPMENT_SELL, RocoEdgeRequestOperation.EQUIPMENT_STORAGE, RocoEdgeRequestOperation.EQUIPMENT_TO_STORAGE, RocoEdgeRequestOperation.EQUIPMENT_TO_BAG, RocoEdgeRequestOperation.EQUIPMENT_STORAGE_SELL, RocoEdgeRequestOperation.BLOOD_GIFT_AWAKEN, RocoEdgeRequestOperation.BLOOD_GIFT_EQUIP, RocoEdgeRequestOperation.EFFORT_ALLOCATE, RocoEdgeRequestOperation.EFFORT_RESET]:
+	if _quick_equip_pending:
+		return true
+	for operation: int in [RocoEdgeRequestOperation.BAG, RocoEdgeRequestOperation.INFO, RocoEdgeRequestOperation.ITEMS, RocoEdgeRequestOperation.EQUIPMENT, RocoEdgeRequestOperation.ITEM_USAGE, RocoEdgeRequestOperation.SKILL_STONE_PREVIEW, RocoEdgeRequestOperation.SKILL_STONE_APPLY, RocoEdgeRequestOperation.ITEM_USE, RocoEdgeRequestOperation.TALENT_REFRESH, RocoEdgeRequestOperation.RECOVER_ALL, RocoEdgeRequestOperation.FOLLOW, RocoEdgeRequestOperation.SWAP, RocoEdgeRequestOperation.MOVE_TO_STORAGE, RocoEdgeRequestOperation.SKIN, RocoEdgeRequestOperation.EQUIP_SKIN, RocoEdgeRequestOperation.SKILL_SWITCH, RocoEdgeRequestOperation.EQUIPMENT_EQUIP, RocoEdgeRequestOperation.EQUIPMENT_UNEQUIP, RocoEdgeRequestOperation.EQUIPMENT_UNEQUIP_ALL, RocoEdgeRequestOperation.EQUIPMENT_QUICK_EQUIP, RocoEdgeRequestOperation.EQUIPMENT_SELL, RocoEdgeRequestOperation.EQUIPMENT_STORAGE, RocoEdgeRequestOperation.EQUIPMENT_TO_STORAGE, RocoEdgeRequestOperation.EQUIPMENT_TO_BAG, RocoEdgeRequestOperation.EQUIPMENT_STORAGE_SELL, RocoEdgeRequestOperation.BLOOD_GIFT_AWAKEN, RocoEdgeRequestOperation.BLOOD_GIFT_EQUIP, RocoEdgeRequestOperation.EFFORT_ALLOCATE, RocoEdgeRequestOperation.EFFORT_RESET]:
 		if _operation_busy(operation):
 			return true
 	return false
 
 
 func _equipment_busy() -> bool:
-	for operation: int in [RocoEdgeRequestOperation.EQUIPMENT, RocoEdgeRequestOperation.EQUIPMENT_EQUIP, RocoEdgeRequestOperation.EQUIPMENT_UNEQUIP, RocoEdgeRequestOperation.EQUIPMENT_UNEQUIP_ALL, RocoEdgeRequestOperation.EQUIPMENT_SELL, RocoEdgeRequestOperation.EQUIPMENT_TO_STORAGE, RocoEdgeRequestOperation.EQUIPMENT_TO_BAG, RocoEdgeRequestOperation.EQUIPMENT_STORAGE_SELL, RocoEdgeRequestOperation.EQUIPMENT_STORAGE]:
+	if _quick_equip_pending:
+		return true
+	for operation: int in [RocoEdgeRequestOperation.EQUIPMENT, RocoEdgeRequestOperation.EQUIPMENT_EQUIP, RocoEdgeRequestOperation.EQUIPMENT_UNEQUIP, RocoEdgeRequestOperation.EQUIPMENT_UNEQUIP_ALL, RocoEdgeRequestOperation.EQUIPMENT_QUICK_EQUIP, RocoEdgeRequestOperation.EQUIPMENT_SELL, RocoEdgeRequestOperation.EQUIPMENT_TO_STORAGE, RocoEdgeRequestOperation.EQUIPMENT_TO_BAG, RocoEdgeRequestOperation.EQUIPMENT_STORAGE_SELL, RocoEdgeRequestOperation.EQUIPMENT_STORAGE]:
 		if _operation_busy(operation):
 			return true
 	return false
@@ -125,10 +135,11 @@ func _equipment_busy() -> bool:
 ## Mutations whose reply may still need this window, for example a full-bag
 ## answer that opens a replacement choice. Only these own the back press.
 func _has_pending_mutation() -> bool:
+	if _quick_equip_pending: return true
 	if _recovery.busy(): return true
 	if _view.panels.paradise != null and _view.panels.paradise.has_active_run(): return true
 	if _view.panels.talent_assistant != null and _view.panels.talent_assistant.has_active_batch(): return true
-	for operation: int in [RocoEdgeRequestOperation.SKILL_STONE_APPLY, RocoEdgeRequestOperation.ITEM_USE, RocoEdgeRequestOperation.TALENT_REFRESH, RocoEdgeRequestOperation.RECOVER_ALL, RocoEdgeRequestOperation.FOLLOW, RocoEdgeRequestOperation.SWAP, RocoEdgeRequestOperation.MOVE_TO_STORAGE, RocoEdgeRequestOperation.SKIN, RocoEdgeRequestOperation.EQUIP_SKIN, RocoEdgeRequestOperation.SKILL_SWITCH, RocoEdgeRequestOperation.EQUIPMENT_EQUIP, RocoEdgeRequestOperation.EQUIPMENT_UNEQUIP, RocoEdgeRequestOperation.EQUIPMENT_UNEQUIP_ALL, RocoEdgeRequestOperation.EQUIPMENT_SELL, RocoEdgeRequestOperation.EQUIPMENT_TO_STORAGE, RocoEdgeRequestOperation.EQUIPMENT_TO_BAG, RocoEdgeRequestOperation.EQUIPMENT_STORAGE_SELL, RocoEdgeRequestOperation.BLOOD_GIFT_AWAKEN, RocoEdgeRequestOperation.BLOOD_GIFT_EQUIP, RocoEdgeRequestOperation.EFFORT_ALLOCATE, RocoEdgeRequestOperation.EFFORT_RESET, RocoEdgeRequestOperation.FIX_TEMPER_AMEND]:
+	for operation: int in [RocoEdgeRequestOperation.SKILL_STONE_APPLY, RocoEdgeRequestOperation.ITEM_USE, RocoEdgeRequestOperation.TALENT_REFRESH, RocoEdgeRequestOperation.RECOVER_ALL, RocoEdgeRequestOperation.FOLLOW, RocoEdgeRequestOperation.SWAP, RocoEdgeRequestOperation.MOVE_TO_STORAGE, RocoEdgeRequestOperation.SKIN, RocoEdgeRequestOperation.EQUIP_SKIN, RocoEdgeRequestOperation.SKILL_SWITCH, RocoEdgeRequestOperation.EQUIPMENT_EQUIP, RocoEdgeRequestOperation.EQUIPMENT_UNEQUIP, RocoEdgeRequestOperation.EQUIPMENT_UNEQUIP_ALL, RocoEdgeRequestOperation.EQUIPMENT_QUICK_EQUIP, RocoEdgeRequestOperation.EQUIPMENT_SELL, RocoEdgeRequestOperation.EQUIPMENT_TO_STORAGE, RocoEdgeRequestOperation.EQUIPMENT_TO_BAG, RocoEdgeRequestOperation.EQUIPMENT_STORAGE_SELL, RocoEdgeRequestOperation.BLOOD_GIFT_AWAKEN, RocoEdgeRequestOperation.BLOOD_GIFT_EQUIP, RocoEdgeRequestOperation.EFFORT_ALLOCATE, RocoEdgeRequestOperation.EFFORT_RESET, RocoEdgeRequestOperation.FIX_TEMPER_AMEND]:
 		if _operation_busy(operation):
 			return true
 	return false
@@ -154,13 +165,9 @@ func _ready() -> void:
 	_view.panels.attributes.training_requested.connect(_open_training)
 	_view.panels.attributes.intimacy_requested.connect(_open_intimacy_allocation)
 	_view.panels.attributes.fix_temper_requested.connect(_open_fix_temper)
-	_view.panels.fix_temper.amended.connect(_on_fix_temper_amended)
-	_view.panels.fix_temper.reload_requested.connect(_on_fix_temper_reload_requested)
-	_view.panels.training.activity_changed.connect(_schedule_render)
-	_view.panels.talent_assistant.inventory_refresh_requested.connect(_refresh_after_talent_batch)
-	_view.panels.talent_assistant.activity_changed.connect(_schedule_render)
-	_view.panels.paradise.activity_changed.connect(_schedule_render)
-	_view.panels.paradise.bag_refresh_requested.connect(_refresh_after_paradise)
+	if _view.details.status != null:
+		_view.details.status.gui_input.connect(_on_status_gui_input)
+		_view.details.status.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	resized.connect(_fit_canvas)
 	_fit_canvas()
 	visible = false
@@ -182,13 +189,15 @@ func bind(
 	if _host == null:
 		return
 	_binding.connect_to(_host, &"pet_state_changed", _schedule_render, CONNECT_DEFERRED)
-	_binding.connect_to(_host, &"account_state_changed", _schedule_render, CONNECT_DEFERRED)
+	_binding.connect_to(_host, &"account_state_changed", _on_account_state_changed, CONNECT_DEFERRED)
 	_binding.connect_to(_host, &"pet_roster_ready", _on_pet_roster_ready)
 	_binding.connect_to(_host, &"pet_info_ready", _on_pet_info_ready)
 	_binding.connect_to(_host, &"pet_items_ready", _on_pet_items_ready)
 	_binding.connect_to(_host, &"pet_item_used", _on_pet_item_used)
 	_binding.connect_to(_host, &"pet_item_use_rules_ready", _on_item_use_rules)
 	_binding.connect_to(_host, &"pet_talent_refresh_ready", _on_pet_talent_refresh_ready)
+	_binding.connect_to(_host, &"pet_talent_refresh_batch_ready", _on_pet_talent_refresh_batch_ready)
+	_binding.connect_to(_host, &"pet_talent_refresh_batch_status_ready", _on_pet_talent_refresh_batch_status_ready)
 	_binding.connect_to(_host, &"pet_training_ready", _on_pet_training_ready, CONNECT_DEFERRED)
 	_binding.connect_to(_host, &"pet_paradise_catalog_ready", _on_pet_paradise_catalog_ready)
 	_binding.connect_to(_host, &"pet_paradise_material_bag_ready", _on_pet_paradise_material_bag_ready)
@@ -206,6 +215,10 @@ func bind(
 	_binding.connect_to(_host, &"pet_safe_code_status_ready", _equipment_presenter.on_safe_code_status)
 	_binding.connect_to(_host, &"fix_temper_restricted_ready", _on_fix_temper_restricted_ready)
 	_fix_temper_restricted_requested = false
+	_fix_temper_restricted_failed = false
+	_role_retry_available = false
+	_role_status_retryable = false
+	_last_account_identity = _account_identity()
 	_status_message = ""
 	for slot: RocoEdgeOfficialBagSceneBindings.Slot in _view.roster.slots:
 		slot.icon.bind(runtime_host)
@@ -218,17 +231,17 @@ func bind(
 		cell.icon.bind(runtime_host)
 	_view.dialogs.dialog_icon.bind(runtime_host)
 	_view.dialogs.single_item_icon.bind(runtime_host)
-	_view.panels.equipment_storage.bind(runtime_host)
+	if _view.panels.equipment_storage != null: _view.panels.equipment_storage.bind(runtime_host)
 	_view.panels.skill_chooser.bind(runtime_host, _catalog, _deferred)
-	_view.panels.skill_stone.bind(runtime_host, _catalog, _deferred)
+	if _view.panels.skill_stone != null: _view.panels.skill_stone.bind(runtime_host, _catalog, _deferred)
 	_view.panels.skin_panel.bind(runtime_host, _catalog)
 	_view.panels.bloodline.bind(runtime_host)
-	_view.panels.training.bind(runtime_host)
-	_view.panels.talent_assistant.bind(runtime_host)
-	_view.panels.paradise.bind(runtime_host)
+	if _view.panels.training != null: _view.panels.training.bind(runtime_host)
+	if _view.panels.talent_assistant != null: _view.panels.talent_assistant.bind(runtime_host)
+	if _view.panels.paradise != null: _view.panels.paradise.bind(runtime_host)
 	_view.panels.preview.bind(runtime_host, _catalog)
-	_view.panels.guardian.bind(runtime_host)
-	_view.panels.fix_temper.bind(runtime_host, _catalog)
+	if _view.panels.guardian != null: _view.panels.guardian.bind(runtime_host)
+	if _view.panels.fix_temper != null: _view.panels.fix_temper.bind(runtime_host, _catalog)
 	for node: Control in [_view.panels.attributes, _view.panels.compact_stats, _view.panels.bloodline, _view.panels.equipment_storage, _view.panels.skill_cards]:
 		if node != null and node.has_method("set_catalog"):
 			node.set_catalog(_catalog)
@@ -237,6 +250,9 @@ func bind(
 
 func _unbind_host() -> void:
 	_recovery.clear_auto()
+	_last_account_identity = ""
+	_role_retry_available = false
+	_role_status_retryable = false
 	if is_node_ready():
 		# Drop the batch's host before the transient close: a batch still waiting on a
 		# result must not ask the host being torn down for a final inventory refresh.
@@ -280,6 +296,124 @@ func unbind() -> void:
 	_unbind_host()
 
 
+func _on_account_state_changed() -> void:
+	var offline: bool = _host == null or (_host.has_method("account_session_online") and not bool(_host.account_session_online()))
+	var identity := _account_identity()
+	if identity != _last_account_identity:
+		_last_account_identity = identity
+		_fix_temper_restricted_requested = false
+		_fix_temper_restricted_failed = false
+		_status_message = ""
+		if is_node_ready() and _view.panels.fix_temper != null:
+			_view.panels.fix_temper.close()
+			_view.panels.fix_temper.on_session_disconnected()
+	if offline:
+		_quick_equip_pending = false
+		_recovery.cancel()
+		_recovery.clear_auto()
+		_item_rules_ticket = null
+		if is_node_ready():
+			if _equipment_presenter != null: _equipment_presenter.on_session_disconnected()
+			if _view.panels.talent_assistant != null: _view.panels.talent_assistant.on_session_disconnected()
+			if _view.panels.paradise != null: _view.panels.paradise.on_session_disconnected()
+			if _view.panels.skill_stone != null: _view.panels.skill_stone.on_session_disconnected()
+			if _view.panels.skill_chooser != null: _view.panels.skill_chooser.on_session_disconnected()
+			if _view.panels.bloodline != null: _view.panels.bloodline.on_session_disconnected()
+			if _view.panels.guardian != null: _view.panels.guardian.on_session_disconnected()
+			if _view.panels.fix_temper != null: _view.panels.fix_temper.on_session_disconnected()
+	_schedule_render()
+
+
+func _account_identity() -> String:
+	if _host == null:
+		return ""
+	if not _host.has_method("account_uin") or not _host.has_method("account_session_room") or not _host.has_method("account_session_online"):
+		return ""
+	return "%d:%d:%d" % [int(_host.account_uin()), int(_host.account_session_room()), int(_host.account_session_online())]
+
+
+func _role_qualification() -> RocoEdgeRoleQualification:
+	if _host == null:
+		return null
+	var qualification: RocoEdgeRoleQualification = _host.account_role_qualification()
+	return qualification
+
+
+func _role_qualification_status_text() -> String:
+	_role_status_retryable = false
+	var qualification := _role_qualification()
+	if qualification == null:
+		return ""
+	match int(qualification.state()):
+		RocoEdgeRoleQualification.UNREAD, RocoEdgeRoleQualification.LOADING:
+			return "正在读取角色资格…"
+		RocoEdgeRoleQualification.AVAILABLE:
+			var available: RocoEdgeRoleQualificationAvailable = qualification.available()
+			if available == null:
+				push_warning("Role qualification is available without its payload")
+				_role_status_retryable = true
+				return "角色资格状态异常，请重试。"
+			return ""
+		RocoEdgeRoleQualification.UNAVAILABLE:
+			var unavailable: RocoEdgeRoleQualificationUnavailable = qualification.unavailable()
+			_role_status_retryable = true
+			if unavailable == null:
+				push_warning("Role qualification is unavailable without its failure")
+				return "角色资格读取失败，请重试。"
+			var detail := str(unavailable.message())
+			if detail.is_empty():
+				detail = str(unavailable.code())
+			if detail.is_empty():
+				return "角色资格读取失败，请重试。"
+			return "角色资格读取失败：%s（点击重试）" % detail
+	push_warning("Unknown role qualification state: %d" % int(qualification.state()))
+	_role_status_retryable = true
+	return "角色资格状态异常，请重试。"
+
+
+func _role_qualification_is_vip() -> bool:
+	var qualification := _role_qualification()
+	if qualification == null or int(qualification.state()) != RocoEdgeRoleQualification.AVAILABLE:
+		return false
+	var available: RocoEdgeRoleQualificationAvailable = qualification.available()
+	if available == null:
+		return false
+	return bool(available.is_vip())
+
+
+func _apply_role_retry(enabled: bool) -> void:
+	_role_retry_available = enabled
+	if _view == null or _view.details == null or _view.details.status == null:
+		return
+	_view.details.status.mouse_filter = Control.MOUSE_FILTER_STOP if enabled else Control.MOUSE_FILTER_IGNORE
+	_view.details.status.tooltip_text = "点击重试读取角色资格" if enabled else ""
+
+
+func _on_status_gui_input(event: InputEvent) -> void:
+	if not _role_retry_available or not (event is InputEventMouseButton):
+		return
+	var mouse_event := event as InputEventMouseButton
+	if mouse_event.button_index != MOUSE_BUTTON_LEFT or not mouse_event.pressed:
+		return
+	_retry_role_qualification()
+
+
+func _retry_role_qualification() -> void:
+	if not _role_retry_available:
+		return
+	if not _request_role_detail():
+		_view.details.status.text = "角色资格读取未能启动，请检查连接后重试。"
+		return
+	_apply_role_retry(false)
+	_schedule_render()
+
+
+func _request_role_detail() -> bool:
+	if _host == null:
+		return false
+	return bool(_host.query_role_detail())
+
+
 func open() -> void:
 	_close_transient_ui()
 	visible = true
@@ -321,6 +455,10 @@ func back() -> bool:
 		# it before the bag itself closes.
 		_close_quick_equip()
 		return true
+	if _view.panels.guardian != null and _view.panels.guardian.is_visible_in_tree() and _view.panels.guardian.back():
+		return true
+	if _view.panels.fix_temper != null and _view.panels.fix_temper.is_visible_in_tree() and _view.panels.fix_temper.back():
+		return true
 	if _has_transient_ui():
 		_close_transient_ui()
 		return true
@@ -339,7 +477,6 @@ func _has_transient_ui() -> bool:
 		_view.panels.skill_stone,
 		_view.panels.skill_chooser,
 		_view.panels.equipment_storage,
-		_view.panels.equipment_attributes,
 		_view.dialogs.single_item_dialog,
 		_view.dialogs.equipment_overlay,
 		_view.dialogs.quality_menu,
@@ -352,6 +489,8 @@ func _has_transient_ui() -> bool:
 func suspend() -> void:
 	_close_transient_ui()
 	_close_quick_equip()
+	if _view.panels.preview != null:
+		_view.panels.preview.clear_pose()
 	visible = false
 	_render_queued = false
 
@@ -371,8 +510,8 @@ func _close_transient_ui() -> void:
 	if _view.panels.talent_assistant != null: _view.panels.talent_assistant.close()
 	if _view.panels.paradise != null: _view.panels.paradise.close()
 	if _view.panels.intimacy_allocation != null: _view.panels.intimacy_allocation.close()
-	_view.panels.training.close()
-	_view.panels.skill_stone.close()
+	if _view.panels.training != null: _view.panels.training.close()
+	if _view.panels.skill_stone != null: _view.panels.skill_stone.close()
 	if _view.details.item_hover != null: _view.details.item_hover.hide_tip()
 	if _view.panels.auto_recovery_tip != null: _view.panels.auto_recovery_tip.hide_tip()
 	if _view.panels.skin_panel != null: _view.panels.skin_panel.reset_selection()
@@ -408,7 +547,6 @@ func _build() -> void:
 		_equipment_snapshot,
 		_bag_snapshot,
 		_equipment_busy,
-		_equipment_quality,
 		_equipment_hover_description
 	)
 	_page_presenter = RocoEdgeOfficialBagPagePresenter.new(
@@ -460,7 +598,6 @@ func _build() -> void:
 	_bind_equipment_cell_hits()
 	_bind_equipment_menu_hits()
 	_bind_quick_equip()
-	_view.panels.equipment_attributes.applied.connect(_on_equipment_attribute_filters_applied)
 	_view.panels.skin_panel.preview_requested.connect(func(asset_id: int) -> void:
 		if _tab == Tab.APPEARANCE and asset_id > 0: _view.panels.preview.show_pet(asset_id)
 	)
@@ -484,12 +621,10 @@ func _bind_inventory_entries() -> void:
 		# grid cell is wired with its siblings in _bind_inventory_cells.
 		if not path.begins_with("equipmentMenu/") and not RocoEdgeOfficialBagSceneBindings.Inventory.is_cell_path(path):
 			button.pressed.connect(_inventory_pressed.bind(path))
-	var quality_options := RocoEdgeOfficialBagRules.quality_options()
-	for row in range(quality_options.size()):
+	var filter_options := RocoEdgeOfficialBagRules.equipment_filter_options()
+	for row in range(filter_options.size()):
 		var option := _view.dialogs.quality_menu.get_node("EquipmentQualityOption%d" % row) as RocoEdgeOfficialTextureButton
-		option.pressed.connect(_equipment_quality_pressed.bind(quality_options[row]))
-	var attributes := _view.dialogs.quality_menu.get_node("EquipmentQualityOption5") as RocoEdgeOfficialTextureButton
-	attributes.pressed.connect(_open_equipment_attribute_filters)
+		option.pressed.connect(_equipment_filter_pressed.bind(filter_options[row]))
 
 
 func _bind_inventory_cells() -> void:
@@ -541,15 +676,15 @@ func _bind_quick_equip() -> void:
 	quick.apply.pressed.connect(_apply_quick_equip)
 	for row in range(quick.attack_options.size()):
 		quick.attack_options[row].pressed.connect(
-			_choose_quick_equip_attack.bind(RocoEdgeOfficialBagRules.QUICK_EQUIP_ATTACKS[row]))
+			_choose_quick_equip_attack.bind(RocoEdgeQuickEquipBonus.attack_choices()[row]))
 		_bind_quick_equip_row_hover(quick.attack_options[row])
 	for row in range(quick.defense_options.size()):
 		quick.defense_options[row].pressed.connect(
-			_choose_quick_equip_resistance.bind(RocoEdgeOfficialBagRules.QUICK_EQUIP_RESISTANCES[row]))
+			_choose_quick_equip_resistance.bind(RocoEdgeQuickEquipBonus.resistance_choices()[row]))
 		_bind_quick_equip_row_hover(quick.defense_options[row])
 	for row in range(quick.effect_options.size()):
 		quick.effect_options[row].pressed.connect(
-			_choose_quick_equip_effect.bind(RocoEdgeOfficialBagRules.QUICK_EQUIP_EFFECTS[row]))
+			_choose_quick_equip_effect.bind(RocoEdgeQuickEquipEffect.choices()[row]))
 		_bind_quick_equip_row_hover(quick.effect_options[row])
 
 
@@ -614,13 +749,13 @@ func _refresh_quick_equip() -> void:
 	if selection == null:
 		var probe: RocoEdgeQuickEquipPlan = _host.pet_quick_equip_plan(
 			equipment, spirit, bag,
-			RocoEdgeOfficialBagRules.QUICK_EQUIP_ATTACK_PHYSICAL,
-			RocoEdgeOfficialBagRules.QUICK_EQUIP_RESISTANCE_PHYSICAL,
-			0)
+			RocoEdgeQuickEquipBonus.PHYSICAL_ATTACK,
+			RocoEdgeQuickEquipBonus.PHYSICAL_RESISTANCE,
+			RocoEdgeQuickEquipEffect.ANY)
 		selection = QuickEquipSelection.new(
 			probe.recommended_attack_bonus(),
-			RocoEdgeOfficialBagRules.QUICK_EQUIP_RESISTANCE_PHYSICAL,
-			0)
+			RocoEdgeQuickEquipBonus.PHYSICAL_RESISTANCE,
+			RocoEdgeQuickEquipEffect.ANY)
 		_quick_equip_selections[key] = selection
 	_quick_equip_selection = selection
 	var plan: RocoEdgeQuickEquipPlan = _host.pet_quick_equip_plan(
@@ -634,11 +769,11 @@ func _paint_quick_equip(plan: RocoEdgeQuickEquipPlan) -> void:
 	quick.toggle.set_caption_text("收起")
 	quick.bar.visible = true
 	quick.attack.set_caption_text(
-		RocoEdgeOfficialBagRules.quick_equip_bonus_label(_quick_equip_selection.attack))
+		str(RocoEdgeQuickEquipBonus.label(_quick_equip_selection.attack)))
 	quick.defense.set_caption_text(
-		RocoEdgeOfficialBagRules.quick_equip_bonus_label(_quick_equip_selection.resistance))
+		str(RocoEdgeQuickEquipBonus.label(_quick_equip_selection.resistance)))
 	quick.effect.set_caption_text(
-		RocoEdgeOfficialBagRules.quick_equip_effect_label(_quick_equip_selection.effect))
+		str(RocoEdgeQuickEquipEffect.label(_quick_equip_selection.effect)))
 	_paint_quick_equip_menu_state()
 	var found := 0
 	for slot: RocoEdgeQuickEquipSlot in plan.slots():
@@ -658,11 +793,11 @@ func _paint_quick_equip_menu_state() -> void:
 	_set_quick_equip_trigger_ink(quick.defense, _quick_equip_menu == "defense")
 	_set_quick_equip_trigger_ink(quick.effect, _quick_equip_menu == "effect")
 	_paint_quick_equip_options(quick.attack_options,
-		RocoEdgeOfficialBagRules.QUICK_EQUIP_ATTACKS, _quick_equip_selection.attack)
+		RocoEdgeQuickEquipBonus.attack_choices(), _quick_equip_selection.attack)
 	_paint_quick_equip_options(quick.defense_options,
-		RocoEdgeOfficialBagRules.QUICK_EQUIP_RESISTANCES, _quick_equip_selection.resistance)
+		RocoEdgeQuickEquipBonus.resistance_choices(), _quick_equip_selection.resistance)
 	_paint_quick_equip_options(quick.effect_options,
-		RocoEdgeOfficialBagRules.QUICK_EQUIP_EFFECTS, _quick_equip_selection.effect)
+		RocoEdgeQuickEquipEffect.choices(), _quick_equip_selection.effect)
 
 
 func _set_quick_equip_trigger_ink(button: RocoEdgeOfficialTextureButton, open: bool) -> void:
@@ -728,7 +863,10 @@ func _apply_quick_equip() -> void:
 	if spirit == null:
 		return
 	if not _host.pet_quick_equip_equipment(spirit.id(), spirit.caught_time(), _quick_equip_plan):
+		_status_message = "一键装备请求未能提交，请稍后重试。"
+		_render()
 		return
+	_status_message = ""
 	_quick_equip_pending = true
 	_close_quick_equip_menus()
 	_view.inventory.quick_equip.apply.disabled = true
@@ -752,11 +890,141 @@ func _on_pet_equipment_quick_equipped(_id: int, outcome: RocoEdgeQuickEquipOutco
 	_render()
 
 
+func _attach_lazy_modal(mounted: Node) -> void:
+	if mounted == null:
+		return
+	if _deferred != null:
+		_deferred.attach_subtree(mounted)
+	priority_context_changed.emit()
+
+
+func _ensure_mounted_panel(stored: Node, slot: RocoEdgeViewSlot, configure: Callable) -> Node:
+	if stored != null:
+		return stored
+	if slot == null:
+		return null
+	var mounted_node := slot.ensure_mounted()
+	if mounted_node == null:
+		return null
+	var mounted: Node = configure.call(mounted_node)
+	if mounted == null:
+		return null
+	_attach_lazy_modal(mounted)
+	return mounted
+
+
+func _ensure_training() -> RocoEdgeBagTrainingPanel:
+	return _ensure_mounted_panel(_view.panels.training, _view.panels.training_slot, func(node: Node) -> Node:
+		var mounted := node as RocoEdgeBagTrainingPanel
+		if mounted == null:
+			return null
+		_view.panels.training = mounted
+		mounted.activity_changed.connect(_schedule_render)
+		if _host != null:
+			mounted.bind(_host)
+		return mounted
+	) as RocoEdgeBagTrainingPanel
+
+
+func _ensure_talent_assistant() -> RocoEdgeBagTalentRefreshAssistantPanel:
+	return _ensure_mounted_panel(_view.panels.talent_assistant, _view.panels.talent_assistant_slot, func(node: Node) -> Node:
+		var mounted := node as RocoEdgeBagTalentRefreshAssistantPanel
+		if mounted == null:
+			return null
+		_view.panels.talent_assistant = mounted
+		mounted.inventory_refresh_requested.connect(_refresh_after_talent_batch)
+		mounted.activity_changed.connect(_schedule_render)
+		if _host != null:
+			mounted.bind(_host)
+		return mounted
+	) as RocoEdgeBagTalentRefreshAssistantPanel
+
+
+func _ensure_paradise() -> RocoEdgeBagParadiseCultivationPanel:
+	return _ensure_mounted_panel(_view.panels.paradise, _view.panels.paradise_slot, func(node: Node) -> Node:
+		var mounted := node as RocoEdgeBagParadiseCultivationPanel
+		if mounted == null:
+			return null
+		_view.panels.paradise = mounted
+		mounted.activity_changed.connect(_schedule_render)
+		mounted.bag_refresh_requested.connect(_refresh_after_paradise)
+		if _host != null:
+			mounted.bind(_host)
+		return mounted
+	) as RocoEdgeBagParadiseCultivationPanel
+
+
+func _ensure_intimacy_allocation() -> RocoEdgeBagIntimacyAllocationPanel:
+	return _ensure_mounted_panel(_view.panels.intimacy_allocation, _view.panels.intimacy_allocation_slot, func(node: Node) -> Node:
+		var mounted := node as RocoEdgeBagIntimacyAllocationPanel
+		if mounted == null:
+			return null
+		_view.panels.intimacy_allocation = mounted
+		return mounted
+	) as RocoEdgeBagIntimacyAllocationPanel
+
+
+func _ensure_skill_stone() -> RocoEdgeBagSkillStonePanel:
+	return _ensure_mounted_panel(_view.panels.skill_stone, _view.panels.skill_stone_slot, func(node: Node) -> Node:
+		var mounted := node as RocoEdgeBagSkillStonePanel
+		if mounted == null:
+			return null
+		_view.panels.skill_stone = mounted
+		if _host != null:
+			mounted.bind(_host, _catalog, _deferred)
+		return mounted
+	) as RocoEdgeBagSkillStonePanel
+
+
+func _ensure_equipment_storage() -> RocoEdgeBagEquipmentStoragePanel:
+	return _ensure_mounted_panel(_view.panels.equipment_storage, _view.panels.equipment_storage_slot, func(node: Node) -> Node:
+		var mounted := node as RocoEdgeBagEquipmentStoragePanel
+		if mounted == null:
+			return null
+		_view.panels.equipment_storage = mounted
+		if _equipment_presenter != null:
+			mounted.sale_requested.connect(_equipment_presenter.request_stored_sale)
+		if _catalog != null and mounted.has_method("set_catalog"):
+			mounted.set_catalog(_catalog)
+		if _host != null:
+			mounted.bind(_host)
+		return mounted
+	) as RocoEdgeBagEquipmentStoragePanel
+
+
+func _ensure_guardian() -> RocoEdgeOfficialGuardianPet:
+	return _ensure_mounted_panel(_view.panels.guardian, _view.panels.guardian_slot, func(node: Node) -> Node:
+		var mounted := node as RocoEdgeOfficialGuardianPet
+		if mounted == null:
+			return null
+		_view.panels.guardian = mounted
+		if _host != null:
+			mounted.bind(_host)
+		return mounted
+	) as RocoEdgeOfficialGuardianPet
+
+
+func _ensure_fix_temper() -> RocoEdgeOfficialFixTemper:
+	return _ensure_mounted_panel(_view.panels.fix_temper, _view.panels.fix_temper_slot, func(node: Node) -> Node:
+		var mounted := node as RocoEdgeOfficialFixTemper
+		if mounted == null:
+			return null
+		_view.panels.fix_temper = mounted
+		mounted.amended.connect(_on_fix_temper_amended)
+		mounted.reload_requested.connect(_on_fix_temper_reload_requested)
+		if _host != null:
+			mounted.bind(_host, _catalog)
+		return mounted
+	) as RocoEdgeOfficialFixTemper
+
+
 func _open_training() -> void:
 	var bag := _bag_snapshot()
 	if _effort_entry_busy() or _selected < 0 or _selected >= bag.size(): return
 	_close_transient_ui()
-	_view.panels.training.open(bag[_selected], _catalog.pet_name(bag[_selected].id()))
+	var panel := _ensure_training()
+	if panel != null:
+		panel.open(bag[_selected], _catalog.pet_name(bag[_selected].id()))
 
 
 func _open_cultivation() -> void:
@@ -769,23 +1037,29 @@ func _open_cultivation() -> void:
 	if _host != null and _items_snapshot().is_empty():
 		_admit(RocoEdgeRequestOperation.ITEMS, _host.pet_refresh_items)
 	_close_transient_ui()
-	_view.panels.talent_assistant.open(pet, _catalog.pet_name(pet.id()), _items_snapshot())
+	var panel := _ensure_talent_assistant()
+	if panel != null:
+		panel.open(pet, _catalog.pet_name(pet.id()), _items_snapshot())
 
 
 func _open_intimacy_allocation(pet: RocoEdgeSpirit) -> void:
-	if pet == null or _view.panels.intimacy_allocation == null:
+	if pet == null:
 		return
 	_close_transient_ui()
-	_view.panels.intimacy_allocation.open(pet)
+	var panel := _ensure_intimacy_allocation()
+	if panel != null:
+		panel.open(pet)
 
 
 func _open_paradise() -> void:
 	var bag := _bag_snapshot()
 	if _has_blocking_busy() or _selected < 0 or _selected >= bag.size(): return
-	if _view.panels.paradise.visible: return
+	if _view.panels.paradise != null and _view.panels.paradise.visible: return
 	var pet := bag[_selected]
 	_close_transient_ui()
-	_view.panels.paradise.open(pet, _catalog.pet_name(pet.id()))
+	var panel := _ensure_paradise()
+	if panel != null:
+		panel.open(pet, _catalog.pet_name(pet.id()))
 
 
 ## Keep the roster on the pet the user was looking at when it is refreshed under
@@ -855,11 +1129,11 @@ func _notification(what: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_inside_tree() or not is_visible_in_tree():
-		if _drag_from_index >= 0 or _is_dragging:
-			_cancel_roster_drag()
+	if _drag_from_index < 0 and not _is_dragging:
 		return
-	if _drag_from_index < 0:
+	# A drag may have started before a modal excluded the bag from GUI input.
+	if not is_inside_tree() or not is_visible_in_tree() or get_mouse_filter_with_override() == Control.MOUSE_FILTER_IGNORE:
+		_cancel_roster_drag()
 		return
 	if event is InputEventMouseMotion:
 		var motion := event as InputEventMouseMotion
@@ -995,29 +1269,40 @@ func _on_action(action: String) -> void:
 				_recovery.set_auto(_host.pet_toggle_auto_recover())
 				_schedule_render()
 		"Follow":
-			if not _bag_snapshot().is_empty():
-				var selected := _bag_snapshot()[_selected]
+			var selected := _current_spirit()
+			if selected != null:
+				_status_message = ""
 				_request(RocoEdgeRequestOperation.FOLLOW, _host.pet_follow.bind(0 if selected.following() else selected.bag_index()))
 		"SetFirst":
-			if not _bag_snapshot().is_empty():
+			if _selected >= 0 and _selected < _bag_snapshot().size():
+				_status_message = ""
 				_pending_roster_focus_key = _spirit_key(_bag_snapshot()[_selected])
 				if not _admit(RocoEdgeRequestOperation.SWAP, _host.pet_swap.bind(_bag_snapshot()[_selected].bag_index(), 1)):
 					_pending_roster_focus_key = ""
 		"MoveToStorage":
-			if not _bag_snapshot().is_empty(): _request(RocoEdgeRequestOperation.MOVE_TO_STORAGE, _host.pet_move_to_storage.bind(_bag_snapshot()[_selected].bag_index()))
+			var selected := _current_spirit()
+			if selected != null:
+				_status_message = ""
+				_request(RocoEdgeRequestOperation.MOVE_TO_STORAGE, _host.pet_move_to_storage.bind(selected.bag_index()))
 		"Garden":
 			_open_paradise()
 		"Training":
 			_open_cultivation()
 		"Guardian":
 			_close_transient_ui()
-			_view.panels.guardian.open()
+			var guardian := _ensure_guardian()
+			if guardian != null:
+				guardian.open()
+		"Rebirth":
+			_status_message = "宠物重生功能暂未开放"
+			_view.details.status.text = _status_message
 
 
 func _select_tab(tab: RocoEdgeOfficialBagRules.Tab) -> void:
 	if _tab != tab:
 		_close_transient_ui()
 		_inventory_state.page = 0
+		_status_message = ""
 	_tab = tab
 	_render_tab()
 	_render_inventory()
@@ -1055,12 +1340,13 @@ func _render() -> void:
 	RocoEdgeOfficialTextureButton.set_disabled_state((_view.panels.skill_cards.get_node("ChangeSkills") as BaseButton), selected == null or blocking_busy)
 	_view.panels.compact_stats.show_pet(selected, equipment)
 	_view.panels.bloodline.show_pet(selected)
-	_view.panels.training.sync_pet(selected)
-	_view.panels.talent_assistant.sync_pet(selected)
-	_view.panels.talent_assistant.sync_items(_items_snapshot())
-	_view.panels.paradise.sync_pet(selected)
-	_view.panels.intimacy_allocation.sync_pet(selected)
-	_view.panels.skill_stone.sync_pet(selected)
+	if _view.panels.training != null: _view.panels.training.sync_pet(selected)
+	if _view.panels.talent_assistant != null:
+		_view.panels.talent_assistant.sync_pet(selected)
+		_view.panels.talent_assistant.sync_items(_items_snapshot())
+	if _view.panels.paradise != null: _view.panels.paradise.sync_pet(selected)
+	if _view.panels.intimacy_allocation != null: _view.panels.intimacy_allocation.sync_pet(selected)
+	if _view.panels.skill_stone != null: _view.panels.skill_stone.sync_pet(selected)
 	_page_presenter.render_worn_equipment(selected)
 	_view.panels.skin_panel.show_pet(selected)
 	var visual_id := _view.panels.skin_panel.preview_asset_id() if _tab == Tab.APPEARANCE else 0
@@ -1068,11 +1354,20 @@ func _render() -> void:
 	_render_inventory()
 	if _quick_equip_open:
 		_refresh_quick_equip()
+	var role_status := _role_qualification_status_text()
+	var role_retry := _role_status_retryable
 	var error_text := str(_host.pet_last_error()) if _host != null else ""
-	_view.details.status.text = error_text
-	if error_text.is_empty() and not _status_message.is_empty():
-		_view.details.status.text = _status_message
+	var status_text := error_text
+	var retry_role := false
+	if not error_text.is_empty():
 		_status_message = ""
+	elif not _status_message.is_empty():
+		status_text = _status_message
+	elif not role_status.is_empty():
+		status_text = role_status
+		retry_role = role_retry
+	_view.details.status.text = status_text
+	_apply_role_retry(retry_role)
 
 
 func _render_rebirth(spirit: RocoEdgeSpirit) -> void:
@@ -1099,27 +1394,17 @@ func _flush_render() -> void:
 func _render_tab() -> void:
 	_page_presenter.render_tab(_tab)
 	if _tab != Tab.EQUIPMENT:
-		_view.panels.equipment_storage.close()
+		if _view.panels.equipment_storage != null:
+			_view.panels.equipment_storage.close()
 		# The quick-equip mode belongs to the equipment grid; leaving the tab
 		# retires it and restores the filter on return.
 		_close_quick_equip()
 	_close_inventory_transient()
 
 
-func _equipment_quality_pressed(option: RocoEdgeOfficialBagRules.QualityOption) -> void:
+func _equipment_filter_pressed(option: RocoEdgeOfficialBagRules.EquipmentFilterOption) -> void:
 	_view.dialogs.quality_menu.visible = false
-	_inventory_state.quality_filter = option.quality
-	_inventory_state.page = 0
-	_render_inventory()
-
-
-func _open_equipment_attribute_filters() -> void:
-	_view.dialogs.quality_menu.hide()
-	_view.panels.equipment_attributes.open(_inventory_state.attribute_filter)
-
-
-func _on_equipment_attribute_filters_applied(attribute: int) -> void:
-	_inventory_state.attribute_filter = attribute
+	_inventory_state.attribute_filter = option.attribute
 	_inventory_state.page = 0
 	_render_inventory()
 
@@ -1135,7 +1420,9 @@ func _inventory_pressed(path: String) -> void:
 	_close_quick_equip_menus()
 	if path.ends_with("btnShowEquipBag"):
 		_close_inventory_transient()
-		_view.panels.equipment_storage.open()
+		var storage := _ensure_equipment_storage()
+		if storage != null:
+			storage.open()
 		return
 	if path.begins_with("currentEquipUI/cellBg/selectBtn") and path.get_file().begins_with("selectBtn"):
 		var index := int(path.get_file().trim_prefix("selectBtn"))
@@ -1208,9 +1495,16 @@ func _open_item(item: RocoEdgePetItem) -> void:
 		_chosen_item = null
 		_view.details.status.text = "官方道具资料未就绪，无法确认使用方式，请稍后重试"
 		return
-	if definition.subtype == 10:
+	var use_route: Variant = definition.use_route
+	if use_route == null:
 		_chosen_item = null
-		_view.panels.skill_stone.open(target, item_id)
+		_view.details.status.text = "官方道具资料缺少使用方式，无法确认使用流程，请稍后重试"
+		return
+	if use_route == RocoEdgeItemUseRoute.SKILL_STONE:
+		_chosen_item = null
+		var stone := _ensure_skill_stone()
+		if stone != null:
+			stone.open(target, item_id)
 		return
 	_quantity_presenter.show_item(item, definition)
 	_view.details.status.text = "正在读取道具使用条件…"
@@ -1244,28 +1538,32 @@ func _confirm_item(confirmed_forget := false) -> void:
 		_close_inventory_transient()
 		return
 	var count := 1 if rules.fixed_quantity() else int(_view.dialogs.quantity_input.text)
-	var available_count := 0
-	for item in _items_snapshot():
-		if item.id() == _chosen_item.id():
-			available_count = item.count()
-			break
-	if count < 1 or count > mini(65535, available_count) or count > int(_view.dialogs.quantity_slider.max_value):
+	if not rules.validate_count(count).accepted():
 		return
-	var subtype := (_chosen_item.id() >> 16) & 255
 	if rules.resets_effort() and not confirmed_forget:
-		_view.dialogs.forget_item_confirmation.open_message("", "确定要遗忘【%s】的努力值吗？\n已分配努力值超过50时会损失10%%哦。" % _catalog.pet_name(target.id()), true)
+		_view.dialogs.forget_item_confirmation.open_message(
+			"",
+			str(rules.forget_confirmation_message(_catalog.pet_name(target.id()))),
+			true
+		)
 		return
 	var accepted := false
-	if subtype == 9:
-		accepted = _admit(
-			RocoEdgeRequestOperation.TALENT_REFRESH,
-			_host.pet_use_talent_refresh_item.bind(target.id(), target.bag_index(), _chosen_item.id())
-		)
-	else:
-		accepted = _request(
-			RocoEdgeRequestOperation.ITEM_USE,
-			_host.pet_use_item_planned.bind(rules, count)
-		)
+	match rules.route():
+		RocoEdgeItemUseRoute.TALENT_REFRESH:
+			accepted = _admit(
+				RocoEdgeRequestOperation.TALENT_REFRESH,
+				_host.pet_use_talent_refresh_item.bind(target.id(), target.bag_index(), _chosen_item.id())
+			)
+		RocoEdgeItemUseRoute.ORDINARY:
+			accepted = _request(
+				RocoEdgeRequestOperation.ITEM_USE,
+				_host.pet_use_item_planned.bind(rules, count)
+			)
+		RocoEdgeItemUseRoute.SKILL_STONE:
+			return
+		_:
+			push_warning("未知的道具使用方式：%s" % str(rules.route()))
+			return
 	_close_inventory_transient()
 	if not accepted:
 		_view.details.status.text = "道具当前无法使用，请刷新后重试"
@@ -1285,8 +1583,6 @@ func _close_inventory_transient() -> void:
 		_view.dialogs.single_item_icon.show_local(null)
 	if _view.dialogs.quality_menu != null:
 		_view.dialogs.quality_menu.visible = false
-	if _view.panels.equipment_attributes != null:
-		_view.panels.equipment_attributes.close()
 	_chosen_item = null
 	_quantity_presenter.reset()
 	_item_rules_ticket = null
@@ -1374,17 +1670,27 @@ func _admit(operation: int, action: Callable) -> bool:
 ## cannot-amend list.  The list is read once per account and cached by the host.
 func _render_fix_temper_entry(selected: RocoEdgeSpirit) -> void:
 	var available := false
-	if _host != null and selected != null:
-		var role: RocoEdgeRoleDetail = _host.account_role_detail()
-		if role != null and role.is_vip():
-			if not bool(_host.fix_temper_restricted_known()):
-				if bool(_host.pending_operation(RocoEdgeRequestOperation.FIX_TEMPER_RESTRICTED)):
-					_fix_temper_restricted_requested = true
-				elif not _fix_temper_restricted_requested and not _fix_temper_restricted_failed:
-					_fix_temper_restricted_requested = bool(_host.fix_temper_query_restricted())
-			if bool(_host.fix_temper_restricted_known()):
-				available = not bool(_host.fix_temper_restricted_contains(selected.id()))
+	if _host != null and selected != null and _role_qualification_is_vip():
+		if not _fix_temper_restricted_known():
+			if bool(_host.pending_operation(RocoEdgeRequestOperation.FIX_TEMPER_RESTRICTED)):
+				_fix_temper_restricted_requested = true
+			elif not _fix_temper_restricted_requested and not _fix_temper_restricted_failed:
+				_fix_temper_restricted_requested = _query_fix_temper_restricted()
+		if _fix_temper_restricted_known():
+			available = not _fix_temper_restricted_contains(selected.id())
 	_view.panels.attributes.set_fix_temper_available(available)
+
+
+func _fix_temper_restricted_known() -> bool:
+	return _host != null and bool(_host.fix_temper_restricted_known())
+
+
+func _fix_temper_restricted_contains(spirit_id: int) -> bool:
+	return _host != null and bool(_host.fix_temper_restricted_contains(spirit_id))
+
+
+func _query_fix_temper_restricted() -> bool:
+	return _host != null and bool(_host.fix_temper_query_restricted())
 
 
 func _on_fix_temper_restricted_ready(_id: int, _restricted: RocoEdgeAmendNatureRestrictedSpiritIds) -> void:
@@ -1397,7 +1703,9 @@ func _open_fix_temper(pet: RocoEdgeSpirit) -> void:
 	if pet == null or _host == null or _has_blocking_busy():
 		return
 	_close_transient_ui()
-	_view.panels.fix_temper.open(pet)
+	var panel := _ensure_fix_temper()
+	if panel != null:
+		panel.open(pet)
 
 
 func _on_fix_temper_amended(spirit_id: int, _catch_time: int, _personality: int, personality_name: String) -> void:
@@ -1417,8 +1725,7 @@ func _on_fix_temper_reload_requested() -> void:
 
 
 func _render_auto_recovery() -> void:
-	var role: RocoEdgeRoleDetail = _host.account_role_detail() if _host != null else null
-	_view.panels.auto_recovery.visible = role != null and role.is_vip()
+	_view.panels.auto_recovery.visible = _role_qualification_is_vip()
 	if not _view.panels.auto_recovery.visible: _view.panels.auto_recovery_tip.hide_tip()
 	var state: RocoEdgeAutoRecoverState = _host.pet_auto_recover_snapshot() if _host != null else null
 	(_view.panels.auto_recovery.get_node("Check") as TextureRect).visible = state != null and state.enabled()
@@ -1455,7 +1762,7 @@ func _confirm_recovery() -> void:
 
 func _on_pet_roster_ready(_id: int, operation: int, _spirits: Array[RocoEdgeSpirit]) -> void:
 	if operation == RocoEdgeRequestOperation.RECOVER_ALL and _recovery.complete(_id):
-		if _host != null: _host.query_role_detail()
+		_request_role_detail()
 	if not visible:
 		return
 	var bag := _bag_snapshot()
@@ -1493,9 +1800,6 @@ func _on_pet_item_used(_id: int, _spirit_id: int, _spirit_index: int, _item_id: 
 
 
 func _on_pet_talent_refresh_ready(_id: int, result: RocoEdgeTalentRefresh) -> void:
-	if _view.panels.talent_assistant.take_refresh_result(result):
-		if visible: _render()
-		return
 	if not visible:
 		return
 	_remember_selected_for_roster()
@@ -1508,38 +1812,48 @@ func _on_pet_talent_refresh_ready(_id: int, result: RocoEdgeTalentRefresh) -> vo
 		_view.panels.talent_refresh.show_result(result)
 
 
+func _on_pet_talent_refresh_batch_ready(id: int, result: RocoEdgeTalentRefreshBatchResult) -> void:
+	if _view.panels.talent_assistant != null and _view.panels.talent_assistant.take_batch_result(id, result):
+		if visible: _render()
+
+
+func _on_pet_talent_refresh_batch_status_ready(id: int, status: RocoEdgeTalentRefreshBatchStatus) -> void:
+	if _view.panels.talent_assistant != null and _view.panels.talent_assistant.take_batch_status(id, status):
+		if visible: _render()
+
+
 func _on_talent_refresh_panel_closed() -> void:
 	if _view.panels.talent_refresh != null:
 		_view.panels.talent_refresh.visible = false
 
 
 func _on_pet_paradise_catalog_ready(id: int, catalog: RocoEdgeParadiseCatalog) -> void:
-	if _view.panels.paradise.take_catalog(id, catalog):
+	if _view.panels.paradise != null and _view.panels.paradise.take_catalog(id, catalog):
 		_render()
 
 
 func _on_pet_paradise_material_bag_ready(id: int, bag: RocoEdgeParadiseMaterialBag) -> void:
-	if _view.panels.paradise.take_material_bag(id, bag):
+	if _view.panels.paradise != null and _view.panels.paradise.take_material_bag(id, bag):
 		_render()
 
 
 func _on_pet_paradise_preparation_ready(id: int, preparation: RocoEdgeParadisePreparation) -> void:
-	if _view.panels.paradise.take_preparation(id, preparation):
+	if _view.panels.paradise != null and _view.panels.paradise.take_preparation(id, preparation):
 		_render()
 
 
 func _on_pet_paradise_run_ready(id: int, result: RocoEdgeParadiseRunResult) -> void:
-	if _view.panels.paradise.take_run_result(id, result):
+	if _view.panels.paradise != null and _view.panels.paradise.take_run_result(id, result):
 		_render()
 
 
 func _on_pet_paradise_status_ready(id: int, status: RocoEdgeParadiseStatus) -> void:
-	if _view.panels.paradise.take_status(id, status):
+	if _view.panels.paradise != null and _view.panels.paradise.take_status(id, status):
 		_render()
 
 
 func _on_pet_paradise_cancel_ready(id: int, cancelled: bool) -> void:
-	if _view.panels.paradise.take_cancel(id, cancelled):
+	if _view.panels.paradise != null and _view.panels.paradise.take_cancel(id, cancelled):
 		_render()
 
 
@@ -1558,8 +1872,13 @@ func _on_pet_training_ready(_id: int, _operation: int, _state: RocoEdgeSpiritTra
 
 
 func _on_pet_command_completed(_id: int, operation: int) -> void:
+	if operation == RocoEdgeRequestOperation.TALENT_REFRESH_BATCH_CANCEL \
+			and _view.panels.talent_assistant != null \
+			and _view.panels.talent_assistant.take_batch_cancel(_id, true):
+		if visible: _render()
+		return
 	if operation == RocoEdgeRequestOperation.RECOVER_ALL and _recovery.complete(_id):
-		if _host != null: _host.query_role_detail()
+		_request_role_detail()
 	if not visible:
 		return
 	if operation == RocoEdgeRequestOperation.FOLLOW and _host != null:
@@ -1585,12 +1904,18 @@ func _on_pet_command_failed(_id: int, operation: int, error: RocoEdgeRuntimeErro
 	# The Paradise window owns its own status line; a stale cultivation failure must
 	# not be painted over the bag's general error text.
 	if RocoEdgeRequestOperation.is_paradise(operation):
-		if _view.panels.paradise.take_failure(_id, operation, code, message):
+		if _view.panels.paradise != null and _view.panels.paradise.take_failure(_id, operation, code, message):
 			_render()
 			return
-	if operation == RocoEdgeRequestOperation.TALENT_REFRESH and _view.panels.talent_assistant.take_failure(operation, code, message):
-		_render()
-		return
+	if operation in [
+		RocoEdgeRequestOperation.TALENT_REFRESH_BATCH_RUN,
+		RocoEdgeRequestOperation.TALENT_REFRESH_BATCH_CANCEL,
+		RocoEdgeRequestOperation.TALENT_REFRESH_BATCH_STATUS,
+	]:
+		if _view.panels.talent_assistant != null \
+				and _view.panels.talent_assistant.take_batch_failure(_id, operation, code, message):
+			_render()
+			return
 	if operation in [RocoEdgeRequestOperation.AUTO_RECOVER, RocoEdgeRequestOperation.RECOVERY_QUOTE, RocoEdgeRequestOperation.RECOVER_ALL]:
 		if not _recovery.fail(operation, _id): return
 		if visible: _view.dialogs.recovery_confirmation.open_message("宠物恢复", message)

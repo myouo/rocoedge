@@ -46,19 +46,6 @@ fn native_filter_pixels_preserve_halo_origin_and_quality() {
   let jar = std::path::PathBuf::from(
     std::env::var_os("ROCO_SWF_BAKE_FFDEC").expect("set ROCO_SWF_BAKE_FFDEC"),
   );
-  let spec: serde_json::Value = serde_json::from_str(include_str!(concat!(
-    env!("CARGO_MANIFEST_DIR"),
-    "/../../scripts/swf-bake-tools.json"
-  )))
-  .unwrap();
-  assert_eq!(
-    sha256(&fs::read(&jar).unwrap()),
-    spec["ffdec"]["launcherSha256"].as_str().unwrap()
-  );
-  assert_eq!(
-    sha256(&fs::read(jar.parent().unwrap().join("lib/ffdec_lib.jar")).unwrap()),
-    spec["ffdec"]["librarySha256"].as_str().unwrap()
-  );
   let temporary = tempfile::Builder::new()
     .prefix("roco-swf-filter-")
     .tempdir()

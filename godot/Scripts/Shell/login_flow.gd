@@ -27,7 +27,7 @@ func begin_qr() -> void:
 	if host == null or _dialog == null:
 		return
 	var route := _dialog.route()
-	if not bool(host.begin_qr_login(route.client, route.distribution)):
+	if not bool(host.begin_qr_login(route)):
 		_dialog.show_error("暂时无法获取二维码，请稍后重试。")
 
 
@@ -36,7 +36,7 @@ func import_key(key: String) -> void:
 	if host == null or _dialog == null:
 		return
 	var route := _dialog.route()
-	if not bool(host.login_with_passwordless_key(key, route.client, route.distribution)):
+	if not bool(host.login_with_passwordless_key(key, route)):
 		_dialog.show_error("暂时无法导入口令，请稍后重试。")
 
 
@@ -45,7 +45,7 @@ func probe_local_qq() -> void:
 	if host == null or _dialog == null:
 		return
 	if not bool(host.probe_local_qq()):
-		_dialog.set_local_probe_status("error")
+		_dialog.set_local_probe_status(RocoEdgeLocalQqProbeStatus.ERROR)
 	_render_now()
 
 
@@ -54,7 +54,7 @@ func login_local_qq(uin: int) -> void:
 	if host == null or _dialog == null:
 		return
 	var route := _dialog.route()
-	if not bool(host.login_with_local_qq(uin, route.client, route.distribution)):
+	if not bool(host.login_with_local_qq(uin, route)):
 		_dialog.show_error("暂时无法使用本机 QQ 登录，请重新读取账号后重试。")
 
 
@@ -83,7 +83,7 @@ func on_qr_authenticated(_id: int, _uin: int) -> void:
 	authenticated.emit()
 
 
-func on_local_qq_probe(status: String, _accounts: Array[RocoEdgeLocalQqAccount]) -> void:
+func on_local_qq_probe(status: int, _accounts: Array[RocoEdgeLocalQqAccount]) -> void:
 	if _dialog == null:
 		return
 	_dialog.set_local_probe_status(status)
@@ -93,7 +93,7 @@ func on_local_qq_probe(status: String, _accounts: Array[RocoEdgeLocalQqAccount])
 ## 本机探测失败没有专属窗口字段；对话框的探测状态就是它的失败面。
 func on_command_failed(operation: int) -> void:
 	if operation == RocoEdgeRequestOperation.AUTH_PROBE_LOCAL_QQ and _dialog != null:
-		_dialog.set_local_probe_status("error")
+		_dialog.set_local_probe_status(RocoEdgeLocalQqProbeStatus.ERROR)
 
 
 func _render_qr(url: String) -> void:

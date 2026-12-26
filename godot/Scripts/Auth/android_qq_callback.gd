@@ -2,7 +2,6 @@ extends RefCounted
 
 ## The engine Dictionary stops here. Only a completed authorization owns a
 ## code and route; cancellation and failures cannot carry a partial success.
-enum Route { AUTO, FLASH_OFFICIAL, FLASH_QQ_GAME_HALL, H5 }
 enum ErrorCode { INVALID_PAYLOAD, UNKNOWN_STATUS, INVALID_ROUTE, INVALID_CODE, AUTHORIZATION_FAILED, DECODER_INITIALIZATION }
 
 ## Closed platform error vocabulary; free-form operation text is diagnostic context.
@@ -23,20 +22,11 @@ class Cancelled extends Event:
 
 class Completed extends Event:
 	var code: String
-	var route: Route
+	var route: int
 
-	func _init(authorization_code: String, login_route: Route) -> void:
+	func _init(authorization_code: String, login_route: int) -> void:
 		code = authorization_code
 		route = login_route
-
-	func client_wire() -> String:
-		match route:
-			Route.AUTO: return "auto"
-			Route.H5: return "h5"
-		return "flash"
-
-	func distribution_wire() -> String:
-		return "qq_game_hall" if route == Route.FLASH_QQ_GAME_HALL else "official"
 
 
 class Failure extends Event:
@@ -113,12 +103,12 @@ static func decode(raw: Variant) -> Event:
 			var distribution: String = wire["distribution"]
 			match client:
 				"auto":
-					if distribution == "official": return Completed.new(code, Route.AUTO)
+					if distribution == "official": return Completed.new(code, RocoEdgeAuthRoute.AUTO)
 				"h5":
-					if distribution == "official": return Completed.new(code, Route.H5)
+					if distribution == "official": return Completed.new(code, RocoEdgeAuthRoute.H5)
 				"flash":
 					match distribution:
-						"official": return Completed.new(code, Route.FLASH_OFFICIAL)
-						"qq_game_hall": return Completed.new(code, Route.FLASH_QQ_GAME_HALL)
+						"official": return Completed.new(code, RocoEdgeAuthRoute.FLASH_OFFICIAL)
+						"qq_game_hall": return Completed.new(code, RocoEdgeAuthRoute.FLASH_QQ_GAME_HALL)
 			return Failure.new(ErrorCode.INVALID_ROUTE, "route", "手机 QQ 授权结果包含未知登录入口，请重试。")
 	return Failure.new(ErrorCode.UNKNOWN_STATUS, "status", "手机 QQ 登录结果包含未知状态：%s，请重试。" % wire["status"])

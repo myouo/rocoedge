@@ -19,6 +19,10 @@ static func stamp(seconds: int) -> String:
 
 
 static func span_line(end: int, now: int) -> String:
+	# A countdown needs both the server's clock and an actual end time. Missing either leaves the
+	# line blank instead of drawing a span computed from the local machine clock.
+	if now <= 0 or end <= 0:
+		return ""
 	var time := end - now
 	if time < 0:
 		time = 0
@@ -26,6 +30,8 @@ static func span_line(end: int, now: int) -> String:
 
 
 static func countdown_line(card: RocoEdgeCatalogCard, now: int) -> String:
+	if now <= 0:
+		return ""
 	var shown := card.presentation()
 	if shown.end - shown.begin >= HUGE_SPAN:
 		return ""
@@ -48,7 +54,7 @@ static func tip_time_line(card: RocoEdgeCatalogCard) -> String:
 
 
 static func price_line(card: RocoEdgeCatalogCard) -> String:
-	if card.presentation().hot >= 3:
+	if not card.presentation().show_price:
 		return ""
 	var price := card.price()
 	return "" if price == null else "售价:%d" % price.normal()

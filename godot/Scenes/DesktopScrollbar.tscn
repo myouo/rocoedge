@@ -1,0 +1,35 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Widgets/desktop_scrollbar.gd" id="script"]
+
+[node name="DesktopScrollbar" type="Control"]
+layout_mode = 3
+custom_minimum_size = Vector2(12, 0)
+size_flags_vertical = 3
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+oversampling_with_scale = 2
+script = ExtResource("script")
+
+[node name="Track" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 1
+offset_top = 0
+offset_right = -1
+offset_bottom = 0
+mouse_filter = 2
+theme_type_variation = &"InspectorScrollbarTrack"
+
+[node name="Thumb" type="Panel" parent="Track"]
+layout_mode = 0
+offset_left = 1
+offset_top = 1
+offset_right = 9
+offset_bottom = 49
+mouse_filter = 2
+theme_type_variation = &"InspectorScrollbarThumb"

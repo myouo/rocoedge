@@ -9,9 +9,12 @@ var _rich: bool
 ## The official face's simulated bold (variation_embolden 0.4) is too subtle at
 ## the compact HUD's 13px, so a sourced critical delta uses this face instead.
 const CRITICAL_NUMBER_FONT := "res://Assets/UI/CombatInspector/InspectorNumbersBold.ttf"
-const CRITICAL_NUMBER_FONT_SIZE := 15
-const CRITICAL_NUMBER_OUTLINE_SIZE := 3
-const CRITICAL_NUMBER_OUTLINE_COLOR := "#ffffff"
+const CRITICAL_NUMBER_FONT_SIZE := 16
+const CRITICAL_NUMBER_OUTLINE_SIZE := 1
+const CRITICAL_NUMBER_OUTLINE_COLOR := "#091020"
+const CRITICAL_DAMAGE_BG_COLOR := "#ff4d5a38"
+const CRITICAL_HEAL_BG_COLOR := "#34d39938"
+const CRITICAL_NEUTRAL_BG_COLOR := "#94a3b830"
 
 func _init(palette: Theme, rich: bool) -> void:
 	_palette = palette
@@ -22,24 +25,41 @@ static func is_diagnostic(entry: RocoEdgeCombatLogDisplayEntry) -> bool:
 
 func entry_text(entry: RocoEdgeCombatLogDisplayEntry, compact := false) -> String:
 	if not _rich: return entry.text()
-	var expression := false
-	for part in entry.parts():
-		if part.kind() == RocoEdgeCombatLogDisplayPart.HP_EXPRESSION: expression = true
-	if compact and not expression and entry.context().kind() == RocoEdgeCombatReadLogContext.EFFECT:
-		# Compact summaries omit the parent action. Keep the shared standalone
-		# target rather than rendering a context-dependent "self" reference.
-		return "[font_size=14]%s[/font_size]" % _text(entry.text())
+	return _rich_entry(entry, compact, entry.category().kind(), entry.attachment())
+
+
+func section_row(entry: RocoEdgeCombatLogDisplayEntry, after_first: bool) -> String:
+	# The typed accessors project new native objects. Use each once for both
+	# the visual spacing between actions and the contents of the line.
 	var category := entry.category().kind()
+	var attachment := entry.attachment()
+	var line := _rich_entry(entry, false, category, attachment)
+	if after_first and (category == RocoEdgeCombatLogDisplayCategory.ACTION or attachment.kind() == RocoEdgeCombatLogDisplayAttachment.RESUMED):
+		return "[font_size=3]\n[/font_size]" + line
+	return line
+
+
+func _rich_entry(entry: RocoEdgeCombatLogDisplayEntry, compact: bool, category: int, attachment: RocoEdgeCombatLogDisplayAttachment) -> String:
+	var parts := entry.parts()
+	if compact and entry.context().kind() == RocoEdgeCombatReadLogContext.EFFECT:
+		# Compact summaries omit the parent action. Keep the standalone
+		# target unless an HP expression needs the shared metric formatting.
+		var expression := false
+		for part in parts:
+			if part.kind() == RocoEdgeCombatLogDisplayPart.HP_EXPRESSION:
+				expression = true
+				break
+		if not expression: return "[font_size=14]%s[/font_size]" % _text(entry.text())
 	var settlement := category == RocoEdgeCombatLogDisplayCategory.SETTLEMENT
 	var has_skill_title := false
 	var pieces := PackedStringArray()
-	for part in entry.parts():
+	for part in parts:
 		match part.kind():
 			RocoEdgeCombatLogDisplayPart.HP_EXPRESSION:
 				var value := part.hp_expression_payload()
 				var terms := PackedStringArray()
 				for term in value.terms():
-					terms.append(_metric(term))
+					terms.append(_metric(term.text(), term.tone().kind()))
 				var hint := value.explanation().replace("[", "［").replace("]", "］").replace('"', "＂")
 				pieces.append('[hint="%s"]%s[/hint]' % [hint, "".join(terms)])
 			RocoEdgeCombatLogDisplayPart.TEXT:
@@ -52,22 +72,23 @@ func entry_text(entry: RocoEdgeCombatLogDisplayEntry, compact := false) -> Strin
 				pieces.append(_colored(part.field_payload().text(), "field"))
 			RocoEdgeCombatLogDisplayPart.SKILL_USE:
 				var value := part.skill_use_payload()
-				var mine := value.actor().side().kind() == RocoEdgeCombatReadSideKind.MY
-				pieces.append("%s [b]「%s」[/b]  [font_size=14]%s[/font_size]" % [_colored("[我方]" if mine else "[敌方]", "mine" if mine else "rival"), _text(value.skill_name()), _colored(value.actor().name(), "summary")])
+				var actor := value.actor()
+				var mine := actor.side().kind() == RocoEdgeCombatReadSideKind.MY
+				pieces.append("%s [b]「%s」[/b]  [font_size=14]%s[/font_size]" % [_colored("[我方]" if mine else "[敌方]", "mine" if mine else "rival"), _text(value.skill_name()), _colored(actor.name(), "summary")])
 				has_skill_title = true
 			RocoEdgeCombatLogDisplayPart.LABEL:
 				pieces.append("[font_size=13]%s[/font_size] " % _colored("〔%s〕" % part.label_payload().text(), "summary"))
 	var wrote_metric := false
 	for metric in entry.metrics():
-		var neutral := metric.tone().kind() == RocoEdgeCombatLogDisplayTone.NEUTRAL
+		var tone := metric.tone().kind()
+		var neutral := tone == RocoEdgeCombatLogDisplayTone.NEUTRAL
 		if compact and neutral: continue
-		var formatted := _metric(metric)
+		var formatted := _metric(metric.text(), tone)
 		pieces.append((" · " if wrote_metric else " ") + ("[font_size=14]%s[/font_size]" % formatted if neutral else formatted))
 		wrote_metric = true
 	var text := "".join(pieces)
-	var attachment := entry.attachment()
-	var resumed := attachment.resumed_payload()
 	if not compact and attachment.kind() != RocoEdgeCombatLogDisplayAttachment.STANDALONE:
+		var resumed := attachment.resumed_payload()
 		var source := "[font_size=13]%s[/font_size]\n" % _colored(resumed.source_label(), "summary") if resumed != null else ""
 		# A separate native arrow cell keeps wrapped lines in the effect lane.
 		return source + "[table=2][cell padding=8,0,4,0][font_size=16]%s [/font_size][/cell][cell expand=1 shrink=false padding=0,0,0,0][font_size=16]%s[/font_size][/cell][/table]" % [_colored("↳", "summary"), text]
@@ -78,13 +99,13 @@ func entry_text(entry: RocoEdgeCombatLogDisplayEntry, compact := false) -> Strin
 	return "[font_size=16]%s[/font_size]" % text
 
 
-func _metric(value: RocoEdgeCombatLogDisplayMetric) -> String:
-	match value.tone().kind():
-		RocoEdgeCombatLogDisplayTone.DAMAGE: return _colored(value.text(), "damage")
-		RocoEdgeCombatLogDisplayTone.HEAL: return _colored(value.text(), "heal")
-		RocoEdgeCombatLogDisplayTone.NEUTRAL: return _colored(value.text(), "neutral")
-	push_error("Unknown combat log metric tone: %s" % value.tone().kind())
-	return _text(value.text())
+func _metric(text: String, tone: int) -> String:
+	match tone:
+		RocoEdgeCombatLogDisplayTone.DAMAGE: return _colored(text, "damage")
+		RocoEdgeCombatLogDisplayTone.HEAL: return _colored(text, "heal")
+		RocoEdgeCombatLogDisplayTone.NEUTRAL: return _colored(text, "neutral")
+	push_error("Unknown combat log metric tone: %s" % tone)
+	return _text(text)
 
 
 func skills_text(section: RocoEdgeCombatLogDisplaySection, mine: bool) -> String:
@@ -231,11 +252,14 @@ func _concise_hp_lines(
 			if _rich:
 				var delta_role := "heal" if amount > 0 else ("damage" if amount < 0 else "summary")
 				var colored := _colored(delta_str, delta_role)
-				# A sourced critical damage number uses a real bold numeric face,
-				# slightly larger size, and crisp white outline so it stands out
-				# immediately against the dark-blue compact combat info box.
+				# A sourced critical delta keeps its original semantic color (red for
+				# damage, green for heal) while standing out via larger real-bold
+				# digits, an underline, a crisp 1px dark edge, and a matching soft
+				# translucent highlight tint.
 				if delta.critical():
-					expr += "[outline_size=%d][outline_color=%s][font_size=%d][font=%s][b]%s[/b][/font][/font_size][/outline_color][/outline_size]" % [
+					var crit_bg := CRITICAL_HEAL_BG_COLOR if amount > 0 else (CRITICAL_DAMAGE_BG_COLOR if amount < 0 else CRITICAL_NEUTRAL_BG_COLOR)
+					expr += "[bgcolor=%s][outline_size=%d][outline_color=%s][font_size=%d][font=%s][u][b]%s[/b][/u][/font][/font_size][/outline_color][/outline_size][/bgcolor]" % [
+						crit_bg,
 						CRITICAL_NUMBER_OUTLINE_SIZE,
 						CRITICAL_NUMBER_OUTLINE_COLOR,
 						CRITICAL_NUMBER_FONT_SIZE,
@@ -271,6 +295,8 @@ func _concise_field_line(
 				items.append(_colored(text, "field") if _rich else text)
 			RocoEdgeCombatLogDisplayConciseFieldStep.CLEARED:
 				items.append(_colored("清除", "summary") if _rich else "清除")
+			RocoEdgeCombatLogDisplayConciseFieldStep.EXPIRED:
+				items.append(_colored("自然结束", "summary") if _rich else "自然结束")
 			RocoEdgeCombatLogDisplayConciseFieldStep.NONE:
 				items.append(_colored("无天气环境", "summary") if _rich else "无天气环境")
 	if items.is_empty():

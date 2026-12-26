@@ -27,7 +27,7 @@ var _port: RocoEdgeMemoryChallengePort = null
 var _matching := false
 var _match_seconds := 0
 var _answered := false
-var _slot_count := 0
+var _has_full_roster := false
 var _slots: Array[RocoEdgeMemoryChallengeSlot] = []
 
 ## 提示框唯一带后续动作的行是战果提示，而它的后续只是关掉提示本身；保持这个字段是为了让
@@ -150,7 +150,7 @@ func _reset() -> void:
 	_matching = false
 	_match_seconds = 0
 	_answered = false
-	_slot_count = 0
+	_has_full_roster = false
 	_slots.clear()
 	_view.clock.stop()
 	_view.matching_delay.stop()
@@ -196,14 +196,12 @@ func _on_info(info: RefCounted) -> void:
 	if info == null:
 		return
 	_answered = true
-	_slot_count = int(info.spirits.size())
+	_has_full_roster = bool(info.has_full_roster)
 	_slots.clear()
-	var ids := PackedInt32Array()
-	for index in mini(_slot_count, _view.slots.size()):
+	for index in mini(int(info.spirits.size()), _view.slots.size()):
 		var spirit: RefCounted = info.spirits[index]
 		_slots.append(RocoEdgeMemoryChallengeSlot.from_info(spirit))
-		ids.append(int(spirit.spirit_id))
-	_render_slots(ids)
+	_render_slots()
 	_view.win_count.text = RocoEdgeMemoryChallengeRules.win_count(
 		int(info.win_times), int(info.times))
 	_view.score.text = str(int(info.score))
@@ -211,7 +209,7 @@ func _on_info(info: RefCounted) -> void:
 		_names(info.banned_spirit_ids, true))
 	_view.ban_skills.text = RocoEdgeMemoryChallengeRules.ban_list(
 		_names(info.banned_skill_ids, false))
-	_render_fetters(info.buff_ids, _lineup_ready(ids))
+	_render_fetters(info.buff_ids, bool(info.lineup_ready))
 	var vip: bool = _port != null and _port.account_vip()
 	_show_frame(_view.recovery, 1 if vip else 2)
 	_view.recovery.tooltip_text = "" if vip \
@@ -219,7 +217,7 @@ func _on_info(info: RefCounted) -> void:
 
 
 ## 六个槽位：有数据的填头像与等级，没有的按 `CtlList02` 的做法置空并隐藏。
-func _render_slots(ids: PackedInt32Array) -> void:
+func _render_slots() -> void:
 	for index in _view.slots.size():
 		var slot := _view.slots[index]
 		if index >= _slots.size():
@@ -229,20 +227,11 @@ func _render_slots(ids: PackedInt32Array) -> void:
 			_view.tooltip.set_item(slot.cell, "", "")
 			continue
 		var record: RocoEdgeMemoryChallengeSlot = _slots[index]
-		var repeated := _repeated(ids, record.spirit_id, index)
 		slot.portrait.load_spirit_icon(int(RocoEdgeResourceKey.spirit_visual_id(
 			record.spirit_id, record.skin)))
 		slot.level.text = "Lv.%d" % record.level
-		slot.cross.visible = record.shows_cross(repeated)
-		_view.tooltip.set_item(slot.cell, "", record.tip(repeated))
-
-
-## `CtlList02.isRepeatSpirit`：同队出现相同 petId 时两边都标记。
-static func _repeated(ids: PackedInt32Array, spirit_id: int, index: int) -> bool:
-	for other in ids.size():
-		if other != index and ids[other] == spirit_id:
-			return true
-	return false
+		slot.cross.visible = record.shows_cross()
+		_view.tooltip.set_item(slot.cell, "", record.tip())
 
 
 func _names(raw: Array[int], is_spirit: bool) -> PackedStringArray:
@@ -250,25 +239,17 @@ func _names(raw: Array[int], is_spirit: bool) -> PackedStringArray:
 	for value: int in raw:
 		var name := (_port.spirit_name(value) if is_spirit else _port.skill_name(value)) \
 			if _port != null else ""
-		names.append(name if not name.is_empty() else RocoEdgeMemoryChallengeRules.unnamed(value))
+		if name.is_empty():
+			push_warning("memory challenge: %s %d has no display name, using placeholder" % [
+				"pet" if is_spirit else "skill", value
+			])
+			names.append(RocoEdgeMemoryChallengeRules.unnamed(value))
+		else:
+			names.append(name)
 	return names
 
 
-## 能否真正参赛：官方要求六个槽位都是合法宠物；任意红叉或同队重复时阵容无法开战，
-## 此时「已点亮」只是服务端按原始名单算出的参考值，对玩家没有意义（试玩里整套阵容都
-## 编号越界，面板却点亮了水滴羁绊）。羁绊只在能参赛的阵容上显示。
-func _lineup_ready(ids: PackedInt32Array) -> bool:
-	if _slot_count < RocoEdgeMemoryChallengeRules.SLOT_COUNT:
-		return false
-	for index in _slots.size():
-		var record: RocoEdgeMemoryChallengeSlot = _slots[index]
-		if record.eligibility_code != RocoEdgeMemoryChallengeRules.READY:
-			return false
-		if _repeated(ids, record.spirit_id, index):
-			return false
-	return true
-
-
+## 羁绊只在共享应用层判定为可参赛的阵容上显示；窗口不按槽位逐只重算资格与重复。
 ## `buffList` 非空且阵容可参赛 → 第 2 帧；否则第 1 帧。官方第 2 帧的正文由活动配置里的
 ## `Name:Des` 拼出；`buffList` 非空就是服务端对「这局羁绊已生效」的认证，所以直接展示
 ## 配置中的真实名称与效果。
@@ -330,7 +311,7 @@ func _on_recovery_failed(message: String) -> void:
 func _press_start() -> void:
 	if _matching:
 		return
-	if not _answered or _slot_count < RocoEdgeMemoryChallengeRules.SLOT_COUNT:
+	if not _answered or not _has_full_roster:
 		_tell(RocoEdgeMemoryChallengeRules.WORDS_START_SHORT)
 		return
 	if _port == null:
@@ -455,6 +436,21 @@ func _dismiss_layer() -> void:
 		_view.shop.visible = false
 		return
 	_dismiss()
+
+
+func back() -> bool:
+	if super.back():
+		return true
+	if _view.bans_rule.visible:
+		_view.bans_rule.visible = false
+		return true
+	if _view.introduce.visible:
+		_close_rules()
+		return true
+	if _view.shop.visible:
+		_view.shop.visible = false
+		return true
+	return false
 
 
 # --- 羁绊说明 -----------------------------------------------------------------

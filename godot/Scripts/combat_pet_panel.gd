@@ -17,6 +17,7 @@ var _can_change := false
 var _side: RocoEdgeCombatReadView.ReadSide
 var _tooltip_slot := -1
 var _simulated_slot := -1
+var _active_position_override := -1
 var _painted := false
 
 const SKILL_TOOLTIP_SOURCES := [2, 3, 4, 5, 6, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]
@@ -46,14 +47,15 @@ func bind(runtime_host: Variant) -> void:
 
 
 func show_choices(
-	side: RocoEdgeCombatReadView.ReadSide, forced: bool, can_change: bool
+	side: RocoEdgeCombatReadView.ReadSide, forced: bool, can_change: bool, active_position_override := -1
 ) -> void:
 	# Source SpiritCell.data refreshes the visible skill columns. A media/read
 	# refresh is not mouse-out; empty data and hiding retire the hover separately.
-	var unchanged := visible and _painted and _same_menu_content(_side, side) and _forced == forced and _can_change == can_change
+	var unchanged := visible and _painted and _same_menu_content(_side, side) and _forced == forced and _can_change == can_change and _active_position_override == active_position_override
 	_side = side
 	_forced = forced
 	_can_change = can_change
+	_active_position_override = active_position_override
 	visible = true
 	if unchanged: return
 	_painted = true
@@ -74,7 +76,7 @@ func _same_menu_content(left: RocoEdgeCombatReadView.ReadSide, right: RocoEdgeCo
 			var y := b.skills[slot]
 			if x == y: continue
 			if x == null or y == null: return false
-			if x.name != y.name or x.pp_left != y.pp_left or x.pp_max != y.pp_max or x.power != y.power: return false
+			if x.slot != y.slot or x.name != y.name or x.pp_left != y.pp_left or x.pp_max != y.pp_max or x.power != y.power: return false
 			if x.property != y.property:
 				if x.property == null or y.property == null or x.property.name != y.property.name: return false
 	return true
@@ -103,7 +105,7 @@ func _render() -> void:
 	var active_position := 0
 	if _side != null:
 		spirits = _side.spirits
-		active_position = _side.active_position
+		active_position = _active_position_override if _active_position_override >= 0 else _side.active_position
 	for slot in range(SLOT_COUNT):
 		var cell := _cells[slot]
 		var spirit: RocoEdgeCombatReadView.Spirit = spirits[slot] if slot < spirits.size() else null
@@ -141,6 +143,15 @@ func _set_source(cell: Button, source_id: int, shown: bool) -> void:
 		node.visible = shown
 
 
+static func _skill_for_slot(
+	skills: Array[RocoEdgeCombatReadView.Skill], slot: int
+) -> RocoEdgeCombatReadView.Skill:
+	for skill: RocoEdgeCombatReadView.Skill in skills:
+		if skill != null and skill.slot == slot:
+			return skill
+	return null
+
+
 func _show_skill_tooltip(slot: int) -> void:
 	if not _input_context().battle_controls():
 		_hide_skill_tooltip()
@@ -162,7 +173,7 @@ func _show_skill_tooltip(slot: int) -> void:
 		_set_source(cell, source_id, true)
 	var skills := spirit.skills
 	for index in range(4):
-		var skill: RocoEdgeCombatReadView.Skill = skills[index] if index < skills.size() else null
+		var skill := _skill_for_slot(skills, index)
 		var property_name := skill.property.name if skill != null and skill.property != null else ""
 		var source_id := 22 + index * 4
 		(cell.get_node("Source%d/Text" % source_id) as Label).text = skill.name if skill != null else ""
@@ -188,6 +199,9 @@ func _on_cell_input(event: InputEvent, slot: int) -> void:
 			_show_skill_tooltip(slot)
 		else:
 			_hide_skill_tooltip(slot)
+	elif event is InputEventMouseMotion and (event as InputEventMouseMotion).button_mask == 0:
+		if _tooltip_slot != slot:
+			_show_skill_tooltip(slot)
 
 
 ## Replay-only hover feedback for a recorded switch click. Recorded cells stay
@@ -200,10 +214,30 @@ func simulate_press(slot: int, pressed: bool) -> void:
 
 
 func _paint_simulated_source(slot: int, pressed: bool) -> void:
-	var cell := _cells[slot]
-	var filled := _side != null and slot < _side.spirits.size() and _side.spirits[slot] != null
-	_set_source(cell, 11, pressed)
-	_set_source(cell, 13, filled and not pressed)
+	for index in range(_cells.size()):
+		var other := _cells[index]
+		if pressed:
+			if index == slot:
+				var filled := _side != null and index < _side.spirits.size() and _side.spirits[index] != null
+				_set_source(other, 11, true)
+				_set_source(other, 13, false)
+				other.pivot_offset = other.size * 0.5
+				other.scale = Vector2(1.06, 1.06) if filled else Vector2.ONE
+				other.modulate = Color(1.22, 1.16, 0.94, 1.0)
+				other.z_index = 20
+			else:
+				other.scale = Vector2.ONE
+				other.modulate = Color(0.55, 0.58, 0.65, 1.0)
+				if index != _tooltip_slot:
+					other.z_index = 0
+		else:
+			var filled := _side != null and index < _side.spirits.size() and _side.spirits[index] != null
+			_set_source(other, 11, false)
+			_set_source(other, 13, filled)
+			other.scale = Vector2.ONE
+			other.modulate = Color.WHITE
+			if index != _tooltip_slot:
+				other.z_index = 0
 
 
 func _highlight(slot: int, hovered: bool) -> void:

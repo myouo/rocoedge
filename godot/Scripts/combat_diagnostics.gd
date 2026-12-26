@@ -3,7 +3,6 @@ class_name RocoEdgeCombatDiagnostics
 
 ## Bounded, view-owned diagnostic state. No snapshots, actor names or account IDs
 ## are retained. Formatting is for the external log sink, never a game contract.
-const Level = RocoEdgeRuntimeLogPanel.RuntimeLogLevel
 enum Slot { READ, READ_PROJECTION, OWN_ROSTER, RIVAL_ROSTER, LAYOUT, REQUEST, MEDIA, FAILURE, OPENING }
 const WINDOW_MSEC := 10000
 const LIMITS := [4, 4, 12] # failures, lifecycle, opt-in detail, per owning view
@@ -53,7 +52,7 @@ func changed(slot: Slot, signature: String, level: int, event: String, message: 
 
 func write(level: int, event: String, message: String) -> void:
 	if not enabled(level) or _budgets.is_empty(): return
-	var group := 0 if level <= Level.WARN else (1 if level == Level.INFO else 2)
+	var group := 0 if level <= RocoEdgeRuntimeLogLevel.WARN else (1 if level == RocoEdgeRuntimeLogLevel.INFO else 2)
 	var budget := _budgets[group]
 	var now := int(_clock.call())
 	if budget.started < 0 or now - budget.started >= WINDOW_MSEC:
@@ -76,11 +75,11 @@ func roster(snapshot: RocoEdgeCombatInspectorSnapshot, own: bool) -> void:
 	var state := snapshot.state() if snapshot != null else RocoEdgeCombatInspectorSnapshot.EMPTY
 	if state == RocoEdgeCombatInspectorSnapshot.FAILED:
 		var reason := str(snapshot.error_message())
-		changed(slot, "failed:" + reason, Level.WARN, "inspector_failed", "side=%s reason=%s" % [side, reason])
+		changed(slot, "failed:" + reason, RocoEdgeRuntimeLogLevel.WARN, "inspector_failed", "side=%s reason=%s" % [side, reason])
 		return
 	# Unknown observations are normal evidence gaps, not warnings. Avoid querying
 	# every pet's metadata unless the user has explicitly requested detail.
-	if not enabled(Level.DEBUG):
+	if not enabled(RocoEdgeRuntimeLogLevel.DEBUG):
 		if not _observations.is_empty(): _observations[slot].signature = "healthy"
 		return
 	var slots: Array[RocoEdgeCombatInspectorSlot] = []
@@ -98,4 +97,4 @@ func roster(snapshot: RocoEdgeCombatInspectorSnapshot, own: bool) -> void:
 		if pet.has_pp_ratio(): pp_known += 1
 		if pet.property_stages() != null: stages_known += 1
 	var signature := "%d/%d/%d/%d/%d" % [state, observed, active, pp_known, stages_known]
-	changed(slot, signature, Level.DEBUG, "inspector_state", "side=%s state=%d observed=%d active=%d ppKnown=%d stagesKnown=%d" % [side, state, observed, active, pp_known, stages_known])
+	changed(slot, signature, RocoEdgeRuntimeLogLevel.DEBUG, "inspector_state", "side=%s state=%d observed=%d active=%d ppKnown=%d stagesKnown=%d" % [side, state, observed, active, pp_known, stages_known])

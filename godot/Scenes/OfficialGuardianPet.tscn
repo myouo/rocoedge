@@ -1,4 +1,4 @@
-[gd_scene load_steps=45 format=3]
+[gd_scene load_steps=43 format=3]
 
 [ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
 [ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button_script"]
@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote_image"]
 [ext_resource type="PackedScene" path="res://Scenes/OfficialItemTooltip.tscn" id="item_tooltip"]
 [ext_resource type="PackedScene" path="res://Scenes/OfficialCommonAlert.tscn" id="common_alert"]
-[ext_resource type="Texture2D" path="res://Assets/DeferredUI/447607d44db89168a25c8033993f22d3c98cff6a9449b3582c7a8c6bdfec8928.tres" id="gp-c1"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/0d61048a7cf6cc66e175cd902e47e228c58af78afd3100781a616260bdc6dcf8.tres" id="gp-c100"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/28dead53ab7221e0ef5ac591dbfd7e68663f9ce863e29209e10d18e080f93f9d.tres" id="gp-c101"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/6c51d42aff4e7f0c64fce84ad4524ca0a50ce0197b8d9407f340e18142dd4425.tres" id="gp-c103"]
@@ -36,7 +35,6 @@
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/20cc96a92dfa5a995bc2e96feba4f4c602226a6dde3f088662e088a3fb9b86d5.tres" id="gp-c175"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/0e5a052a74e30833d9c8a288df005279de6d967f2d9a22b11b0ae498b7ad9cd8.tres" id="gp-c176"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/3864208a6c602051a55abdf82e3265b21f55d4cec7a496381128d91a35af6590.tres" id="gp-c180"]
-[ext_resource type="Texture2D" path="res://Assets/DeferredUI/b57d6eacc28c1d3c5c8c07378b0af7dea27f38eb65f09134edfe72f8788d1d56.tres" id="gp-c184"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/917716903d2ce5eec962db888302e003f931776bdfb26e0d5c923e96a29ea138.tres" id="gp-c185"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/d0888f050deb1cdce4c3076f32303bc77c0aad1d7728103f5ee4a98985da27f8.tres" id="gp-c186"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/28dead53ab7221e0ef5ac591dbfd7e68663f9ce863e29209e10d18e080f93f9d.tres" id="gp-c188"]
@@ -87,17 +85,14 @@ offset_right = 1112.95
 offset_bottom = 753.665
 mouse_filter = 2
 
-[node name="c1" type="TextureRect" parent="Window/ResMainUI/bg"]
+[node name="c1" type="ColorRect" parent="Window/ResMainUI/bg"]
 layout_mode = 0
 offset_left = 0
 offset_top = 0
 offset_right = 893.927
 offset_bottom = 629.922
-texture = ExtResource("gp-c1")
-expand_mode = 1
-stretch_mode = 0
+color = Color(1, 1, 1, 0.00784314)
 mouse_filter = 2
-metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="c97" type="TextureRect" parent="Window/ResMainUI"]
 layout_mode = 0
@@ -4195,17 +4190,14 @@ offset_bottom = 840.075
 mouse_filter = 0
 visible = false
 
-[node name="c184" type="TextureRect" parent="Window/ResMainUI/onekey"]
+[node name="c184" type="ColorRect" parent="Window/ResMainUI/onekey"]
 layout_mode = 0
 offset_left = 0
 offset_top = 0
 offset_right = 1440.07
 offset_bottom = 840.075
-texture = ExtResource("gp-c184")
-expand_mode = 1
-stretch_mode = 0
+color = Color(0, 0, 0, 0.00392157)
 mouse_filter = 2
-metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="c190" type="Control" parent="Window/ResMainUI/onekey"]
 layout_mode = 0
@@ -4695,17 +4687,14 @@ offset_bottom = 840.075
 mouse_filter = 0
 visible = false
 
-[node name="c184" type="TextureRect" parent="Window/ResMainUI/levelupConfirm"]
+[node name="c184" type="ColorRect" parent="Window/ResMainUI/levelupConfirm"]
 layout_mode = 0
 offset_left = 0
 offset_top = 0
 offset_right = 1440.07
 offset_bottom = 840.075
-texture = ExtResource("gp-c184")
-expand_mode = 1
-stretch_mode = 0
+color = Color(0, 0, 0, 0.00392157)
 mouse_filter = 2
-metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="c190" type="Control" parent="Window/ResMainUI/levelupConfirm"]
 layout_mode = 0

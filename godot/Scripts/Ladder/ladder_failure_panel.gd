@@ -1,10 +1,9 @@
 extends Control
 class_name RocoEdgeLadderFailurePanel
 
-enum Recovery { NONE, REFRESH, MATCH, CANCEL, RECONNECT, RANK, REWARDS, EXCHANGE_SHOP, SCORE_PREVIEW }
 signal retry_requested
 signal dismissed
-var _recovery := Recovery.NONE
+var _recovery: int = RocoEdgeLadderRecovery.NONE
 
 func _ready() -> void:
 	$Close.pressed.connect(_dismiss)
@@ -14,9 +13,9 @@ func _ready() -> void:
 	$Message.clip_text = false
 
 func show_failure(failure: RocoEdgeLadderFailure) -> void:
-	show_message(str(failure.message()), int(failure.recovery()) as Recovery)
+	show_message(str(failure.message()), int(failure.recovery()))
 
-func show_message(message: String, recovery: Recovery) -> void:
+func show_message(message: String, recovery: int) -> void:
 	_recovery = recovery
 	$Message.text = message
 	var font: Font = $Message.get_theme_font("font")
@@ -24,7 +23,7 @@ func show_message(message: String, recovery: Recovery) -> void:
 	var height := clampf(font.get_multiline_string_size(message, HORIZONTAL_ALIGNMENT_CENTER, 600, font_size).y,60,210)
 	$Message.size.y = height
 	$Message.position.y = 391.606 - height/2
-	$Retry.visible = recovery == Recovery.MATCH
+	$Retry.visible = recovery == RocoEdgeLadderRecovery.MATCH
 	# Scenes/OfficialShell.tscn instances this overlay after every page and below the
 	# ladder notice, which is the pointer priority it used to take with move_to_front().
 	visible = true
@@ -33,7 +32,7 @@ func show_message(message: String, recovery: Recovery) -> void:
 
 func close() -> void:
 	visible = false
-	_recovery = Recovery.NONE
+	_recovery = RocoEdgeLadderRecovery.NONE
 
 func _dismiss() -> void:
 	if not visible: return
@@ -46,6 +45,6 @@ func _back() -> void:
 	_dismiss()
 
 func _retry() -> void:
-	if not visible or _recovery != Recovery.MATCH: return
+	if not visible or _recovery != RocoEdgeLadderRecovery.MATCH: return
 	close()
 	retry_requested.emit()

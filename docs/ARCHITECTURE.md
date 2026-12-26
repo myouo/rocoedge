@@ -53,6 +53,30 @@ update.
 | Rust RocoEdge ports     | typed calls into the shared application, request cancellation, stale-result rejection, fixed Godot DTO projection                      | protocol parsing, duplicated login/combat rules, arbitrary command routing                                               |
 | GDScript views          | page navigation, selected controls, visual countdown text, rendering typed DTOs, forwarding user intents, host-issued receipt matching | account/session state machines, request-ID allocation, polling loops, result discriminators, notification interpretation |
 
+### State ownership map
+
+Each mutable record has one owning type. Its storage fields are private and every lifecycle
+transition goes through the listed entry; sibling modules may read through queries, but must not
+write the record or keep a parallel copy. New code that needs one of these facts calls the owner
+instead of adding a second table.
+
+| Owner                                                                     | Owned state                                                                                                                                 | Sole migration entries                                                                                               |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `RequestLedger` (`runtime_host/request_ledger.rs`)                        | next request ID, in-flight `RequestContext` map, result-step tickets, QR/diagnostic slots                                                   | `allocate_id`, `insert`/`attach_result_step`/`release`, `claim_*`/`take_*`, `clear_entries`/`clear_all`              |
+| `AssetRequestLedger` (`runtime_host/asset_request_ledger.rs`)             | next asset request ID, in-flight asset request map                                                                                          | `allocate_id(_reserving)`, `insert`, `remove`, `drain`                                                               |
+| `MaintenanceTasks` (`runtime_host/maintenance_tasks.rs`)                  | reclaim/clear task handles and generations                                                                                                  | `start_*`, `cancel_*`, `finish_*`, `accept_clear_result`                                                             |
+| `PetModelPackImportState` (`runtime_host/pet_model_pack_import_state.rs`) | running import, shared progress slot, attempt generation                                                                                    | `start`, `progress`, `request_cancel`, `finish`, `abort`                                                             |
+| `PetBagState` (`runtime_host/pet_bag_state.rs`)                           | display roster/detail/skill pool/skin selection/auto-recover/rebirth and the sourced preload snapshot                                       | `adopt_sourced_roster` (sourced `BagUpdated`), `adopt_command_roster` (revision-less replies), roster-scoped setters |
+| `QuickPresentationState` (`runtime_host/quick_presentation.rs`)           | sourced quick roster projection and its read revision guard                                                                                 | `apply_sourced_roster`, `record_roster_read`, `newer_roster_pets`, `retire_session`/`retire_account`/`clear`         |
+| `RocoEdgeCombatGafActiveBindings` (GDScript)                              | authored player → active bundle key metadata                                                                                                | `bind`/`unbind`/`unbind_owner`, `key_for`, `is_key_active`, `bundle_for_key`, `clear`                                |
+| `RocoEdgeCombatGafRequestLedger` (GDScript)                               | loads, pending requests, required queue, warming registry, request timers, cancel/timeout callbacks                                         | `wire_timers`/`wire_callbacks`, `begin_request`/`finish_request`/`abort`, load registration, warming registry        |
+| `RocoEdgeCombatGafWarmPlanner` (GDScript)                                 | plan IDs/allowlist, warm queues/order, effect horizon, overflow/cache-blocked/terminal/renderer-rejected ledgers, optional admission wiring | `wire_admission`, `apply_plan`, `retire_pet`/`reject_pet`, `prune_*`, `record_*`, `admit_optional`                   |
+
+Session lifecycle entries stay singular as well: `apply_bag_roster` is the only sourced roster
+ingest, `retire_account_scoped_views` is the single account-scoped retirement list, and
+`reset_presentation_state` only orchestrates them. Opening-readiness layers and the two cache
+backends are deliberately still facade-owned (Stage 4d deferred); do not duplicate them elsewhere.
+
 ### GDScript layers
 
 `Scripts/` is organised by feature. A feature folder owns its entry script and the `RefCounted`
@@ -238,7 +262,9 @@ JSON is not an internal module contract merely because both modules run in diffe
 ### Assets
 
 - The host owns one `MediaCache` for combat bundles, pet previews and decoded images.
-  Its soft retained-resource budget is 1 GiB on both Android and desktop. LRU
+  Its soft retained-resource budget is 2 GiB on desktop (4 Bpp RGBA8 combat textures,
+  4× the per-bundle ceiling) and 512 MiB on Android/iOS (2 Bpp RGBA4444 combat
+  textures). These limits bound optional retention, not process memory. LRU
   eviction skips resources still referenced by a player, widget or preparation.
   Resource leases count original model bytes, the parsed model's owned payload weight, and
   prepared pixel bytes from preparation through queued delivery, retention and active playback.
@@ -268,17 +294,13 @@ JSON is not an internal module contract merely because both modules run in diffe
   reports disk usage over the same three roots and admits the settings action only while
   ready, without a battle lease or an in-flight asset request; starting a battle cancels
   a pending clear. The one-time legacy two-copy cleanup is marker-gated.
-  Path-keyed textures (the desktop digest's circular portraits and `[img]` glyphs)
-  are the one exception to "widgets ask for a prepared image": the engine thread only
-  reads the encoded file (`godot_engine::read_godot_image_file`), an optional worker
-  decodes and masks it, and the main thread uploads and registers it with
-  `take_over_path` so `[img]` tags and `load(path)` resolve it. `MediaCache` keeps
-  only a bounded lookup of those textures (Godot's resource cache owns the drawable
-  lifetime), the attached lease counts their pixels, and at most eight decodes queue
-  at once. `ensure_asset_texture` is a pure query; `prefetch_asset_texture` schedules
-  the worker and `asset_texture_ready` reports the upload. Bundled `res://` images
-  still resolve through Godot's importer; the host only replaces them with a masked
-  upload when the authored source is readable.
+  The desktop battle digest shares the same portrait source as the inspector cells:
+  visible cells already request `RocoEdgeResourceKey.spirit_icon(portrait_id)` through
+  `prepare_asset_image` (`MediaCache::Entry::Image`), and the digest borrows each cell's
+  loaded `Texture2D` directly (`RichTextLabel.add_image` + `update_image`). When a side's
+  cells are hidden or detached, the digest falls back to the same `prepare_asset_image`
+  path without a separate path-keyed texture lane or duplicate pixel projection.
+  Bundled `res://` icons resolve directly through Godot's importer.
   Replays additionally carry a shared `CombatReplayResourceManifest` with the exact
   cue positions that use each pet, form, skill effect and ball. The opening loading
   gate fully decodes and uploads the first cue's resources; every later cue runs a
@@ -287,9 +309,12 @@ JSON is not an internal module contract merely because both modules run in diffe
   the current cue gate. This manifest is replay-only and never widens the live
   decoded forecast.
 - `preparation.rs::PreparationBudget` separately admits whole-bundle output before PNG decoding:
-  512 MiB across the host, with optional jobs limited to 256 MiB to leave capacity for required
-  work. A cropped bundle reserves its projected bytes; generic/full bundles reserve their
-  existing 256 MiB maximum. Image decoding reserves its existing 64 MiB output bound. Credits
+  1360 MiB on desktop (optional limited to 680 MiB) and 680 MiB on Android/iOS (optional
+  limited to 340 MiB), always leaving 50% capacity for required work and covering the 1.3×
+  post-slice shelf-packing bound of one full combat bundle (512 MiB desktop / 256 MiB mobile).
+  A cropped bundle reserves its projected bytes (or post-slice bytes when streaming); generic/full
+  bundles reserve their existing 256 MiB maximum. Image decoding reserves its existing 64 MiB
+  output bound. Credits
   use 1 KiB units, remain owned while preparation runs, and transfer to the already-charged media
   lease at delivery. No producer holds partial output credits while waiting to finish its bundle.
   Decoder/model scratch has one 256 MiB allowance: model parsing reserves that allowance, cropped
@@ -322,18 +347,37 @@ JSON is not an internal module contract merely because both modules run in diffe
   playback admission and never becomes a whole-plan barrier.
   Two image decodes can run concurrently. Permits accompany prepared deliveries
   until the main thread consumes them.
-- Each combat presenter authors one `CombatNumberWarmup` SubViewport below its
-  `SourceNumberFontOwner`. Its three static labels share the real source-number
-  fonts, mask and shader, with independent local materials. The engine draws this
-  opaque 1024×256, non-MSAA 2D surface once, even while the presenter is hidden;
-  no visible control consumes its texture. This is eager preparation, not an opening
-  readiness barrier or a combat receipt, and it occupies none of the 64 feedback slots.
-  Reset does not rearm it. The scene owns the retained surface until it exits:
-  Its opaque target matches the main Window's premultiplied-alpha blend factors;
-  sharing the shader alone does not warm that target-specific render state.
-  RGBA8 color storage is logically 1 MiB per presenter, with driver allocations and
-  engine metadata additional. It is separate from MediaCache's soft retention budget
-  and is not a measured process-memory limit.
+- The root coordinates low-memory and pause handling. First cap new
+  deferred UI image work at one outstanding request or upload, retire
+  speculative shell and series window work, and release idle game views.
+  Then trim the host cache so hidden consumers no longer pin entries.
+  Active views and required combat resources keep their leases. Foreground
+  resume restores the normal six-image allowance. A warning alone leaves
+  speculative work suspended until the next resume.
+  Multi-entry admission selects in policy order and removes by descending
+  original slot index. This protects active entries when admission spans
+  several priority groups. The low-memory sweep classifies slots once.
+- The game module starts battle preparation on the post-login `BattleWarmTimer`.
+  `BattleWarmup` observes interaction only while a step is pending. It loads one
+  dependency per idle interval on the engine thread, then hands the graph to the
+  battle slot. That slot alone opts into retaining one parsed `PackedScene`
+  across mounts. Each visit builds a fresh stage and releases its observers,
+  actors and bindings when unmounted. Session end, low-memory notification,
+  application pause and game teardown release the retained scene. Other
+  `RocoEdgeViewSlot` instances still consume their prepared scene once.
+- A game-owned stage disables its two standalone warm targets before entering
+  the tree. The module's two lazy slots use the same authored scenes. One
+  8×8 surface warms all nine GAF shaders in separate draws and holds the
+  materials until pressure, pause, session end or module teardown. The 1024×256 number surface warms three
+  static source-number labels with independent materials, then unmounts
+  after its draw. It uses the actual font, mask, shader and opaque non-MSAA
+  target that matches the window's premultiplied-alpha blend factors. The
+  color target accounts for 1 MiB of logical RGBA8 storage before driver
+  overhead. No visible control consumes either texture.
+  Early entry takes over from any partial parse. Remaining draws can run
+  during visible loading gaps, yielding to GAF uploads. Neither warm target
+  participates in combat readiness, actor receipts or feedback slot admission.
+  Standalone presenters retain the original one-shot scenes for direct use.
 - Each GAF renderer owns eight scene-authored local composition viewports. Their
   `World2D` resources are scene-local; two players must never share a mutable
   offscreen canvas. Ordinary frames leave them disabled. The core media plan
@@ -343,6 +387,11 @@ JSON is not an internal module contract merely because both modules run in diffe
   target dimensions are at most 4096 pixels and blur kernels at most 65 taps.
   The target budget is at most 16 MiB of logical color storage **per renderer**,
   distinct from MediaCache retention, driver/FBO/backdrop storage and process RSS.
+  The four-Mi-pixel target budget counts every tracked retained target, not one
+  frame's plan: a frame whose per-dimension high-water marks would exceed it
+  reclaims unused surfaces to the idle size and resizes active surfaces to that
+  frame's bucketed or exact requirement. Surface sizes are therefore not an
+  unbounded playback high-water mark.
   The authored pool adds 2065 nodes and eight World2D resources per renderer;
   ownership is fixed even when the surfaces are inactive. Sampling covers source
   texels and current viewport scale, while mask clipping uses all consumers'
@@ -477,16 +526,20 @@ JSON is not an internal module contract merely because both modules run in diffe
   horizon drops departed aliases and may retry bounded key-only work. Do not retain hidden bundles
   strongly in the presenter or warm unselected candidates to keep them alive.
 - Battle pet scopes (`CombatPet` and `PetEntry`, including replay stage media) and the explicit
-  `CombatEffect` projection use RGBA4444. Preview/dedicated-idle, generic GAF and UI image paths
-  retain RGBA8. Combat required reads and optional warming select the same effect projection,
-  including pinned Flash repairs, with a distinct `combat-effect-rgba4444-v1` content identity.
+  `CombatEffect` projection use RGBA8 (4 Bpp) on desktop to stay on the OpenGL driver's native
+  upload path, and RGBA4444 (2 Bpp) on Android/iOS for memory and bandwidth headroom.
+  Preview/dedicated-idle, generic GAF and UI image paths retain RGBA8. Combat required reads and
+  optional warming select the same effect projection, including pinned Flash repairs, with a
+  distinct `combat-effect-rgba4444-v1` content identity.
   Effect preparation keeps original atlas dimensions, UVs, pivots, all movies and frame actions;
-  only channel precision changes (at most 8/255 per channel). No editor-only Image compression
-  or GPU-specific codec is required by exported clients.
-  The 256 MiB per-bundle pixel ceiling is evaluated at two bytes per pixel before decoding;
-  a larger battle pet selects its largest fitting scale in advance. The engine-independent
-  packer crops, samples and quantizes in one pass, preserving rendered element size and
-  playback metadata. There is no lossless repacking attempt or second PNG decode.
+  only channel precision changes on mobile (at most 8/255 per channel). No editor-only Image
+  compression or GPU-specific codec is required by exported clients.
+  The combat pet pixel ceiling is 128M pixels before decoding (512 MiB in desktop RGBA8, 256 MiB
+  in mobile RGBA4444); a larger battle pet selects its largest fitting scale in advance, and
+  derived-cache inspection admits up to the 1.3× post-slice shelf-packing bound. The
+  engine-independent packer crops, area-resamples (alpha-weighted box filter) and quantizes in
+  one pass, preserving rendered element size, thin outlines and playback metadata. There is no
+  lossless repacking attempt or second PNG decode.
   Each atlas reserves its projected output from that bundle's remaining pixel budget before
   decoding. The original PNG decoder keeps its separate existing allocation limit (64 MiB
   for cropped sources); a nearly full prepared bundle must not shrink that temporary source

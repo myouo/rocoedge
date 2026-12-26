@@ -43,7 +43,7 @@ static func hp_recovery_label(description: String) -> String:
 
 static func maintenance_hint(hp_drain: bool) -> String:
 	if hp_drain:
-		return "目标已为 0 HP 时跳过战斗，有所选药剂则直接使用一次。需要压血时先关闭 PVE 自动恢复并取消目标血脉，到王国城堡（13）换宠逃跑；首遍 800501，后续 800656，与压 PP 共用 4.1 秒最小开战间隔。还原设置和位置后返回大剧院（144）。"
+		return "目标已为 0 HP 时跳过战斗，有所选药剂则直接使用一次。需要压血时先关闭 PVE 自动恢复并取消目标血脉，到王国城堡（13）换宠逃跑；首遍 800501，后续 800656，与压 PP 共用 4.2 秒最小开战间隔。还原设置和位置后返回大剧院（144）。"
 	return "仅使用所选技能压至目标 PP，结束后还原位置。"
 
 
@@ -63,3 +63,15 @@ static func scene_query(text: String) -> String:
 
 static func scene_caption(scene: RocoEdgeQuickScene) -> String:
 	return "%d · %s" % [scene.id(), scene.display_name()]
+
+
+static func recovery_method_choice(method: int) -> int:
+	if method in RocoEdgeQuickRecoveryMethod.choices(): return method
+	if method != RocoEdgeQuickRecoveryMethod.OFF: push_warning("Unknown quick recovery method %d" % method)
+	return RocoEdgeQuickRecoveryMethod.OFF
+
+
+static func maintenance_kind_valid(kind: int) -> bool:
+	if kind == RocoEdgePetMaintenance.HP or kind == RocoEdgePetMaintenance.PP: return true
+	push_warning("Unknown pet maintenance kind %d" % kind)
+	return false

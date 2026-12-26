@@ -62,12 +62,18 @@ func refresh() -> void:
 func reset_for_identity_change() -> void:
 	state.reset()
 	_invite.close()
+	# The waiting window owns a countdown that would otherwise fire
+	# `free_pvp_cancel_waiting()` against the next account.
+	_waiting.close()
 	_arena.set_busy(false)
 
 
 ## shell 挂起时落下邀请复查的闩；唤醒后由宿主快照重新发起。
 func suspend() -> void:
 	state.invite_recheck = false
+	# A suspended shell no longer owns the challenge wait; leaving the timer
+	# running would send its cancel to whatever session resumes next.
+	_waiting.close()
 
 
 ## 会话上线快照到达时，可见的邀请要重读一次昵称。
@@ -129,15 +135,6 @@ func on_waiting_cancel() -> void:
 	_arena.show_error("已取消挑战申请")
 
 
-func on_waiting_timeout() -> void:
-	var host: Variant = _host()
-	if host != null:
-		host.free_pvp_cancel_waiting()
-	_waiting.close()
-	_arena.set_busy(false)
-	_arena.show_error("对方未应战，挑战已超时")
-
-
 func on_wait_overtime(_value: int) -> void:
 	_waiting.close()
 	_arena.set_busy(false)
@@ -188,7 +185,7 @@ func on_arena_ready(room_id: int, _own_uin: int, players: Array[RocoEdgeFreePvpP
 
 
 func on_arena_outside(scene_id: int) -> void:
-	if _is_open() and scene_id > 0 and scene_id != 102:
+	if _is_open() and scene_id > 0 and not _is_arena_scene(scene_id):
 		_arena.show_error("当前不在绿野擂台（场景 %d），请返回后重新进入" % scene_id)
 
 
@@ -197,11 +194,17 @@ func on_scene_changed() -> void:
 
 
 func on_scene_entered(scene_id: int) -> void:
-	if scene_id == 102:
+	if _is_arena_scene(scene_id):
 		read_players()
 	else:
 		_invite.close()
 		_waiting.close()
+
+
+## 场景是否属于绿野擂台由宿主按共享 Rust 规则判断，前端不再比较场景编号常量。
+func _is_arena_scene(scene_id: int) -> bool:
+	var host: Variant = _host()
+	return host != null and bool(host.free_pvp_is_arena_scene(scene_id))
 
 
 func on_invite_received(invite: RocoEdgeFreePvpInvite) -> void:
@@ -242,11 +245,14 @@ func on_command_completed(operation: int) -> void:
 	match state.completed(operation):
 		RocoEdgeShellFreePvpState.Effect.SYNC_FINISHED: _finish_sync()
 		RocoEdgeShellFreePvpState.Effect.SNAPSHOT_FINISHED: _finish_snapshot()
-	if operation == RocoEdgeShellFreePvpState.FREE_PVP_ENTER_ARENA:
+	if operation == RocoEdgeFreePvpOperation.CHALLENGE:
+		if _waiting.visible and _wait_remaining_msec() > 0:
+			_waiting.begin_countdown(Callable(self, "_wait_remaining_msec"))
+	elif operation == RocoEdgeFreePvpOperation.ENTER_ARENA:
 		# A confirmed entry, including the server's already-in-scene no-op,
 		# still owns the current roster read.
 		request_players()
-	elif operation == RocoEdgeShellFreePvpState.FREE_PVP_CANCEL_WAITING:
+	elif operation == RocoEdgeFreePvpOperation.CANCEL_WAITING:
 		_waiting.close()
 		if not state.sync_in_flight:
 			_arena.set_busy(false)
@@ -258,21 +264,21 @@ func on_command_failed(operation: int, error: RocoEdgeRuntimeError) -> void:
 	var code := error.code()
 	var message := error.message()
 	var effect := state.failed(operation)
-	if operation == RocoEdgeShellFreePvpState.FREE_PVP_READ_INVITE:
+	if operation == RocoEdgeFreePvpOperation.READ_INVITE:
 		if _invite.visible:
 			_invite.show_name_unavailable()
 			_invite.tooltip_text = message
 		return
-	if operation == RocoEdgeShellFreePvpState.FREE_PVP_REQUEST_ARENA_PLAYERS:
+	if operation == RocoEdgeFreePvpOperation.REQUEST_ARENA_PLAYERS:
 		if _is_open():
 			state.sync_error = "同步玩家失败 [%s] %s" % [code, message]
 			_arena.show_error(state.sync_error)
-	elif operation == RocoEdgeShellFreePvpState.FREE_PVP_REFRESH_ARENA:
+	elif operation == RocoEdgeFreePvpOperation.REFRESH_ARENA:
 		if _is_open():
 			_arena.show_error("读取玩家失败 [%s] %s" % [code, message])
-	elif operation == RocoEdgeShellFreePvpState.FREE_PVP_ACCEPT_INVITE or operation == RocoEdgeShellFreePvpState.FREE_PVP_REJECT_INVITE:
+	elif operation == RocoEdgeFreePvpOperation.ACCEPT_INVITE or operation == RocoEdgeFreePvpOperation.REJECT_INVITE:
 		return # Scoped invitation failures arrive through on_invite_failed.
-	elif operation == RocoEdgeShellFreePvpState.FREE_PVP_CHALLENGE or operation == RocoEdgeShellFreePvpState.FREE_PVP_CANCEL_WAITING:
+	elif operation == RocoEdgeFreePvpOperation.CHALLENGE or operation == RocoEdgeFreePvpOperation.CANCEL_WAITING:
 		_waiting.close()
 		_arena.set_busy(false)
 		_arena.show_error(message)
@@ -315,3 +321,10 @@ func _is_active() -> bool:
 ## 宿主是 shell 拥有的动态端口；这里只按需读取，不复制一份可失步的引用。
 func _host() -> Variant: # dynamic: the shell's duck-typed host seam.
 	return _host_provider.call() if _host_provider.is_valid() else null
+
+
+func _wait_remaining_msec() -> int:
+	var host: Variant = _host()
+	if host == null:
+		return 0
+	return int(host.free_pvp_wait_remaining_msec())

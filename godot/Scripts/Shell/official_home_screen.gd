@@ -5,6 +5,7 @@ class_name RocoEdgeOfficialHomeScreen
 ## preview. The scene authors all of them, so their fields live here and nowhere else.
 
 var _avatar_root: Control
+var _avatar_layers: Array[RocoEdgeResourceKey] = []
 var _home_badge: RocoEdgeOfficialHomeDecorations
 var _home_vip: TextureRect
 var _home_title: Label
@@ -71,32 +72,17 @@ func _render_avatar(detail: RocoEdgeOfficialRoleSnapshot) -> void:
 	# leaves the avatar blank for as long as the player keeps the same look.
 	if _host == null:
 		return
-	var signature := (
-		"" if detail == null
-		else "%s|%s|%s|%d" % [detail.avatar, detail.dazzle_avatar, detail.dazzle_items, detail.avatar_transform_id]
-	)
-	if str(_avatar_root.get_meta("signature", "")) == signature:
+	var layers: Array[RocoEdgeResourceKey] = []
+	if detail != null:
+		layers = detail.preview_layers
+	if _same_layers(_avatar_layers, layers):
 		return
-	_avatar_root.set_meta("signature", signature)
+	_avatar_layers = layers
 	for child in _avatar_root.get_children():
-		child.hide()
 		var remote := child as RocoEdgeOfficialRemoteImage
 		if remote != null:
 			remote.show_local(null)
-	if detail == null:
-		return
-	var layers: Array[RocoEdgeResourceKey] = []
-	if detail.dazzle_avatar:
-		for seat: int in [14, 9, 6, 3, 1, 2, 0, 8, 4, 12, 13, 7, 17, 15, 16, 5, 10, 11, 19, 23]:
-			if seat < detail.dazzle_items.size() and detail.dazzle_items[seat] > 0:
-				layers.append(RocoEdgeResourceKey.avatar_dazzle_png(seat, detail.dazzle_items[seat]))
-	elif detail.avatar_transform_id > 0:
-		layers.append(RocoEdgeResourceKey.avatar_old_png(detail.avatar_transform_id))
-	else:
-		for seat: int in [5, 7, 9, 4, 3, 8, 1, 2, 6]:
-			for item_id: int in detail.avatar:
-				if item_id > 0 and ((item_id >> 16) & 15) == seat:
-					layers.append(RocoEdgeResourceKey.avatar_old_png(item_id))
+		child.hide()
 	var slots := _avatar_root.get_children()
 	if layers.size() > slots.size():
 		push_error("Scene-authored avatar layer capacity exceeded")
@@ -105,6 +91,15 @@ func _render_avatar(detail: RocoEdgeOfficialRoleSnapshot) -> void:
 		var image := slots[index] as RocoEdgeOfficialRemoteImage
 		image.show()
 		image.load_key(layers[index])
+
+
+static func _same_layers(previous: Array[RocoEdgeResourceKey], current: Array[RocoEdgeResourceKey]) -> bool:
+	if previous.size() != current.size():
+		return false
+	for index in range(previous.size()):
+		if not previous[index].equals(current[index]):
+			return false
+	return true
 
 
 func _render_home_profile(snapshot: RocoEdgeOfficialShellSnapshot) -> void:

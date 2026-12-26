@@ -58,7 +58,8 @@ func bind() -> void:
 		if event is InputEventMouseButton and event.pressed:
 			_close_transient.call()
 	)
-	_view.panels.equipment_storage.sale_requested.connect(request_stored_sale)
+	if _view.panels.equipment_storage != null:
+		_view.panels.equipment_storage.sale_requested.connect(request_stored_sale)
 	# Both sale entries — the chosen bag item and the stored one — only raise the
 	# confirmation and fill it; the commit is this one button, and it reads whichever
 	# of the two pending selections is armed. Without it the dialog is inert.
@@ -147,8 +148,10 @@ func confirm() -> void:
 			# empty record's zero as "equippable at level 0".
 			_view.details.status.text = "官方装备资料未就绪，无法确认穿戴等级，请稍后重试"
 			return
-		if target.level() < definition.required_level:
-			_view.details.status.text = "宠物等级不足"
+		var level_check: RefCounted = _host.pet_equipment_level_check(
+			int(definition.required_level), int(target.level()))
+		if not bool(level_check.accepted()):
+			_view.details.status.text = String(level_check.message())
 			return
 	var accepted: bool = bool(
 		_request.call(
@@ -295,6 +298,12 @@ func on_safe_code_status(_id: int, requires_code: bool) -> void:
 
 ## 安全码探测失败后，下一次点出售必须重新探测。
 func on_safe_code_failed() -> void:
+	_sale.clear_probe()
+
+
+## 会话断线后 Rust 会丢弃旧 presentation_epoch 的出售与安全码回包，本地锁必须释放。
+func on_session_disconnected() -> void:
+	set_sale_pending(false)
 	_sale.clear_probe()
 
 

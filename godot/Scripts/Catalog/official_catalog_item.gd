@@ -23,6 +23,8 @@ var description := ""
 var item_type := 0
 var subtype := 0
 var error_message := ""
+## Shared item-use flow projected from the official definition; null on non-FOUND records.
+var use_route: Variant = null  # dynamic: closed route enum value supplied by the host, absent otherwise
 
 
 func _init(
@@ -32,7 +34,8 @@ func _init(
 	item_description: String = "",
 	item_item_type: int = 0,
 	item_subtype: int = 0,
-	item_error_message: String = ""
+	item_error_message: String = "",
+	item_use_route: Variant = null  # dynamic: closed route enum value supplied by the host
 ) -> void:
 	_status = item_status
 	id = item_id
@@ -41,6 +44,7 @@ func _init(
 	item_type = item_item_type
 	subtype = item_subtype
 	error_message = item_error_message
+	use_route = item_use_route
 
 
 static func missing(item_id: int) -> RocoEdgeCatalogItem:

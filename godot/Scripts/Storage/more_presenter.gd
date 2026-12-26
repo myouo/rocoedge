@@ -105,11 +105,14 @@ func render_panel() -> void:
 	set_text(fields.magic_defense, str(detail.md()))
 	# 战斗四项的加成由宿主按宠物算好，这里只把它们摆到对应的行上。
 	for attribute: RocoEdgeCombatAttribute in _combat_attributes.call(detail.id(), detail.caught_time()):
-		match str(attribute.key):
-			"Hit": set_text(fields.hit, str(attribute.text()))
-			"Dodge": set_text(fields.dodge, str(attribute.text()))
-			"Critical": set_text(fields.critical, str(attribute.text()))
-			"CriticalResist": set_text(fields.critical_resist, str(attribute.text()))
+		var kind: int = int(attribute.kind())
+		match kind:
+			RocoEdgeEquipmentAttribute.ACCURACY: set_text(fields.hit, str(attribute.text()))
+			RocoEdgeEquipmentAttribute.EVASION: set_text(fields.dodge, str(attribute.text()))
+			RocoEdgeEquipmentAttribute.CRITICAL: set_text(fields.critical, str(attribute.text()))
+			RocoEdgeEquipmentAttribute.CRITICAL_RESISTANCE: set_text(fields.critical_resist, str(attribute.text()))
+			_:
+				push_warning("Unknown combat attribute row %d" % kind)
 	var talents := detail.talents()
 	set_text(fields.innate_hp, str(talents.hp()))
 	set_text(fields.innate_attack, str(talents.attack()))

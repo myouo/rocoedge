@@ -6,6 +6,7 @@ class_name RocoEdgeOfficialBagPort
 
 signal close_requested
 signal storage_requested
+signal priority_context_changed
 
 
 # dynamic: the runtime host is the shared duck-typed port seam.

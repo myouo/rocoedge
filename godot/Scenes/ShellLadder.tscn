@@ -1,10 +1,10 @@
-[gd_scene load_steps=41 format=3]
+[gd_scene load_steps=42 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Shell/official_ladder_screen.gd" id="screen"]
 [ext_resource type="Script" path="res://Scripts/official_texture_button.gd" id="button"]
 [ext_resource type="Script" path="res://Scripts/official_remote_image.gd" id="remote"]
 [ext_resource type="FontFile" path="res://Assets/Official/Fonts/FZY4JW.ttf" id="font"]
-[ext_resource type="Texture2D" path="res://Assets/Official/Ladder/ladder-panels-0.png" id="atlas0"]
+[ext_resource type="Texture2D" path="res://Assets/DeferredUI/4fd8451678a0607f21388640b186b2e73c82a362bf2fcdee26b1ff9bfd41edae.tres" id="atlas0"]
 [ext_resource type="Texture2D" path="res://Assets/DeferredUI/7bce93d339d5cc81b571e28c1dec4f386735640a726f70ce56b593d4fea71082.tres" id="atlas1"]
 [ext_resource type="Script" path="res://Scripts/Ladder/official_ladder_label.gd" id="ladder_label"]
 [ext_resource type="Theme" path="res://Themes/GamePanels.tres" id="recording_theme"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/AnimatedValue.tscn" id="button_feedback"]
 
 [sub_resource type="AtlasTexture" id="frame0"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(2, 2, 1565, 894)
 filter_clip = true
@@ -29,51 +30,61 @@ region = Rect2(2, 900, 267, 109)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame3"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(2, 2443, 77, 78)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame4"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(2, 2873, 149, 56)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame5"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(2, 2097, 392, 141)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame6"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(990, 2805, 340, 62)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame7"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(1535, 1903, 291, 180)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame8"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(1038, 1665, 297, 198)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame9"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(308, 1665, 290, 216)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame10"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(2, 1665, 302, 234)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame11"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(1448, 900, 298, 240)
 filter_clip = true
 
 [sub_resource type="Animation" id="rank_state_0"]
+resource_local_to_scene = true
 resource_name = "Rank0"
 length = 0.001
 tracks/0/type = "value"
@@ -93,6 +104,7 @@ tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Arr
 
 
 [sub_resource type="Animation" id="rank_state_1"]
+resource_local_to_scene = true
 resource_name = "Rank1"
 length = 0.001
 tracks/0/type = "value"
@@ -112,6 +124,7 @@ tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Arr
 
 
 [sub_resource type="Animation" id="rank_state_2"]
+resource_local_to_scene = true
 resource_name = "Rank2"
 length = 0.001
 tracks/0/type = "value"
@@ -131,6 +144,7 @@ tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Arr
 
 
 [sub_resource type="Animation" id="rank_state_3"]
+resource_local_to_scene = true
 resource_name = "Rank3"
 length = 0.001
 tracks/0/type = "value"
@@ -150,6 +164,7 @@ tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Arr
 
 
 [sub_resource type="Animation" id="rank_state_4"]
+resource_local_to_scene = true
 resource_name = "Rank4"
 length = 0.001
 tracks/0/type = "value"
@@ -169,69 +184,89 @@ tracks/2/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Arr
 
 
 [sub_resource type="AnimationLibrary" id="rank_states"]
+resource_local_to_scene = true
 _data = {&"Rank0": SubResource("rank_state_0"), &"Rank1": SubResource("rank_state_1"), &"Rank2": SubResource("rank_state_2"), &"Rank3": SubResource("rank_state_3"), &"Rank4": SubResource("rank_state_4")}
 
 [sub_resource type="AtlasTexture" id="frame12"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(2, 2525, 370, 72)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame13"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(398, 2097, 115, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame14"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(1596, 2242, 88, 97)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame15"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(1688, 2242, 88, 97)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame16"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(1504, 2242, 88, 97)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame17"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(1412, 2242, 88, 97)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame18"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(1487, 2348, 102, 80)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame19"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(1852, 2443, 76, 75)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame20"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(2, 2979, 849, 22)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame21"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(2, 3005, 813, 14)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame22"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(855, 2979, 813, 14)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame23"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(517, 2097, 124, 124)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="frame24"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas0")
+region = Rect2(1290, 2348, 101, 90)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="frame25"]
+resource_local_to_scene = true
 atlas = ExtResource("atlas0")
 region = Rect2(1735, 2933, 36, 36)
 filter_clip = true
@@ -263,6 +298,7 @@ metadata/shell_toggle = 0
 metadata/shell_room = -1
 metadata/shell_part = ""
 z_index = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="img_laddermatchtitle" type="TextureRect" parent="."]
 layout_mode = 0
@@ -345,6 +381,7 @@ z_index = 43
 press_scale = 1.2
 press_duration = 0.1
 hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="btnClose"]
 layout_mode = 0
@@ -364,6 +401,7 @@ texture = SubResource("frame3")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="CountCaption" type="Label" parent="."]
 layout_mode = 0
@@ -596,6 +634,7 @@ metadata/shell_action = "LadderModal:rule"
 press_scale = 1.2
 press_duration = 0.1
 hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="btnShowIntroduce"]
 layout_mode = 0
@@ -615,6 +654,7 @@ texture = SubResource("frame4")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="view_1" type="TextureRect" parent="."]
 layout_mode = 0
@@ -628,6 +668,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/ladder_source_index = 2
 z_index = 13
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="img_badgebg" type="TextureRect" parent="."]
 layout_mode = 0
@@ -641,6 +682,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/ladder_source_index = 55
 z_index = 20
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="icon" type="TextureRect" parent="."]
 layout_mode = 0
@@ -655,9 +697,11 @@ mouse_filter = 2
 metadata/ladder_source_index = 29
 z_index = 22
 metadata/rank_frames = [SubResource("frame7"), SubResource("frame8"), SubResource("frame9"), SubResource("frame10"), SubResource("frame11")]
+metadata/deferred_ui_properties = PackedStringArray("texture", "metadata/rank_frames")
 
 [node name="RankPlayback" type="AnimationPlayer" parent="."]
 libraries = {&"": SubResource("rank_states")}
+metadata/deferred_ui_properties = PackedStringArray("libraries")
 
 [node name="btnShowBanSpirit" type="TextureButton" parent="."]
 layout_mode = 0
@@ -675,6 +719,7 @@ metadata/shell_action = "LadderModal:banned"
 press_scale = 1.2
 press_duration = 0.1
 hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="btnShowBanSpirit"]
 layout_mode = 0
@@ -694,6 +739,7 @@ texture = SubResource("frame12")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderBanLabel" type="Label" parent="btnShowBanSpirit/ButtonContent"]
 layout_mode = 0
@@ -736,6 +782,7 @@ metadata/shell_action = "LadderModal:day_task"
 press_scale = 1.2
 press_duration = 0.1
 hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="btnShowDayTask"]
 layout_mode = 0
@@ -755,6 +802,7 @@ texture = SubResource("frame12")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderDayTaskLabel" type="Label" parent="btnShowDayTask/ButtonContent"]
 layout_mode = 0
@@ -793,6 +841,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/ladder_source_index = 56
 z_index = 31
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnShowRewardIntroduce" type="TextureButton" parent="."]
 layout_mode = 0
@@ -810,6 +859,7 @@ metadata/shell_action = "LadderModal:reward"
 press_scale = 1.2
 press_duration = 0.1
 hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="btnShowRewardIntroduce"]
 layout_mode = 0
@@ -829,6 +879,7 @@ texture = SubResource("frame14")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnShowRank" type="TextureButton" parent="."]
 layout_mode = 0
@@ -846,6 +897,7 @@ metadata/shell_action = "LadderModal:rank"
 press_scale = 1.2
 press_duration = 0.1
 hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="btnShowRank"]
 layout_mode = 0
@@ -865,6 +917,7 @@ texture = SubResource("frame15")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnReward" type="TextureButton" parent="."]
 layout_mode = 0
@@ -882,6 +935,7 @@ metadata/shell_action = "LadderModal:exchange"
 press_scale = 1.2
 press_duration = 0.1
 hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="btnReward"]
 layout_mode = 0
@@ -901,6 +955,7 @@ texture = SubResource("frame16")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="btnShowHistory" type="TextureButton" parent="."]
 layout_mode = 0
@@ -918,6 +973,7 @@ metadata/shell_action = "LadderModal:history"
 press_scale = 1.2
 press_duration = 0.1
 hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="btnShowHistory"]
 layout_mode = 0
@@ -937,6 +993,7 @@ texture = SubResource("frame17")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="lab-003" type="Label" parent="."]
 layout_mode = 0
@@ -1004,6 +1061,7 @@ metadata/shell_action = "Pets"
 press_scale = 1.2
 press_duration = 0.1
 hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="LadderOpenLineup"]
 layout_mode = 0
@@ -1023,6 +1081,7 @@ texture = SubResource("frame18")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderRecoverAll" type="TextureButton" parent="."]
 layout_mode = 0
@@ -1040,6 +1099,7 @@ metadata/shell_action = "RecoverAll"
 press_scale = 1.2
 press_duration = 0.1
 hit_uses_full_rect = true
+metadata/deferred_ui_properties = PackedStringArray("texture_normal")
 
 [node name="ButtonContent" type="Control" parent="LadderRecoverAll"]
 layout_mode = 0
@@ -1059,6 +1119,7 @@ texture = SubResource("frame19")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="bottomdes" type="Label" parent="."]
 layout_mode = 0
@@ -1097,6 +1158,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/ladder_source_index = 7
 z_index = 44
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderRedFill" type="TextureRect" parent="."]
 layout_mode = 0
@@ -1110,6 +1172,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/ladder_source_index = 57
 z_index = 45
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="progress" type="TextureRect" parent="."]
 layout_mode = 0
@@ -1123,6 +1186,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/ladder_source_index = 8
 z_index = 46
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderBlueFill" type="TextureRect" parent="."]
 layout_mode = 0
@@ -1136,6 +1200,7 @@ stretch_mode = 0
 mouse_filter = 2
 metadata/ladder_source_index = 58
 z_index = 47
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="LadderRankTitle" type="Label" parent="."]
 layout_mode = 0
@@ -1183,6 +1248,21 @@ texture = SubResource("frame23")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="TeamInvalid" type="TextureRect" parent="LadderTeam0"]
+layout_mode = 0
+offset_left = 11.5
+offset_top = 17
+offset_right = 112.5
+offset_bottom = 107
+texture = SubResource("frame24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 3
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TeamCostBadge" type="TextureRect" parent="LadderTeam0"]
 layout_mode = 0
@@ -1190,11 +1270,12 @@ offset_left = 80
 offset_top = 9
 offset_right = 116
 offset_bottom = 45
-texture = SubResource("frame24")
+texture = SubResource("frame25")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 z_index = 5
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TeamPetIcon" type="TextureRect" parent="LadderTeam0"]
 layout_mode = 0
@@ -1275,6 +1356,21 @@ texture = SubResource("frame23")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="TeamInvalid" type="TextureRect" parent="LadderTeam1"]
+layout_mode = 0
+offset_left = 11.5
+offset_top = 17
+offset_right = 112.5
+offset_bottom = 107
+texture = SubResource("frame24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 3
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TeamCostBadge" type="TextureRect" parent="LadderTeam1"]
 layout_mode = 0
@@ -1282,11 +1378,12 @@ offset_left = 80
 offset_top = 9
 offset_right = 116
 offset_bottom = 45
-texture = SubResource("frame24")
+texture = SubResource("frame25")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 z_index = 5
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TeamPetIcon" type="TextureRect" parent="LadderTeam1"]
 layout_mode = 0
@@ -1367,6 +1464,21 @@ texture = SubResource("frame23")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="TeamInvalid" type="TextureRect" parent="LadderTeam2"]
+layout_mode = 0
+offset_left = 11.5
+offset_top = 17
+offset_right = 112.5
+offset_bottom = 107
+texture = SubResource("frame24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 3
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TeamCostBadge" type="TextureRect" parent="LadderTeam2"]
 layout_mode = 0
@@ -1374,11 +1486,12 @@ offset_left = 80
 offset_top = 9
 offset_right = 116
 offset_bottom = 45
-texture = SubResource("frame24")
+texture = SubResource("frame25")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 z_index = 5
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TeamPetIcon" type="TextureRect" parent="LadderTeam2"]
 layout_mode = 0
@@ -1459,6 +1572,21 @@ texture = SubResource("frame23")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="TeamInvalid" type="TextureRect" parent="LadderTeam3"]
+layout_mode = 0
+offset_left = 11.5
+offset_top = 17
+offset_right = 112.5
+offset_bottom = 107
+texture = SubResource("frame24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 3
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TeamCostBadge" type="TextureRect" parent="LadderTeam3"]
 layout_mode = 0
@@ -1466,11 +1594,12 @@ offset_left = 80
 offset_top = 9
 offset_right = 116
 offset_bottom = 45
-texture = SubResource("frame24")
+texture = SubResource("frame25")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 z_index = 5
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TeamPetIcon" type="TextureRect" parent="LadderTeam3"]
 layout_mode = 0
@@ -1551,6 +1680,21 @@ texture = SubResource("frame23")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="TeamInvalid" type="TextureRect" parent="LadderTeam4"]
+layout_mode = 0
+offset_left = 11.5
+offset_top = 17
+offset_right = 112.5
+offset_bottom = 107
+texture = SubResource("frame24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 3
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TeamCostBadge" type="TextureRect" parent="LadderTeam4"]
 layout_mode = 0
@@ -1558,11 +1702,12 @@ offset_left = 80
 offset_top = 9
 offset_right = 116
 offset_bottom = 45
-texture = SubResource("frame24")
+texture = SubResource("frame25")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 z_index = 5
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TeamPetIcon" type="TextureRect" parent="LadderTeam4"]
 layout_mode = 0
@@ -1643,6 +1788,21 @@ texture = SubResource("frame23")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
+metadata/deferred_ui_properties = PackedStringArray("texture")
+
+[node name="TeamInvalid" type="TextureRect" parent="LadderTeam5"]
+layout_mode = 0
+offset_left = 11.5
+offset_top = 17
+offset_right = 112.5
+offset_bottom = 107
+texture = SubResource("frame24")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+z_index = 3
+visible = false
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TeamCostBadge" type="TextureRect" parent="LadderTeam5"]
 layout_mode = 0
@@ -1650,11 +1810,12 @@ offset_left = 80
 offset_top = 9
 offset_right = 116
 offset_bottom = 45
-texture = SubResource("frame24")
+texture = SubResource("frame25")
 expand_mode = 1
 stretch_mode = 0
 mouse_filter = 2
 z_index = 5
+metadata/deferred_ui_properties = PackedStringArray("texture")
 
 [node name="TeamPetIcon" type="TextureRect" parent="LadderTeam5"]
 layout_mode = 0

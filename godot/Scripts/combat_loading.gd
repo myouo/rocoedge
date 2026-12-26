@@ -25,10 +25,15 @@ var _pk_cancel_pending := false
 ## and stutter exactly where the versus artwork appears. The wait is bounded so a
 ## late upload cannot hold the authored clip forever.
 const INTRO_WARM_DEADLINE_MSEC := 1500
+const INTRO_WARM_HARD_DEADLINE_MSEC := 4500
 
 var _intro_started := false
 var _intro_pending := false
 var _intro_epoch := 0
+var _intro_deadline := 0
+var _intro_hard_deadline := 0
+var _intro_warm_observations := 0
+var _intro_atlases_warmed := false
 # dynamic: the root-owned deferred-image manager is not part of the login-safe
 # battle stage port; a test may supply any object with is_subtree_ready().
 var _deferred_ui: Variant = null
@@ -37,6 +42,10 @@ var _authored_positions: Dictionary[int, Vector2] = {}
 var _local_progress: Dictionary[String, Vector2i] = {}
 var _progress_targets: Dictionary[String, float] = {}
 var _progress_display: Dictionary[String, float] = {}
+var _own_base_name := "我方"
+var _rival_base_name := "对方"
+var _own_rating_text := ""
+var _rival_rating_text := ""
 
 
 
@@ -93,6 +102,31 @@ func show_recorded_role(own: bool, appearance: RocoEdgeRecordedRoleAppearance) -
 func clear_role_previews() -> void:
 	$OriginalDetails/H5_44_iconMc_1/OwnRolePreview.clear()
 	$OriginalDetails/H5_46_iconMc_2/RivalRolePreview.clear()
+	_own_rating_text = ""
+	_rival_rating_text = ""
+	_own_name.tooltip_text = ""
+	_rival_name.tooltip_text = ""
+	_apply_side_name(true)
+	_apply_side_name(false)
+
+
+func show_player_rating(own: bool, rating: RocoEdgeObservedPlayerRating, prefer_peak := false) -> void:
+	var badge := rating.badge_text(prefer_peak) if rating != null else ""
+	var tip := rating.tooltip_text() if rating != null else ""
+	if own:
+		_own_rating_text = badge
+		_own_name.tooltip_text = tip
+	else:
+		_rival_rating_text = badge
+		_rival_name.tooltip_text = tip
+	_apply_side_name(own)
+
+
+func _apply_side_name(own: bool) -> void:
+	var name_label := _own_name if own else _rival_name
+	var base := _own_base_name if own else _rival_base_name
+	var badge := _own_rating_text if own else _rival_rating_text
+	name_label.text = "%s · %s" % [base, badge] if not badge.is_empty() else base
 
 
 func show_role_unavailable(own: bool, message: String) -> void:
@@ -134,8 +168,8 @@ func warm_intro_artwork() -> void:
 ## restarting the intro would visibly reset the screen. An entry without that
 ## cover still gets the authored intro: hiding the page resets this state.
 func present_settled_entry() -> void:
-	if _intro_started or _intro_pending:
-		return
+	if _intro_started: return
+	_cancel_intro_warm()
 	_intro_started = true
 	_intro_epoch += 1
 	_pk_intro.visible = false
@@ -152,43 +186,52 @@ func present_settled_entry() -> void:
 
 
 func _request_intro() -> void:
-	if _intro_started or _intro_pending:
-		return
+	if _intro_started or _intro_pending: return
+	_intro_pending = true
+	_intro_epoch += 1
+	# A snapshot can arrive before the owning stage becomes visible. Keep
+	# that intent without starting playback or spending the visible deadline.
+	if is_visible_in_tree(): _begin_intro_warm()
+
+
+func _begin_intro_warm() -> void:
 	if _deferred_ui == null:
 		_start_intro()
 		return
-	_intro_pending = true
-	_intro_epoch += 1
-	_start_intro_when_warm(_intro_epoch)
+	var started := Time.get_ticks_msec()
+	_intro_deadline = started + INTRO_WARM_DEADLINE_MSEC
+	_intro_hard_deadline = started + INTRO_WARM_HARD_DEADLINE_MSEC
+	_intro_warm_observations = 0
+	_advance_intro_warm()
 
 
-func _start_intro_when_warm(epoch: int) -> void:
-	var deadline := Time.get_ticks_msec() + INTRO_WARM_DEADLINE_MSEC
-	while not _intro_art_ready():
-		if not _intro_wait_valid(epoch):
-			_cancel_intro_warm(epoch)
+func _advance_intro_warm() -> void:
+	if not _intro_pending or not is_visible_in_tree(): return
+	# Visibility can wake more deferred consumers after our initial check.
+	# Recheck the gate even after the atlas warm-up frame, preserving the
+	# original deadline so a changing roster cannot postpone the clip forever.
+	_intro_warm_observations += 1
+	var deadline_expired := RocoEdgeDisplayPacing.load_deadline_expired(
+		_intro_deadline, _intro_warm_observations, Time.get_ticks_msec(), _intro_hard_deadline)
+	if _intro_art_ready() or deadline_expired:
+		if _intro_atlases_warmed:
+			_start_intro()
 			return
-		if Time.get_ticks_msec() >= deadline:
-			break
-		await get_tree().process_frame
-	if not _intro_wait_valid(epoch):
-		_cancel_intro_warm(epoch)
-		return
-	_warm_intro_frames()
-	# One rendered frame lets the render thread create the atlas textures that
-	# `_warm_intro_frames` just requested, before the first visible frame swap.
-	await get_tree().process_frame
-	if not _intro_wait_valid(epoch):
-		_cancel_intro_warm(epoch)
-		return
-	_start_intro()
+		_warm_intro_frames()
+		_intro_atlases_warmed = true
+	get_tree().process_frame.connect(_advance_intro_warm, CONNECT_ONE_SHOT)
 
 
-## A newer request owns the pending state; an abandoned wait only releases its
-## own, so a later show can request the warm-up again.
-func _cancel_intro_warm(epoch: int) -> void:
-	if epoch == _intro_epoch:
-		_intro_pending = false
+func _cancel_intro_warm() -> void:
+	if is_inside_tree() and get_tree().process_frame.is_connected(_advance_intro_warm):
+		get_tree().process_frame.disconnect(_advance_intro_warm)
+	_intro_pending = false
+	_intro_warm_observations = 0
+	_intro_atlases_warmed = false
+
+
+func _exit_tree() -> void:
+	_cancel_intro_warm()
 
 
 ## The 19 authored frames come from two large official atlases. Asking for each
@@ -214,10 +257,6 @@ func _intro_art_ready() -> bool:
 	if _deferred_ui == null or not is_instance_valid(_deferred_ui):
 		return true
 	return bool(_deferred_ui.is_subtree_ready(self))
-
-
-func _intro_wait_valid(epoch: int) -> bool:
-	return epoch == _intro_epoch and is_inside_tree() and is_visible_in_tree()
 
 
 func _start_intro() -> void:
@@ -261,12 +300,13 @@ func _reset_pk_lighting_animation() -> void:
 
 
 func _on_visibility_changed() -> void:
-	if visible:
+	if is_visible_in_tree():
+		if _intro_pending: _begin_intro_warm()
 		return
 	_pk_cancel_pending = false
 	RocoEdgeOfficialTextureButton.set_disabled_state($CancelPvpWaiting, false)
 	_intro_epoch += 1
-	_intro_pending = false
+	_cancel_intro_warm()
 	_intro_started = false
 	_local_progress.clear()
 	$MyProgress.reset(0.0)
@@ -296,8 +336,12 @@ func _on_visibility_changed() -> void:
 
 
 func _show_side(side: RocoEdgeCombatReadView.ReadSide, own: bool) -> void:
-	var name_label := _own_name if own else _rival_name
-	name_label.text = side.nickname if side != null else ("我方" if own else "对方")
+	var base := side.nickname if side != null else ("我方" if own else "对方")
+	if own:
+		_own_base_name = base
+	else:
+		_rival_base_name = base
+	_apply_side_name(own)
 	var spirits: Array[RocoEdgeCombatReadView.Spirit] = []
 	if side != null:
 		spirits = side.spirits

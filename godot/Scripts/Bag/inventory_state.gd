@@ -9,23 +9,18 @@ const EQUIPMENT_PAGE_SIZE := 16
 
 var page := 0
 var slot_filter := 0
-var quality_filter := 0
 var only_free := false
 var attribute_filter := 0
 var visible_items: Array[RocoEdgePetItem] = []
 var visible_equipment: Array[RocoEdgePetEquipment] = []
 
 
-func equipment_filter_caption(quality_name: String) -> String:
-	if attribute_filter == 0:
-		return "全部" if quality_filter == 0 else quality_name
-	return "属性筛选" if quality_filter == 0 else "%s·属性" % quality_name
+func equipment_filter_caption() -> String:
+	return "全部" if attribute_filter == 0 else str(RocoEdgeEquipmentAttribute.label(attribute_filter))
 
 
 func matches_equipment(equipment: RocoEdgePetEquipment) -> bool:
 	if slot_filter > 0 and equipment.slot() != slot_filter - 1:
-		return false
-	if quality_filter > 0 and equipment.quality() != quality_filter:
 		return false
 	if only_free and equipment.owner() != null:
 		return false

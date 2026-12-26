@@ -15,6 +15,7 @@ var _on_reset: Callable
 var _active: Array[Node] = []
 var _idle: Array[Node] = []
 var _disposed := false
+var _transitioning := false
 
 
 func _init(
@@ -24,12 +25,18 @@ func _init(
 	on_create: Callable = Callable(),
 	on_reset: Callable = Callable(),
 ) -> void:
-	assert(prototype != null, "RocoEdgeScenePool requires a PackedScene prototype")
-	assert(container != null, "RocoEdgeScenePool requires a container Node")
-	assert(max_capacity > 0, "RocoEdgeScenePool requires a positive capacity bound")
+	if prototype == null:
+		push_error("RocoEdgeScenePool requires a PackedScene prototype")
+		_disposed = true
+	if container == null:
+		push_error("RocoEdgeScenePool requires a container Node")
+		_disposed = true
+	if max_capacity <= 0:
+		push_error("RocoEdgeScenePool requires a positive capacity bound")
+		_disposed = true
 	_prototype = prototype
 	_container = container
-	_max_capacity = max_capacity
+	_max_capacity = max(1, max_capacity)
 	_on_create = on_create
 	_on_reset = on_reset
 
@@ -50,34 +57,73 @@ func total_count() -> int:
 	return _active.size() + _idle.size()
 
 
+func _can_admit() -> bool:
+	return not _disposed and _prototype != null and is_instance_valid(_container) and not _container.is_queued_for_deletion()
+
+
 func acquire(evict_oldest := false) -> Node:
-	if _disposed or _prototype == null or not is_instance_valid(_container):
+	if _transitioning or not _can_admit():
 		return null
-	var node: Node = null
-	while not _idle.is_empty():
-		var candidate: Node = _idle.pop_back()
-		if is_instance_valid(candidate):
-			node = candidate
-			break
+	# Adding a child, resetting its visibility and invoking the owner all run
+	# synchronous callbacks. The node being prepared already owns its slot.
+	_transitioning = true
+	var node := _acquire(evict_oldest)
+	_transitioning = false
+	return node
+
+
+func _acquire(evict_oldest: bool) -> Node:
+	if _active.size() >= _max_capacity: _prune_retired(_active)
+	var node := _pop_live(_idle)
 	if node == null:
+		# Removing a queued node can synchronously retire the owner.
+		if not _can_admit(): return null
 		if total_count() < _max_capacity:
 			node = _prototype.instantiate()
 			if node == null:
 				push_error("RocoEdgeScenePool failed to instantiate prototype: %s" % _prototype.resource_path)
 				return null
 			_container.add_child(node)
-			if _on_create.is_valid():
+			if is_instance_valid(node) and not node.is_queued_for_deletion() and _on_create.is_valid():
 				_on_create.call(node)
-			_reset_node(node)
 		elif evict_oldest and not _active.is_empty():
 			node = _active.pop_front()
-			if not is_instance_valid(node):
-				return acquire(evict_oldest)
-			_reset_node(node)
 		else:
 			return null
+		if not is_instance_valid(node): return null
+		_reset_node(node)
+	if not is_instance_valid(node): return null
+	if not _can_admit() or node.is_queued_for_deletion():
+		_destroy_node(node)
+		return null
 	_active.append(node)
 	return node
+
+
+## A freed entry cannot even be assigned to a typed Node local. Check it
+## inside its array first, including during teardown after the parent left.
+func _pop_live(nodes: Array[Node], keep := 0) -> Node:
+	while nodes.size() > keep:
+		if not is_instance_valid(nodes.back()):
+			nodes.pop_back()
+			continue
+		var node: Node = nodes.pop_back()
+		if not node.is_queued_for_deletion(): return node
+		_destroy_node(node)
+	return null
+
+
+func _prune_retired(nodes: Array[Node]) -> void:
+	var retiring: Array[Node] = []
+	for index in range(nodes.size() - 1, -1, -1):
+		if not is_instance_valid(nodes[index]):
+			nodes.remove_at(index)
+		elif nodes[index].is_queued_for_deletion():
+			retiring.append(nodes[index])
+			nodes.remove_at(index)
+	# Finish editing the list before tree_exited can release or dispose it.
+	for index in range(retiring.size()):
+		if is_instance_valid(retiring[index]): _destroy_node(retiring[index])
 
 
 ## Acquire a node and place it at `position` among the container's children.
@@ -92,39 +138,40 @@ func acquire_at(position: int, evict_oldest := false) -> Node:
 
 
 func release(node: Node) -> bool:
-	if node == null:
+	if not is_instance_valid(node):
 		return false
 	var index := _active.find(node)
 	if index < 0:
 		return false
 	_active.remove_at(index)
+	_recycle(node)
+	return true
+
+
+func _recycle(node: Node) -> void:
+	var previous := _transitioning
+	_transitioning = true
+	_reset_node(node)
 	if is_instance_valid(node):
-		_reset_node(node)
-		if _disposed:
+		if _disposed or node.is_queued_for_deletion():
 			_destroy_node(node)
 		else:
 			_idle.append(node)
-	return true
+	_transitioning = previous
 
 
 func release_all() -> void:
 	while not _active.is_empty():
-		var node: Node = _active.pop_back()
-		if not is_instance_valid(node):
-			continue
-		_reset_node(node)
-		if _disposed:
-			_destroy_node(node)
-		else:
-			_idle.append(node)
+		var node := _pop_live(_active)
+		if node != null: _recycle(node)
 
 
 func trim_idle(keep_count: int = 0) -> void:
 	var target := maxi(0, keep_count)
+	if target > 0: _prune_retired(_idle)
 	while _idle.size() > target:
-		var node: Node = _idle.pop_back()
-		if is_instance_valid(node):
-			_destroy_node(node)
+		var node := _pop_live(_idle, target)
+		if node != null: _destroy_node(node)
 
 
 func dispose() -> void:
@@ -142,17 +189,24 @@ func dispose() -> void:
 
 
 func _reset_node(node: Node) -> void:
+	if node.is_queued_for_deletion(): return
 	if node.has_method(&"on_pool_reset"):
 		node.call(&"on_pool_reset")
+	if not is_instance_valid(node) or node.is_queued_for_deletion(): return
 	if _on_reset.is_valid():
 		_on_reset.call(node)
+	if not is_instance_valid(node) or node.is_queued_for_deletion(): return
 	var canvas := node as CanvasItem
 	if canvas != null:
 		canvas.visible = false
 
 
 func _destroy_node(node: Node) -> void:
+	var previous := _transitioning
+	_transitioning = true
 	var parent := node.get_parent()
 	if parent != null:
 		parent.remove_child(node)
-	node.queue_free()
+	if is_instance_valid(node) and not node.is_queued_for_deletion():
+		node.queue_free()
+	_transitioning = previous

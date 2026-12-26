@@ -100,7 +100,7 @@ func render_parts(panel_name: String, parts: Array[RocoEdgeCatalogItemCard],
 	sheet.next.visible = more
 	# The two 碎片 notes are the `des` clip's two frames -- frame 1 explains the 炫装碎片 and frame 2
 	# the 回忆水晶 -- and the panel stops the clip on frame 1 only for a suit of 炫装s.
-	var fragmental := parts[0].item_type() == 6
+	var fragmental := int(parts[0].pays_with()) == RocoEdgeCatalogPayment.FRAGMENTS
 	sheet.fragment0.visible = not fragmental
 	sheet.fragment1.visible = fragmental
 	sheet.note.visible = fragmental
@@ -136,7 +136,7 @@ func _render_card(card: RocoEdgeOfficialShopSceneBindings.Card,
 	if card.time_note != null:
 		card.time_note.text = ""
 	_load_icon(card.icon, view)
-	card.ribbon.paint(view.presentation().hot)
+	card.ribbon.paint(view.presentation().badge_frame)
 	# Each glyph follows its own row: a diamond is the mark in front of a number, and a row with
 	# no number has no cell to sit in.
 	card.diamond.visible = not price.is_empty()
@@ -157,7 +157,7 @@ func _render_bay_card(bay: RocoEdgeOfficialShopSceneBindings.Bay, family: String
 		bay.hide_card()
 		return
 	bay.node.visible = true
-	bay.ribbon.paint(view.presentation().hot)
+	bay.ribbon.paint(view.presentation().badge_frame)
 	_paint_bay_picture(bay, family, view, kind, tag, skins_shelf)
 	bay.time.text = RocoEdgeShopRoutes.bay_time_line(view, family, now)
 	if family == "Luxury":
@@ -225,8 +225,9 @@ func _cell_vip_line(price: RocoEdgeCatalogPrice) -> String:
 func _load_icon(icon: RocoEdgeOfficialRemoteImage, view: RocoEdgeCatalogCard) -> void:
 	icon.visible = true
 	var shown := view.presentation()
-	var key := RocoEdgeShopRoutes.icon_key(shown.icon_kind, shown.icon_id)
+	var key := shown.icon_key
 	if key == null:
+		push_warning("Catalog card '%s' has no icon key (id %d)" % [shown.name, shown.icon_id])
 		icon.show_placeholder()
 		return
 	icon.load_key(key)

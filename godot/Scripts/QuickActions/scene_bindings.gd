@@ -27,7 +27,7 @@ var runtime_logs: Button
 var battle_background: Button
 var battle_music: Button
 var combat_music_mute: Button
-## Desktop directory only; the floating quick menu has no authored slot.
+## Shared offline local-replay entry on both desktop More and mobile More.
 var local_replay: Button
 ## Replay playback is persisted on the More page; absent in the floating menu.
 var replay_skill_click: CheckBox

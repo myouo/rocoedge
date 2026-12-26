@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/replay_video_export_runner.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://Scenes/OfficialBattle.tscn" id="2_battle"]
+[ext_resource type="PackedScene" path="res://Scenes/ReplayClient.tscn" id="3_replay_client"]
+
+[node name="ReplayVideoExportRunner" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="RuntimeHost" type="RocoEdgeRuntimeHost" parent="."]
+
+[node name="ReplayClient" parent="." instance=ExtResource("3_replay_client")]
+
+[node name="OfficialBattle" parent="." instance=ExtResource("2_battle")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndHoldTimer" type="Timer" parent="."]
+wait_time = 0.6
+one_shot = true
+
+[node name="TimeoutGuard" type="Timer" parent="."]
+wait_time = 300.0
+one_shot = true
+
+[node name="ImportRetryTimer" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = false

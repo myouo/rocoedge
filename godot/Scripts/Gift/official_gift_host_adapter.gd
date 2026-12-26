@@ -20,6 +20,7 @@ func _init(host: RocoEdgeRuntimeHost) -> void:
 	_binding.connect_to(host, &"gift_consumption_ready", _on_consumption_ready)
 	_binding.connect_to(host, &"gift_consumption_claimed", _on_consumption_claimed)
 	_binding.connect_to(host, &"session_command_failed", _on_command_failed)
+	_binding.connect_to(host, &"account_state_changed", _on_account_state_changed)
 
 
 func detach() -> void:
@@ -99,3 +100,11 @@ func _on_consumption_claimed(claim: RocoEdgeGiftConsumptionClaim) -> void:
 func _on_command_failed(
 		id: int, operation: int, error: RocoEdgeRuntimeError) -> void:
 	session_command_failed.emit(id, operation, error)
+
+
+func account_session_online() -> bool:
+	return _host != null and _host.account_session_online()
+
+
+func _on_account_state_changed() -> void:
+	account_state_changed.emit()
